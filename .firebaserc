@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "life-app-dev",
+    "dev": "life-app-dev",
+    "staging": "life-app-ed218",
+    "prod": "life-app-prod-8b6e4"
+  }
+}

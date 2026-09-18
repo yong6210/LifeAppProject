@@ -23,8 +23,8 @@ on:
         options:
           - "true"
           - "false"
-  schedule:
-    - cron: "5 * * * *"
+  # Pre-revenue baseline: run manually after checking query cost.
+  # dry_run only suppresses the webhook; it does not make BigQuery queries free.
 
 jobs:
   health-check:
