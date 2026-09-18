@@ -5,6 +5,10 @@
 
 ## 현재 재기획 기준 (2026-09-19)
 
+- [로컬 기본값·서비스 교체 첫 구현](review/2026-09-19_local_service_boundaries.md): 공부 추천의 비동기 교체·실패 대체, 원격 설정/결제 기본 비활성화와 검증 범위.
+
+- [로컬 우선 서비스 확장 계약](strategy/2026-09_lifebuddy_service_extension_contract.md): AI·식단·지도 공급자 교체 경계, 저장 호환성, 비활성 시 호출 없음, 실패·늦은 응답 처리의 완료 조건. 설계 기준이며 전 영역 구현 완료는 아님.
+
 - [수익 전 운영비 점검](review/2026-09-19_low_cost_baseline.md): 로컬 우선 기준, 실제 결제 연결·배포 함수 확인, 자동 실행 축소와 남은 전환 작업.
 
 - [첫 관찰 실행 카드 — N3d](strategy/2026-09_lifebuddy_first_observation_runbook.md): 실제 APK 식별, 실기기 확인표, 안내문과 A/B 비교 절차 정리. 실제 관찰은 미실시.

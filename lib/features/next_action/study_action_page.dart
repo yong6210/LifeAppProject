@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:life_app/features/next_action/recent_study_action_store.dart';
 import 'package:life_app/features/next_action/study_action.dart';
+import 'package:life_app/features/next_action/study_recommendation_service.dart';
 import 'package:life_app/features/timer/timer_controller.dart';
 import 'package:life_app/features/next_action/study_execution_page.dart';
 import 'package:life_app/l10n/app_localizations.dart';
@@ -41,6 +42,10 @@ class _StudyActionPageState extends ConsumerState<StudyActionPage> {
   bool _busy = false;
   String? _errorKey;
   bool _unfinishedTimer = false;
+  bool _loadingCandidates = false;
+  int _requestVersion = 0;
+  List<StudyAction> _candidates = const [];
+  StudyRecommendationResult? _recommendation;
 
   @override
   void dispose() {
@@ -59,6 +64,10 @@ class _StudyActionPageState extends ConsumerState<StudyActionPage> {
   }
 
   void _changed() => setState(() {
+        _requestVersion++;
+        _loadingCandidates = false;
+        _candidates = const [];
+        _recommendation = null;
         _showCandidates = false;
         _errorKey = null;
         _unfinishedTimer = false;
@@ -66,6 +75,10 @@ class _StudyActionPageState extends ConsumerState<StudyActionPage> {
 
   void _reuse(RecentStudyAction recent) {
     setState(() {
+      _requestVersion++;
+      _loadingCandidates = false;
+      _recommendation = null;
+      _candidates = StudyActionPlanner.all(recent.availableMinutes);
       _task.text = recent.task;
       _minutes.text = '${recent.availableMinutes}';
       _preference = recent.preference;
@@ -74,6 +87,43 @@ class _StudyActionPageState extends ConsumerState<StudyActionPage> {
       _errorKey = null;
       _unfinishedTimer = false;
     });
+  }
+
+  Future<void> _loadCandidates() async {
+    if (_busy || _loadingCandidates) return;
+    FocusScope.of(context).unfocus();
+    final available = _available;
+    final version = ++_requestVersion;
+    setState(() {
+      _errorKey = available == null ? 'next_action_invalid_time' : null;
+      _showCandidates = available != null;
+      _candidates = const [];
+      _recommendation = null;
+      _loadingCandidates = available != null && _suggest;
+    });
+    if (available == null) return;
+    if (!_suggest) {
+      setState(() => _candidates = StudyActionPlanner.all(available));
+      return;
+    }
+    final result = await ref
+        .read(studyRecommendationServiceProvider)
+        .recommend(StudyRecommendationRequest(available, _preference));
+    // Editing, reusing, changing selection mode, or leaving invalidates the request.
+    if (!mounted || version != _requestVersion) return;
+    setState(() {
+      _loadingCandidates = false;
+      _recommendation = result;
+      _candidates = result.actions;
+    });
+  }
+
+  void _selectMode(bool suggest) {
+    if (_suggest == suggest) return;
+    final reload = _showCandidates;
+    _suggest = suggest;
+    _changed();
+    if (reload) _loadCandidates();
   }
 
   Future<void> _clearRecent() async {
@@ -95,6 +145,8 @@ class _StudyActionPageState extends ConsumerState<StudyActionPage> {
     final available = _available;
     if (available == null || action.totalMinutes > available) return;
     setState(() {
+      _requestVersion++;
+      _loadingCandidates = false;
       _busy = true;
       _errorKey = null;
       _unfinishedTimer = false;
@@ -149,11 +201,7 @@ class _StudyActionPageState extends ConsumerState<StudyActionPage> {
     final l10n = context.l10n;
     final recent = ref.watch(recentStudyActionProvider);
     final available = _available;
-    final candidates = !_showCandidates || available == null
-        ? <StudyAction>[]
-        : _suggest
-            ? StudyActionPlanner.suggested(available, _preference)
-            : StudyActionPlanner.all(available);
+    final candidates = _showCandidates ? _candidates : const <StudyAction>[];
     return Scaffold(
       appBar: AppBar(title: Text(l10n.tr('next_action_title'))),
       body: ListView(padding: const EdgeInsets.all(20), children: [
@@ -262,29 +310,26 @@ class _StudyActionPageState extends ConsumerState<StudyActionPage> {
           ChoiceChip(
               label: Text(l10n.tr('next_action_suggest')),
               selected: _suggest,
-              onSelected:
-                  _busy ? null : (_) => setState(() => _suggest = true)),
+              onSelected: _busy ? null : (_) => _selectMode(true)),
           ChoiceChip(
               label: Text(l10n.tr('next_action_direct')),
               selected: !_suggest,
-              onSelected:
-                  _busy ? null : (_) => setState(() => _suggest = false)),
+              onSelected: _busy ? null : (_) => _selectMode(false)),
         ]),
         const SizedBox(height: 12),
         FilledButton(
-            onPressed: _busy
-                ? null
-                : () {
-                    FocusScope.of(context).unfocus();
-                    setState(() {
-                      _errorKey = _available == null
-                          ? 'next_action_invalid_time'
-                          : null;
-                      _showCandidates = _available != null;
-                    });
-                  },
+            onPressed: _busy || _loadingCandidates ? null : _loadCandidates,
             child: Text(l10n.tr('next_action_show'))),
         if (_busy) const LinearProgressIndicator(),
+        if (_loadingCandidates) ...[
+          const LinearProgressIndicator(
+              key: Key('study-recommendation-loading')),
+          Text(l10n.tr('next_action_loading')),
+        ],
+        if (_recommendation case final result?)
+          Text(l10n.tr(result.fallback != null
+              ? 'next_action_local_fallback'
+              : 'next_action_source_${result.source.name}')),
         if (_errorKey != null)
           Padding(
               padding: const EdgeInsets.symmetric(vertical: 12),

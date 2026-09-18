@@ -7,46 +7,62 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:life_app/features/subscription/paywall_page.dart';
 import 'package:life_app/l10n/app_localizations.dart';
 import 'package:life_app/providers/settings_providers.dart';
+import 'package:life_app/providers/online_services_policy.dart';
 import 'package:life_app/services/subscription/revenuecat_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('Paywall shows placeholder message when key missing', (
-    tester,
-  ) async {
-    final l10n = AppLocalizations.testing(
-      translations: _testPaywallTranslations,
-    );
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          revenueCatControllerProvider.overrideWith(
-            () => _FakeRevenueCatController(null),
-          ),
-          paywallVariantProvider.overrideWith(
-            (ref) => PaywallVariant.focusValue,
-          ),
-        ],
-        child: MaterialApp(
-          localizationsDelegates: [
-            _TestLocalizationsDelegate(l10n),
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
+  for (final purchasesEnabled in [false, true]) {
+    testWidgets('Paywall reflects purchase rollout: $purchasesEnabled', (
+      tester,
+    ) async {
+      final l10n = AppLocalizations.testing(
+        translations: _testPaywallTranslations,
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            onlineServicesPolicyProvider.overrideWithValue(
+                OnlineServicesPolicy(purchases: purchasesEnabled)),
+            revenueCatControllerProvider.overrideWith(
+              () => _FakeRevenueCatController(null),
+            ),
+            paywallVariantProvider.overrideWith(
+              (ref) => PaywallVariant.focusValue,
+            ),
           ],
-          supportedLocales: const [Locale('en')],
-          home: const PaywallPage(),
+          child: MaterialApp(
+            localizationsDelegates: [
+              _TestLocalizationsDelegate(l10n),
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: const [Locale('en')],
+            home: const PaywallPage(),
+          ),
         ),
-      ),
-    );
+      );
 
-    await tester.pump();
-    await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.pumpAndSettle();
 
-    // On non-mobile test platforms, gate with the unsupported message.
-    expect(find.textContaining('Purchases are only supported'), findsOneWidget);
-  });
+      // On non-mobile test platforms, gate with the unsupported message.
+      expect(
+          find.textContaining(purchasesEnabled
+              ? 'Purchases are only supported'
+              : 'Purchases are not available'),
+          findsOneWidget);
+      expect(
+          tester
+              .widget<IconButton>(find.byWidgetPredicate((widget) =>
+                  widget is IconButton &&
+                  widget.tooltip == 'Restore purchases'))
+              .onPressed,
+          isNull);
+    });
+  }
 }
 
 class _FakeRevenueCatController extends RevenueCatController {
@@ -78,6 +94,7 @@ class _TestLocalizationsDelegate
 
 const Map<String, String> _testPaywallTranslations = <String, String>{
   'paywall_title': 'Premium',
+  'paywall_not_enabled': 'Purchases are not available in this version.',
   'paywall_restore_tooltip': 'Restore purchases',
   'paywall_unsupported_platform':
       'Purchases are only supported on iOS and Android builds.',

@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:life_app/features/next_action/study_action.dart';
+import 'package:life_app/features/next_action/study_recommendation_service.dart';
 import 'package:life_app/features/timer/timer_controller.dart';
 import 'package:life_app/features/next_action/study_action_page.dart';
 import 'package:life_app/features/next_action/recent_study_action_store.dart';
@@ -44,6 +47,18 @@ class _Delegate extends LocalizationsDelegate<AppLocalizations> {
   bool shouldReload(covariant _Delegate old) => false;
 }
 
+class _DelayedRanker implements StudyCandidateRanker {
+  final requests = <Completer<List<String>>>[];
+  @override
+  StudyRecommendationSource get source => StudyRecommendationSource.remote;
+  @override
+  Future<List<String>> rank(StudyRecommendationRequest request) {
+    final pending = Completer<List<String>>();
+    requests.add(pending);
+    return pending.future;
+  }
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late Map<String, AppLocalizations> strings;
@@ -60,6 +75,7 @@ void main() {
     String lang = 'en',
     double width = 390,
     Future<bool> Function(Routine)? prepare,
+    StudyRecommendationService? recommendationService,
   }) async {
     tester.view.physicalSize = Size(width, 900);
     tester.view.devicePixelRatio = 1;
@@ -67,6 +83,9 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(ProviderScope(
         overrides: [
+          if (recommendationService != null)
+            studyRecommendationServiceProvider
+                .overrideWithValue(recommendationService),
           recentStudyActionStoreProvider.overrideWithValue(store),
           prepareStudyRoutineProvider
               .overrideWithValue(prepare ?? (_) async => true),
@@ -112,6 +131,87 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Enter a whole number from 2 to 90.'), findsOneWidget);
     expect(find.byKey(const ValueKey('study-choice-8:0')), findsNothing);
+  });
+
+  testWidgets('late response cannot overwrite new input or newer results',
+      (tester) async {
+    final ranker = _DelayedRanker();
+    await pump(tester, _MemoryStore(),
+        recommendationService: StudyRecommendationService(
+            enhancedEnabled: true,
+            rankerFactory: () => ranker,
+            timeout: const Duration(minutes: 1)));
+    final show = find.text('Show options');
+    await tester.ensureVisible(show);
+    await tester.tap(show);
+    await tester.pump();
+    // Repeated taps while pending must not create another request.
+    await tester.tap(show);
+    await tester.pump();
+    expect(ranker.requests, hasLength(1));
+    await tester.ensureVisible(find.byKey(const Key('study-minutes')));
+    await tester.enterText(find.byKey(const Key('study-minutes')), '8');
+    await tester.pump();
+    await tester.ensureVisible(show);
+    await tester.tap(show);
+    await tester.pump();
+    expect(ranker.requests, hasLength(2));
+    ranker.requests[1].complete(['8:0']);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('study-choice-8:0')), findsOneWidget);
+    ranker.requests[0].complete(['25:0']);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('study-choice-25:0')), findsNothing);
+    expect(find.byKey(const ValueKey('study-choice-8:0')), findsOneWidget);
+  });
+
+  testWidgets('switch to direct selection invalidates a pending suggestion',
+      (tester) async {
+    final ranker = _DelayedRanker();
+    await pump(tester, _MemoryStore(),
+        recommendationService: StudyRecommendationService(
+            enhancedEnabled: true,
+            rankerFactory: () => ranker,
+            timeout: const Duration(minutes: 1)));
+    await tester.ensureVisible(find.text('Show options'));
+    await tester.tap(find.text('Show options'));
+    await tester.pump();
+    await tester.ensureVisible(find.text('Choose directly'));
+    await tester.tap(find.text('Choose directly'));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView), const Offset(0, -350));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('study-choice-20:5')), findsOneWidget);
+    ranker.requests.single.complete(['25:0']);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('study-choice-20:5')), findsOneWidget);
+    expect(
+        find.text('Suggested by the online service. Review before choosing.'),
+        findsNothing);
+  });
+
+  testWidgets('timeout names the local fallback and still allows preparation',
+      (tester) async {
+    final ranker = _DelayedRanker();
+    final store = _MemoryStore();
+    await pump(tester, store,
+        recommendationService: StudyRecommendationService(
+            enhancedEnabled: true,
+            rankerFactory: () => ranker,
+            timeout: const Duration(seconds: 1)));
+    await tester.ensureVisible(find.text('Show options'));
+    await tester.tap(find.text('Show options'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    expect(
+        find.text('Suggestions are unavailable. Showing basic configurations.'),
+        findsOneWidget);
+    await tapText(tester, 'Open timer with this configuration');
+    expect(store.value!.action.signature, '25:0');
+    ranker.requests.single.complete(['20:5']);
+    await tester.pumpAndSettle();
+    expect(store.value!.action.signature, '25:0');
   });
 
   testWidgets(

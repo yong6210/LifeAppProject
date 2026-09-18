@@ -31,6 +31,12 @@ class RemoteConfigSnapshot {
   final String? backupProviderOptionsJson;
 
   static const empty = RemoteConfigSnapshot();
+  // Deliberately offline, rather than a failed fetch that might enable rollout
+  // defaults. Remote reward operations stay unavailable in the local baseline.
+  static const localDefaults = RemoteConfigSnapshot(
+    communityRewardsRemoteEnabled: false,
+    communityRewardsLocalFallbackEnabled: false,
+  );
 }
 
 class RemoteConfigService {

@@ -2935,5 +2935,11 @@
   "timer_notification_scheduled": "Timer notification registered. Delivery and sound depend on device settings.",
   "timer_notification_permissionRequired": "Timer notification unavailable. Check notification permissions and device settings.",
   "timer_notification_failed": "Timer notification could not be confirmed. A previous notification may remain; check device settings.",
-  "timer_notification_sleep_limit": "This is a timer notification, not a system wake-up alarm. Set your wake-up alarm in the Clock app. Pausing or resetting this timer cancels its notifications."
+  "timer_notification_sleep_limit": "This is a timer notification, not a system wake-up alarm. Set your wake-up alarm in the Clock app. Pausing or resetting this timer cancels its notifications.",
+  "next_action_loading": "Finding configurations…",
+  "next_action_local_fallback": "Suggestions are unavailable. Showing basic configurations.",
+  "next_action_source_rules": "Based on your available time and preference.",
+  "next_action_source_onDevice": "Suggested on this device. Review before choosing.",
+  "next_action_source_remote": "Suggested by the online service. Review before choosing.",
+  "paywall_not_enabled": "Purchases are not available in this version."
 }

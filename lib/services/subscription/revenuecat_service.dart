@@ -8,6 +8,7 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:life_app/core/subscriptions/revenuecat_keys.dart';
 import 'package:life_app/providers/auth_providers.dart';
 import 'package:life_app/providers/settings_providers.dart';
+import 'package:life_app/providers/online_services_policy.dart';
 
 class RevenueCatState {
   const RevenueCatState({required this.customerInfo, required this.offerings});
@@ -17,8 +18,8 @@ class RevenueCatState {
 
   EntitlementInfo? get activeEntitlement =>
       customerInfo.entitlements.active.values.isNotEmpty
-      ? customerInfo.entitlements.active.values.first
-      : null;
+          ? customerInfo.entitlements.active.values.first
+          : null;
 
   bool get isPro => activeEntitlement != null;
 }
@@ -66,8 +67,8 @@ class PremiumStatus {
 
 final revenueCatControllerProvider =
     AsyncNotifierProvider<RevenueCatController, RevenueCatState?>(
-      RevenueCatController.new,
-    );
+  RevenueCatController.new,
+);
 
 class RevenueCatController extends AsyncNotifier<RevenueCatState?> {
   static bool _configured = false;
@@ -75,7 +76,8 @@ class RevenueCatController extends AsyncNotifier<RevenueCatState?> {
 
   @override
   Future<RevenueCatState?> build() async {
-    if (!isRevenueCatSupportedPlatform()) {
+    if (!ref.watch(onlineServicesPolicyProvider).purchases ||
+        !isRevenueCatSupportedPlatform()) {
       state = const AsyncData(null);
       return null;
     }
@@ -114,7 +116,8 @@ class RevenueCatController extends AsyncNotifier<RevenueCatState?> {
   }
 
   Future<void> refreshCustomerInfo() async {
-    if (!isRevenueCatSupportedPlatform()) {
+    if (!ref.read(onlineServicesPolicyProvider).purchases ||
+        !isRevenueCatSupportedPlatform()) {
       state = const AsyncData(null);
       return;
     }
@@ -128,6 +131,9 @@ class RevenueCatController extends AsyncNotifier<RevenueCatState?> {
   }
 
   Future<CustomerInfo> restorePurchases() async {
+    if (!ref.read(onlineServicesPolicyProvider).purchases) {
+      throw UnsupportedError('Purchases are not enabled in this build.');
+    }
     if (!isRevenueCatSupportedPlatform()) {
       throw UnsupportedError('RevenueCat restore unsupported on this platform');
     }
@@ -137,6 +143,9 @@ class RevenueCatController extends AsyncNotifier<RevenueCatState?> {
   }
 
   Future<CustomerInfo> purchasePackage(Package package) async {
+    if (!ref.read(onlineServicesPolicyProvider).purchases) {
+      throw UnsupportedError('Purchases are not enabled in this build.');
+    }
     if (!isRevenueCatSupportedPlatform()) {
       throw UnsupportedError(
         'RevenueCat purchase unsupported on this platform',
@@ -148,15 +157,14 @@ class RevenueCatController extends AsyncNotifier<RevenueCatState?> {
   }
 
   Future<bool> _configureIfNeeded(String? appUserId) async {
-    if (!isRevenueCatSupportedPlatform()) {
+    if (!ref.read(onlineServicesPolicyProvider).purchases ||
+        !isRevenueCatSupportedPlatform()) {
       return false;
     }
-    final normalizedUserId = (appUserId != null && appUserId.isNotEmpty)
-        ? appUserId
-        : null;
-    final apiKey = Platform.isAndroid
-        ? RevenueCatKeys.androidKey
-        : RevenueCatKeys.iosKey;
+    final normalizedUserId =
+        (appUserId != null && appUserId.isNotEmpty) ? appUserId : null;
+    final apiKey =
+        Platform.isAndroid ? RevenueCatKeys.androidKey : RevenueCatKeys.iosKey;
     if (apiKey.startsWith('REPLACE_WITH')) {
       debugPrint('RevenueCat API key is not configured; skipping setup.');
       return false;
@@ -246,7 +254,7 @@ final premiumStatusProvider = Provider<PremiumStatus>((ref) {
     final entitlement = rcState.activeEntitlement;
     expirationDate = entitlement != null
         ? _parseIso8601(entitlement.expirationDate) ??
-              _latestExpiration(rcState.customerInfo.entitlements.all.values)
+            _latestExpiration(rcState.customerInfo.entitlements.all.values)
         : _latestExpiration(rcState.customerInfo.entitlements.all.values);
   }
 

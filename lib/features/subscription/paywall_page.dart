@@ -10,6 +10,7 @@ import 'package:life_app/design/app_theme.dart';
 import 'package:life_app/design/design_tokens.dart';
 import 'package:life_app/l10n/app_localizations.dart';
 import 'package:life_app/providers/settings_providers.dart';
+import 'package:life_app/providers/online_services_policy.dart';
 import 'package:life_app/services/analytics/analytics_service.dart';
 import 'package:life_app/services/subscription/revenuecat_service.dart';
 import 'package:life_app/widgets/glass_card.dart';
@@ -26,6 +27,7 @@ class PaywallPage extends ConsumerWidget {
     final variantAsync = ref.watch(paywallVariantProvider);
     final hasConfiguredKey = _hasPlatformKey();
     final supportsPurchases = isRevenueCatSupportedPlatform();
+    final purchasesEnabled = ref.watch(onlineServicesPolicyProvider).purchases;
 
     return Scaffold(
       appBar: AppBar(
@@ -34,7 +36,7 @@ class PaywallPage extends ConsumerWidget {
           IconButton(
             tooltip: l10n.tr('paywall_restore_tooltip'),
             icon: const Icon(Icons.restore),
-            onPressed: supportsPurchases && hasConfiguredKey
+            onPressed: purchasesEnabled && supportsPurchases && hasConfiguredKey
                 ? () async {
                     try {
                       await ref
@@ -70,103 +72,107 @@ class PaywallPage extends ConsumerWidget {
       body: AppPageFrame(
         maxWidth: 840,
         safeArea: false,
-        child: !supportsPurchases
-            ? _PlaceholderMessage(
-                message: l10n.tr('paywall_unsupported_platform'),
-              )
-            : !hasConfiguredKey
+        child: !purchasesEnabled
+            ? _PlaceholderMessage(message: l10n.tr('paywall_not_enabled'))
+            : !supportsPurchases
                 ? _PlaceholderMessage(
-                    message: l10n.tr('paywall_missing_key_message'),
+                    message: l10n.tr('paywall_unsupported_platform'),
                   )
-                : revenueCatAsync.when(
-                    data: (state) => variantAsync.when(
-                      data: (variant) {
-                        AnalyticsService.logEvent('paywall_view', {
-                          'variant': variant.name,
-                          'hasOfferings': state?.offerings.current != null,
-                        });
-                        if (state == null) {
-                          return _PlaceholderMessage(
-                            message: l10n.tr('paywall_info_unavailable'),
-                          );
-                        }
-                        final packages =
-                            state.offerings.current?.availablePackages ?? [];
-                        if (packages.isEmpty) {
-                          return _PlaceholderMessage(
-                            message: l10n.tr('paywall_no_products'),
-                          );
-                        }
-                        return ListView(
-                          padding: DesignSpacing.screenPadding,
-                          children: [
-                            _PaywallHeader(variant: variant),
-                            const SizedBox(height: 16),
-                            if (state.isPro) ...[
-                              GlassCard(
-                                padding: const EdgeInsets.all(20),
-                                child: Builder(
-                                  builder: (context) {
-                                    final theme = Theme.of(context);
-                                    return Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        AppSectionHeader(
-                                          title:
-                                              l10n.tr('paywall_active_title'),
-                                          action: AppStatusBadge(
-                                            label: _activeStatusLabel(l10n),
-                                            icon: Icons.verified_rounded,
-                                            backgroundColor: theme
-                                                .colorScheme.primaryContainer,
-                                          ),
-                                        ),
-                                        const SizedBox(height: 12),
-                                        AppInfoBanner(
-                                          icon: Icons.shield_rounded,
-                                          message: l10n.tr(
-                                            'paywall_active_body',
-                                          ),
-                                          backgroundColor: theme
-                                              .colorScheme.primaryContainer,
-                                          foregroundColor:
-                                              AppTheme.brandPrimary,
-                                        ),
-                                      ],
-                                    );
-                                  },
+                : !hasConfiguredKey
+                    ? _PlaceholderMessage(
+                        message: l10n.tr('paywall_missing_key_message'),
+                      )
+                    : revenueCatAsync.when(
+                        data: (state) => variantAsync.when(
+                          data: (variant) {
+                            AnalyticsService.logEvent('paywall_view', {
+                              'variant': variant.name,
+                              'hasOfferings': state?.offerings.current != null,
+                            });
+                            if (state == null) {
+                              return _PlaceholderMessage(
+                                message: l10n.tr('paywall_info_unavailable'),
+                              );
+                            }
+                            final packages =
+                                state.offerings.current?.availablePackages ??
+                                    [];
+                            if (packages.isEmpty) {
+                              return _PlaceholderMessage(
+                                message: l10n.tr('paywall_no_products'),
+                              );
+                            }
+                            return ListView(
+                              padding: DesignSpacing.screenPadding,
+                              children: [
+                                _PaywallHeader(variant: variant),
+                                const SizedBox(height: 16),
+                                if (state.isPro) ...[
+                                  GlassCard(
+                                    padding: const EdgeInsets.all(20),
+                                    child: Builder(
+                                      builder: (context) {
+                                        final theme = Theme.of(context);
+                                        return Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            AppSectionHeader(
+                                              title: l10n
+                                                  .tr('paywall_active_title'),
+                                              action: AppStatusBadge(
+                                                label: _activeStatusLabel(l10n),
+                                                icon: Icons.verified_rounded,
+                                                backgroundColor: theme
+                                                    .colorScheme
+                                                    .primaryContainer,
+                                              ),
+                                            ),
+                                            const SizedBox(height: 12),
+                                            AppInfoBanner(
+                                              icon: Icons.shield_rounded,
+                                              message: l10n.tr(
+                                                'paywall_active_body',
+                                              ),
+                                              backgroundColor: theme
+                                                  .colorScheme.primaryContainer,
+                                              foregroundColor:
+                                                  AppTheme.brandPrimary,
+                                            ),
+                                          ],
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                  const SizedBox(height: 16),
+                                ],
+                                ...packages.map(
+                                  (pkg) => Padding(
+                                    padding: const EdgeInsets.only(bottom: 12),
+                                    child: _PackageTile(
+                                      package: pkg,
+                                      variant: variant,
+                                    ),
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(height: 16),
-                            ],
-                            ...packages.map(
-                              (pkg) => Padding(
-                                padding: const EdgeInsets.only(bottom: 12),
-                                child: _PackageTile(
-                                  package: pkg,
-                                  variant: variant,
-                                ),
-                              ),
-                            ),
-                          ],
-                        );
-                      },
-                      loading: () =>
-                          const Center(child: CircularProgressIndicator()),
-                      error: (error, _) => _PlaceholderMessage(
-                        message: l10n.tr('paywall_error_message', {
-                          'error': '$error',
-                        }),
+                              ],
+                            );
+                          },
+                          loading: () =>
+                              const Center(child: CircularProgressIndicator()),
+                          error: (error, _) => _PlaceholderMessage(
+                            message: l10n.tr('paywall_error_message', {
+                              'error': '$error',
+                            }),
+                          ),
+                        ),
+                        loading: () =>
+                            const Center(child: CircularProgressIndicator()),
+                        error: (error, _) => _PlaceholderMessage(
+                          message: l10n
+                              .tr('paywall_fetch_error', {'error': '$error'}),
+                        ),
                       ),
-                    ),
-                    loading: () =>
-                        const Center(child: CircularProgressIndicator()),
-                    error: (error, _) => _PlaceholderMessage(
-                      message:
-                          l10n.tr('paywall_fetch_error', {'error': '$error'}),
-                    ),
-                  ),
       ),
     );
   }

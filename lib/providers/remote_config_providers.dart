@@ -1,8 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:life_app/services/remote_config/remote_config_service.dart';
+import 'package:life_app/providers/online_services_policy.dart';
+
+final remoteConfigLoaderProvider =
+    Provider<Future<RemoteConfigSnapshot> Function()>((ref) {
+  return RemoteConfigService.fetch;
+});
 
 final remoteConfigProvider = FutureProvider<RemoteConfigSnapshot>((ref) async {
-  return RemoteConfigService.fetch();
+  if (!ref.watch(onlineServicesPolicyProvider).remoteConfig) {
+    return RemoteConfigSnapshot.localDefaults;
+  }
+  return ref.watch(remoteConfigLoaderProvider)();
 });
 
 class CommunityRewardRolloutFlags {
@@ -47,7 +56,7 @@ final communityRewardRolloutFlagsProvider =
       );
     },
     orElse: () => const CommunityRewardRolloutFlags(
-      remoteEnabled: true,
+      remoteEnabled: false,
       localFallbackEnabled: false,
       fallbackUntilUtc: null,
       fallbackUntilParseFailed: false,
