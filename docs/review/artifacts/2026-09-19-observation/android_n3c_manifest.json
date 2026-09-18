@@ -1,0 +1,35 @@
+{
+  "recorded_on": "2026-09-19",
+  "purpose": "Internal N3c Android artifact identification for preparing supervised observation; not an external beta or release approval.",
+  "artifact": {
+    "path": "build/app/outputs/flutter-apk/app-dev-debug.apk",
+    "sha256": "1472f875c3561bde33ba9e29e4eeef421814142bb83f80c244b4db98e9f10102",
+    "size_bytes": 215787258,
+    "application_id": "com.ymcompany.lifeapp.dev",
+    "version_code": 360919,
+    "version_name": "0.9.0",
+    "min_sdk": 26,
+    "target_sdk": 36,
+    "flavor": "dev",
+    "build_type": "debug",
+    "entrypoint": "lib/main.dart"
+  },
+  "source_context": {
+    "git_head": "b5fbe35e7edb4d03a06eac7a40c8915299a3a7ad",
+    "dirty_working_tree": true,
+    "note": "HEAD alone does not identify this APK. Checksum identifies the binary; this metadata does not prove a reproducible source-to-binary mapping."
+  },
+  "evidence": {
+    "report": "docs/review/2026-09-19_home_entry_n3c.md",
+    "normal_apk_build_log": "/tmp/life-n3c-android-build.log",
+    "integration_test_log": "/tmp/life-n3c-android.log",
+    "note": "Integration testing used its own test entrypoint build. The normal main-entrypoint APK was built afterwards; physical-device execution of this exact binary is pending."
+  },
+  "gates": {
+    "connected_android_device_at_check": "none",
+    "physical_device_checks": "not_performed",
+    "ios_n3c_execution": "not_performed",
+    "participant_observations": "not_performed",
+    "unattended_distribution": "not_ready"
+  }
+}

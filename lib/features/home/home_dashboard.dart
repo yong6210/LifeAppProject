@@ -6,6 +6,8 @@ import 'package:intl/intl.dart';
 import 'package:life_app/design/app_theme.dart';
 import 'package:life_app/design/design_tokens.dart';
 import 'package:life_app/features/account/account_page.dart';
+import 'package:life_app/features/next_action/study_flow_entry.dart';
+import 'package:life_app/features/next_action/study_action_page.dart';
 import 'package:life_app/features/backup/backup_page.dart';
 import 'package:life_app/features/stats/stats_page.dart';
 import 'package:life_app/features/subscription/paywall_page.dart';
@@ -43,31 +45,12 @@ class HomeDashboardTab extends ConsumerWidget {
     ).format(now);
 
     final authState = ref.watch(authControllerProvider);
-    final settingsAsync = ref.watch(settingsFutureProvider);
-    final settings = settingsAsync.asData?.value;
-    final todaySummary = ref
-        .watch(todaySummaryProvider)
-        .maybeWhen(data: (value) => value, orElse: () => const TodaySummary());
+    final summaryAsync = ref.watch(todaySummaryProvider);
+    final todaySummary = summaryAsync.asData?.value;
     final syncState = ref.watch(syncControllerProvider);
     final streakDays = ref
         .watch(streakCountProvider)
         .maybeWhen(data: (value) => value, orElse: () => 0);
-
-    final focusGoalMinutes =
-        ((settings?.focusMinutes ?? 25) * 4).clamp(0, 600).toInt();
-    final workoutGoalMinutes =
-        (settings?.workoutMinutes ?? 20).clamp(0, 180).toInt();
-    final sleepGoalMinutes =
-        (settings?.sleepMinutes ?? 30).clamp(0, 600).toInt();
-    final focusRemaining = (focusGoalMinutes - todaySummary.focus)
-        .clamp(0, focusGoalMinutes)
-        .toInt();
-    final workoutRemaining = (workoutGoalMinutes - todaySummary.workout)
-        .clamp(0, workoutGoalMinutes)
-        .toInt();
-    final sleepRemaining = (sleepGoalMinutes - todaySummary.sleep)
-        .clamp(0, sleepGoalMinutes)
-        .toInt();
 
     final banner = _buildSyncBanner(
       context: context,
@@ -80,7 +63,7 @@ class HomeDashboardTab extends ConsumerWidget {
       Navigator.push(
         context,
         MaterialPageRoute<void>(
-          builder: (_) => const TimerPage(initialMode: 'focus'),
+          builder: (_) => const StudyActionPage(),
         ),
       );
     }
@@ -135,84 +118,31 @@ class HomeDashboardTab extends ConsumerWidget {
       _RoutineCardData(
         title: l10n.tr('timer_mode_focus'),
         description: l10n.tr('home_dashboard_card_focus_description'),
-        minutes: todaySummary.focus,
+        minutes: todaySummary?.focus,
         accent: AppTheme.brandPrimary,
         icon: Icons.timer_rounded,
-        primaryLabel: l10n.tr('home_dashboard_action_start'),
-        secondaryLabel: l10n.tr('home_dashboard_action_customize'),
+        primaryLabel: l10n.tr('next_action_home_entry'),
         onPrimary: openFocus,
-        onSecondary: openFocus,
       ),
       _RoutineCardData(
         title: l10n.tr('timer_mode_workout'),
         description: l10n.tr('home_dashboard_card_workout_description'),
-        minutes: todaySummary.workout,
+        minutes: todaySummary?.workout,
         accent: AppTheme.brandPrimary,
         icon: Icons.fitness_center_rounded,
-        primaryLabel: l10n.tr('home_dashboard_action_start'),
-        secondaryLabel: l10n.tr('home_dashboard_action_customize'),
+        primaryLabel: l10n.tr('home_workout_open'),
         onPrimary: openWorkout,
-        onSecondary: openWorkout,
       ),
       _RoutineCardData(
-        title: l10n.tr('timer_mode_sleep'),
+        title: l10n.tr('home_sleep_timer_title'),
         description: l10n.tr('home_dashboard_card_sleep_description'),
-        minutes: todaySummary.sleep,
+        minutes: todaySummary?.sleep,
         accent: AppTheme.brandPrimary,
         icon: Icons.nights_stay_rounded,
-        primaryLabel: l10n.tr('home_dashboard_action_start'),
-        secondaryLabel: l10n.tr('home_dashboard_action_customize'),
+        primaryLabel: l10n.tr('home_sleep_open'),
         onPrimary: openSleep,
-        onSecondary: openSleep,
       ),
     ];
-
-    final nextAction = () {
-      if (focusRemaining > 0) {
-        return _NextActionData(
-          title: l10n.tr('home_lb_reco_success'),
-          subtitle: l10n.tr('home_dashboard_next_action_focus_subtitle', {
-            'minutes': '$focusRemaining',
-          }),
-          ctaLabel: l10n.tr('home_lb_cta'),
-          accent: AppTheme.brandPrimary,
-          icon: Icons.psychology_rounded,
-          onTap: openFocus,
-        );
-      }
-      if (workoutRemaining > 0) {
-        return _NextActionData(
-          title: l10n.tr('home_lb_reco_challenge'),
-          subtitle: l10n.tr('home_dashboard_next_action_workout_subtitle', {
-            'minutes': '$workoutRemaining',
-          }),
-          ctaLabel: l10n.tr('home_lb_cta'),
-          accent: AppTheme.brandPrimary,
-          icon: Icons.fitness_center_rounded,
-          onTap: openWorkout,
-        );
-      }
-      if (sleepRemaining > 0) {
-        return _NextActionData(
-          title: l10n.tr('home_lb_reco_recovery'),
-          subtitle: l10n.tr('home_dashboard_next_action_sleep_subtitle', {
-            'minutes': '$sleepRemaining',
-          }),
-          ctaLabel: l10n.tr('home_lb_cta'),
-          accent: AppTheme.brandPrimary,
-          icon: Icons.nights_stay_rounded,
-          onTap: openSleep,
-        );
-      }
-      return _NextActionData(
-        title: l10n.tr('lifebuddy_quest_done'),
-        subtitle: l10n.tr('home_dashboard_next_action_complete_subtitle'),
-        ctaLabel: l10n.tr('home_dashboard_next_action_cta_complete'),
-        accent: AppTheme.brandPrimary,
-        icon: Icons.emoji_events_rounded,
-        onTap: openStats,
-      );
-    }();
 
     return Scaffold(
       body: AppPageFrame(
@@ -243,23 +173,24 @@ class HomeDashboardTab extends ConsumerWidget {
               ),
               if (banner != null) ...[const SizedBox(height: 20), banner],
               const SizedBox(height: 24),
-              _NextActionCard(
-                title: l10n.tr('lifebuddy_header'),
-                data: nextAction,
-              ),
+              const _StudyPreparationCard(),
               const SizedBox(height: 28),
               AppSectionHeader(
                 key: const Key('home_section_progress'),
                 title: l10n.tr('home_dashboard_progress_title'),
               ),
               const SizedBox(height: 16),
-              _DailyProgressCard(
-                l10n: l10n,
-                focusMinutes: todaySummary.focus,
-                workoutMinutes: todaySummary.workout,
-                sleepMinutes: todaySummary.sleep,
-                focusTarget: focusGoalMinutes,
-              ),
+              if (todaySummary != null)
+                _DailyRecordCard(
+                  l10n: l10n,
+                  focusMinutes: todaySummary.focus,
+                  workoutMinutes: todaySummary.workout,
+                  sleepMinutes: todaySummary.sleep,
+                )
+              else
+                Text(l10n.tr(summaryAsync.hasError
+                    ? 'home_records_unavailable'
+                    : 'home_records_loading')),
               const SizedBox(height: 28),
               AppSectionHeader(
                 key: const Key('home_section_routines'),

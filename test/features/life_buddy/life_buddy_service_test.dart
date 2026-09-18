@@ -6,31 +6,29 @@ void main() {
   final service = LifeBuddyService();
 
   group('LifeBuddyService mood evaluation', () {
-    test('returns depleted when total activity is too low', () {
-      final mood = service.evaluateMood(
-        focusMinutes: 10,
-        sleepMinutes: 20,
-        restMinutes: 5,
-      );
-      expect(mood, LifeBuddyMood.depleted);
+    test('missing or brief records never penalize the companion', () {
+      for (final minutes in [0, 1, 10, 59]) {
+        expect(
+            service.evaluateMood(
+                focusMinutes: minutes, sleepMinutes: 0, restMinutes: 0),
+            LifeBuddyMood.steady);
+      }
     });
 
-    test('returns radiant for well-balanced day', () {
-      final mood = service.evaluateMood(
-        focusMinutes: 180,
-        sleepMinutes: 360,
-        restMinutes: 110,
-      );
-      expect(mood, LifeBuddyMood.radiant);
-    });
-
-    test('returns thriving when sleep share is high enough', () {
-      final mood = service.evaluateMood(
-        focusMinutes: 120,
-        sleepMinutes: 340,
-        restMinutes: 40,
-      );
-      expect(mood, LifeBuddyMood.thriving);
+    test('timer duration and proportions never become a health rating', () {
+      for (final amounts in [
+        [180, 360, 110],
+        [120, 340, 40],
+        [900, 0, 0],
+        [0, 900, 0]
+      ]) {
+        expect(
+            service.evaluateMood(
+                focusMinutes: amounts[0],
+                sleepMinutes: amounts[1],
+                restMinutes: amounts[2]),
+            LifeBuddyMood.steady);
+      }
     });
   });
 

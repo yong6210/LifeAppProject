@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:life_app/providers/db_provider.dart';
+import 'package:life_app/features/timer/focus_finish.dart';
 import 'package:life_app/providers/session_providers.dart';
 import 'package:life_app/models/change_log.dart';
 import 'package:life_app/repositories/daily_summary_repository.dart';
@@ -185,6 +186,111 @@ void main() {
     expect(summaries.every((s) => s.focusMinutes == 0), isTrue);
     container.invalidate(todaySummaryProvider);
     expect((await container.read(todaySummaryProvider.future)).focus, 0);
+  });
+
+  test(
+      'partial finish receipt replays once with outcome and elapsed time intact',
+      () async {
+    final receipt = FocusFinishReceipt(
+        executionId: 'partial-focus-1',
+        seconds: 90,
+        startedAt: DateTime(2026, 9, 18, 23, 59),
+        endedAt: DateTime(2026, 9, 19, 0, 2),
+        deviceId: 'device',
+        note: 'Review mistakes',
+        outcome: StudyOutcome.partial,
+        daySecondsJson: jsonEncode({'2026-09-18': 60, '2026-09-19': 30}));
+    var db = await DB.instance();
+    await SessionRepository(db).add(receipt.toSession());
+    final logCount = await db.changeLogs.count();
+    await db.close();
+    db = await DB.instance();
+    final restored = FocusFinishReceipt.fromJson(receipt.toJson());
+    await SessionRepository(db).add(restored.toSession());
+    final rows = await db.sessions.where().findAll();
+    expect(rows, hasLength(1));
+    expect(rows.single.durationSeconds, 90);
+    expect(rows.single.note, 'Review mistakes');
+    expect(rows.single.tags, ['timer_end:user', 'study_outcome:partial']);
+    expect(sessionMinutesByDay(rows.single),
+        {DateTime(2026, 9, 18): 1, DateTime(2026, 9, 19): 0});
+    expect(await db.changeLogs.count(), logCount);
+    expect(
+        (await db.dailySummaryLocals.where().findAll())
+            .fold<int>(0, (sum, day) => sum + day.focusMinutes),
+        1);
+  });
+
+  test(
+      'natural report is idempotent, retains elapsed fields and survives reopen',
+      () async {
+    var db = await DB.instance();
+    final session = midnightSession()
+      ..tags = ['timer_end:elapsed', 'custom:keep']
+      ..note = 'Review';
+    await SessionRepository(db).add(session);
+    final count = await db.changeLogs.count();
+    final summaries = await db.dailySummaryLocals.where().findAll();
+    final repo = SessionRepository(db);
+    expect((await repo.watchLatestFocus().first)!.executionId,
+        session.executionId);
+    expect(await repo.updateStudyOutcome('run-1', 'partial'), isTrue);
+    await Future.wait(
+        List.generate(3, (_) => repo.updateStudyOutcome('run-1', 'partial')));
+    expect(await db.sessions.count(), 1);
+    expect(await db.changeLogs.count(), count + 1);
+    await db.close();
+    db = await DB.instance();
+    final row = (await SessionRepository(db).watchLatestFocus().first)!;
+    expect(row.tags,
+        ['timer_end:elapsed', 'custom:keep', 'study_outcome:partial']);
+    expect(row.durationSeconds, 300);
+    expect(row.startedAt, session.startedAt);
+    expect(row.endedAt, session.endedAt);
+    expect(row.activeDaySecondsJson, session.activeDaySecondsJson);
+    expect(row.note, 'Review');
+    expect(
+        (await db.dailySummaryLocals.where().findAll())
+            .map((s) => s.focusMinutes),
+        summaries.map((s) => s.focusMinutes));
+  });
+
+  test('outcome update cannot recreate deleted records or modify other modes',
+      () async {
+    final db = await DB.instance();
+    final repo = SessionRepository(db);
+    final focus = midnightSession();
+    final rest = midnightSession(key: 'rest')..type = 'rest';
+    await repo.add(focus);
+    await repo.add(rest);
+    await repo.deleteById(focus.id);
+    final logs = await db.changeLogs.count();
+    expect(await repo.updateStudyOutcome('run-1', 'complete'), isFalse);
+    expect(await repo.updateStudyOutcome('rest', 'complete'), isFalse);
+    await expectLater(
+        repo.updateStudyOutcome('rest', 'invented'), throwsArgumentError);
+    expect(await db.sessions.count(), 1);
+    expect(await db.changeLogs.count(), logs);
+    expect(await repo.watchLatestFocus().first, isNull);
+  });
+
+  test('latest focus stream emits updates and deletion without timer snapshots',
+      () async {
+    final db = await DB.instance();
+    final repo = SessionRepository(db);
+    final first = midnightSession(key: 'first');
+    await repo.add(first);
+    final changed = repo.watchLatestFocus().firstWhere(
+        (s) => s?.tags.contains('study_outcome:unconfirmed') == true);
+    await repo.updateStudyOutcome('first', 'unconfirmed');
+    expect((await changed.timeout(const Duration(seconds: 2)))!.executionId,
+        'first');
+    final second = midnightSession(key: 'second')
+      ..endedAt = DateTime(2026, 9, 19, 0, 4);
+    await repo.add(second);
+    expect((await repo.watchLatestFocus().first)!.executionId, 'second');
+    await repo.deleteById(second.id);
+    expect((await repo.watchLatestFocus().first)!.executionId, 'first');
   });
 
   test('history date ranges exclude the following midnight', () async {

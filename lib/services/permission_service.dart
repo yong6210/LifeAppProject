@@ -51,10 +51,10 @@ class TimerPermissionService {
       try {
         exactAlarmGranted =
             await _channel.invokeMethod<bool>('hasExactAlarmPermission') ??
-            false;
+                false;
         dndGranted =
             await _channel.invokeMethod<bool>('hasNotificationPolicyAccess') ??
-            false;
+                false;
       } on PlatformException catch (e, stack) {
         exactAlarmGranted = false;
         dndGranted = false;
@@ -113,24 +113,6 @@ class TimerPermissionService {
         );
         if (open == true) {
           await openExactAlarmSettings();
-        }
-      }
-
-      if (!status.dndAccessGranted) {
-        AnalyticsService.logEvent('reminder_permission_prompt', {
-          'type': 'dnd_access',
-          'state_before': status.dndAccessGranted ? 'granted' : 'denied',
-        });
-        if (!context.mounted) {
-          return false;
-        }
-        final open = await _showDialog(
-          context,
-          title: l10n.tr('permission_dnd_title'),
-          message: l10n.tr('permission_dnd_message'),
-        );
-        if (open == true) {
-          await openNotificationPolicySettings();
         }
       }
     }

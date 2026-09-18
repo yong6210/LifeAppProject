@@ -1,0 +1,4 @@
+# Vendored upstream Dart source is unchanged. App integration is analyzed at root.
+analyzer:
+  exclude:
+    - lib/**

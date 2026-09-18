@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -99,6 +100,33 @@ void main() {
             containsSecond('onboarding_intro_focus_title'),
         isFalse,
       );
+    });
+
+    testWidgets(
+        'pending finish prevents repeated saves and failure keeps onboarding open',
+        (tester) async {
+      final mutation = _PendingFinish();
+      await pumpOnboarding(tester,
+          snapshot:
+              const RemoteConfigSnapshot(onboardingVariant: 'short_intro'),
+          overrideMutationProvider: false,
+          extraOverrides: [
+            settingsMutationControllerProvider.overrideWith(() => mutation)
+          ]);
+      await tester.tap(find.textContaining('Next'));
+      await tester.pumpAndSettle();
+      final finish = find.widgetWithText(FilledButton, 'Start');
+      await tester.tap(finish);
+      await tester.pump();
+      expect(tester.widget<FilledButton>(finish).onPressed, isNull);
+      await tester.tap(finish);
+      expect(mutation.calls, 1);
+      mutation.pending.completeError(StateError('disk unavailable'));
+      await tester.pumpAndSettle();
+      expect(find.byType(OnboardingPage), findsOneWidget);
+      expect(find.text('onboarding_finish_error'), findsOneWidget);
+      expect(tester.widget<FilledButton>(finish).onPressed, isNotNull);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('lifestyle selection applies presets when confirmed', (
@@ -297,3 +325,13 @@ const Map<String, String> _testTranslations = <String, String>{
   'onboarding_progress': '{current} / {total}',
   'onboarding_preset_error': 'Failed to apply preset: {error}',
 };
+
+class _PendingFinish extends FakeSettingsMutationController {
+  final pending = Completer<void>();
+  int calls = 0;
+  @override
+  Future<void> completeOnboarding() async {
+    calls++;
+    await pending.future;
+  }
+}

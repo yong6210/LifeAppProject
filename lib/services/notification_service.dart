@@ -42,7 +42,13 @@ class NotificationService {
       macOS: darwin,
     );
 
-    if (await _plugin.initialize(settings) != true) {
+    final initialized = await _plugin.initialize(settings);
+    // Darwin returns the authorization result, including false when all
+    // permission prompts are deliberately disabled. Handlers are still set up.
+    // Scheduling checks authorization separately in _requireSchedulePermission.
+    final isDarwin = defaultTargetPlatform == TargetPlatform.iOS ||
+        defaultTargetPlatform == TargetPlatform.macOS;
+    if (initialized != true && !(isDarwin && initialized == false)) {
       throw const NotificationScheduleException('initialization_failed');
     }
     _initialized = true;

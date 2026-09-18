@@ -5,6 +5,24 @@
 
 ## 현재 재기획 기준 (2026-09-18)
 
+- [첫 관찰 실행 카드 — N3d](strategy/2026-09_lifebuddy_first_observation_runbook.md): 실제 APK 식별, 실기기 확인표, 안내문과 A/B 비교 절차 정리. 실제 관찰은 미실시.
+
+- [N3c 홈 표현·진입 보호](review/2026-09-19_home_entry_n3c.md): 공부 구성 진입 통일, 저장된 시간 표시와 기존 실행 보존.
+
+- [N3b 전체 앱 진입·네이티브 실행 복구](review/2026-09-19_full_app_entry_n3b.md): 홈 본문 소실, iOS 초기화, Android 시작 충돌, 설정 저장 수명과 위젯 클래스 조회 수정.
+
+- [N3a 관찰용 공부 경로·가상 기기 검사](review/2026-09-19_study_observation_n3a.md): 간단한 실행/복귀·휴식 종료·복구 진입, 실제 테마 가독성 수정과 검증 경계.
+
+- [N2b 자연 종료 결과·버디 반응](review/2026-09-19_natural_focus_result_n2b.md): 최근 집중 DB 기록의 선택 보고·수정·재시도, 할 일 복원과 중립 응답.
+
+- [N2a 집중 구간 중간 종료](review/2026-09-18_focus_finish_n2a.md): 정지 제외 경과·선택 보고·재시도와 남은 N2 범위.
+
+- [N1 공부 구성 선택·재사용 연결](review/2026-09-18_next_action_n1.md): 실제 홈→조건/후보→최근 구성→타이머 준비와 사용자 검증의 경계.
+
+- [제품 의미·권한 정리 결과](review/2026-09-18_product_semantics_and_next_stage.md): 버디·소리 리포트·기본 홈·녹음 선택 수정과 검사 결과.
+
+- [위험 대응·다음 제품 단계](strategy/2026-09_lifebuddy_next_stage.md): 지금 고친 의미/권한 문제와 N1~N4 핵심 흐름, 관찰·확장·유료화 판단 기준.
+
 - [제품 기획서](product_features.md): 합의된 ‘상황에 맞는 다음 행동 추천→캐릭터와 실행’ 방향, 첫 사용 흐름 초안(4절), 남은 결정(16절).
 - [루틴 입력·추천·실행 명세](strategy/2026-09_lifebuddy_routine_rules.md): 영역별 입력·시간·후보 선택·실행/기록 구분·예외와 대표 사례.
 - [식사 영역 기획](strategy/2026-09_lifebuddy_meal_spec.md): 메뉴 선택/섭취 기록/사진 확인/영양 합계·수정, 클릭 시안과 단계별 제공 범위 초안.
@@ -19,6 +37,8 @@
 - [A01 첫 수정 묶음](review/2026-09-18_build_repair.md): SDK/JDK 통일, 테스트·Android 의존성 복구와 최신 검증 결과.
 - [타이머 기록·캐릭터 저장소 복구](review/2026-09-18_timer_recording_and_buddy_storage.md): 실행시간·복원·기존 DB 호환성 검증과 남은 저장 신뢰성 과제.
 - [기록 재시도·자정 집계 복구](review/2026-09-18_session_dedup_and_midnight.md): 실행 ID 재처리, 날짜별 시간·삭제 정합성과 최신 검사 결과.
+- [알림 전달·실패 상태 복구 / A02 점검](review/2026-09-18_alarm_delivery_and_failure_states.md): 예약·취소 상태와 Android 설정 복구, 독립 기상 알람의 구현 경계와 기기 검증표.
+- [진행·경쟁력·위험 재검토](review/2026-09-18_product_progress_and_competitiveness_audit.md): 기술 복구와 제품 검증의 차이, 경쟁 기능 대조, 우선순위 교정 권고.
 - [공개 사용자 사례 조사](review/2026-09-18_public_user_evidence.md): 공개 글 18건의 경험·반대 사례·기획 시사점. 인터뷰 인원이나 시장 수요 통계와 구분.
 
 제품 방향은 사용자와 합의했으며 세부 화면·추천 규칙·출시 범위는 Draft입니다. 구현·시장 검증 완료를 뜻하지 않습니다. 학생 우선·저녁 한정 출시안은 채택하지 않았습니다. 2026-03 전략 문서, 집중 앱으로 좁혔던 Draft v1, 이후 대안 비교·초기 검증안은 과거 참고용으로 보존하며 현재 기준은 제품 기획서입니다. 집중안의 작업량 추정은 새 범위에 적용하지 않습니다.

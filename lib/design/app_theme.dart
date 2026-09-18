@@ -131,56 +131,64 @@ class AppTheme {
         )
         .copyWith(
           // iOS Large Title (34px, bold) -> displayLarge
-          displayLarge: const TextStyle(
+          displayLarge: TextStyle(
+            color: scheme.onSurface,
             fontSize: 34,
             fontWeight: FontWeight.w700,
             height: 1.15,
             letterSpacing: 0.34, // 0.01em
           ),
           // iOS Title 1 (28px, bold) -> displayMedium
-          displayMedium: const TextStyle(
+          displayMedium: TextStyle(
+            color: scheme.onSurface,
             fontSize: 28,
             fontWeight: FontWeight.w700,
             height: 1.2,
             letterSpacing: 0,
           ),
           // iOS Title 2 (22px, semibold) -> headlineLarge
-          headlineLarge: const TextStyle(
+          headlineLarge: TextStyle(
+            color: scheme.onSurface,
             fontSize: 22,
             fontWeight: FontWeight.w600,
             height: 1.25,
             letterSpacing: 0,
           ),
           // iOS Title 3 (20px, semibold) -> headlineMedium
-          headlineMedium: const TextStyle(
+          headlineMedium: TextStyle(
+            color: scheme.onSurface,
             fontSize: 20,
             fontWeight: FontWeight.w600,
             height: 1.3,
             letterSpacing: 0,
           ),
           // iOS Headline (17px, semibold) -> headlineSmall
-          headlineSmall: const TextStyle(
+          headlineSmall: TextStyle(
+            color: scheme.onSurface,
             fontSize: 17,
             fontWeight: FontWeight.w600,
             height: 1.35,
             letterSpacing: 0,
           ),
           // iOS Body (17px, regular) -> titleLarge
-          titleLarge: const TextStyle(
+          titleLarge: TextStyle(
+            color: scheme.onSurface,
             fontSize: 17,
             fontWeight: FontWeight.w400,
             height: 1.47,
             letterSpacing: 0,
           ),
           // iOS Callout (16px, regular) -> titleMedium
-          titleMedium: const TextStyle(
+          titleMedium: TextStyle(
+            color: scheme.onSurface,
             fontSize: 16,
             fontWeight: FontWeight.w400,
             height: 1.5,
             letterSpacing: 0,
           ),
           // iOS Subheadline (15px, regular) -> titleSmall
-          titleSmall: const TextStyle(
+          titleSmall: TextStyle(
+            color: scheme.onSurface,
             fontSize: 15,
             fontWeight: FontWeight.w400,
             height: 1.47,
@@ -211,21 +219,24 @@ class AppTheme {
             color: _neutralSubtitleLight,
           ),
           // iOS Subheadline (15px, regular) -> labelLarge
-          labelLarge: const TextStyle(
+          labelLarge: TextStyle(
+            color: scheme.onSurface,
             fontSize: 15,
             fontWeight: FontWeight.w400,
             height: 1.47,
             letterSpacing: 0,
           ),
           // iOS Caption1 (12px, regular) -> labelMedium
-          labelMedium: const TextStyle(
+          labelMedium: TextStyle(
+            color: scheme.onSurface,
             fontSize: 12,
             fontWeight: FontWeight.w400,
             height: 1.33,
             letterSpacing: 0,
           ),
           // iOS Caption2 (11px, regular) -> labelSmall
-          labelSmall: const TextStyle(
+          labelSmall: TextStyle(
+            color: scheme.onSurface,
             fontSize: 11,
             fontWeight: FontWeight.w400,
             height: 1.27,

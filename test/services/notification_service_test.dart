@@ -41,8 +41,8 @@ void main() {
           if (!dropReservations) {
             pending[id] = {
               'id': id,
-              'title': args!['title'],
-              'body': args!['body'],
+              'title': args['title'],
+              'body': args['body'],
               'payload': null
             };
           }

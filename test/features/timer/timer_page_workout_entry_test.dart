@@ -130,6 +130,27 @@ class _FakeTimerController extends TimerController {
   }
 }
 
+class _ProtectedEntryTimerController extends _FakeTimerController {
+  static int starts = 0;
+  static int entryChecks = 0;
+  @override
+  Future<bool> selectModeIfIdle(String mode) async {
+    expect(mode, 'sleep');
+    entryChecks++;
+    return false;
+  }
+
+  @override
+  Future<void> selectMode(String mode) async =>
+      throw StateError('Navigation must not force a mode change');
+
+  @override
+  Future<void> toggleStartStop() async {
+    starts++;
+    await super.toggleStartStop();
+  }
+}
+
 class _SilentAnnouncer extends TimerAnnouncer {
   _SilentAnnouncer() : super(sendAnnouncement: (message, direction) async {});
 }
@@ -181,6 +202,59 @@ void main() {
       ),
     );
     AnalyticsService.setTestObserver(null);
+  });
+
+  testWidgets(
+      'opening another mode preserves the current timer without auto-resuming',
+      (tester) async {
+    _FakeTimerController.template = _baseSettings();
+    _ProtectedEntryTimerController.starts = 0;
+    _ProtectedEntryTimerController.entryChecks = 0;
+    tester.view.physicalSize = const Size(1080, 1920);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        timerControllerProvider
+            .overrideWith(_ProtectedEntryTimerController.new),
+        timerPermissionStatusProvider.overrideWith((ref) async =>
+            const TimerPermissionStatus(
+                notificationGranted: true,
+                exactAlarmGranted: true,
+                dndAccessGranted: true,
+                microphoneGranted: true)),
+        todaySummaryProvider
+            .overrideWith((ref) => Stream.value(_summaryWithWorkoutGap())),
+        settingsFutureProvider.overrideWith((ref) async => _baseSettings()),
+        sleepSoundCatalogProvider.overrideWith((ref) async => _emptyCatalog()),
+        isPremiumProvider.overrideWith((ref) => false),
+        timerAnnouncerProvider.overrideWithValue(_SilentAnnouncer()),
+      ],
+      child: const MaterialApp(
+        localizationsDelegates: [
+          _TestAppLocalizationsDelegate(),
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        locale: Locale('en'),
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: TimerPage(
+            initialMode: 'sleep', autoStart: true, useForegroundTask: false),
+      ),
+    ));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    final container =
+        ProviderScope.containerOf(tester.element(find.byType(TimerPage)));
+    expect(container.read(timerControllerProvider).mode, 'workout');
+    expect(container.read(timerControllerProvider).isRunning, isFalse);
+    expect(_ProtectedEntryTimerController.entryChecks, 1);
+    expect(_ProtectedEntryTimerController.starts, 0);
+    expect(find.text(_testLocalizations.tr('timer_existing_execution_opened')),
+        findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('workout quick card opens navigator and logs analytics', (

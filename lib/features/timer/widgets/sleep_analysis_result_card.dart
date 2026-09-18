@@ -27,11 +27,12 @@ class SleepAnalysisResultCard extends ConsumerWidget {
       error: (err, stack) => AppFeedbackCard(
         icon: Icons.error_outline_rounded,
         message: l10n.tr('generic_error_short', {'error': '$err'}),
-        backgroundColor: theme.colorScheme.errorContainer.withValues(alpha: 0.38),
+        backgroundColor:
+            theme.colorScheme.errorContainer.withValues(alpha: 0.38),
         foregroundColor: theme.colorScheme.onErrorContainer,
       ),
       data: (summary) {
-        if (summary == null) {
+        if (summary == null || summary.sampleCount <= 0) {
           return AppFeedbackCard(
             icon: Icons.nights_stay_outlined,
             message:
@@ -47,17 +48,17 @@ class SleepAnalysisResultCard extends ConsumerWidget {
 
         switch (summary.score) {
           case SleepSoundScore.restful:
-            icon = Icons.check_circle_outline;
+            icon = Icons.volume_down_outlined;
             title = l10n.tr('sleep_analysis_restful_title');
             color = AppTheme.brandPrimary;
             break;
           case SleepSoundScore.moderate:
-            icon = Icons.warning_amber_rounded;
+            icon = Icons.graphic_eq;
             title = l10n.tr('sleep_analysis_moderate_title');
             color = AppTheme.brandSecondary;
             break;
           case SleepSoundScore.disrupted:
-            icon = Icons.error_outline;
+            icon = Icons.volume_up_outlined;
             title = l10n.tr('sleep_analysis_disrupted_title');
             color = theme.colorScheme.onSurfaceVariant;
             break;
@@ -76,37 +77,39 @@ class SleepAnalysisResultCard extends ConsumerWidget {
             },
             child: Padding(
               padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        AppIconBadge(
-                          icon: icon,
-                          size: 42,
-                          iconSize: 20,
-                          borderRadius: 14,
-                          backgroundColor: color.withValues(alpha: 0.14),
-                          foregroundColor: color,
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(title, style: theme.textTheme.titleMedium),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      AppIconBadge(
+                        icon: icon,
+                        size: 42,
+                        iconSize: 20,
+                        borderRadius: 14,
+                        backgroundColor: color.withValues(alpha: 0.14),
+                        foregroundColor: color,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(title, style: theme.textTheme.titleMedium),
                       ),
                       const Icon(Icons.chevron_right),
                     ],
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    l10n.tr('sleep_analysis_restful_minutes', {
-                      'minutes': '${summary.restfulMinutes.round()}'
+                    l10n.tr('sleep_analysis_quiet_samples', {
+                      'percent':
+                          (summary.restfulSampleRatio * 100).toStringAsFixed(0)
                     }),
                   ),
                   const SizedBox(height: 4),
+                  Text(l10n.tr('sleep_analysis_sound_only')),
+                  const SizedBox(height: 4),
                   Text(
-                    l10n.tr('sleep_analysis_loud_events', {
-                      'count': '${summary.loudEventCount}'
-                    }),
+                    l10n.tr('sleep_analysis_loud_events',
+                        {'count': '${summary.loudEventCount}'}),
                   ),
                 ],
               ),

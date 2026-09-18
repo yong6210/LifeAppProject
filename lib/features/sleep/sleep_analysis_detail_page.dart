@@ -22,17 +22,17 @@ class SleepAnalysisDetailPage extends StatelessWidget {
 
     switch (score) {
       case SleepSoundScore.restful:
-        icon = Icons.check_circle_outline;
+        icon = Icons.volume_down_outlined;
         title = l10n.tr('sleep_analysis_restful_title');
         color = AppTheme.brandPrimary;
         break;
       case SleepSoundScore.moderate:
-        icon = Icons.warning_amber_rounded;
+        icon = Icons.graphic_eq;
         title = l10n.tr('sleep_analysis_moderate_title');
         color = AppTheme.brandSecondary;
         break;
       case SleepSoundScore.disrupted:
-        icon = Icons.error_outline;
+        icon = Icons.volume_up_outlined;
         title = l10n.tr('sleep_analysis_disrupted_title');
         color = theme.colorScheme.onSurfaceVariant;
         break;
@@ -63,6 +63,7 @@ class SleepAnalysisDetailPage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
+          Text(l10n.tr('sleep_analysis_sound_only')),
           _buildStatTile(
             l10n.tr('sleep_detail_total_duration'),
             _formatDuration(summary.duration),
@@ -70,11 +71,6 @@ class SleepAnalysisDetailPage extends StatelessWidget {
           _buildStatTile(
             l10n.tr('sleep_detail_restful_ratio'),
             '${(summary.restfulSampleRatio * 100).toStringAsFixed(1)}%',
-          ),
-          _buildStatTile(
-            l10n.tr('sleep_detail_restful_minutes'),
-            l10n.tr('duration_minutes_only',
-                {'minutes': summary.restfulMinutes.round().toString()}),
           ),
           _buildStatTile(
             l10n.tr('sleep_detail_loud_events'),
@@ -91,12 +87,11 @@ class SleepAnalysisDetailPage extends StatelessWidget {
               children: summary.noiseEvents
                   .map((event) => ListTile(
                         leading: const Icon(Icons.volume_up),
-                        title: Text(l10n.tr('sleep_detail_noise_event_at', {
-                          'time': _formatDuration(event.offset)
-                        })),
-                        subtitle: Text(l10n.tr('sleep_detail_noise_event_duration', {
-                          'duration': '${event.duration.inSeconds}s'
-                        })),
+                        title: Text(l10n.tr('sleep_detail_noise_event_at',
+                            {'time': _formatDuration(event.offset)})),
+                        subtitle: Text(l10n.tr(
+                            'sleep_detail_noise_event_duration',
+                            {'duration': '${event.duration.inSeconds}s'})),
                       ))
                   .toList(),
             ),

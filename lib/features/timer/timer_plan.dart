@@ -89,7 +89,8 @@ class TimerPlanFactory {
     }
   }
 
-  static TimerPlan? createRoutinePlan(Routine routine) {
+  static TimerPlan? createRoutinePlan(Routine routine,
+      {bool autoAdvance = true}) {
     if (routine.steps.isEmpty) return null;
     final segments = <TimerSegment>[];
     for (var i = 0; i < routine.steps.length; i++) {
@@ -104,6 +105,7 @@ class TimerPlanFactory {
           localizationKey: _routineModeLocalizationKeys[normalizedMode],
           localizationArgs: {'number': '${i + 1}'},
           recordSession: normalizedMode != 'rest',
+          autoStartNext: autoAdvance,
           playSoundProfile: step.playSound
               ? _soundProfileForStep(step, normalizedMode)
               : null,

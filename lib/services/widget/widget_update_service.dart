@@ -13,7 +13,9 @@ class WidgetUpdateService {
     // Legacy name fallback to avoid breaking older local configs.
     'LifeAppWidgets',
   ];
-  static const _androidWidgetName = 'LifeAppWidgetProvider';
+  // Flavors change the application ID, but not the Kotlin provider package.
+  static const _androidWidgetName =
+      'com.ymcompany.lifeapp.LifeAppWidgetProvider';
   static bool _initialized = false;
   static bool _updatesEnabled = true;
 
@@ -80,7 +82,7 @@ class WidgetUpdateService {
       return false;
     }
 
-    return HomeWidget.updateWidget(androidName: _androidWidgetName);
+    return HomeWidget.updateWidget(qualifiedAndroidName: _androidWidgetName);
   }
 
   static void _disableUpdates(String reason, [Object? error]) {
@@ -88,6 +90,7 @@ class WidgetUpdateService {
       return;
     }
     _updatesEnabled = false;
-    debugPrint('WidgetUpdateService disabled ($reason)${error == null ? '' : ': $error'}');
+    debugPrint(
+        'WidgetUpdateService disabled ($reason)${error == null ? '' : ': $error'}');
   }
 }

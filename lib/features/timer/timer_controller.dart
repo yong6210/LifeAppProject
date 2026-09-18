@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:life_app/features/timer/timer_dependencies.dart';
+import 'package:life_app/features/timer/focus_finish.dart';
 import 'package:life_app/features/timer/timer_plan.dart';
 import 'package:life_app/features/timer/timer_state.dart';
 import 'package:life_app/l10n/app_localizations.dart';
@@ -41,21 +42,167 @@ class _NavigatorCueTrigger {
   bool triggered = false;
 }
 
+class TimerExecutionBusyException extends StateError {
+  TimerExecutionBusyException()
+      : super('Finish saving the current timer first');
+}
+
 class TimerController extends Notifier<TimerState> {
-  TimerController({DateTime Function()? now}) : _now = now ?? DateTime.now;
+  TimerController(
+      {DateTime Function()? now,
+      Future<SharedPreferences> Function()? preferences})
+      : _now = now ?? DateTime.now,
+        _loadPreferences = preferences ?? SharedPreferences.getInstance;
+
+  final Future<SharedPreferences> Function() _loadPreferences;
 
   final DateTime Function() _now;
   bool _completingSegment = false;
+  bool _finishingFocus = false;
+  FocusFinishReceipt? _pendingFocusFinish;
+  FocusFinishReceipt? _lastFocusFinish;
+  DateTime? _lastActiveEndedAt;
+
+  void _ensureNoPendingFinish() {
+    if (_finishingFocus ||
+        _pendingFocusFinish != null ||
+        _completingSegment ||
+        ref.read(focusCompletionSaveProvider) !=
+            FocusCompletionSavePhase.idle) {
+      throw TimerExecutionBusyException();
+    }
+  }
+
+  /// Only the final optional rest in the study flow may be discarded here.
+  /// Focus records are already committed; pending writes cannot be bypassed.
+  Future<void> endStudyRest() async {
+    await _initialization;
+    _ensureNoPendingFinish();
+    if (!_studyFlow ||
+        state.currentSegment.type != 'rest' ||
+        !state.isLastSegment) {
+      throw StateError('Only the final study rest can be ended here');
+    }
+    if (state.isRunning) await _pause();
+    await _reset();
+  }
+
+  Future<void> retryFocusCompletion() async {
+    await _initialization;
+    if (ref.read(focusCompletionSaveProvider) !=
+            FocusCompletionSavePhase.failed ||
+        state.currentSegment.type != 'focus' ||
+        state.segmentRemainingSeconds != 0) {
+      return;
+    }
+    await _completeCurrentSegment(autoAdvance: false);
+  }
+
+  void _publishFinish(FocusFinishPhase phase, [FocusFinishReceipt? receipt]) {
+    ref.read(focusFinishStateProvider.notifier).state =
+        FocusFinishState(phase: phase, receipt: receipt);
+  }
+
+  /// Pauses before showing the optional outcome question. Cancel leaves paused.
+  Future<void> pauseForFocusFinish() async {
+    await _initialization;
+    _ensureNoPendingFinish();
+    if (_completingSegment || state.currentSegment.type != 'focus') {
+      throw StateError('Focus segment is not available to finish');
+    }
+    if (state.isRunning) await _pause();
+  }
+
+  Future<FocusFinishReceipt> finishFocusSession({
+    StudyOutcome outcome = StudyOutcome.unconfirmed,
+    String? task,
+  }) async {
+    await _initialization;
+    if (_finishingFocus ||
+        _completingSegment ||
+        ref.read(focusCompletionSaveProvider) !=
+            FocusCompletionSavePhase.idle) {
+      throw StateError('A timer operation is already completing');
+    }
+    if (_pendingFocusFinish == null &&
+        _lastFocusFinish != null &&
+        state.sessionStartedAt == null) {
+      return _lastFocusFinish!;
+    }
+    _finishingFocus = true;
+    _publishFinish(FocusFinishPhase.saving, _pendingFocusFinish);
+    try {
+      if (_prefs == null) throw StateError('Recovery storage unavailable');
+      if (_pendingFocusFinish == null) {
+        if (state.currentSegment.type != 'focus') {
+          throw StateError('Only a focus segment can be saved here');
+        }
+        if (state.isRunning) await _pause();
+        final seconds =
+            state.segmentTotalSeconds - state.segmentRemainingSeconds;
+        if (seconds <= 0 || state.segmentStartedAt == null) {
+          throw StateError('There is no elapsed focus time to save');
+        }
+        final settings = await ref.read(settingsFutureProvider.future);
+        final l10n = await _localizations();
+        _executionId ??= const Uuid().v4();
+        _pendingFocusFinish = FocusFinishReceipt(
+          executionId: _executionId!,
+          seconds: seconds,
+          startedAt: state.segmentStartedAt!,
+          endedAt: _lastActiveEndedAt ?? _now(),
+          deviceId: settings.deviceId,
+          note: task?.trim().isNotEmpty == true
+              ? task!.trim()
+              : _focusTaskLabel ?? state.currentSegment.labelFor(l10n),
+          outcome: outcome,
+          daySecondsJson:
+              _activeDaySeconds == null ? null : jsonEncode(_activeDaySeconds),
+        );
+      }
+      final receipt = _pendingFocusFinish!;
+      // Write the immutable payload before DB commit; retries keep the same ID.
+      await _persistState();
+      await ref.read(addSessionProvider(receipt.toSession()).future);
+      // Keep the journal until both the record and the idle snapshot are durable.
+      await _reset();
+      _lastFocusFinish = receipt;
+      _pendingFocusFinish = null;
+      try {
+        await _persistState();
+      } catch (_) {
+        _pendingFocusFinish = receipt;
+        rethrow;
+      }
+      _publishFinish(FocusFinishPhase.saved, receipt);
+      return receipt;
+    } catch (_) {
+      _publishFinish(
+          _pendingFocusFinish == null
+              ? FocusFinishPhase.idle
+              : FocusFinishPhase.failed,
+          _pendingFocusFinish);
+      rethrow;
+    } finally {
+      _finishingFocus = false;
+    }
+  }
+
   bool _disposed = false;
   late Future<void> _initialization;
   Timer? _ticker;
   DateTime? _segmentEndAt;
   String? _executionId;
+  String? _focusTaskLabel;
+  bool _studyFlow = false;
+  bool get isStudyFlow => _studyFlow;
+  String? get focusTaskLabel => _focusTaskLabel;
   Map<String, int>? _activeDaySeconds = {};
   DateTime? _activeRunStartedAt;
   int _activeRunRemaining = 0;
 
   void _resetRecording() {
+    _lastActiveEndedAt = null;
     _executionId = null;
     _activeDaySeconds = {};
     _activeRunStartedAt = null;
@@ -76,6 +223,9 @@ class TimerController extends Notifier<TimerState> {
       final elapsed =
           (_activeRunRemaining - remaining).clamp(0, _activeRunRemaining);
       addActiveSecondsByDay(days, start, elapsed);
+      if (elapsed > 0) {
+        _lastActiveEndedAt = start.add(Duration(seconds: elapsed));
+      }
     }
     _activeRunStartedAt = null;
   }
@@ -125,7 +275,7 @@ class TimerController extends Notifier<TimerState> {
     _initialization = Future.microtask(() async {
       await _foreground.ensureInitialized();
       try {
-        final prefs = await SharedPreferences.getInstance();
+        final prefs = await _loadPreferences();
         _prefs = prefs;
         _workoutPresetId =
             prefs.getString(_prefsWorkoutPresetKey) ?? _workoutPresetId;
@@ -181,12 +331,31 @@ class TimerController extends Notifier<TimerState> {
     );
   }
 
+  bool get _hasUnfinishedExecution =>
+      state.isRunning ||
+      state.sessionStartedAt != null ||
+      state.segmentStartedAt != null ||
+      state.completedSeconds > 0;
+
+  /// Navigation must wait for restoration and must not replace an execution.
+  /// Explicit mode changes inside the timer continue to use [selectMode].
+  Future<bool> selectModeIfIdle(String mode) async {
+    await _initialization;
+    _ensureNoPendingFinish();
+    if (_hasUnfinishedExecution) return false;
+    await _loadPlanAndRestore(mode: mode, forceReset: true);
+    return true;
+  }
+
   Future<void> selectMode(String mode) async {
     await _initialization;
+    _ensureNoPendingFinish();
     await _loadPlanAndRestore(mode: mode, forceReset: true);
   }
 
   Future<void> setPreset(String mode, int minutes) async {
+    await _initialization;
+    _ensureNoPendingFinish();
     // Update settings based on mode
     final settingsRepo = await ref.read(settingsRepoProvider.future);
 
@@ -212,6 +381,7 @@ class TimerController extends Notifier<TimerState> {
 
   Future<void> startWorkoutLightPreset(String presetId) async {
     await _initialization;
+    _ensureNoPendingFinish();
     final preset = _findWorkoutPreset(presetId);
     if (preset == null) {
       await selectMode('workout');
@@ -219,7 +389,11 @@ class TimerController extends Notifier<TimerState> {
     }
 
     final soundEnabled = state.isSoundEnabled;
+    _studyFlow = false;
+    _focusTaskLabel = null;
     final plan = TimerPlanFactory.createWorkoutLightPlan(preset);
+    _lastFocusFinish = null;
+    _publishFinish(FocusFinishPhase.idle);
     _currentPlan = plan;
     _clearNavigatorContext();
     await _setWorkoutPreset(preset.id);
@@ -244,9 +418,18 @@ class TimerController extends Notifier<TimerState> {
   Future<bool> startCustomRoutine({
     required Routine routine,
     bool autoStart = false,
+    bool onlyIfIdle = false,
+    bool autoAdvance = true,
+    String? focusTaskLabel,
+    bool studyFlow = false,
   }) async {
     await _initialization;
-    final plan = TimerPlanFactory.createRoutinePlan(routine);
+    _ensureNoPendingFinish();
+    if (onlyIfIdle && _hasUnfinishedExecution) {
+      return false;
+    }
+    final plan =
+        TimerPlanFactory.createRoutinePlan(routine, autoAdvance: autoAdvance);
     if (plan == null) {
       return false;
     }
@@ -257,6 +440,12 @@ class TimerController extends Notifier<TimerState> {
     await _cancelSleepSoundCapture();
     await _foreground.stop();
 
+    _lastFocusFinish = null;
+    _publishFinish(FocusFinishPhase.idle);
+    _studyFlow = studyFlow;
+    _focusTaskLabel = focusTaskLabel?.trim().isNotEmpty == true
+        ? focusTaskLabel!.trim()
+        : null;
     _currentPlan = plan;
     _clearNavigatorContext();
 
@@ -277,6 +466,7 @@ class TimerController extends Notifier<TimerState> {
     required int checklistCheckedCount,
   }) async {
     await _initialization;
+    _ensureNoPendingFinish();
     final soundEnabled = state.isSoundEnabled;
     await _cancelScheduledNotifications();
     await _stopTicker();
@@ -303,7 +493,11 @@ class TimerController extends Notifier<TimerState> {
     _navigatorVoiceEnabled = voiceGuidanceEnabled;
     _navigatorChecklistCheckedCount = checklistCheckedCount;
 
+    _studyFlow = false;
+    _focusTaskLabel = null;
     final plan = _buildNavigatorPlan(route);
+    _lastFocusFinish = null;
+    _publishFinish(FocusFinishPhase.idle);
     _currentPlan = plan;
     _resetRecording();
     state = TimerState.idle(
@@ -330,11 +524,13 @@ class TimerController extends Notifier<TimerState> {
 
   Future<void> refreshCurrentPlan() async {
     await _initialization;
+    _ensureNoPendingFinish();
     await _loadPlanAndRestore(mode: state.mode, forceReset: true);
   }
 
   Future<void> toggleSound() async {
     await _initialization;
+    _ensureNoPendingFinish();
     final enabled = !state.isSoundEnabled;
     state = state.copyWith(isSoundEnabled: enabled);
     if (enabled) {
@@ -350,6 +546,7 @@ class TimerController extends Notifier<TimerState> {
 
   Future<void> toggleStartStop() async {
     await _initialization;
+    _ensureNoPendingFinish();
     if (state.isRunning) {
       await _pause();
     } else {
@@ -359,10 +556,15 @@ class TimerController extends Notifier<TimerState> {
 
   Future<void> reset() async {
     await _initialization;
+    _ensureNoPendingFinish();
     await _reset();
   }
 
   Future<void> _reset() async {
+    if (!_finishingFocus) {
+      _lastFocusFinish = null;
+      _publishFinish(FocusFinishPhase.idle);
+    }
     _clearNavigatorContext();
     final previousPresetId = state.workoutPresetId;
     final plan =
@@ -385,6 +587,7 @@ class TimerController extends Notifier<TimerState> {
 
   Future<void> skipSegment() async {
     await _initialization;
+    _ensureNoPendingFinish();
     if (_currentPlan == null) return;
     if (state.isLastSegment) {
       await reset();
@@ -399,6 +602,7 @@ class TimerController extends Notifier<TimerState> {
 
   Future<void> previousSegment() async {
     await _initialization;
+    _ensureNoPendingFinish();
     if (_currentPlan == null) return;
     final idx = state.currentSegmentIndex;
     if (idx == 0) {
@@ -443,6 +647,11 @@ class TimerController extends Notifier<TimerState> {
           : settings.sleepMixerPresetId,
     );
     final persistedState = forceReset ? null : await _readPersistedStateMap();
+    // A pending DB write belongs to its execution, not the current plan. Keep
+    // it even when settings or an app update change the reconstructed segments.
+    _restoreFinishReceipt(persistedState);
+    _focusTaskLabel = persistedState?['focusTaskLabel'] as String?;
+    _studyFlow = persistedState?['studyFlow'] == true;
     final resolution = _resolvePlan(
       mode: mode,
       settings: settings,
@@ -462,10 +671,32 @@ class TimerController extends Notifier<TimerState> {
         soundEnabled: state.isSoundEnabled,
         workoutPresetId: presetId,
       );
+      await _stopTicker();
+      if (forceReset || persistedState != null) {
+        await _cancelScheduledNotifications();
+      }
       await _foreground.stop();
       await _background.cancelGuard();
       await _persistState();
     }
+  }
+
+  void _restoreFinishReceipt(Map<String, dynamic>? map) {
+    final pending = map?['pendingFocusFinish'];
+    final lastFinish = map?['lastFocusFinish'];
+    _pendingFocusFinish = pending is Map
+        ? FocusFinishReceipt.fromJson(Map<String, dynamic>.from(pending))
+        : null;
+    _lastFocusFinish = lastFinish is Map
+        ? FocusFinishReceipt.fromJson(Map<String, dynamic>.from(lastFinish))
+        : null;
+    _publishFinish(
+        _pendingFocusFinish != null
+            ? FocusFinishPhase.failed
+            : _lastFocusFinish != null
+                ? FocusFinishPhase.saved
+                : FocusFinishPhase.idle,
+        _pendingFocusFinish ?? _lastFocusFinish);
   }
 
   Future<Map<String, dynamic>?> _readPersistedStateMap() async {
@@ -555,6 +786,8 @@ class TimerController extends Notifier<TimerState> {
     if (currentIndex < 0 || currentIndex >= plan.segments.length) return false;
     final segmentRemaining = (map['segmentRemaining'] as num?)?.toInt() ??
         plan.segments[currentIndex].duration.inSeconds;
+    _lastActiveEndedAt =
+        DateTime.tryParse(map['lastActiveEndedAt'] as String? ?? '');
     final isRunning = map['isRunning'] as bool? ?? false;
     final soundEnabled = map['isSoundEnabled'] as bool? ?? false;
     final sessionStartedAt = map['sessionStartedAt'] != null
@@ -582,8 +815,9 @@ class TimerController extends Notifier<TimerState> {
     // Older snapshots lack a deadline. Preserve their remaining time paused:
     // their start timestamp may describe a previous resume, not the saved tick.
     final deadline = DateTime.tryParse(map['segmentEndAt'] as String? ?? '');
-    final canResume =
-        (isRunning || map['completionPending'] == true) && deadline != null;
+    final canResume = _pendingFocusFinish == null &&
+        (isRunning || map['completionPending'] == true) &&
+        deadline != null;
     final computedSegmentRemaining = canResume
         ? _secondsUntil(
             deadline, plan.segments[currentIndex].duration.inSeconds)
@@ -682,6 +916,8 @@ class TimerController extends Notifier<TimerState> {
   }
 
   Future<void> _start() async {
+    _lastFocusFinish = null;
+    _publishFinish(FocusFinishPhase.idle);
     if (_currentPlan == null) {
       await _loadPlanAndRestore(mode: state.mode, forceReset: true);
     }
@@ -794,7 +1030,7 @@ class TimerController extends Notifier<TimerState> {
   }
 
   Future<void> _tick() async {
-    if (!state.isRunning || _completingSegment) return;
+    if (!state.isRunning || _completingSegment || _finishingFocus) return;
     if (_segmentEndAt == null) return;
     final now = _now();
     final segmentRemaining =
@@ -823,7 +1059,7 @@ class TimerController extends Notifier<TimerState> {
     bool record = true,
     bool autoAdvance = true,
   }) async {
-    if (_completingSegment) return;
+    if (_completingSegment || _finishingFocus) return;
     _completingSegment = true;
     _ticker?.cancel();
     _ticker = null;
@@ -861,7 +1097,34 @@ class TimerController extends Notifier<TimerState> {
         );
       }
       if (record && segment.recordSession) {
-        await _recordSession(segment, l10n: l10n);
+        if (segment.type == 'focus') {
+          ref.read(focusCompletionSaveProvider.notifier).state =
+              FocusCompletionSavePhase.saving;
+          try {
+            await _recordSession(segment, l10n: l10n);
+          } catch (_) {
+            // Keep the completed segment and its deadline for a same-ID retry.
+            // Never advance or report success before the DB acknowledges it.
+            state = state.copyWith(isRunning: false);
+            ref.read(focusCompletionSaveProvider.notifier).state =
+                FocusCompletionSavePhase.failed;
+            try {
+              await _persistState();
+            } catch (_) {/* Retry remains visible. */}
+            try {
+              await _audioService.setEnabled(false);
+            } catch (_) {/* Best effort. */}
+            try {
+              await _foreground.stop();
+            } catch (_) {/* Best effort. */}
+            try {
+              await _background.cancelGuard();
+            } catch (_) {/* Best effort. */}
+            return;
+          }
+        } else {
+          await _recordSession(segment, l10n: l10n);
+        }
       }
 
       final isSleepRecordingSegment =
@@ -942,15 +1205,17 @@ class TimerController extends Notifier<TimerState> {
       final remaining = nextSegment.duration.inSeconds +
           _remainingSecondsAfter(nextIndex + 1);
 
+      final continueRunning =
+          autoAdvance && segment.autoStartNext && state.isRunning;
       state = state.copyWith(
         currentSegmentIndex: nextIndex,
         segmentRemainingSeconds: nextSegment.duration.inSeconds,
         remainingSeconds: remaining,
-        isRunning: autoAdvance && state.isRunning,
-        segmentStartedAt: autoAdvance && state.isRunning ? _now() : null,
+        isRunning: continueRunning,
+        segmentStartedAt: continueRunning ? _now() : null,
       );
 
-      if (autoAdvance && state.isSoundEnabled) {
+      if (continueRunning && state.isSoundEnabled) {
         await _audioService.updateProfile(nextSegment.playSoundProfile);
       } else if (!state.isRunning) {
         await _audioService.setEnabled(false);
@@ -998,6 +1263,12 @@ class TimerController extends Notifier<TimerState> {
       await _persistState();
     } finally {
       _completingSegment = false;
+      if (!_disposed &&
+          ref.read(focusCompletionSaveProvider) ==
+              FocusCompletionSavePhase.saving) {
+        ref.read(focusCompletionSaveProvider.notifier).state =
+            FocusCompletionSavePhase.idle;
+      }
     }
   }
 
@@ -1048,7 +1319,9 @@ class TimerController extends Notifier<TimerState> {
   }
 
   Future<void> _startSleepSoundCaptureIfNeeded(TimerSegment segment) async {
-    if (segment.type != 'sleep' || !segment.recordSession) {
+    if (segment.type != 'sleep' ||
+        !segment.recordSession ||
+        !ref.read(sleepSoundCaptureRequestedProvider)) {
       return;
     }
     _sleepSoundAnalyzer ??= SleepSoundAnalyzer();
@@ -1156,8 +1429,10 @@ class TimerController extends Notifier<TimerState> {
       ..endedAt = _segmentEndAt ?? now
       ..activeSeconds = segment.duration.inSeconds
       ..deviceId = settings.deviceId
-      ..tags = []
-      ..note = segment.labelFor(localizations);
+      ..tags = segment.type == 'focus' ? ['timer_end:elapsed'] : []
+      ..note = segment.type == 'focus' && _focusTaskLabel != null
+          ? _focusTaskLabel
+          : segment.labelFor(localizations);
     if (segment.type == 'workout' && state.navigatorRoute != null) {
       session.navigatorRouteId = state.navigatorRoute!.id;
       session.navigatorTargetType = state.navigatorTarget?.type.name;
@@ -1324,6 +1599,8 @@ class TimerController extends Notifier<TimerState> {
     if (prefs == null) return;
     final l10n = await _localizations();
     final data = {
+      'focusTaskLabel': _focusTaskLabel,
+      'studyFlow': _studyFlow,
       'mode': state.mode,
       'currentIndex': state.currentSegmentIndex,
       'remainingSeconds': state.remainingSeconds,
@@ -1345,6 +1622,9 @@ class TimerController extends Notifier<TimerState> {
       'completionPending': _completingSegment &&
           state.segmentRemainingSeconds == 0 &&
           _segmentEndAt != null,
+      'pendingFocusFinish': _pendingFocusFinish?.toJson(),
+      'lastFocusFinish': _lastFocusFinish?.toJson(),
+      'lastActiveEndedAt': _lastActiveEndedAt?.toIso8601String(),
       'executionId': _executionId,
       'activeDaySeconds': _activeDaySeconds,
       'activeRunStartedAt': _activeRunStartedAt?.toIso8601String(),

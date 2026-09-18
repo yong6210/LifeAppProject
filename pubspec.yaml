@@ -81,3 +81,5 @@ dependency_overrides:
   dart_style: ^2.3.6
   flutter_native_timezone:
     path: packages/flutter_native_timezone
+  flutter_foreground_task:
+    path: packages/flutter_foreground_task

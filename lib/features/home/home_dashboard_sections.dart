@@ -169,32 +169,8 @@ class _GreetingSection extends StatelessWidget {
   }
 }
 
-class _NextActionData {
-  const _NextActionData({
-    required this.title,
-    required this.subtitle,
-    required this.ctaLabel,
-    required this.accent,
-    required this.icon,
-    required this.onTap,
-  });
-
-  final String title;
-  final String subtitle;
-  final String ctaLabel;
-  final Color accent;
-  final IconData icon;
-  final VoidCallback onTap;
-}
-
-class _NextActionCard extends StatelessWidget {
-  const _NextActionCard({
-    required this.title,
-    required this.data,
-  });
-
-  final String title;
-  final _NextActionData data;
+class _StudyPreparationCard extends StatelessWidget {
+  const _StudyPreparationCard();
 
   @override
   Widget build(BuildContext context) {
@@ -216,7 +192,7 @@ class _NextActionCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            title,
+            context.l10n.tr('lifebuddy_header'),
             style: theme.textTheme.titleSmall?.copyWith(
               fontWeight: FontWeight.w700,
               color: theme.colorScheme.onSurfaceVariant,
@@ -226,9 +202,9 @@ class _NextActionCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _DashboardAccentIcon(
-                icon: data.icon,
-                color: data.accent,
+              const _DashboardAccentIcon(
+                icon: Icons.edit_calendar_outlined,
+                color: AppTheme.brandPrimary,
                 size: 48,
                 iconSize: 22,
               ),
@@ -238,7 +214,7 @@ class _NextActionCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      data.title,
+                      context.l10n.tr('home_study_prepare_title'),
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w700,
                         color: theme.colorScheme.onSurface,
@@ -246,7 +222,7 @@ class _NextActionCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      data.subtitle,
+                      context.l10n.tr('home_study_prepare_description'),
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                         height: 1.4,
@@ -258,15 +234,9 @@ class _NextActionCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          Align(
-            alignment: Alignment.centerRight,
-            child: _DashboardActionButton(
-              onPressed: data.onTap,
-              label: data.ctaLabel,
-              tone: _DashboardActionButtonTone.primary,
-              accent: data.accent,
-              icon: Icons.arrow_forward_rounded,
-            ),
+          const SizedBox(
+            width: double.infinity,
+            child: StudyFlowEntry(filled: true),
           ),
         ],
       ),
@@ -288,7 +258,7 @@ class _RoutineCarousel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 372,
+      height: 400 * MediaQuery.textScalerOf(context).scale(14) / 14,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         physics: const BouncingScrollPhysics(),
@@ -313,20 +283,16 @@ class _RoutineCardData {
     required this.accent,
     required this.icon,
     required this.primaryLabel,
-    required this.secondaryLabel,
     required this.onPrimary,
-    required this.onSecondary,
   });
 
   final String title;
   final String description;
-  final int minutes;
+  final int? minutes;
   final Color accent;
   final IconData icon;
   final String primaryLabel;
-  final String secondaryLabel;
   final VoidCallback onPrimary;
-  final VoidCallback onSecondary;
 }
 
 class _RoutineCard extends StatelessWidget {
@@ -343,9 +309,11 @@ class _RoutineCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final todayLabel = l10n.tr('home_dashboard_routine_stat_today', {
-      'value': _formatMinutesLabel(data.minutes, l10n: l10n),
-    });
+    final todayLabel = data.minutes == null
+        ? l10n.tr('home_records_unknown')
+        : l10n.tr('home_dashboard_routine_stat_today', {
+            'value': _formatMinutesLabel(data.minutes!, l10n: l10n),
+          });
     final streakLabel = l10n.tr('home_dashboard_routine_stat_streak', {
       'days': '$streakDays',
     });
@@ -381,9 +349,11 @@ class _RoutineCard extends StatelessWidget {
                   const Spacer(),
                   AppStatusBadge(
                     icon: Icons.check_circle_rounded,
-                    label: l10n.tr('home_dashboard_routine_duration_label', {
-                      'minutes': '${data.minutes}',
-                    }),
+                    label: data.minutes == null
+                        ? '—'
+                        : l10n.tr('home_dashboard_routine_duration_label', {
+                            'minutes': '${data.minutes}',
+                          }),
                     tone: AppStatusBadgeTone.secondary,
                   ),
                 ],
@@ -427,27 +397,11 @@ class _RoutineCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 20),
-              Row(
-                children: [
-                  Expanded(
-                    child: _DashboardActionButton(
-                      onPressed: data.onSecondary,
-                      label: data.secondaryLabel,
-                      tone: _DashboardActionButtonTone.secondary,
-                      accent: data.accent,
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: _DashboardActionButton(
-                      onPressed: data.onPrimary,
-                      label: data.primaryLabel,
-                      tone: _DashboardActionButtonTone.primary,
-                      accent: data.accent,
-                      icon: Icons.arrow_forward_rounded,
-                    ),
-                  ),
-                ],
+              _DashboardActionButton(
+                onPressed: data.onPrimary,
+                label: data.primaryLabel,
+                accent: data.accent,
+                icon: Icons.arrow_forward_rounded,
               ),
             ],
           ),
@@ -457,20 +411,16 @@ class _RoutineCard extends StatelessWidget {
   }
 }
 
-enum _DashboardActionButtonTone { primary, secondary }
-
 class _DashboardActionButton extends StatelessWidget {
   const _DashboardActionButton({
     required this.onPressed,
     required this.label,
-    required this.tone,
     required this.accent,
     this.icon,
   });
 
   final VoidCallback onPressed;
   final String label;
-  final _DashboardActionButtonTone tone;
   final Color accent;
   final IconData? icon;
 
@@ -484,31 +434,17 @@ class _DashboardActionButton extends StatelessWidget {
       borderRadius: BorderRadius.circular(16),
     );
 
-    if (tone == _DashboardActionButtonTone.primary) {
-      return FilledButton.icon(
-        onPressed: onPressed,
-        style: FilledButton.styleFrom(
-          minimumSize: const Size.fromHeight(48),
-          backgroundColor: accent,
-          foregroundColor: Colors.white,
-          shape: shape,
-          textStyle: textStyle,
-        ),
-        icon: Icon(icon ?? Icons.arrow_forward_rounded, size: 18),
-        label: Text(label),
-      );
-    }
-
-    return OutlinedButton(
+    return FilledButton.icon(
       onPressed: onPressed,
-      style: OutlinedButton.styleFrom(
+      style: FilledButton.styleFrom(
         minimumSize: const Size.fromHeight(48),
-        side: BorderSide(color: theme.colorScheme.outlineVariant),
-        foregroundColor: theme.colorScheme.onSurface,
+        backgroundColor: accent,
+        foregroundColor: Colors.white,
         shape: shape,
         textStyle: textStyle,
       ),
-      child: Text(label),
+      icon: Icon(icon ?? Icons.arrow_forward_rounded, size: 18),
+      label: Text(label),
     );
   }
 }
@@ -549,41 +485,22 @@ class _DashboardAccentIcon extends StatelessWidget {
   }
 }
 
-class _DailyProgressCard extends StatelessWidget {
-  const _DailyProgressCard({
+class _DailyRecordCard extends StatelessWidget {
+  const _DailyRecordCard({
     required this.l10n,
     required this.focusMinutes,
     required this.workoutMinutes,
     required this.sleepMinutes,
-    required this.focusTarget,
   });
 
   final AppLocalizations l10n;
   final int focusMinutes;
   final int workoutMinutes;
   final int sleepMinutes;
-  final int focusTarget;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final total = focusMinutes + workoutMinutes + sleepMinutes;
-    final focusProgress =
-        focusTarget <= 0 ? 0.0 : (focusMinutes / focusTarget).clamp(0.0, 1.0);
-    final workoutProgress = (workoutMinutes / 60).clamp(0.0, 1.0);
-    final sleepProgress = (sleepMinutes / 480).clamp(0.0, 1.0);
-    final overallProgress =
-        ((focusProgress + workoutProgress + sleepProgress) / 3 * 100).round();
-    final focusTargetLabel = l10n.tr('home_dashboard_target_minutes', {
-      'minutes': '$focusTarget',
-    });
-    final workoutTargetLabel = l10n.tr('home_dashboard_target_minutes', {
-      'minutes': '60',
-    });
-    final sleepTargetLabel = l10n.tr('home_dashboard_target_hours', {
-      'hours': '8',
-    });
-
     return GlassCard(
       padding: const EdgeInsets.all(28),
       borderRadius: DesignRadius.xLarge,
@@ -599,64 +516,42 @@ class _DailyProgressCard extends StatelessWidget {
       shadowOpacity: 0.08,
       child: Column(
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l10n.tr('home_dashboard_progress_title'),
-                    style: theme.textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w800,
-                      color: theme.colorScheme.onSurface,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    l10n.tr('home_dashboard_today_activity'),
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ],
-              ),
-              AppStatusBadge(
-                icon: Icons.timer_outlined,
-                label: l10n.tr('duration_minutes_only', {'minutes': '$total'}),
-                backgroundColor: AppTheme.brandPrimary,
-                foregroundColor: Colors.white,
-              ),
-            ],
+          Text(
+            l10n.tr('home_dashboard_today_activity'),
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
           ),
           const SizedBox(height: 32),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              _CircularProgressMetric(
-                label: l10n.tr('timer_mode_focus'),
-                value: focusMinutes,
-                targetLabel: focusTargetLabel,
-                progress: focusProgress,
-                color: AppTheme.brandPrimary,
-                icon: Icons.psychology_rounded,
+              Expanded(
+                child: _RecordedTimeMetric(
+                  label: l10n.tr('timer_mode_focus'),
+                  value: l10n.tr(
+                      'duration_minutes_only', {'minutes': '$focusMinutes'}),
+                  color: AppTheme.brandPrimary,
+                  icon: Icons.psychology_rounded,
+                ),
               ),
-              _CircularProgressMetric(
-                label: l10n.tr('timer_mode_workout'),
-                value: workoutMinutes,
-                targetLabel: workoutTargetLabel,
-                progress: workoutProgress,
-                color: AppTheme.brandPrimary,
-                icon: Icons.fitness_center_rounded,
+              Expanded(
+                child: _RecordedTimeMetric(
+                  label: l10n.tr('timer_mode_workout'),
+                  value: l10n.tr(
+                      'duration_minutes_only', {'minutes': '$workoutMinutes'}),
+                  color: AppTheme.brandPrimary,
+                  icon: Icons.fitness_center_rounded,
+                ),
               ),
-              _CircularProgressMetric(
-                label: l10n.tr('timer_mode_sleep'),
-                value: (sleepMinutes / 60).round(),
-                targetLabel: sleepTargetLabel,
-                progress: sleepProgress,
-                color: AppTheme.brandPrimary,
-                icon: Icons.nights_stay_rounded,
+              Expanded(
+                child: _RecordedTimeMetric(
+                  label: l10n.tr('home_sleep_timer_title'),
+                  value: l10n.tr(
+                      'duration_minutes_only', {'minutes': '$sleepMinutes'}),
+                  color: AppTheme.brandPrimary,
+                  icon: Icons.nights_stay_rounded,
+                ),
               ),
             ],
           ),
@@ -689,37 +584,33 @@ class _DailyProgressCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                  child: Icon(
+                  child: const Icon(
                     Icons.trending_up_rounded,
-                    color: overallProgress >= 70
-                        ? AppTheme.brandPrimary
-                        : overallProgress >= 40
-                            ? AppTheme.brandSecondary
-                            : Colors.grey,
+                    color: AppTheme.brandPrimary,
                     size: 20,
                   ),
                 ),
                 const SizedBox(width: 12),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n.tr('home_dashboard_overall_progress_title'),
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                        fontWeight: FontWeight.w600,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.tr('home_timer_records_title'),
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                    Text(
-                      l10n.tr('home_dashboard_overall_progress_complete', {
-                        'percent': '$overallProgress',
-                      }),
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: theme.colorScheme.onSurface,
+                      Text(
+                        l10n.tr('home_sleep_timer_not_sleep'),
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: theme.colorScheme.onSurface,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -730,20 +621,16 @@ class _DailyProgressCard extends StatelessWidget {
   }
 }
 
-class _CircularProgressMetric extends StatelessWidget {
-  const _CircularProgressMetric({
+class _RecordedTimeMetric extends StatelessWidget {
+  const _RecordedTimeMetric({
     required this.label,
     required this.value,
-    required this.targetLabel,
-    required this.progress,
     required this.color,
     required this.icon,
   });
 
   final String label;
-  final int value;
-  final String targetLabel;
-  final double progress;
+  final String value;
   final Color color;
   final IconData icon;
 
@@ -755,17 +642,6 @@ class _CircularProgressMetric extends StatelessWidget {
         Stack(
           alignment: Alignment.center,
           children: [
-            SizedBox(
-              width: 80,
-              height: 80,
-              child: CircularProgressIndicator(
-                value: progress,
-                strokeWidth: 8,
-                backgroundColor: color.withValues(alpha: 0.15),
-                valueColor: AlwaysStoppedAnimation<Color>(color),
-                strokeCap: StrokeCap.round,
-              ),
-            ),
             Container(
               width: 64,
               height: 64,
@@ -790,7 +666,7 @@ class _CircularProgressMetric extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         Text(
-          '$value',
+          value,
           style: theme.textTheme.titleMedium?.copyWith(
             fontWeight: FontWeight.w800,
             color: color,
@@ -804,13 +680,6 @@ class _CircularProgressMetric extends StatelessWidget {
             fontWeight: FontWeight.w600,
           ),
           textAlign: TextAlign.center,
-        ),
-        Text(
-          targetLabel,
-          style: theme.textTheme.labelSmall?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-            fontWeight: FontWeight.w500,
-          ),
         ),
       ],
     );
@@ -838,37 +707,41 @@ class _IntegrationsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: _IntegrationCard(
-            icon: Icons.wifi_tethering_rounded,
-            title: wearablesTitle,
-            subtitle: wearablesSubtitle,
-            actionLabel: actionLabel,
-            onTap: onOpenWearables,
-            gradientColors: const [
-              AppTheme.brandSecondary,
-              AppTheme.brandPrimary,
-            ],
-          ),
-        ),
+    final cards = [
+      _IntegrationCard(
+        icon: Icons.wifi_tethering_rounded,
+        title: wearablesTitle,
+        subtitle: wearablesSubtitle,
+        actionLabel: actionLabel,
+        onTap: onOpenWearables,
+        gradientColors: const [AppTheme.brandSecondary, AppTheme.brandPrimary],
+      ),
+      _IntegrationCard(
+        icon: Icons.cloud_upload_rounded,
+        title: backupTitle,
+        subtitle: backupSubtitle,
+        actionLabel: actionLabel,
+        onTap: onOpenBackup,
+        gradientColors: const [AppTheme.brandSecondary, AppTheme.brandPrimary],
+      ),
+    ];
+    return LayoutBuilder(builder: (context, constraints) {
+      final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
+      if (constraints.maxWidth < 400 * textScale) {
+        return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              cards[0],
+              const SizedBox(height: 12),
+              cards[1],
+            ]);
+      }
+      return Row(children: [
+        Expanded(child: cards[0]),
         const SizedBox(width: 12),
-        Expanded(
-          child: _IntegrationCard(
-            icon: Icons.cloud_upload_rounded,
-            title: backupTitle,
-            subtitle: backupSubtitle,
-            actionLabel: actionLabel,
-            onTap: onOpenBackup,
-            gradientColors: const [
-              AppTheme.brandSecondary,
-              AppTheme.brandPrimary,
-            ],
-          ),
-        ),
-      ],
-    );
+        Expanded(child: cards[1]),
+      ]);
+    });
   }
 }
 
@@ -1072,18 +945,13 @@ class _PremiumUpsellCard extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      ShaderMask(
-                        shaderCallback: (bounds) => const LinearGradient(
-                          colors: [
-                            AppTheme.brandPrimary,
-                            AppTheme.brandPrimary,
-                          ],
-                        ).createShader(bounds),
+                      Flexible(
                         child: Text(
                           ctaLabel,
+                          textAlign: TextAlign.center,
                           style: theme.textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.w800,
-                            color: Colors.white,
+                            color: AppTheme.brandPrimary,
                           ),
                         ),
                       ),

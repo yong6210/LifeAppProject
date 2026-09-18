@@ -9,6 +9,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:life_app/design/app_theme.dart';
 import 'package:life_app/design/design_tokens.dart';
 import 'package:life_app/features/timer/timer_controller.dart';
+import 'package:life_app/features/timer/focus_finish.dart';
+import 'package:life_app/features/timer/widgets/natural_focus_result_panel.dart';
+import 'package:life_app/features/timer/widgets/focus_finish_panel.dart';
 import 'package:life_app/features/timer/timer_state.dart';
 import 'package:life_app/features/timer/timer_plan.dart';
 import 'package:life_app/features/timer/widgets/timer_coach_card.dart';
@@ -18,6 +21,7 @@ import 'package:life_app/features/timer/widgets/sleep_analysis_result_card.dart'
 import 'package:life_app/models/routine.dart';
 import 'package:life_app/models/settings.dart';
 import 'package:life_app/providers/session_providers.dart';
+import 'package:life_app/providers/sleep_analysis_providers.dart';
 import 'package:life_app/providers/settings_providers.dart';
 import 'package:life_app/providers/accessibility_providers.dart';
 import 'package:life_app/services/accessibility/timer_announcer.dart';
@@ -66,12 +70,14 @@ class TimerPage extends ConsumerStatefulWidget {
     this.autoStart = false,
     this.useForegroundTask = true,
     this.initialRoutine,
+    this.taskLabel,
   });
 
   final String? initialMode;
   final bool autoStart;
   final bool useForegroundTask;
   final Routine? initialRoutine;
+  final String? taskLabel;
 
   @override
   ConsumerState<TimerPage> createState() => _TimerPageState();
@@ -159,7 +165,7 @@ class _TimerPageState extends ConsumerState<TimerPage> {
     if (_initialModeApplied) return;
     if (widget.initialRoutine != null) {
       _initialModeApplied = true;
-      Future.microtask(() async {
+      Future<void>.microtask(() async {
         if (!mounted) return;
         final controller = ref.read(timerControllerProvider.notifier);
         final started = await controller.startCustomRoutine(
@@ -174,7 +180,7 @@ class _TimerPageState extends ConsumerState<TimerPage> {
           );
           Navigator.of(context).maybePop();
         }
-      });
+      }).catchError(_showInitialTimerError);
       return;
     }
     final initialMode = widget.initialMode;
@@ -183,18 +189,32 @@ class _TimerPageState extends ConsumerState<TimerPage> {
       return;
     }
     _initialModeApplied = true;
-    Future.microtask(() async {
+    Future<void>.microtask(() async {
       if (!mounted) return;
       final controller = ref.read(timerControllerProvider.notifier);
-      await controller.selectMode(initialMode);
+      final prepared = await controller.selectModeIfIdle(initialMode);
       if (!mounted) return;
+      if (!prepared) {
+        showAppMessageSnackBar(
+            context, context.l10n.tr('timer_existing_execution_opened'));
+        return;
+      }
       if (widget.autoStart) {
         final currentState = ref.read(timerControllerProvider);
         if (!currentState.isRunning) {
           await controller.toggleStartStop();
         }
       }
-    });
+    }).catchError(_showInitialTimerError);
+  }
+
+  void _showInitialTimerError(Object error) {
+    if (!mounted) return;
+    showAppMessageSnackBar(
+        context,
+        context.l10n.tr(ref.read(focusFinishStateProvider).receipt != null
+            ? 'focus_finish_failed'
+            : 'focus_finish_unavailable'));
   }
 
   Future<void> _handleFocusModeEntered() async {
@@ -409,6 +429,35 @@ class _TimerPageState extends ConsumerState<TimerPage> {
     final l10n = context.l10n;
     final state = ref.watch(timerControllerProvider);
     final controller = ref.read(timerControllerProvider.notifier);
+    final finishState = ref.watch(focusFinishStateProvider);
+    final finishLocked = finishState.phase == FocusFinishPhase.saving ||
+        (finishState.phase == FocusFinishPhase.failed &&
+            finishState.receipt != null);
+
+    final completionSave = ref.watch(focusCompletionSaveProvider);
+    if (completionSave != FocusCompletionSavePhase.idle) {
+      return Scaffold(
+        appBar: AppBar(title: Text(l10n.tr('timer_title'))),
+        body: ListView(padding: const EdgeInsets.all(20), children: [
+          Text(l10n.tr(completionSave == FocusCompletionSavePhase.saving
+              ? 'focus_finish_saving'
+              : 'focus_result_time_failed')),
+          if (completionSave == FocusCompletionSavePhase.failed)
+            FilledButton(
+                onPressed: controller.retryFocusCompletion,
+                child: Text(l10n.tr('focus_finish_retry'))),
+        ]),
+      );
+    }
+
+    if (finishLocked) {
+      return Scaffold(
+        appBar: AppBar(title: Text(l10n.tr('timer_title'))),
+        body: ListView(padding: const EdgeInsets.all(20), children: [
+          FocusFinishPanel(timer: state, task: widget.taskLabel),
+        ]),
+      );
+    }
 
     if (_enableDesktopLayout && !(Platform.isAndroid || Platform.isIOS)) {
       return const _TimerDesktopLayout();
@@ -457,23 +506,6 @@ class _TimerPageState extends ConsumerState<TimerPage> {
                 ref.invalidate(timerPermissionStatusProvider);
               },
               actionLabel: l10n.tr('timer_permission_notification_action'),
-            ),
-          );
-        }
-        if (!status.microphoneGranted) {
-          tiles.add(
-            TimerPermissionActionItem(
-              icon: Icons.mic_off,
-              title: l10n.tr('timer_permission_microphone_title'),
-              message: l10n.tr('timer_permission_microphone_message'),
-              onPressed: () async {
-                await TimerPermissionService.ensureSleepSoundPermissions(
-                  context,
-                );
-                if (!context.mounted) return;
-                ref.invalidate(timerPermissionStatusProvider);
-              },
-              actionLabel: l10n.tr('timer_permission_microphone_action'),
             ),
           );
         }
@@ -532,6 +564,10 @@ class _TimerPageState extends ConsumerState<TimerPage> {
     }
 
     final List<Widget> modeHeader = [
+      if (widget.taskLabel?.trim().isNotEmpty ?? false) ...[
+        Text(widget.taskLabel!, style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 12),
+      ],
       _ModeMascot(mode: state.mode),
       const SizedBox(height: 12),
     ];
@@ -547,6 +583,28 @@ class _TimerPageState extends ConsumerState<TimerPage> {
         case 'sleep':
           modeHeader
             ..add(_SleepQuickCard(settings: settings))
+            ..add(SwitchListTile.adaptive(
+              title: Text(l10n.tr('sleep_recording_opt_in_title')),
+              subtitle: Text(l10n.tr('sleep_recording_opt_in_body')),
+              value: ref.watch(sleepSoundCaptureRequestedProvider),
+              onChanged: state.isRunning
+                  ? null
+                  : (enabled) async {
+                      if (!enabled) {
+                        ref
+                            .read(sleepSoundCaptureRequestedProvider.notifier)
+                            .state = false;
+                        return;
+                      }
+                      final granted = await TimerPermissionService
+                          .ensureSleepSoundPermissions(context);
+                      if (!mounted) return;
+                      ref
+                          .read(sleepSoundCaptureRequestedProvider.notifier)
+                          .state = granted;
+                      ref.invalidate(timerPermissionStatusProvider);
+                    },
+            ))
             ..add(const SizedBox(height: 16));
           break;
         case 'workout':
@@ -673,6 +731,13 @@ class _TimerPageState extends ConsumerState<TimerPage> {
                         state: state,
                         l10n: l10n,
                       ),
+                      if (currentSegment.type == 'focus' || finishLocked) ...[
+                        const SizedBox(height: 16),
+                        FocusFinishPanel(timer: state, task: widget.taskLabel),
+                      ],
+                      if (state.mode == 'focus' ||
+                          state.mode == 'custom_routine')
+                        const NaturalFocusResultPanel(),
                       if (state.mode == 'workout' &&
                           state.navigatorRoute != null) ...[
                         const SizedBox(height: 16),
@@ -697,26 +762,27 @@ class _TimerPageState extends ConsumerState<TimerPage> {
                     ],
                   ),
                 ),
-                _TimerControlBar(
-                  state: state,
-                  onPrevious: controller.previousSegment,
-                  onToggle: () async {
-                    if (state.isRunning) {
+                if (!finishLocked)
+                  _TimerControlBar(
+                    state: state,
+                    onPrevious: controller.previousSegment,
+                    onToggle: () async {
+                      if (state.isRunning) {
+                        await controller.toggleStartStop();
+                        return;
+                      }
+                      final granted =
+                          await TimerPermissionService.ensureTimerPermissions(
+                        context,
+                      );
+                      ref.invalidate(timerPermissionStatusProvider);
+                      if (!granted) return;
                       await controller.toggleStartStop();
-                      return;
-                    }
-                    final granted =
-                        await TimerPermissionService.ensureTimerPermissions(
-                      context,
-                    );
-                    ref.invalidate(timerPermissionStatusProvider);
-                    if (!granted) return;
-                    await controller.toggleStartStop();
-                  },
-                  onReset: controller.reset,
-                  onSkip: controller.skipSegment,
-                  l10n: l10n,
-                ),
+                    },
+                    onReset: controller.reset,
+                    onSkip: controller.skipSegment,
+                    l10n: l10n,
+                  ),
               ],
             ),
           ),

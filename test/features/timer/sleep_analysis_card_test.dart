@@ -97,12 +97,31 @@ void main() {
             .overrideWith((ref) => Future.value(null)),
       );
       await tester.pumpAndSettle(); // Settle the future
-      expect(find.textContaining('No Sleep Analysis Data'), findsOneWidget);
+      expect(find.textContaining('No sound samples'), findsOneWidget);
       expect(
         find.textContaining(
             _testLocalizations.tr('sleep_analysis_no_data_body')),
         findsOneWidget,
       );
+    });
+
+    testWidgets('empty recording does not produce a sound rating',
+        (tester) async {
+      await pumpSleepCard(
+          tester,
+          latestSleepSoundSummaryProvider.overrideWith(
+            (ref) async => SleepSoundSummary(
+                recordingPath: null,
+                duration: const Duration(hours: 8),
+                averageAmplitude: 0,
+                maxAmplitude: 0,
+                loudEventCount: 0,
+                sampleCount: 0,
+                restfulSampleRatio: 1),
+          ));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('No sound samples'), findsOneWidget);
+      expect(find.text('Mostly quiet samples'), findsNothing);
     });
 
     testWidgets('shows restful state correctly', (tester) async {
@@ -123,10 +142,18 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Mostly Restful Sleep'), findsOneWidget);
-      expect(find.byIcon(Icons.check_circle_outline), findsOneWidget);
-      expect(find.textContaining('About 384 minutes'), findsOneWidget);
+      expect(find.text('Mostly quiet samples'), findsOneWidget);
+      expect(find.byIcon(Icons.volume_down_outlined), findsOneWidget);
+      expect(find.textContaining('80% of recorded samples'), findsOneWidget);
       expect(find.textContaining('2 loud events'), findsOneWidget);
+      expect(
+          find.textContaining('do not measure sleep duration'), findsOneWidget);
+      expect(find.textContaining('384'), findsNothing);
+      await tester.tap(find.text('Mostly quiet samples'));
+      await tester.pumpAndSettle();
+      expect(find.text('Sound recording details'), findsOneWidget);
+      expect(find.text('Recording session duration'), findsOneWidget);
+      expect(find.text('Quiet-sample time estimate'), findsNothing);
     });
 
     testWidgets('shows moderate state correctly', (tester) async {
@@ -147,8 +174,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Some Disruptions Detected'), findsOneWidget);
-      expect(find.byIcon(Icons.warning_amber_rounded), findsOneWidget);
+      expect(find.text('Some louder samples'), findsOneWidget);
+      expect(find.byIcon(Icons.graphic_eq), findsOneWidget);
     });
 
     testWidgets('shows disrupted state correctly', (tester) async {
@@ -169,8 +196,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Disrupted Sleep Detected'), findsOneWidget);
-      expect(find.byIcon(Icons.error_outline), findsOneWidget);
+      expect(find.text('More louder samples'), findsOneWidget);
+      expect(find.byIcon(Icons.volume_up_outlined), findsOneWidget);
     });
   });
 }

@@ -33,6 +33,9 @@ class IOSTabBar extends StatelessWidget {
         child: SafeArea(
           top: false,
           child: Center(
+            // A bottomNavigationBar must wrap its content vertically. Without
+            // this, Center consumes the full height and leaves no body space.
+            heightFactor: 1,
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 1120),
               child: Container(

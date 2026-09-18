@@ -5,7 +5,7 @@
 This document consolidates the release checklist, flavor configuration, and CI
 expectations for Life App.
 
-2026-09-18의 현재 로컬 검증 결과는 [최신 기록 신뢰성 복구](review/2026-09-18_session_dedup_and_midnight.md)를 참조한다. 아래 과거 체크 항목은 이번 변경의 서명·원격 CI·실기기 검증 완료를 뜻하지 않는다.
+2026-09-18의 현재 로컬 검증 결과는 [최신 알림 전달·실패 상태 복구](review/2026-09-18_alarm_delivery_and_failure_states.md)를 참조한다. 아래 과거 체크 항목은 이번 변경의 서명·원격 CI·실기기 검증 완료를 뜻하지 않는다.
 
 ## Checklist
 - [x] Confirm bundle IDs and app names for dev/staging/prod across Android, iOS, and macOS

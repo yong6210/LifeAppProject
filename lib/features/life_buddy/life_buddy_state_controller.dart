@@ -4,13 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:life_app/features/life_buddy/life_buddy_models.dart';
 import 'package:life_app/features/life_buddy/life_buddy_service.dart';
 import 'package:life_app/providers/life_buddy_providers.dart';
-import 'package:life_app/providers/stats_providers.dart';
 import 'package:life_app/repositories/life_buddy_repository.dart';
 
 final lifeBuddyStateProvider =
     AsyncNotifierProvider<LifeBuddyStateController, LifeBuddyState>(
-      LifeBuddyStateController.new,
-    );
+  LifeBuddyStateController.new,
+);
 
 class LifeBuddyStateController extends AsyncNotifier<LifeBuddyState> {
   late final LifeBuddyService _service;
@@ -22,37 +21,18 @@ class LifeBuddyStateController extends AsyncNotifier<LifeBuddyState> {
     _service = ref.read(lifeBuddyServiceProvider);
     _repository = await ref.watch(lifeBuddyRepositoryProvider.future);
 
-    ref.listen<AsyncValue<SummaryTotals>>(dailyTotalsProvider, (
-      previous,
-      next,
-    ) {
-      next.whenData(_updateMoodFromTotals);
-    });
-
-    final initial = await _repository.ensure();
+    final initial = (await _repository.ensure()).copyWith(
+      mood: LifeBuddyMood.steady,
+    );
 
     _subscription = _repository.watch().listen((value) {
-      state = AsyncData(value);
+      state = AsyncData(value.copyWith(mood: LifeBuddyMood.steady));
     });
     ref.onDispose(() {
       _subscription?.cancel();
     });
 
     return initial;
-  }
-
-  Future<void> _updateMoodFromTotals(SummaryTotals totals) async {
-    final current = state.value;
-    if (current == null) return;
-    final mood = _service.evaluateMood(
-      focusMinutes: totals.focusMinutes,
-      sleepMinutes: totals.sleepMinutes,
-      restMinutes: totals.restMinutes,
-    );
-    if (current.mood != mood) {
-      final updated = current.copyWith(mood: mood);
-      await _persist(updated);
-    }
   }
 
   Future<void> addExperience(double delta) async {

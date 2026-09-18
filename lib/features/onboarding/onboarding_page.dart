@@ -20,6 +20,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   int _currentIndex = 0;
   late final DateTime _startedAt;
   String? _lastLoggedVariant;
+  bool _saving = false;
 
   @override
   void initState() {
@@ -96,36 +97,51 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                 SizedBox(
                   width: 160,
                   child: FilledButton(
-                    onPressed: () async {
-                      final navigator = Navigator.of(context);
-                      final currentPage =
-                          totalPages > 0 ? pages[displayIndex] : null;
-                      if (currentPage != null) {
-                        await _logStepComplete(
-                          currentPage,
-                          variant,
-                          isManualPersonaSelection:
-                              currentPage is _OnboardingPersonaPage,
-                        );
-                      }
-                      if (displayIndex < totalPages - 1) {
-                        await _controller.nextPage(
-                          duration: const Duration(milliseconds: 300),
-                          curve: Curves.easeInOut,
-                        );
-                      } else {
-                        await ref
-                            .read(settingsMutationControllerProvider.notifier)
-                            .completeOnboarding();
-                        await AnalyticsService.logEvent('onboarding_complete', {
-                          'variant': variant,
-                          'duration_sec':
-                              DateTime.now().difference(_startedAt).inSeconds,
-                        });
-                        if (!mounted) return;
-                        navigator.pop(true);
-                      }
-                    },
+                    onPressed: _saving
+                        ? null
+                        : () async {
+                            setState(() => _saving = true);
+                            try {
+                              final navigator = Navigator.of(context);
+                              final currentPage =
+                                  totalPages > 0 ? pages[displayIndex] : null;
+                              if (currentPage != null) {
+                                await _logStepComplete(
+                                  currentPage,
+                                  variant,
+                                  isManualPersonaSelection:
+                                      currentPage is _OnboardingPersonaPage,
+                                );
+                              }
+                              if (displayIndex < totalPages - 1) {
+                                await _controller.nextPage(
+                                  duration: const Duration(milliseconds: 300),
+                                  curve: Curves.easeInOut,
+                                );
+                              } else {
+                                await ref
+                                    .read(settingsMutationControllerProvider
+                                        .notifier)
+                                    .completeOnboarding();
+                                await AnalyticsService.logEvent(
+                                    'onboarding_complete', {
+                                  'variant': variant,
+                                  'duration_sec': DateTime.now()
+                                      .difference(_startedAt)
+                                      .inSeconds,
+                                });
+                                if (!mounted) return;
+                                navigator.pop(true);
+                              }
+                            } catch (_) {
+                              if (context.mounted) {
+                                showAppMessageSnackBar(context,
+                                    l10n.tr('onboarding_finish_error'));
+                              }
+                            } finally {
+                              if (mounted) setState(() => _saving = false);
+                            }
+                          },
                     child: Text(
                       displayIndex == totalPages - 1
                           ? l10n.tr('onboarding_start_button')

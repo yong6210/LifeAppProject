@@ -107,12 +107,23 @@ class SettingsMutationController extends AutoDisposeAsyncNotifier<void> {
   Future<void> _mutate(
     Future<void> Function(SettingsRepository repo) action,
   ) async {
-    state = const AsyncValue.loading();
-    state = await AsyncValue.guard(() async {
-      final repo = await ref.read(settingsRepoProvider.future);
-      await action(repo);
-      ref.invalidate(settingsFutureProvider);
-    });
+    // Commands are often read without a listener. Keep this auto-disposed
+    // notifier alive across native storage I/O, including route transitions.
+    final keepAlive = ref.keepAlive();
+    try {
+      state = const AsyncValue.loading();
+      final result = await AsyncValue.guard(() async {
+        final repo = await ref.read(settingsRepoProvider.future);
+        await action(repo);
+        ref.invalidate(settingsFutureProvider);
+      });
+      state = result;
+      if (result.hasError) {
+        Error.throwWithStackTrace(result.error!, result.stackTrace!);
+      }
+    } finally {
+      keepAlive.close();
+    }
   }
 }
 

@@ -1,0 +1,343 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:life_app/features/next_action/recent_study_action_store.dart';
+import 'package:life_app/features/next_action/study_action.dart';
+import 'package:life_app/features/timer/timer_controller.dart';
+import 'package:life_app/features/next_action/study_execution_page.dart';
+import 'package:life_app/l10n/app_localizations.dart';
+import 'package:life_app/models/routine.dart';
+
+final prepareStudyRoutineProvider =
+    Provider<Future<bool> Function(Routine)>((ref) {
+  return (routine) => ref
+      .read(timerControllerProvider.notifier)
+      .startCustomRoutine(
+          routine: routine,
+          onlyIfIdle: true,
+          autoAdvance: false,
+          focusTaskLabel: routine.name,
+          studyFlow: true);
+});
+
+Widget _timerPage(BuildContext context, String? task) =>
+    const StudyExecutionPage();
+
+class StudyActionPage extends ConsumerStatefulWidget {
+  const StudyActionPage({super.key, this.timerBuilder = _timerPage});
+
+  final Widget Function(BuildContext, String?) timerBuilder;
+
+  @override
+  ConsumerState<StudyActionPage> createState() => _StudyActionPageState();
+}
+
+class _StudyActionPageState extends ConsumerState<StudyActionPage> {
+  final _task = TextEditingController();
+  final _minutes = TextEditingController(text: '25');
+  StudyPreference _preference = StudyPreference.steady;
+  bool _suggest = true;
+  bool _showCandidates = false;
+  bool _busy = false;
+  String? _errorKey;
+  bool _unfinishedTimer = false;
+
+  @override
+  void dispose() {
+    _task.dispose();
+    _minutes.dispose();
+    super.dispose();
+  }
+
+  int? get _available {
+    final minutes = int.tryParse(_minutes.text);
+    return minutes != null &&
+            minutes >= StudyActionPlanner.minMinutes &&
+            minutes <= StudyActionPlanner.maxMinutes
+        ? minutes
+        : null;
+  }
+
+  void _changed() => setState(() {
+        _showCandidates = false;
+        _errorKey = null;
+        _unfinishedTimer = false;
+      });
+
+  void _reuse(RecentStudyAction recent) {
+    setState(() {
+      _task.text = recent.task;
+      _minutes.text = '${recent.availableMinutes}';
+      _preference = recent.preference;
+      _suggest = false;
+      _showCandidates = true;
+      _errorKey = null;
+      _unfinishedTimer = false;
+    });
+  }
+
+  Future<void> _clearRecent() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      await ref.read(recentStudyActionStoreProvider).clear();
+      ref.invalidate(recentStudyActionProvider);
+      if (mounted) setState(() => _errorKey = null);
+    } catch (_) {
+      if (mounted) setState(() => _errorKey = 'next_action_delete_failed');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _prepare(StudyAction action) async {
+    if (_busy) return;
+    final available = _available;
+    if (available == null || action.totalMinutes > available) return;
+    setState(() {
+      _busy = true;
+      _errorKey = null;
+      _unfinishedTimer = false;
+    });
+    try {
+      await ref.read(recentStudyActionStoreProvider).save(RecentStudyAction(
+            task: _task.text.trim(),
+            availableMinutes: available,
+            preference: _preference,
+            action: action,
+          ));
+      ref.invalidate(recentStudyActionProvider);
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _errorKey = 'next_action_save_failed';
+        });
+      }
+      return;
+    }
+    if (!mounted) return;
+    try {
+      final prepared = await ref
+          .read(prepareStudyRoutineProvider)(action.toRoutine(_task.text));
+      if (!mounted) return;
+      if (!prepared) {
+        setState(() => _unfinishedTimer = true);
+        return;
+      }
+      await Navigator.of(context).push<void>(MaterialPageRoute(
+          builder: (context) =>
+              widget.timerBuilder(context, _task.text.trim())));
+    } on TimerExecutionBusyException {
+      if (mounted) setState(() => _unfinishedTimer = true);
+    } catch (_) {
+      if (mounted) setState(() => _errorKey = 'next_action_prepare_failed');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  String _summary(StudyAction action) =>
+      context.l10n.tr('next_action_summary', {
+        'focus': '${action.focusMinutes}',
+        'rest': '${action.restMinutes}',
+        'total': '${action.totalMinutes}',
+      });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final recent = ref.watch(recentStudyActionProvider);
+    final available = _available;
+    final candidates = !_showCandidates || available == null
+        ? <StudyAction>[]
+        : _suggest
+            ? StudyActionPlanner.suggested(available, _preference)
+            : StudyActionPlanner.all(available);
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.tr('next_action_title'))),
+      body: ListView(padding: const EdgeInsets.all(20), children: [
+        Text(l10n.tr('next_action_intro'),
+            style: Theme.of(context).textTheme.bodyLarge),
+        const SizedBox(height: 16),
+        recent.when(
+          loading: () => const LinearProgressIndicator(),
+          error: (_, __) => Card(
+              child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(l10n.tr('next_action_load_failed')),
+                        Wrap(spacing: 8, children: [
+                          TextButton(
+                              onPressed: _busy
+                                  ? null
+                                  : () =>
+                                      ref.invalidate(recentStudyActionProvider),
+                              child: Text(l10n.tr('next_action_retry'))),
+                          TextButton(
+                              onPressed: _busy ? null : _clearRecent,
+                              child: Text(l10n.tr('next_action_clear_recent'))),
+                        ]),
+                      ]))),
+          data: (value) => value == null
+              ? const SizedBox.shrink()
+              : Card(
+                  child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(l10n.tr('next_action_recent_title'),
+                                style: Theme.of(context).textTheme.titleMedium),
+                            if (value.task.isNotEmpty) Text(value.task),
+                            Text(_summary(value.action)),
+                            OutlinedButton(
+                                onPressed: _busy
+                                    ? null
+                                    : () {
+                                        _reuse(value);
+                                        _prepare(value.action);
+                                      },
+                                child:
+                                    Text(l10n.tr('next_action_reuse_exact'))),
+                            Wrap(spacing: 8, children: [
+                              TextButton(
+                                  onPressed: _busy ? null : () => _reuse(value),
+                                  child: Text(l10n.tr('next_action_reuse'))),
+                              TextButton(
+                                  onPressed: _busy ? null : _clearRecent,
+                                  child: Text(
+                                      l10n.tr('next_action_clear_recent'))),
+                            ]),
+                          ]))),
+        ),
+        const SizedBox(height: 16),
+        TextField(
+            key: const Key('study-task'),
+            controller: _task,
+            enabled: !_busy,
+            maxLength: 120,
+            onChanged: (_) => _changed(),
+            decoration: InputDecoration(
+                labelText: l10n.tr('next_action_task'),
+                hintText: l10n.tr('next_action_task_hint'),
+                border: const OutlineInputBorder())),
+        const SizedBox(height: 12),
+        TextField(
+            key: const Key('study-minutes'),
+            controller: _minutes,
+            enabled: !_busy,
+            keyboardType: TextInputType.number,
+            inputFormatters: [LengthLimitingTextInputFormatter(3)],
+            onChanged: (_) => _changed(),
+            decoration: InputDecoration(
+                labelText: l10n.tr('next_action_minutes'),
+                helperText: l10n.tr('next_action_minutes_help'),
+                border: const OutlineInputBorder())),
+        const SizedBox(height: 16),
+        DropdownButtonFormField<StudyPreference>(
+            key: ValueKey(_preference),
+            initialValue: _preference,
+            isExpanded: true,
+            decoration: InputDecoration(
+                labelText: l10n.tr('next_action_preference'),
+                border: const OutlineInputBorder()),
+            items: StudyPreference.values
+                .map((value) => DropdownMenuItem(
+                    value: value,
+                    child: Text(l10n.tr('next_action_style_${value.name}'))))
+                .toList(),
+            onChanged: _busy
+                ? null
+                : (value) {
+                    if (value != null) {
+                      _preference = value;
+                      _changed();
+                    }
+                  }),
+        const SizedBox(height: 16),
+        Wrap(spacing: 8, children: [
+          ChoiceChip(
+              label: Text(l10n.tr('next_action_suggest')),
+              selected: _suggest,
+              onSelected:
+                  _busy ? null : (_) => setState(() => _suggest = true)),
+          ChoiceChip(
+              label: Text(l10n.tr('next_action_direct')),
+              selected: !_suggest,
+              onSelected:
+                  _busy ? null : (_) => setState(() => _suggest = false)),
+        ]),
+        const SizedBox(height: 12),
+        FilledButton(
+            onPressed: _busy
+                ? null
+                : () {
+                    FocusScope.of(context).unfocus();
+                    setState(() {
+                      _errorKey = _available == null
+                          ? 'next_action_invalid_time'
+                          : null;
+                      _showCandidates = _available != null;
+                    });
+                  },
+            child: Text(l10n.tr('next_action_show'))),
+        if (_busy) const LinearProgressIndicator(),
+        if (_errorKey != null)
+          Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: Text(l10n.tr(_errorKey!),
+                  semanticsLabel: l10n.tr(_errorKey!),
+                  style:
+                      TextStyle(color: Theme.of(context).colorScheme.error))),
+        if (_unfinishedTimer)
+          Card(
+              child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(l10n.tr('next_action_unfinished')),
+                        TextButton(
+                            onPressed: _busy
+                                ? null
+                                : () => Navigator.of(context).push<void>(
+                                    MaterialPageRoute(
+                                        builder: (context) => widget
+                                            .timerBuilder(context, null))),
+                            child: Text(l10n.tr('next_action_resume'))),
+                      ]))),
+        for (final action in candidates)
+          Card(
+              key: ValueKey('study-choice-${action.signature}'),
+              child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                            l10n.tr(
+                                'next_action_style_${action.preference.name}'),
+                            style: Theme.of(context).textTheme.titleMedium),
+                        const SizedBox(height: 8),
+                        Text(_summary(action)),
+                        if (_suggest)
+                          Text(l10n.tr(
+                              'next_action_reason', {'minutes': '$available'})),
+                        const SizedBox(height: 8),
+                        OutlinedButton(
+                            onPressed:
+                                _busy || recent.hasError || recent.isLoading
+                                    ? null
+                                    : () => _prepare(action),
+                            child: Text(l10n.tr('next_action_prepare'))),
+                      ]))),
+        const SizedBox(height: 12),
+        Text(l10n.tr('next_action_scope'),
+            style: Theme.of(context).textTheme.bodySmall),
+      ]),
+    );
+  }
+}

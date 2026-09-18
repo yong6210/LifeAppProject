@@ -19,7 +19,8 @@ void main() {
       calls.add(call);
       switch (call.method) {
         case 'initialize':
-          return true;
+          // Native Darwin returns false when permission requests are disabled.
+          return false;
         case 'checkPermissions':
           return {'isEnabled': true, 'isSoundEnabled': sound};
         case 'zonedSchedule':
@@ -37,6 +38,13 @@ void main() {
     debugDefaultTargetPlatformOverride = null;
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, null);
+  });
+  test('Darwin initializes once without requesting notification authorization',
+      () async {
+    await NotificationService.init();
+    await NotificationService.init();
+    expect(calls.where((c) => c.method == 'initialize'), hasLength(1));
+    expect(calls.any((c) => c.method == 'requestPermissions'), isFalse);
   });
   test(
       'iOS silent permission fails; audible permission registers without requesting access',

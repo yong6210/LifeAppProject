@@ -17,6 +17,10 @@ final latestSleepSoundSummaryProvider = FutureProvider<SleepSoundSummary?>((
 /// [SleepSoundAnalyzer.stop] completes.
 final saveSleepSoundSummaryProvider =
     FutureProvider.family<void, SleepSoundSummary>((ref, summary) async {
-      final store = ref.watch(sleepSoundSummaryStoreProvider);
-      await store.saveLatest(summary);
-    });
+  final store = ref.watch(sleepSoundSummaryStoreProvider);
+  await store.saveLatest(summary);
+});
+
+/// Opt-in for this app run. OS microphone permission alone is not consent.
+/// Intentionally not persisted or restored with a timer snapshot.
+final sleepSoundCaptureRequestedProvider = StateProvider<bool>((ref) => false);

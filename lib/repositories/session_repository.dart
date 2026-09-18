@@ -54,6 +54,47 @@ class SessionRepository {
     return query.watch(fireImmediately: true).asyncMap((_) => query.findAll());
   }
 
+  Stream<Session?> watchLatestFocus() {
+    final query = isar.sessions
+        .filter()
+        .typeEqualTo('focus')
+        .sortByEndedAtDesc()
+        .thenByCreatedAtDesc()
+        .thenByExecutionIdDesc()
+        .limit(1)
+        .build();
+    return query
+        .watch(fireImmediately: true)
+        .map((rows) => rows.isEmpty ? null : rows.first);
+  }
+
+  /// Changes only the user's report. Replay never adds elapsed time or revives
+  /// a deleted record, and the transaction retains unrelated tags and fields.
+  Future<bool> updateStudyOutcome(String executionId, String outcome) async {
+    if (!const {'complete', 'partial', 'unconfirmed'}.contains(outcome)) {
+      throw ArgumentError.value(outcome, 'outcome');
+    }
+    return isar.writeTxn(() async {
+      final session = await isar.sessions
+          .where()
+          .executionIdEqualTo(executionId)
+          .findFirst();
+      if (session == null || session.type != 'focus') return false;
+      final tag = 'study_outcome:$outcome';
+      final previous =
+          session.tags.where((t) => t.startsWith('study_outcome:'));
+      if (previous.length == 1 && previous.single == tag) return true;
+      session.tags = [
+        ...session.tags.where((t) => !t.startsWith('study_outcome:')),
+        tag,
+      ];
+      session.updatedAt = DateTime.now().toUtc();
+      await isar.sessions.put(session);
+      await isar.changeLogs.put(_changeLogFor(session, 'updated'));
+      return true;
+    });
+  }
+
   Stream<List<Session>> watchInRange(DateTime start, DateTime end) {
     // History is grouped by start time; the end is exclusive to avoid showing
     // an exact-midnight start in both adjacent date ranges.

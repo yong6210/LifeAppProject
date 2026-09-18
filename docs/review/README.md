@@ -5,13 +5,31 @@
 
 ## 현재 기획 작업 (2026-09-18)
 
+- [N3d 첫 관찰 실행 카드](../strategy/2026-09_lifebuddy_first_observation_runbook.md): 안내/측정 불일치 교정과 Android APK 식별. 코드 변경·실기기/사용자 검사 미실시.
+
+- [N3c 홈 표현·공부 진입·기존 타이머 보존](2026-09-19_home_entry_n3c.md): 임의 목표/성공확률 제거, 기록 상태 구분과 진입 보호.
+
+- [N3b 전체 앱 진입·네이티브 실행 복구](2026-09-19_full_app_entry_n3b.md): 홈 본문 소실, iOS 초기화, Android 시작 충돌, 설정 저장 수명과 위젯 클래스 조회 수정.
+
+- [N3a 관찰용 공부 경로·가상 기기 검사](2026-09-19_study_observation_n3a.md): 간단한 실행/복귀·휴식 종료·복구 진입, 실제 테마 가독성 수정과 검증 경계.
+
+- [N2b 자연 종료 결과·버디 반응](2026-09-19_natural_focus_result_n2b.md): 최근 집중 DB 기록의 선택 보고·수정·재시도, 할 일 복원과 중립 응답.
+
+- [N2a 집중 구간 중간 종료](2026-09-18_focus_finish_n2a.md): 정지 제외 경과·선택 보고·재시도와 남은 N2 범위.
+
+- [N1 공부 구성 선택·재사용 연결](2026-09-18_next_action_n1.md): 내부 검토용 작동 흐름과 검사 결과.
+
+- [제품 의미·권한 정리와 다음 단계](2026-09-18_product_semantics_and_next_stage.md): 이번 코드 수정, 검사 결과, N1~N4 계획 교정과 미완료 범위.
+
 - [프로젝트 진단](2026-09-18_project_assessment_and_planning.md)
 - [기획 후 Flutter 기준선 재점검](2026-09-18_build_baseline_recheck.md) — 현재 환경의 분석/테스트·플랫폼 빌드 결과
 - [A01 첫 수정 묶음](2026-09-18_build_repair.md) — SDK/JDK 통일, Android 의존성·기존 검사 복구
 - [타이머 기록·캐릭터 저장소 복구](2026-09-18_timer_recording_and_buddy_storage.md) — 일시정지/복원 기록, DB 호환성, 저장 후 재개방 검증
 - [기록 재시도·자정 집계 복구](2026-09-18_session_dedup_and_midnight.md): 실행 ID 재처리, 날짜별 시간·삭제 정합성과 최신 검사 결과.
+- [알림 전달·실패 상태 복구 / A02 점검](2026-09-18_alarm_delivery_and_failure_states.md): 예약·취소 상태와 Android 설정 복구, 독립 기상 알람의 구현 경계와 기기 검증표.
+- [진행·경쟁력·위험 재검토](2026-09-18_product_progress_and_competitiveness_audit.md): 기술 복구와 제품 검증의 차이, 경쟁 기능 대조, 우선순위 교정 권고.
 - [제품 기획서](../product_features.md) — Draft v2, 아침부터 기상까지 생활 관리
-- [실행 백로그](../strategy/2026-09_lifebuddy_delivery_plan.md) — A01 기반 복구 진행, 신규 제품 기능 미구현
+- [실행 백로그](../strategy/2026-09_lifebuddy_delivery_plan.md) — 기반 복구와 N1 내부 흐름 구현, 고객 검증 미실시
 
 아래 2026-03 트랙은 당시 작업 이력이며 현재 출시 준비 완료를 뜻하지 않습니다.
 

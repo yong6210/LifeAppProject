@@ -558,10 +558,9 @@ packages:
   flutter_foreground_task:
     dependency: "direct main"
     description:
-      name: flutter_foreground_task
-      sha256: "5eb81adfd98c77f4d4803ae80d7e0573fd35f706fce6aaa7376656a15ba2d1e0"
-      url: "https://pub.dev"
-    source: hosted
+      path: "packages/flutter_foreground_task"
+      relative: true
+    source: path
     version: "3.10.0"
   flutter_lints:
     dependency: "direct dev"
