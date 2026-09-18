@@ -1,0 +1,38 @@
+[
+  {
+    "project": "life-app-dev",
+    "fetch_exit": 0,
+    "validate_mode": "payload",
+    "validate_exit": 0,
+    "artifacts": {
+      "snapshot_json": "docs/review/2026-03-07_backup-provider-options_snapshot.life-app-dev.json",
+      "validator_input_json": "docs/review/2026-03-07_backup-provider-options_validator-input.life-app-dev.json",
+      "contract_json": "docs/review/2026-03-07_backup-provider-options_contract-validation.life-app-dev.json",
+      "contract_markdown": "docs/review/2026-03-07_backup-provider-options_contract-validation.life-app-dev.md"
+    }
+  },
+  {
+    "project": "life-app-ed218",
+    "fetch_exit": 0,
+    "validate_mode": "payload",
+    "validate_exit": 0,
+    "artifacts": {
+      "snapshot_json": "docs/review/2026-03-07_backup-provider-options_snapshot.life-app-ed218.json",
+      "validator_input_json": "docs/review/2026-03-07_backup-provider-options_validator-input.life-app-ed218.json",
+      "contract_json": "docs/review/2026-03-07_backup-provider-options_contract-validation.life-app-ed218.json",
+      "contract_markdown": "docs/review/2026-03-07_backup-provider-options_contract-validation.life-app-ed218.md"
+    }
+  },
+  {
+    "project": "life-app-prod-8b6e4",
+    "fetch_exit": 0,
+    "validate_mode": "payload",
+    "validate_exit": 0,
+    "artifacts": {
+      "snapshot_json": "docs/review/2026-03-07_backup-provider-options_snapshot.life-app-prod-8b6e4.json",
+      "validator_input_json": "docs/review/2026-03-07_backup-provider-options_validator-input.life-app-prod-8b6e4.json",
+      "contract_json": "docs/review/2026-03-07_backup-provider-options_contract-validation.life-app-prod-8b6e4.json",
+      "contract_markdown": "docs/review/2026-03-07_backup-provider-options_contract-validation.life-app-prod-8b6e4.md"
+    }
+  }
+]

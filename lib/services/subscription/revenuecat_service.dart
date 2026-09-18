@@ -142,9 +142,9 @@ class RevenueCatController extends AsyncNotifier<RevenueCatState?> {
         'RevenueCat purchase unsupported on this platform',
       );
     }
-    final result = await Purchases.purchase(PurchaseParams.package(package));
+    final customerInfo = await Purchases.purchasePackage(package);
     await refreshCustomerInfo();
-    return result.customerInfo;
+    return customerInfo;
   }
 
   Future<bool> _configureIfNeeded(String? appUserId) async {

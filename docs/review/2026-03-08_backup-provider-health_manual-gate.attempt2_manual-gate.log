@@ -1,0 +1,12 @@
+Auto-discovery did not find a valid dataset/location; continuing without auto-populated values.
+Discovery exit code: 1
+No matching dataset/location found.
+Tip: pass explicit --datasets and --locations from your GA4 export settings.
+[1/4] Setting repository variables
+Skipping BACKUP_HEALTH_BQ_DATASET update (dataset unset).
+Warning: dataset is unset and BACKUP_HEALTH_BQ_DATASET is missing on repo.
+Workflow may fallback to default analytics_<project> and fail if GA4 export dataset differs.
+[2/4] Setting repository secrets (if provided)
+[3/4] Triggering workflow_dispatch run
+Workflow file not found on repo (.github/workflows/backup-provider-config-health.yml) for ref 'main'.
+Add/push the workflow file first, then re-run manual gate.

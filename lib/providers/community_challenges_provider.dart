@@ -28,11 +28,23 @@ class ChallengeTemplateInfo {
   final int defaultGoalMinutes;
 
   factory ChallengeTemplateInfo.fromJson(Map<String, dynamic> json) {
+    final title = json['title'] is String ? json['title'] as String : '';
+    final description =
+        json['description'] is String ? json['description'] as String : '';
+    final defaultDurationDays = _parsePositiveInt(
+      json['defaultDurationDays'],
+      fallback: 7,
+    );
+    final defaultGoalMinutes = _parsePositiveInt(
+      json['defaultGoalMinutes'],
+      fallback: 15,
+    );
+
     return ChallengeTemplateInfo(
-      title: json['title'] as String,
-      description: json['description'] as String,
-      defaultDurationDays: json['defaultDurationDays'] as int,
-      defaultGoalMinutes: json['defaultGoalMinutes'] as int,
+      title: title.trim().isEmpty ? 'Untitled Template' : title,
+      description: description,
+      defaultDurationDays: defaultDurationDays,
+      defaultGoalMinutes: defaultGoalMinutes,
     );
   }
 }
@@ -68,12 +80,22 @@ final challengeTemplatesProvider =
       final decoded = jsonDecode(jsonString) as Map<String, dynamic>;
       final templates = <ChallengeTemplate, ChallengeTemplateInfo>{};
       for (final entry in decoded.entries) {
-        final templateKey = ChallengeTemplate.values.byName(entry.key);
-        final templateInfo =
-            ChallengeTemplateInfo.fromJson(entry.value as Map<String, dynamic>);
+        final templateKey = _templateFromName(entry.key);
+        if (templateKey == null) {
+          continue;
+        }
+        if (entry.value is! Map) {
+          continue;
+        }
+        final templateInfo = ChallengeTemplateInfo.fromJson(
+          Map<String, dynamic>.from(entry.value as Map),
+        );
         templates[templateKey] = templateInfo;
       }
-      return templates;
+      if (templates.isNotEmpty) {
+        return templates;
+      }
+      return defaultTemplateCatalog;
     } catch (_) {
       // Fallback to default if parsing fails
       return defaultTemplateCatalog;
@@ -109,7 +131,7 @@ class CommunityChallengesNotifier
     final userProfile = await ref.read(userProfileProvider.future);
     final displayName = userProfile?.displayName ?? 'You';
     final avatarUrl = userProfile?.avatarUrl;
-    final premiumTier = userProfile?.premiumTier ?? 'free';
+    final premiumTier = _normalizePremiumTier(userProfile?.premiumTier);
 
     final repo = ref.read(communityRepositoryProvider);
     final now = DateTime.now();
@@ -133,10 +155,10 @@ class CommunityChallengesNotifier
         ChallengeMember(
           id: user.uid,
           displayName: displayName,
-          avatarUrl: avatarUrl,
-          premiumTier: premiumTier,
           focusMinutes: 0,
           joinedAt: start,
+          avatarUrl: avatarUrl,
+          premiumTier: premiumTier,
         ),
       ],
       inviteCode: inviteCode,
@@ -182,8 +204,12 @@ class CommunityChallengesNotifier
     final user = ref.read(authControllerProvider).value;
     if (user == null) throw Exception('User not authenticated');
 
-    final repo = ref.read(communityRepositoryProvider);
     final normalizedCode = code.trim().toUpperCase();
+    if (normalizedCode.isEmpty) {
+      return false;
+    }
+
+    final repo = ref.read(communityRepositoryProvider);
     final targetChallenge = await repo.getChallengeByInviteCode(normalizedCode);
 
     if (targetChallenge == null) {
@@ -193,14 +219,14 @@ class CommunityChallengesNotifier
     final userProfile = await ref.read(userProfileProvider.future);
     final displayName = userProfile?.displayName ?? 'You';
     final avatarUrl = userProfile?.avatarUrl;
-    final premiumTier = userProfile?.premiumTier ?? 'free';
+    final premiumTier = _normalizePremiumTier(userProfile?.premiumTier);
 
     final member = ChallengeMember(
       id: user.uid,
       displayName: displayName,
+      joinedAt: DateTime.now(),
       avatarUrl: avatarUrl,
       premiumTier: premiumTier,
-      joinedAt: DateTime.now(),
     );
 
     await join(targetChallenge.id, member);
@@ -212,4 +238,35 @@ String _generateInviteCode() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   final random = Random();
   return List.generate(6, (_) => chars[random.nextInt(chars.length)]).join();
+}
+
+ChallengeTemplate? _templateFromName(String raw) {
+  for (final template in ChallengeTemplate.values) {
+    if (template.name == raw) {
+      return template;
+    }
+  }
+  return null;
+}
+
+int _parsePositiveInt(dynamic raw, {required int fallback}) {
+  final int value;
+  if (raw is int) {
+    value = raw;
+  } else if (raw is num) {
+    value = raw.toInt();
+  } else if (raw is String) {
+    value = int.tryParse(raw) ?? fallback;
+  } else {
+    value = fallback;
+  }
+  return value <= 0 ? fallback : value;
+}
+
+String _normalizePremiumTier(String? raw) {
+  final normalized = raw?.trim().toLowerCase() ?? '';
+  if (normalized == 'premium' || normalized == 'pro' || normalized == 'plus') {
+    return 'premium';
+  }
+  return 'free';
 }

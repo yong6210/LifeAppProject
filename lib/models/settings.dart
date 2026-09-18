@@ -4,11 +4,9 @@ part 'settings.g.dart';
 
 @collection
 class Settings {
-  static const int defaultWorkoutMinutes = 20;
-
   Id id = 0;
 
-  String theme = 'system';
+  String theme = 'light';
 
   String locale = 'system';
 
@@ -26,7 +24,7 @@ class Settings {
 
   int restMinutes = 5;
 
-  int workoutMinutes = defaultWorkoutMinutes;
+  int workoutMinutes = 20;
 
   int sleepMinutes = 30;
 
@@ -51,7 +49,7 @@ class Settings {
   /// `custom_mix` preserves manual slider values above.
   String sleepMixerPresetId = 'custom_mix';
 
-  String backupPreferredProvider = '자동';
+  String backupPreferredProvider = 'auto';
 
   List<BackupLogEntry> backupHistory = [];
 
@@ -67,7 +65,7 @@ class Settings {
 
   String lifeBuddyTone = 'friend';
 
-  int schemaVersion = 2;
+  int schemaVersion = 3;
 
   DateTime createdAt = DateTime.now().toUtc();
 
@@ -102,7 +100,7 @@ class BackupLogEntry {
   late DateTime timestamp;
   String action = 'backup';
   String status = 'success';
-  String provider = '자동';
+  String provider = 'auto';
   int bytes = 0;
   String? errorMessage;
 }

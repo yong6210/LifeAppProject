@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:life_app/l10n/app_localizations.dart';
 import 'package:life_app/models/settings.dart';
 import 'package:life_app/providers/settings_providers.dart';
+import 'package:life_app/widgets/glass_card.dart';
+import 'package:life_app/widgets/product_primitives.dart';
 
 class TimerInitDialog extends ConsumerStatefulWidget {
   const TimerInitDialog({super.key});
@@ -36,72 +38,98 @@ class _TimerInitDialogState extends ConsumerState<TimerInitDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return AlertDialog(
-      title: Text(l10n.tr('timer_init_title')),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _NumberField(
-              label: l10n.tr('timer_init_focus_label'),
-              initialValue: focus,
-              onChanged: (value) => focus = value,
-            ),
-            _NumberField(
-              label: l10n.tr('timer_init_rest_label'),
-              initialValue: rest,
-              onChanged: (value) => rest = value,
-            ),
-            _NumberField(
-              label: l10n.tr('timer_init_workout_label'),
-              initialValue: workout,
-              onChanged: (value) => workout = value,
-            ),
-            _NumberField(
-              label: l10n.tr('timer_init_sleep_label'),
-              initialValue: sleep,
-              onChanged: (value) => sleep = value,
-            ),
-          ],
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context, false),
-          child: Text(l10n.tr('common_cancel')),
-        ),
-        ElevatedButton(
-          onPressed: () async {
-            final input = {
-              'focus': focus,
-              'rest': rest,
-              'workout': workout,
-              'sleep': sleep,
-            };
-            try {
-              await ref
-                  .read(settingsMutationControllerProvider.notifier)
-                  .savePreset(input);
-              if (context.mounted) {
-                Navigator.pop(context, true);
-              }
-            } catch (error) {
-              if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      l10n.tr('timer_init_save_error', {
-                        'error': error.toString(),
-                      }),
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+      child: GlassCard(
+        padding: const EdgeInsets.all(24),
+        borderRadius: 24,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AppSectionHeader(
+                title: l10n.tr('timer_init_title'),
+                action: const AppIconBadge(
+                  icon: Icons.tune_rounded,
+                  size: 44,
+                  iconSize: 20,
+                  borderRadius: 14,
+                ),
+              ),
+              const SizedBox(height: 16),
+              _NumberField(
+                label: l10n.tr('timer_init_focus_label'),
+                initialValue: focus,
+                onChanged: (value) => focus = value,
+              ),
+              _NumberField(
+                label: l10n.tr('timer_init_rest_label'),
+                initialValue: rest,
+                onChanged: (value) => rest = value,
+              ),
+              _NumberField(
+                label: l10n.tr('timer_init_workout_label'),
+                initialValue: workout,
+                onChanged: (value) => workout = value,
+              ),
+              _NumberField(
+                label: l10n.tr('timer_init_sleep_label'),
+                initialValue: sleep,
+                onChanged: (value) => sleep = value,
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () => Navigator.pop(context, false),
+                      child: Text(l10n.tr('common_cancel')),
                     ),
                   ),
-                );
-              }
-            }
-          },
-          child: Text(l10n.tr('common_save')),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: FilledButton(
+                      onPressed: () async {
+                        final input = {
+                          'focus': focus,
+                          'rest': rest,
+                          'workout': workout,
+                          'sleep': sleep,
+                        };
+                        try {
+                          await ref
+                              .read(settingsMutationControllerProvider.notifier)
+                              .savePreset(input);
+                          if (context.mounted) {
+                            Navigator.pop(context, true);
+                          }
+                        } catch (error) {
+                          if (context.mounted) {
+                            showAppMessageSnackBar(
+                              context,
+                              l10n.tr('timer_init_save_error', {
+                                'error': error.toString(),
+                              }),
+                              backgroundColor:
+                                  Theme.of(context).colorScheme.errorContainer,
+                              foregroundColor: Theme.of(
+                                context,
+                              ).colorScheme.onErrorContainer,
+                            );
+                          }
+                        }
+                      },
+                      child: Text(l10n.tr('common_save')),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
-      ],
+      ),
     );
   }
 }

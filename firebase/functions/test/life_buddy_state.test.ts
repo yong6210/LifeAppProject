@@ -149,6 +149,65 @@ describe('party helper utilities', () => {
     expect(pick(['low', 'thriving'])).toBe('thriving');
     expect(pick(['unknown', ''])).toBe('steady');
   });
+
+  it('normalizes challenge member snapshots and deduplicates ids', () => {
+    const normalized = __testHelpers.normalizeChallengeMemberSnapshots([
+      {
+        id: ' owner ',
+        displayName: '  ',
+        focusMinutes: -1,
+        restMinutes: '4',
+        completed: 'true',
+        premiumTier: 'PRO',
+      },
+      {
+        id: 'owner',
+        displayName: 'Duplicated owner',
+      },
+      {
+        id: 'member-2',
+        displayName: 'Member Two',
+        avatarUrl: ' https://cdn.example.com/member2.png ',
+      },
+      {
+        id: '',
+        displayName: 'Invalid',
+      },
+    ]);
+
+    expect(normalized).toHaveLength(2);
+    expect(normalized[0].id).toBe('owner');
+    expect(normalized[0].data.displayName).toBe('Unknown');
+    expect(normalized[0].data.focusMinutes).toBe(0);
+    expect(normalized[0].data.restMinutes).toBe(4);
+    expect(normalized[0].data.completed).toBe(true);
+    expect(normalized[0].data.premiumTier).toBe('premium');
+
+    expect(normalized[1].id).toBe('member-2');
+    expect(normalized[1].data.displayName).toBe('Member Two');
+    expect(normalized[1].data.avatarUrl).toBe(
+      'https://cdn.example.com/member2.png',
+    );
+    expect(normalized[1].data.premiumTier).toBe('free');
+  });
+
+  it('normalizes challenge memberIds list and compares order-sensitive equality', () => {
+    const normalizedIds = __testHelpers.normalizeChallengeMemberIds([
+      ' owner ',
+      'member-2',
+      'owner',
+      '',
+      123,
+    ]);
+
+    expect(normalizedIds).toEqual(['owner', 'member-2']);
+    expect(__testHelpers.areStringListsEqual(['a', 'b'], ['a', 'b'])).toBe(
+      true,
+    );
+    expect(__testHelpers.areStringListsEqual(['a', 'b'], ['b', 'a'])).toBe(
+      false,
+    );
+  });
 });
 
 describe('claimDailyQuest', () => {

@@ -4,6 +4,9 @@ platform :ios, '15.0'
 # CocoaPods analytics sends network stats synchronously affecting flutter build latency.
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
 
+require 'fileutils'
+require 'pathname'
+
 project 'Runner', {
   'Debug' => :debug,
   'Profile' => :release,
@@ -36,8 +39,57 @@ require File.expand_path(File.join('packages', 'flutter_tools', 'bin', 'podhelpe
 
 flutter_ios_podfile_setup
 
+def materialize_grpc_legacy_private_headers(installer)
+  grpc_modulemap_source = File.join(installer.sandbox.root, 'Target Support Files', 'gRPC-Core', 'gRPC-Core.modulemap')
+  grpc_headers_target = File.join(installer.sandbox.root, 'Headers', 'Private', 'gRPC-Core', 'grpc')
+  grpc_headers_legacy = File.join(installer.sandbox.root, 'Headers', 'Private', 'grpc')
+  grpc_modulemap_link = File.join(grpc_headers_target, 'gRPC-Core.modulemap')
+
+  return unless File.exist?(grpc_modulemap_source)
+  return unless File.exist?(grpc_headers_target)
+
+  FileUtils.rm_rf(grpc_headers_legacy) if File.exist?(grpc_headers_legacy) || File.symlink?(grpc_headers_legacy)
+  FileUtils.mkdir_p(File.dirname(grpc_headers_legacy))
+  FileUtils.ln_sf(grpc_headers_target, grpc_headers_legacy)
+  FileUtils.rm_f(grpc_modulemap_link) if File.exist?(grpc_modulemap_link) || File.symlink?(grpc_modulemap_link)
+  grpc_modulemap_relative_target = Pathname.new(grpc_modulemap_source).relative_path_from(Pathname.new(grpc_headers_target)).to_s
+  FileUtils.ln_sf(grpc_modulemap_relative_target, grpc_modulemap_link)
+end
+
+def normalize_firebase_firestoreinternal_linkage(installer)
+  pods_runner_support_dir = File.join(installer.sandbox.root, 'Target Support Files', 'Pods-Runner')
+  return unless Dir.exist?(pods_runner_support_dir)
+
+  Dir.glob(File.join(pods_runner_support_dir, 'Pods-Runner*.xcconfig')).each do |xcconfig_path|
+    xcconfig = File.read(xcconfig_path)
+    updated_xcconfig = xcconfig.gsub(/\s+-weak_framework\s+"FirebaseFirestoreInternal"/, '')
+    File.write(xcconfig_path, updated_xcconfig) if updated_xcconfig != xcconfig
+  end
+
+  frameworks_script_path = File.join(pods_runner_support_dir, 'Pods-Runner-frameworks.sh')
+  if File.exist?(frameworks_script_path)
+    frameworks_script = File.read(frameworks_script_path)
+    updated_frameworks_script = frameworks_script
+      .lines
+      .reject { |line| line.include?('FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework') }
+      .join
+    File.write(frameworks_script_path, updated_frameworks_script) if updated_frameworks_script != frameworks_script
+  end
+
+  framework_filelists = Dir.glob(File.join(pods_runner_support_dir, 'Pods-Runner-frameworks-*-input-files.xcfilelist')) +
+    Dir.glob(File.join(pods_runner_support_dir, 'Pods-Runner-frameworks-*-output-files.xcfilelist'))
+
+  framework_filelists.each do |filelist_path|
+    filelist = File.read(filelist_path)
+    updated_filelist = filelist
+      .lines
+      .reject { |line| line.include?('FirebaseFirestoreInternal.framework') }
+      .join
+    File.write(filelist_path, updated_filelist) if updated_filelist != filelist
+  end
+end
+
 target 'Runner' do
-  use_frameworks! :linkage => :static
   use_modular_headers!
 
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
@@ -55,4 +107,11 @@ post_install do |installer|
       config.build_settings['CLANG_WARN_NON_MODULAR_INCLUDE_IN_FRAMEWORK_MODULE'] = 'NO'
     end
   end
+end
+
+post_integrate do |installer|
+  # Firebase-generated xcconfigs still expect grpc's private modulemap at a legacy path.
+  materialize_grpc_legacy_private_headers(installer)
+  # Firestore internal currently builds as a static library, so strip stale framework linkage.
+  normalize_firebase_firestoreinternal_linkage(installer)
 end

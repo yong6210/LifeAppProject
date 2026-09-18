@@ -10,72 +10,38 @@ expectations for Life App.
 - [x] Confirm Android release keystore and update `android/key.properties`
 - [x] Configure GitHub Actions CI for analyze/test + flavor builds
 - [x] Verify flavor builds exist for Android, iOS, and macOS
-- [x] Publish 2026 Q1 core-tab UI redesign documentation
-- [x] Publish unified execution audit + master checklist docs
-- [x] Generate Stitch-Figma-Flutter gap report (`docs/reports/stitch_figma_flutter_gap_report_2026-02-13.md`)
-- [x] Run full functional regression suite (`docs/ui_qa_run_casual_2026-02-13.md`)
-- [x] Publish QA evidence package template (`docs/release_qa_evidence_package_2026-02-13.md`)
-- [x] Complete `docs/ui_qa_checklist_casual_2026q1.md` on target devices
-- [x] Attach QA evidence (screenshots + pass/fail log) to release ticket
+- [ ] Configure backup-provider health workflow variables/secrets and verify one manual run
+- [x] Validate `remote_config/app.backup_provider_options` payload and rollback path before prod release
 
-## UI Redesign Gate (2026 Q1)
-- Design doc: `docs/ui_redesign_casual_2026q1.md`
-- Execution audit: `docs/execution_status_gap_audit_2026-02-13.md`
-- Master checklist: `docs/master_execution_checklist_2026q1.md`
-- QA checklist: `docs/ui_qa_checklist_casual_2026q1.md`
-- Device execution sheet: `docs/ui_qa_device_execution_sheet_2026-02-13.md`
-- Evidence package: `docs/release_qa_evidence_package_2026-02-13.md`
-- Latest run report: `docs/ui_qa_run_casual_2026-02-13.md`
-- Gap report: `docs/reports/stitch_figma_flutter_gap_report_2026-02-13.md`
-- Risk register source: `docs/notion/risk_register_db_2026q1.csv`
-- Minimum validation command:
-  - `flutter analyze lib/main.dart lib/features/home/casual_home_dashboard.dart lib/features/more/more_page.dart lib/features/account/account_page.dart lib/features/subscription/paywall_page.dart lib/features/timer/timer_page.dart lib/features/timer/timer_controller.dart`
-- Widget regression commands:
-  - `powershell -ExecutionPolicy Bypass -File tool/ops/check_screen_ownership.ps1`
-  - `flutter test test/features/home/casual_home_dashboard_test.dart`
-  - `flutter test test/features/more/more_page_test.dart`
-  - `flutter test test/features/subscription/paywall_page_widget_test.dart`
-  - `flutter test test/providers/paywall_experiment_provider_test.dart`
-  - `flutter test test/timer/timer_controller_test.dart`
-- Evidence packaging command:
-  - `powershell -ExecutionPolicy Bypass -File tool/ops/package_qa_evidence.ps1 -Date 2026-02-13 -CreateZip`
-- Release gate check command:
-  - `powershell -ExecutionPolicy Bypass -File tool/ops/check_release_gate.ps1 -Date 2026-02-13`
-  - output: `docs/reports/release_gate_status_2026-02-13.md`
-- KPI/Experiment gate:
-  - Verify remote config keys exist in `remote_config/app`:
-    - `paywall_variant` (`focus_value|backup_security|coach_momentum`)
-    - `paywall_experiment_id`
-    - `paywall_annual_emphasis` (`true|false`)
-  - Recommended automation:
-    - `tool/ops/set_remote_config_app.ps1`
-    - `docs/ops/growth_operations_playbook.md`
-  - Verify KPI events in GA4 debug view:
-    - `kpi_paywall_view` includes `experiment_id`, `annual_emphasis`
-    - `kpi_guided_exit` appears on guided reset/drop-off paths
-- Windows note:
-  - If build fails with `nuget.exe not found` (flutter_tts plugin), install NuGet
-    CLI and add it to `PATH` before Windows build verification.
-  - Helper script:
-    - `powershell -ExecutionPolicy Bypass -File tool/ops/check_windows_nuget.ps1 -InstallIfMissing`
-  - Current status:
-    - `flutter build windows` PASS (user host verification complete).
-    - `flutter run -d windows` PASS (runtime launch smoke complete).
-
-## Release Gate Finalization (2026-02-13)
-Gate 정책은 아래 4개 중 하나라도 미충족이면 `BLOCKED`로 간주한다.
-
-| Gate | Current | Block Condition | Evidence |
-| --- | --- | --- | --- |
-| Static + Widget regression | PASS | `flutter analyze` 또는 회귀 테스트 1개 이상 실패 | `docs/ui_qa_run_casual_2026-02-13.md` |
-| Screen ownership guardrail | PASS | legacy/figma import 위반 1건 이상 | `tool/ops/check_screen_ownership.ps1` |
-| Stitch-Figma-Flutter gap visibility | PASS | 최신 날짜 갭 리포트 부재 | `docs/reports/stitch_figma_flutter_gap_report_2026-02-13.md` |
-| Manual QA + evidence package | PASS | 실기기 체크리스트/증빙/사인오프 완료 | `docs/ui_qa_checklist_casual_2026q1.md`, `docs/release_qa_evidence_package_2026-02-13.md`, release ticket |
-
-릴리즈 승인 조건:
-1. `BLOCKED` gate가 0건일 것
-2. `docs/notion/risk_register_db_2026q1.csv`의 `High` severity `Open` 항목에 대해 완화 계획/오너/검토일이 모두 채워져 있을 것
-3. 릴리즈 티켓에 수동 QA 증빙 링크(스크린샷/영상/로그)가 첨부될 것
+Current blocker (2026-03-09):
+- Backup-provider health workflow 13번 게이트는 아직 `blocked`.
+  - 해소된 항목:
+    - GitHub 인증 완료 (`gh auth status`: authenticated)
+    - workflow 기본 브랜치 배포 완료 (PR #10 merge)
+    - Step3 변수/시크릿 반영 완료
+    - ADC quota project 설정 + `analyticsadmin.googleapis.com` 활성화 완료
+    - auth prerequisite check `ready` 확인 (`2026-03-08T15:24:57Z` UTC)
+    - GA4 BigQuery link 생성 확인
+      (`project=345179516231`, `location=asia-northeast3`, `streamingExportEnabled=true`)
+  - 현재 차단:
+    - `bq_source_unresolved`
+  - Step4 실행 상태:
+    - manual dispatch/run 추적은 성공 (attempt8, run `22823825361`)
+    - artifact 업로드도 확인(`backup-provider-health-22823825361`)
+    - 현재는 BigQuery link는 생성됐지만 export dataset이 아직 BigQuery에서 보이지 않아
+      run 결론이 `failure`이며 green run 조건 미충족
+  - 최신 근거 문서:
+    - `docs/review/2026-03-07_backup-provider-health-workflow_checklist.md`
+    - `docs/review/2026-03-09_backup-provider-health_auth-prereq-check.md`
+    - `docs/review/2026-03-09_backup-provider-health_ga4-bigquery-link-evidence.md`
+    - `docs/review/2026-03-09_backup-provider-health_preflight_summary.md`
+    - `docs/review/2026-03-09_backup-provider-health_unblock_action-items.md`
+    - `docs/review/2026-03-09_backup-provider-health_unblock-iteration_summary.md`
+    - `docs/review/2026-03-09_backup-provider-health_manual-gate.attempt8_manual-gate.log`
+- Remote Config gate evidence (완료):
+  - `docs/review/2026-03-07_backup-provider-options_release-gate_snapshot-validation-summary.md`
+  - `docs/review/2026-03-07_backup-provider-options_release-gate_contract-validation.life-app-prod-8b6e4.md`
+  - `docs/review/2026-03-07_backup-provider-options_remote-config-snapshot-report.md`
 
 ## Flavor Matrix
 Android:
@@ -142,3 +108,68 @@ CI runs on macOS runners in `.github/workflows/ci.yml`:
 If secrets are required (API keys, Firebase, RevenueCat), use
 `tool/ci/generate_dart_define_file.dart` and supply the base64 payload via
 `DART_DEFINE_<FLAVOR>` GitHub secrets.
+
+Operational health-check workflow for backup-provider config:
+- `.github/workflows/backup-provider-config-health.yml` (hourly + manual dispatch)
+- Requires repo variables: `BACKUP_HEALTH_GCP_PROJECT`, `BACKUP_HEALTH_BQ_DATASET`(optional), `BACKUP_HEALTH_BQ_LOCATION`(optional), `BACKUP_HEALTH_DRY_RUN`
+- Requires repo secrets: `GCP_SERVICE_ACCOUNT_KEY`, `BACKUP_HEALTH_SLACK_WEBHOOK_URL`(optional in dry-run only)
+- Discovery helper script: `tool/ops/discover_backup_health_bq_source.sh`
+- Cross-project discovery helper: `tool/ops/discover_backup_health_bq_cross_project.sh`
+- Enumeration discovery helper: `tool/ops/discover_backup_health_bq_by_enumeration.sh`
+- Environment diagnosis helper: `tool/ops/diagnose_backup_health_environment.sh`
+- Unblock preflight helper: `tool/ops/run_backup_health_unblock_preflight.sh`
+- Unblock iteration helper: `tool/ops/run_backup_health_unblock_iteration.sh`
+- Setup helper script: `tool/ops/bootstrap_backup_health_repo_config.sh`
+- Remote config contract validator: `tool/ops/validate_backup_provider_options_contract.sh`
+- Remote config snapshot reader: `tool/ops/fetch_backup_provider_options_snapshot.sh`
+- Remote config snapshot+contract matrix runner: `tool/ops/run_backup_provider_snapshot_validation_matrix.sh`
+- Remote config apply helper: `tool/ops/apply_backup_provider_options_remote_config.sh`
+
+## Remote Config Gate
+- Before production release, verify the `backup_provider_options` schema and
+  rollback steps documented in:
+  `docs/review/2026-03-07_backup-provider-options_remote-config_contract.md`
+- GA4 export verification checklist:
+  `docs/review/2026-03-07_backup-provider-options_ga4-export-verification-checklist.md`
+- Operational dashboard/alert runbook:
+  `docs/review/2026-03-07_backup-provider-options_dashboard-runbook.md`
+- Ops handoff fill sheet:
+  `docs/review/2026-03-07_backup-provider-options_ops-handoff-template.md`
+- Snapshot verification report (gate 기준):
+  `docs/review/2026-03-07_backup-provider-options_release-gate_snapshot-validation-summary.md`
+- Historical snapshot report (reference only):
+  `docs/review/2026-03-07_backup-provider-options_remote-config-snapshot-report.md`
+- Contract validation templates:
+  `docs/review/2026-03-07_backup-provider-options_staging-template.json`,
+  `docs/review/2026-03-07_backup-provider-options_rollback-template.json`
+- Recommended preflight:
+```sh
+tool/ops/run_backup_provider_snapshot_validation_matrix.sh \
+  --prefix <date>_backup-provider-options
+
+tool/ops/apply_backup_provider_options_remote_config.sh \
+  --project <gcp-project-id> \
+  --mode payload \
+  --payload-file docs/review/2026-03-07_backup-provider-options_staging-template.json \
+  --response-json docs/review/<date>_backup-provider-options_apply.<project>.json
+
+tool/ops/fetch_backup_provider_options_snapshot.sh \
+  --project life-app-prod-8b6e4 \
+  --output docs/review/<date>_backup-provider-options_snapshot.prod.json \
+  --validator-input docs/review/<date>_backup-provider-options_validator-input.prod.json
+
+tool/ops/validate_backup_provider_options_contract.sh \
+  --payload-file docs/review/2026-03-07_backup-provider-options_staging-template.json \
+  --mode payload
+
+tool/ops/validate_backup_provider_options_contract.sh \
+  --payload-file docs/review/2026-03-07_backup-provider-options_rollback-template.json \
+  --mode rollback
+```
+- Minimum gate:
+  1) Parse success in staging
+  2) Label keys exist in both `intl_en.arb`/`intl_ko.arb`
+  3) Key deletion (`null`) returns UI to defaults
+  4) 24h 관측에서 `hard failure` 경고 조건 미충족 확인
+     (`docs/review/2026-03-07_backup-provider-options_observability.md`)
+  5) `.github/workflows/backup-provider-config-health.yml` 수동 1회 + schedule 1회 성공 및 artifact 확인

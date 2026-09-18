@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:riverpod/misc.dart' show Override;
 import 'package:life_app/features/timer/widgets/sleep_analysis_result_card.dart';
 import 'package:life_app/l10n/app_localizations.dart';
 import 'package:life_app/providers/sleep_analysis_providers.dart';
@@ -84,7 +83,8 @@ void main() {
       final error = Exception('Failed to load');
       await pumpSleepCard(
         tester,
-        latestSleepSoundSummaryProvider.overrideWith((ref) => Future.error(error)),
+        latestSleepSoundSummaryProvider
+            .overrideWith((ref) => Future.error(error)),
       );
       await tester.pumpAndSettle(); // Settle the future
       expect(find.textContaining('Error:'), findsOneWidget);
@@ -93,7 +93,8 @@ void main() {
     testWidgets('shows no data message when summary is null', (tester) async {
       await pumpSleepCard(
         tester,
-        latestSleepSoundSummaryProvider.overrideWith((ref) => Future.value(null)),
+        latestSleepSoundSummaryProvider
+            .overrideWith((ref) => Future.value(null)),
       );
       await tester.pumpAndSettle(); // Settle the future
       expect(find.text('No Sleep Analysis Data'), findsOneWidget);
@@ -112,7 +113,8 @@ void main() {
 
       await pumpSleepCard(
         tester,
-        latestSleepSoundSummaryProvider.overrideWith((ref) => Future.value(summary)),
+        latestSleepSoundSummaryProvider
+            .overrideWith((ref) => Future.value(summary)),
       );
       await tester.pumpAndSettle();
 
@@ -135,7 +137,8 @@ void main() {
 
       await pumpSleepCard(
         tester,
-        latestSleepSoundSummaryProvider.overrideWith((ref) => Future.value(summary)),
+        latestSleepSoundSummaryProvider
+            .overrideWith((ref) => Future.value(summary)),
       );
       await tester.pumpAndSettle();
 
@@ -156,7 +159,8 @@ void main() {
 
       await pumpSleepCard(
         tester,
-        latestSleepSoundSummaryProvider.overrideWith((ref) => Future.value(summary)),
+        latestSleepSoundSummaryProvider
+            .overrideWith((ref) => Future.value(summary)),
       );
       await tester.pumpAndSettle();
 

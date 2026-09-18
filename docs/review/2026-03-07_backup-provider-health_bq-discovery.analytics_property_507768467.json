@@ -1,0 +1,26 @@
+[
+  {
+    "dataset": "analytics_507768467",
+    "location": "US",
+    "status": "error",
+    "error": "BigQuery error in query operation: Error processing job 'life-app- prod-8b6e4:bqjob_r7a48cac14950e19d_0000019cc7180224_1': Not found: Dataset life- "
+  },
+  {
+    "dataset": "analytics_507768467",
+    "location": "asia-northeast3",
+    "status": "error",
+    "error": "BigQuery error in query operation: Error processing job 'life-app- prod-8b6e4:bqjob_r71ab5a757d2317f_0000019cc71808c9_1': Not found: Dataset life- "
+  },
+  {
+    "dataset": "analytics_507768467",
+    "location": "asia-northeast1",
+    "status": "error",
+    "error": "BigQuery error in query operation: Error processing job 'life-app- prod-8b6e4:bqjob_r48feb4204d6a0bbd_0000019cc7180fc8_1': Not found: Dataset life- "
+  },
+  {
+    "dataset": "analytics_507768467",
+    "location": "EU",
+    "status": "error",
+    "error": "BigQuery error in query operation: Error processing job 'life-app- prod-8b6e4:bqjob_r49460ba11d6bb1ac_0000019cc718176c_1': Not found: Dataset life- "
+  }
+]

@@ -16,12 +16,6 @@ class NotificationService {
 
   static Future<void> init() async {
     if (_initialized) return;
-    if (!Platform.isAndroid &&
-        !Platform.isIOS &&
-        !Platform.isMacOS &&
-        !Platform.isWindows) {
-      return;
-    }
 
     const darwin = DarwinInitializationSettings(
       requestAlertPermission: true,
@@ -31,17 +25,10 @@ class NotificationService {
 
     const android = AndroidInitializationSettings('@mipmap/ic_launcher');
 
-    const windows = WindowsInitializationSettings(
-      appName: 'Life App',
-      appUserModelId: 'com.ymcompany.lifeapp',
-      guid: '8e5a1c36-8e9d-4a7f-9b7d-eb9a3f9c8f2b',
-    );
-
     const settings = InitializationSettings(
       android: android,
       iOS: darwin,
       macOS: darwin,
-      windows: windows,
     );
 
     await _plugin.initialize(settings);
@@ -150,6 +137,8 @@ class NotificationService {
       tzDateTime,
       details,
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      uiLocalNotificationDateInterpretation:
+          UILocalNotificationDateInterpretation.absoluteTime,
     );
   }
 
@@ -228,6 +217,8 @@ class NotificationService {
         tzDateTime,
         details,
         androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        uiLocalNotificationDateInterpretation:
+            UILocalNotificationDateInterpretation.absoluteTime,
       );
     }
   }
@@ -272,7 +263,7 @@ class NotificationService {
     }
 
     final tzDateTime = tz.TZDateTime.from(scheduled, tz.local);
-    const details = NotificationDetails(
+    final details = NotificationDetails(
       android: AndroidNotificationDetails(
         'journal_reminder_channel',
         'Journal Reminder',
@@ -281,8 +272,8 @@ class NotificationService {
         priority: Priority.defaultPriority,
         category: AndroidNotificationCategory.reminder,
       ),
-      iOS: DarwinNotificationDetails(),
-      macOS: DarwinNotificationDetails(),
+      iOS: const DarwinNotificationDetails(),
+      macOS: const DarwinNotificationDetails(),
     );
 
     await _plugin.zonedSchedule(
@@ -292,6 +283,8 @@ class NotificationService {
       tzDateTime,
       details,
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      uiLocalNotificationDateInterpretation:
+          UILocalNotificationDateInterpretation.absoluteTime,
       matchDateTimeComponents: DateTimeComponents.time,
     );
   }

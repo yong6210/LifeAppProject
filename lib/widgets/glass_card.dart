@@ -11,9 +11,9 @@ class GlassCard extends StatelessWidget {
     this.padding,
     this.margin,
     this.borderRadius = 24,
-    this.blurSigma = 40,
-    this.backgroundOpacity = 0.1,
-    this.borderOpacity = 0.15,
+    this.blurSigma = 0,
+    this.backgroundOpacity = 1,
+    this.borderOpacity = 0.12,
     this.gradient,
     this.shadowColor,
     this.shadowOpacity = 0.3,
@@ -34,48 +34,38 @@ class GlassCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
+    final baseColor = theme.cardTheme.color ?? scheme.surfaceContainerHighest;
 
     Widget content = Container(
       padding: padding ?? const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient:
-            gradient ??
-            LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: isDark
-                  ? [
-                      Colors.white.withValues(alpha: backgroundOpacity),
-                      Colors.white.withValues(alpha: backgroundOpacity * 0.4),
-                    ]
-                  : [
-                      Colors.white.withValues(alpha: 0.9),
-                      Colors.white.withValues(alpha: 0.7),
-                    ],
-            ),
+        color: gradient == null
+            ? baseColor.withValues(alpha: backgroundOpacity)
+            : null,
+        gradient: gradient,
         borderRadius: BorderRadius.circular(borderRadius),
         border: Border.all(
-          color: isDark
-              ? Colors.white.withValues(alpha: borderOpacity)
-              : theme.colorScheme.outline.withValues(alpha: 0.08),
+          color: scheme.outline.withValues(
+            alpha: isDark ? borderOpacity + 0.08 : borderOpacity,
+          ),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: (shadowColor ?? Colors.black).withValues(
-              alpha: isDark ? shadowOpacity : 0.05,
+            color: (shadowColor ?? scheme.shadow).withValues(
+              alpha: isDark ? shadowOpacity * 0.28 : 0.05,
             ),
-            blurRadius: isDark ? 40 : 16,
-            offset: Offset(0, isDark ? 16 : 8),
+            blurRadius: isDark ? 22 : 14,
+            offset: Offset(0, isDark ? 10 : 6),
           ),
         ],
       ),
       child: child,
     );
 
-    // Apply backdrop blur for dark mode
-    if (isDark && blurSigma > 0) {
+    if (blurSigma > 0) {
       content = ClipRRect(
         borderRadius: BorderRadius.circular(borderRadius),
         child: BackdropFilter(

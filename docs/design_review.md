@@ -3,28 +3,25 @@
 Notes based on current Flutter screen implementations. Validate on-device to
 confirm visual outcomes.
 
-## 2026 Q1 Casual Redesign Update
-- Implemented core-tab redesign is documented in:
-  - `docs/ui_redesign_casual_2026q1.md`
-  - `docs/ui_qa_checklist_casual_2026q1.md`
-- Updated screens in this cycle:
-  - `lib/features/home/casual_home_dashboard.dart`
-  - `lib/features/more/more_page.dart`
-  - `lib/features/account/account_page.dart`
-  - `lib/main.dart` (home tab switch)
-- Legacy home dashboards are now marked deprecated to reduce accidental reuse:
-  - `lib/features/home/home_dashboard.dart`
-  - `lib/features/home/figma_home_dashboard.dart`
-  - `lib/features/home/improved_home_dashboard.dart`
+## Refactor Snapshot (2026-03-10)
+- 스파게티 코드/UI 리팩토링의 후속 단계로, 앱 전반을 `제품형 UI` 기준으로 재정렬했습니다.
+- 공통 프리미티브(`page_frame`, `glass_card`, `product_primitives`)를 도입했고,
+  empty/error/snackbar/dialog/bottom sheet 문법을 대다수 핵심 화면에 적용했습니다.
+- Home/Life Buddy/Timer/Account/Journal/Stats/Cross-domain/Community/Backup/Wearable/Paywall까지
+  주요 화면이 같은 시각 언어 안으로 수렴했습니다.
+- Legacy `figma_*` 상세 화면도 `state + rendering` 분리와 2색 규칙 정렬이 반영됐습니다.
+- 최신 상태 보고서:
+  - `docs/review/2026-03-10_ui-productization-refactor_status.md`
+- 초기 스파게티 UI 트랙의 변경 이력/근거:
+  - `docs/review/2026-03-04_spaghetti-ui_update_log.md`
+  - `docs/review/2026-03-04_spaghetti-ui_checklist.md`
 
 ## Cross-Screen Themes
-- Visual language split between Figma-inspired tabs and standard Material pages.
-  Align typography, card elevation, and icon style to reduce cognitive shifts.
-- Background treatments vary (solid, gradient, glass). Decide a default pattern
-  and reserve gradients for hero surfaces.
-- Primary action hierarchy is inconsistent. Standardize a single primary CTA
-  placement per screen (top-right, bottom CTA, or floating action button).
-- Localization coverage is mixed (some hard-coded English strings remain).
+- 기본 방향은 `neutral surface + limited hero emphasis + clear CTA` 입니다.
+- 브랜드 색상은 `#3D5A80`, `#98C1D9` 두 개만 사용하고 나머지는 neutral로 정리합니다.
+- 그라데이션은 페이지 전체가 아니라 hero/card 한정으로 사용합니다.
+- 섹션 헤더, 상태 배지, feedback card, icon badge는 공통 프리미티브를 우선 사용합니다.
+- 남은 과제는 “새 문법 정의”보다 “잔여 old-style surface 제거와 밀도 튜닝”입니다.
 
 ## Screen Notes
 Home (`lib/features/home/home_dashboard.dart`):

@@ -1,0 +1,45 @@
+{
+  "project_id": "life-app-prod-8b6e4",
+  "document_path": "remote_config/app",
+  "fetched_at": "2026-03-07T05:31:44Z",
+  "http_code": 200,
+  "url": "https://firestore.googleapis.com/v1/projects/life-app-prod-8b6e4/databases/(default)/documents/remote_config/app",
+  "read_status": "found",
+  "raw_error": null,
+  "has_backup_provider_options": true,
+  "backup_provider_options_value": [
+    {
+      "value": "auto",
+      "label_key": "backup_provider_auto",
+      "description_key": "backup_provider_auto_description"
+    },
+    {
+      "value": "Life App Vault",
+      "label_key": "backup_provider_vault",
+      "description_key": "backup_provider_vault_description"
+    },
+    {
+      "value": "Google Drive",
+      "label_key": "backup_provider_google_drive"
+    },
+    {
+      "value": "iCloud Drive",
+      "label_key": "backup_provider_icloud_drive"
+    },
+    {
+      "value": "Device-only",
+      "label_key": "backup_provider_device",
+      "description_key": "backup_provider_device_description"
+    },
+    {
+      "value": "other",
+      "label_key": "backup_provider_other",
+      "description_key": "backup_provider_other_description"
+    }
+  ],
+  "backup_provider_options_type": "array",
+  "validator_mode_recommended": "payload",
+  "validator_input": {
+    "backup_provider_options": "[{\"value\":\"auto\",\"label_key\":\"backup_provider_auto\",\"description_key\":\"backup_provider_auto_description\"},{\"value\":\"Life App Vault\",\"label_key\":\"backup_provider_vault\",\"description_key\":\"backup_provider_vault_description\"},{\"value\":\"Google Drive\",\"label_key\":\"backup_provider_google_drive\"},{\"value\":\"iCloud Drive\",\"label_key\":\"backup_provider_icloud_drive\"},{\"value\":\"Device-only\",\"label_key\":\"backup_provider_device\",\"description_key\":\"backup_provider_device_description\"},{\"value\":\"other\",\"label_key\":\"backup_provider_other\",\"description_key\":\"backup_provider_other_description\"}]"
+  }
+}

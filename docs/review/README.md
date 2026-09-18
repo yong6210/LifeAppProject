@@ -1,0 +1,175 @@
+# Review Workspace Index
+
+`docs/review/`는 날짜 기반 실행 문서를 저장하는 공간입니다.
+상시 기준 문서(SSOT)는 `docs/` 루트 문서를 우선합니다.
+
+## 사용 목적
+
+- 특정 작업 트랙의 진단/계획/체크리스트/결과 보고 기록
+- 시행착오와 결정 근거를 시간순으로 보존
+
+## 구조 규칙
+
+- 단일 문서 트랙: `YYYY-MM-DD_<topic>.md`
+- 다중 문서 트랙: `YYYY-MM-DD_<topic>/00_...md` 방식
+- 체크리스트는 가능하면 `<topic>_checklist.md`로 분리
+
+## 현재 트랙(2026-03-10 기준)
+
+- `2026-03-04_spaghetti-ui_*`
+  - 대형 화면 분리/리팩토링 진단 및 계획
+  - 통합 변경 이력/리스크 문서:
+    `2026-03-04_spaghetti-ui_update_log.md`
+  - 최종 Self-Check/전문가 리뷰:
+    `2026-03-04_spaghetti-ui_self-check-report.md`
+- `2026-03-10_ui-productization-refactor_status.md`
+  - 제품형 UI 정리 + 공통 프리미티브 도입 + 대형 화면 구조 분해의 최신 상태 보고서
+  - 디자인 규칙, 화면 적용 범위, 검증 상태, 잔여 백로그를 한 문서에서 추적
+- `2026-03-10_ui-productization-refactor_checklist.md`
+  - UI productization 트랙의 완료/대기 항목 체크리스트
+- `2026-03-10_ui-productization-refactor_mobile-visual-qa.md`
+  - 모바일 실기기/시뮬레이터 기준 화면 검수 템플릿
+- `2026-03-04_us-mvp*`
+  - 미국 대응형 MVP 범위/정책/권한/백로그 문서화
+- `2026-03-04_community_rewards_checklist.md`
+  - 커뮤니티 보상/프리미엄 경로 정리 진행 현황
+- `2026-03-04_server-reward-validation_*`
+  - 서버측 보상 검증 트랙(맥락/계획/체크리스트)
+- `2026-03-04_reward-analytics_*`
+  - 보상 analytics 정합성 점검 및 통합 테스트 강화
+- `2026-03-04_document_curation.md`
+  - 문서 추가 내용 채택/제외 근거 정리
+- `2026-03-07_reward-rollout-guardrails_*`
+  - 보상 원격 경로 롤아웃 가드레일(플래그/fallback 만료) 반영
+- `2026-03-07_reward-analytics-remote-integration_*`
+  - analytics 원격 경로 통합 및 이벤트 중복 방지 검증
+- `2026-03-07_member-subcollection-*`
+  - 멤버 서브컬렉션 마이그레이션/백필 운영 가이드 및 증적
+    (현재 archived reference 문서 포함)
+- `2026-03-07_legacy-members-array-removal_*`
+  - 레거시 `members` array 의존 제거 및 회귀 점검
+- `2026-03-07_legacy-warning-observation_checklist.md`
+  - `onCommunityChallengeWrite` warning 로그 관측/안정화 윈도우 추적
+    (Completed, Closed)
+- `2026-03-07_localization-normalization_checklist.md`
+  - 저널/타이머/운동/백업 로컬라이징 + 값 정규화 완료 증적
+- `2026-03-07_backup-provider-options_remote-config_contract.md`
+  - backup provider 원격 설정 스키마/롤백/배포 계약
+- `2026-03-07_backup-provider-options_staging-template.json`
+  - 스테이징/운영 적용용 기본 payload 템플릿
+- `2026-03-07_backup-provider-options_rollback-template.json`
+  - 롤백(`null`) 검증/리허설용 payload 템플릿
+- `2026-03-07_backup-provider-options_observability.md`
+  - backup provider 원격 설정 이벤트 대시보드/알람 기준
+- `2026-03-07_backup-provider-options_dashboard-runbook.md`
+  - 도구별 대시보드 생성 절차 + 오너/채널/에스컬레이션
+- `2026-03-07_backup-provider-options_bigquery-metrics.sql`
+  - 24h 관측 지표 산출 SQL 템플릿
+- `2026-03-07_backup-provider-options_ops-handoff-template.md`
+  - 실채널/실오너/증적 링크 주입용 운영 반영 시트
+- `2026-03-07_backup-provider-options_ga4-export-verification-checklist.md`
+  - GA4 -> BigQuery export 연결/검증 체크리스트
+- `2026-03-07_backup-provider-options_remote-config-snapshot-report.md`
+  - 환경별 remote_config snapshot/계약 검증 이력(참고용, historical)
+- `2026-03-07_backup-provider-options_release-gate_*`
+  - release readiness 14번용 snapshot/계약 검증 산출물(요약 + 프로젝트별 보고서)
+- `2026-03-07_backup-provider-health-workflow_checklist.md`
+  - backup health workflow(Release Readiness 13번) 실행/차단 근거
+- `2026-03-07_backup-provider-health_bq-cross-discovery*.json`
+  - backup health-check용 BigQuery dataset/location 교차 프로젝트 탐색 결과
+- `2026-03-07_backup-provider-health_bq-cross-discovery.project-number-candidates.json`
+  - `analytics_<projectNumber>` 후보를 강제 주입한 교차 프로젝트 탐색 결과
+- `2026-03-07_backup-provider-health_bq-discovery.with-propertyid-heuristic.json`
+  - `analytics_<propertyId>` 후보 자동 주입(analyticsDetails 기반) 탐색 결과
+- `2026-03-07_backup-provider-health_bq-enumeration-*.{json,md}`
+  - 프로젝트/데이터셋 전수 열거 기반 `events_*` 존재 여부 탐색 결과
+- `2026-03-07_backup-provider-health_bq-source.projnum-prod.json`
+  - prod 대상 `analytics_<projectNumber>` 단일 후보 탐색 상세 오류 증적
+- `2026-03-07_backup-provider-health_env-diagnosis.v2.{json,md}`
+- `2026-03-07_backup-provider-health_env-diagnosis.v3.{json,md}`
+- `2026-03-07_backup-provider-health_env-diagnosis.v4.{json,md}`
+- `2026-03-07_backup-provider-health_env-diagnosis.v5.{json,md}`
+- `2026-03-07_backup-provider-health_env-diagnosis.v6.{json,md}`
+- `2026-03-07_backup-provider-health_env-diagnosis.v7.{json,md}`
+- `2026-03-07_backup-provider-health_env-diagnosis.v8.{json,md}`
+  - 통합 환경 진단 보고서(cross/enumeration/analytics scope + GA4 BigQueryLinks probe + BQ transfer-config probe + GitHub auth 상태)
+- `2026-03-07_backup-provider-health_measurement-ids.{json,md}`
+  - Firebase 웹앱 measurementId/projectNumber + analyticsPropertyId 수집 리포트
+- `2026-03-07_backup-provider-health_preflight_bq-cross.dataset-candidates.json`
+  - preflight 자동 후보군(projectNumber + propertyId) 기반 교차 탐색 결과
+- `2026-03-07_backup-provider-health_preflight_*`
+  - 차단 해소 preflight 통합 실행 산출물(measurement/diagnosis/cross/summary)
+  - summary에 `blockers`/`next_actions` 포함
+- `2026-03-07_backup-provider-health-workflow_bootstrap-printonly.txt`
+  - `gh` 인증 후 적용할 repo 변수/시크릿 명령 초안
+- `2026-03-07_backup-provider-health_unblock-playbook.md`
+  - GitHub 인증 + dataset 확정 + workflow 수동 게이트 재개 절차
+- `2026-03-08_backup-provider-health_unblock_action-items.md`
+  - 최신 preflight summary 기준 운영자 실행 항목(명령 단위) 자동 생성 문서
+- `2026-03-08_backup-provider-health_unblock-iteration_summary.{json,md}`
+  - auth precheck/preflight/action-items 단일 실행 결과 요약
+- `2026-03-09_backup-provider-health_preflight_*`
+  - 인증 반영 이후 최신 차단 상태 재검증 산출물(measurement/diagnosis/cross/summary)
+- `2026-03-09_backup-provider-health_unblock_action-items.md`
+  - 2026-03-09 preflight summary 기준 운영자 실행 항목(최신)
+- `2026-03-09_backup-provider-health_unblock-iteration_summary.{json,md}`
+  - 2026-03-09 iteration 결과 요약(`recommended_rerun_command` 포함)
+- `2026-03-09_backup-provider-health_ga4-bigquery-link-evidence.md`
+  - GA4 property/data stream/BigQueryLinks 빈 응답 기준 현재 root cause 증적
+- `2026-03-09_backup-provider-health_manual-gate.attempt7_*`
+  - workflow publish 이후 manual gate 재검증(dispatch/run 추적 + before/after snapshot + 로그)
+- `2026-03-09_backup-provider-health_manual-gate.attempt8_*`
+  - failure fallback main 반영(PR #11) 이후 artifact 업로드 재검증 증적
+- `2026-03-08_backup-provider-health_script-hardening_self-check-report.md`
+  - v8 진단/게이트 스크립트 하드닝(2-14~2-33) 셀프체크 보고서
+
+## 연계 자동화 아티팩트
+
+- `tool/ops/check_backup_provider_config_health.sh`
+  - BigQuery 기반 지표 평가 + Slack 알림 + markdown/json 증적 출력
+- `tool/ops/discover_backup_health_bq_source.sh`
+  - backup health-check용 BigQuery dataset/location 후보 탐색 스크립트
+    (projectId/projectNumber + analyticsPropertyId heuristic)
+- `tool/ops/discover_backup_health_bq_cross_project.sh`
+  - 접근 가능한 다중 GCP 프로젝트에서 backup health-check용 소스 교차 탐색
+- `tool/ops/collect_firebase_measurement_ids.sh`
+  - Firebase WEB 앱 measurementId/projectNumber + analyticsPropertyId 자동 수집 스크립트
+- `tool/ops/run_backup_health_unblock_preflight.sh`
+  - measurement/diagnosis/cross 탐색을 묶어 차단 상태를 단일 summary로 생성
+    (dataset 후보군: analytics_<projectNumber>/<propertyId>)
+- `tool/ops/generate_backup_health_unblock_action_items.sh`
+  - preflight summary(`blockers`/`next_actions`) 기반 운영자 실행 문서(action-items) 자동 생성
+- `tool/ops/discover_backup_health_bq_by_enumeration.sh`
+  - 접근 가능한 다중 GCP 프로젝트에서 dataset 전수 열거 기반 events_* 테이블 탐색
+- `tool/ops/diagnose_backup_health_environment.sh`
+  - 계정/권한/스코프(tokeninfo 포함)/교차탐색 + GA4 BigQueryLinks + BQ transfer-config를 한 번에 수집하는 환경 진단 스크립트
+- `tool/ops/bootstrap_backup_health_repo_config.sh`
+  - GitHub repo 변수/시크릿(`BACKUP_HEALTH_*`) 부트스트랩 스크립트
+    (`gh auth login` 또는 `GH_TOKEN/GITHUB_TOKEN` 인증 지원, dataset 미확정 시 변수 강제 저장 방지, 지정 입력 기준 auto-discover 범위 고정, dataset 미지정 시 repo 변수 존재 경고)
+- `tool/ops/run_backup_health_workflow_manual_gate.sh`
+  - backup health workflow 수동 게이트(변수/시크릿 + workflow_dispatch + run 조회) 자동화
+    (`gh auth login` 또는 `GH_TOKEN/GITHUB_TOKEN` 인증 지원, dataset/location auto-discover 옵션 지원, dataset 미확정 시 변수 강제 저장 방지, 지정 입력 기준 auto-discover 범위 고정, dataset 미지정 시 repo 변수 존재 경고, repo default branch ref 자동 해석, dispatch URL 기반 run-id 추적/재시도)
+- `tool/ops/capture_backup_health_repo_state.sh`
+  - GitHub repo 변수/시크릿/최근 run 상태를 JSON/Markdown 증적으로 수집하는 스냅샷 스크립트
+    (필수 항목 존재 여부: `BACKUP_HEALTH_*`, `GCP_SERVICE_ACCOUNT_KEY`)
+- `tool/ops/run_backup_health_manual_gate_with_snapshots.sh`
+  - manual gate 실행 전/후 repo 상태 스냅샷 + 실행 로그를 한 번에 수집하는 통합 래퍼
+- `tool/ops/run_backup_health_unblock_iteration.sh`
+  - auth precheck/preflight/action-items 생성을 단일 실행으로 묶는 통합 래퍼
+- `tool/ops/validate_backup_provider_options_contract.sh`
+  - backup provider remote config payload/rollback 계약 검증 스크립트
+- `tool/ops/fetch_backup_provider_options_snapshot.sh`
+  - Firestore `remote_config/app`에서 `backup_provider_options` snapshot/validator 입력 추출
+- `tool/ops/run_backup_provider_snapshot_validation_matrix.sh`
+  - 다중 프로젝트 snapshot + 계약 검증 + summary 리포트 자동 실행
+- `tool/ops/apply_backup_provider_options_remote_config.sh`
+  - Firestore `remote_config/app.backup_provider_options` payload/rollback 적용 스크립트
+- `.github/workflows/backup-provider-config-health.yml`
+  - health-check 스크립트의 정기/수동 실행 워크플로우(artifact 업로드 포함)
+
+## 운영 원칙
+
+1. 실행 전에 계획 문서 생성
+2. 단계 종료 시 체크리스트 상태 갱신
+3. 완료 후 남은 백로그를 다음 트랙으로 승계
+4. SSOT 변경이 있으면 관련 리뷰 문서에서 링크 업데이트

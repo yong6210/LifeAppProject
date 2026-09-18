@@ -1,48 +1,50 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:life_app/providers/session_providers.dart';
 
 class WidgetUpdateService {
-  static const _appGroupId =
-      'group.com.example.lifeapp.widgets'; // TODO: Replace with your App Group ID
-  static const _iOSWidgetName = 'LifeAppWidgets';
+  static const _appGroupId = 'group.com.ymcompany.lifeapp';
+  static const _iOSWidgetKinds = <String>[
+    // Current widget kind in Swift.
+    'LifeAppWidget',
+    // Legacy name fallback to avoid breaking older local configs.
+    'LifeAppWidgets',
+  ];
   static const _androidWidgetName = 'LifeAppWidgetProvider';
+  static bool _initialized = false;
+  static bool _updatesEnabled = true;
 
   static Future<void> init() async {
-    if (!Platform.isIOS && !Platform.isAndroid) {
+    if ((!Platform.isIOS && !Platform.isAndroid) ||
+        !_updatesEnabled ||
+        _initialized) {
       return;
     }
     try {
       await HomeWidget.setAppGroupId(_appGroupId);
+      _initialized = true;
     } on MissingPluginException {
-      // Widget APIs are unavailable on some platforms.
+      _disableUpdates('missing_plugin_on_init');
+    } on PlatformException catch (error) {
+      _disableUpdates('platform_exception_on_init', error);
     }
   }
 
   static Future<void> updateWidget(TodaySummary summary) async {
-    if (!Platform.isIOS && !Platform.isAndroid) {
+    if ((!Platform.isIOS && !Platform.isAndroid) || !_updatesEnabled) {
       return;
     }
+    if (!_initialized) {
+      await init();
+      if (!_updatesEnabled) {
+        return;
+      }
+    }
+
     try {
-      const focusGoal = 25;
-      const workoutGoal = 30;
-      const sleepGoalMinutes = 8 * 60;
-      final totalRate = (((summary.focus / focusGoal).clamp(0.0, 1.0) +
-                  (summary.workout / workoutGoal).clamp(0.0, 1.0) +
-                  (summary.sleep / sleepGoalMinutes).clamp(0.0, 1.0)) /
-              3)
-          .clamp(0.0, 1.0);
-      final completionPercent = (totalRate * 100).round();
-      final sleepHours = (summary.sleep / 60).toStringAsFixed(1);
-
-      final nextAction = summary.focus < focusGoal
-          ? 'focus'
-          : (summary.workout < workoutGoal
-              ? 'workout'
-              : (summary.sleep < sleepGoalMinutes ? 'sleep' : 'stats'));
-
       await HomeWidget.saveWidgetData<String>(
         'today_focus',
         '${summary.focus}m',
@@ -53,23 +55,39 @@ class WidgetUpdateService {
       );
       await HomeWidget.saveWidgetData<String>(
         'today_sleep',
-        '${sleepHours}h',
-      );
-      await HomeWidget.saveWidgetData<String>(
-        'today_completion',
-        '$completionPercent%',
-      );
-      await HomeWidget.saveWidgetData<String>(
-        'next_action',
-        nextAction,
+        '${summary.sleep}h',
       );
 
-      await HomeWidget.updateWidget(
-        iOSName: _iOSWidgetName,
-        androidName: _androidWidgetName,
-      );
+      final updated = await _dispatchUpdate();
+      if (updated == false) {
+        _disableUpdates('widget_update_returned_false');
+      }
     } on MissingPluginException {
-      // Widget APIs are unavailable on some platforms.
+      _disableUpdates('missing_plugin_on_update');
+    } on PlatformException catch (error) {
+      _disableUpdates('platform_exception_on_update', error);
     }
+  }
+
+  static Future<bool?> _dispatchUpdate() async {
+    if (Platform.isIOS) {
+      for (final kind in _iOSWidgetKinds) {
+        final result = await HomeWidget.updateWidget(iOSName: kind);
+        if (result != false) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    return HomeWidget.updateWidget(androidName: _androidWidgetName);
+  }
+
+  static void _disableUpdates(String reason, [Object? error]) {
+    if (!_updatesEnabled) {
+      return;
+    }
+    _updatesEnabled = false;
+    debugPrint('WidgetUpdateService disabled ($reason)${error == null ? '' : ': $error'}');
   }
 }

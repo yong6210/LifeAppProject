@@ -1,8 +1,137 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isChallengeOwner(data) {
+      return isSignedIn() && data.ownerId == request.auth.uid;
+    }
+
+    function isChallengeMember(data) {
+      return isSignedIn() && request.auth.uid in data.memberIds;
+    }
+
+    function isJoinableChallenge(data) {
+      return data.privacy == 'public' || data.privacy == 'codeInvite';
+    }
+
+    function canReadChallengeById(challengeId) {
+      return isSignedIn()
+          && exists(/databases/$(database)/documents/challenges/$(challengeId))
+          && (
+            request.auth.uid in
+              get(/databases/$(database)/documents/challenges/$(challengeId)).data.memberIds
+            || isJoinableChallenge(
+              get(/databases/$(database)/documents/challenges/$(challengeId)).data
+            )
+          );
+    }
+
+    function hasChallengeShape(data) {
+      return data.title is string
+          && data.description is string
+          && data.template is string
+          && data.startDate is timestamp
+          && data.endDate is timestamp
+          && data.goalMinutesPerDay is int
+          && data.privacy is string
+          && data.status is string
+          && data.ownerId is string
+          && data.memberIds is list;
+    }
+
+    function challengeDataById(challengeId) {
+      return get(/databases/$(database)/documents/challenges/$(challengeId)).data;
+    }
+
+    function challengeAfterDataById(challengeId) {
+      return getAfter(/databases/$(database)/documents/challenges/$(challengeId)).data;
+    }
+
+    function hasChallengeMemberShape(data, memberId) {
+      return data.id is string
+          && data.id == memberId
+          && data.displayName is string
+          && data.focusMinutes is int
+          && data.restMinutes is int
+          && data.completed is bool
+          && data.premiumTier is string
+          && (
+            !('avatarUrl' in data)
+            || data.avatarUrl == null
+            || data.avatarUrl is string
+          )
+          && (
+            !('joinedAt' in data)
+            || data.joinedAt == null
+            || data.joinedAt is timestamp
+          );
+    }
+
+    function canWriteChallengeMember(challengeId, memberId) {
+      let challengeAfter = challengeAfterDataById(challengeId);
+      return isSignedIn()
+          && challengeAfter.memberIds is list
+          && challengeAfter.ownerId is string
+          && request.auth.uid in challengeAfter.memberIds
+          && memberId in challengeAfter.memberIds
+          && (
+            request.auth.uid == memberId
+            || request.auth.uid == challengeAfter.ownerId
+          );
+    }
+
+    function canDeleteChallengeMember(challengeId, memberId) {
+      let challenge = challengeDataById(challengeId);
+      return isSignedIn()
+          && challenge.memberIds is list
+          && challenge.ownerId is string
+          && request.auth.uid in challenge.memberIds
+          && (
+            request.auth.uid == memberId
+            || request.auth.uid == challenge.ownerId
+          );
+    }
+
+    function hasValidChallengeCreatePayload() {
+      return hasChallengeShape(request.resource.data)
+          && request.resource.data.ownerId == request.auth.uid
+          && request.auth.uid in request.resource.data.memberIds;
+    }
+
+    function hasValidChallengeUpdatePayload() {
+      return hasChallengeShape(request.resource.data)
+          && request.resource.data.ownerId == resource.data.ownerId
+          && resource.data.ownerId in request.resource.data.memberIds;
+    }
+
     match /users/{userId} {
       allow read, write: if isSignedIn() && request.auth.uid == userId;
+
+      match /community_rewards/{stateDocId} {
+        allow read: if isSignedIn()
+            && request.auth.uid == userId
+            && stateDocId == 'state';
+        allow write: if false;
+
+        match /events/{eventId} {
+          allow read: if isSignedIn()
+              && request.auth.uid == userId
+              && stateDocId == 'state';
+          allow write: if false;
+        }
+
+        // Internal idempotency ledger. The client must not read or write it.
+        match /operations/{operationId} {
+          allow read, write: if false;
+        }
+
+        match /{document=**} {
+          allow read, write: if false;
+        }
+      }
 
       match /settings {
         allow read, write: if isSignedIn() && request.auth.uid == userId;
@@ -14,36 +143,23 @@ service cloud.firestore {
     }
 
     match /challenges/{challengeId} {
-      allow create: if isSignedIn()
-        && request.resource.data.ownerId == request.auth.uid
-        && request.auth.uid in request.resource.data.memberIds;
-      allow read: if isSignedIn() && (
-        resource.data.ownerId == request.auth.uid
-        || request.auth.uid in resource.data.memberIds
-        || resource.data.privacy == 'public'
-      );
-      allow update, delete: if isSignedIn() && (
-        resource.data.ownerId == request.auth.uid
-        || request.auth.uid in resource.data.memberIds
-      );
+      allow read: if isSignedIn()
+          && (isChallengeMember(resource.data) || isJoinableChallenge(resource.data));
+      allow create: if isSignedIn() && hasValidChallengeCreatePayload();
+      allow update: if isSignedIn()
+          && (isChallengeOwner(resource.data) || isChallengeMember(resource.data))
+          && hasValidChallengeUpdatePayload();
+      allow delete: if isChallengeOwner(resource.data);
 
       match /members/{memberId} {
-        allow read: if isSignedIn() && (
-          request.auth.uid == memberId
-          || isChallengeMember(challengeId)
-        );
-        allow write: if isSignedIn() && request.auth.uid == memberId;
+        allow read: if canReadChallengeById(challengeId);
+        allow create, update: if hasChallengeMemberShape(
+              request.resource.data,
+              memberId,
+            )
+            && canWriteChallengeMember(challengeId, memberId);
+        allow delete: if canDeleteChallengeMember(challengeId, memberId);
       }
     }
-  }
-
-  function isSignedIn() {
-    return request.auth != null;
-  }
-
-  function isChallengeMember(challengeId) {
-    let challenge = get(/databases/$(database)/documents/challenges/$(challengeId));
-    return challenge.data.ownerId == request.auth.uid
-      || request.auth.uid in challenge.data.memberIds;
   }
 }

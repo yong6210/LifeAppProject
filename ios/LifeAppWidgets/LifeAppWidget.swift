@@ -12,7 +12,7 @@ struct Provider: TimelineProvider {
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<Entry>) -> ()) {
-        let userDefaults = UserDefaults(suiteName: "group.com.example.lifeapp.widgets")
+        let userDefaults = UserDefaults(suiteName: "group.com.ymcompany.lifeapp")
         let focus = userDefaults?.string(forKey: "today_focus") ?? "--"
         let workout = userDefaults?.string(forKey: "today_workout") ?? "--"
         let sleep = userDefaults?.string(forKey: "today_sleep") ?? "--"

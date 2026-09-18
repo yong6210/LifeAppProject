@@ -24,12 +24,8 @@ void main() {
           revenueCatControllerProvider.overrideWith(
             () => _FakeRevenueCatController(null),
           ),
-          paywallExperimentProvider.overrideWith(
-            (ref) => const PaywallExperimentConfig(
-              variant: PaywallVariant.focusValue,
-              experimentId: 'test_exp',
-              emphasizeAnnualPlan: true,
-            ),
+          paywallVariantProvider.overrideWith(
+            (ref) => PaywallVariant.focusValue,
           ),
         ],
         child: MaterialApp(
@@ -40,7 +36,7 @@ void main() {
             GlobalCupertinoLocalizations.delegate,
           ],
           supportedLocales: const [Locale('en')],
-          home: const PaywallPage(),
+          home: PaywallPage(),
         ),
       ),
     );

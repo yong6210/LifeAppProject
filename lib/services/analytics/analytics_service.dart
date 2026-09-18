@@ -39,7 +39,7 @@ class AnalyticsConsent {
 class AnalyticsService {
   AnalyticsService._();
 
-  static const bool _defaultTelemetry = bool.fromEnvironment(
+  static final bool _defaultTelemetry = const bool.fromEnvironment(
     'LIFEAPP_TELEMETRY_DEFAULT',
     defaultValue: false,
   );
@@ -68,10 +68,6 @@ class AnalyticsService {
   /// Initializes Firebase Analytics/Crashlytics hooks. Call once on app start.
   static Future<void> init({AnalyticsConsent? initialConsent}) async {
     if (_initialized) return;
-    if (!_isSupportedPlatform()) {
-      _initialized = true;
-      return;
-    }
 
     if (Firebase.apps.isEmpty) {
       // Firebase failed to initialise; skip analytics.
@@ -81,7 +77,7 @@ class AnalyticsService {
     _analytics = FirebaseAnalytics.instance;
     _consent =
         initialConsent ??
-        const AnalyticsConsent(
+        AnalyticsConsent(
           analytics: _defaultTelemetry,
           crashlytics: _defaultTelemetry,
           performance: _defaultTelemetry,
@@ -102,18 +98,6 @@ class AnalyticsService {
     while (_pendingEvents.isNotEmpty) {
       final event = _pendingEvents.removeAt(0);
       unawaited(logEvent(event.name, event.parameters));
-    }
-  }
-
-  static bool _isSupportedPlatform() {
-    if (kIsWeb) return false;
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.android:
-      case TargetPlatform.iOS:
-      case TargetPlatform.macOS:
-        return true;
-      default:
-        return false;
     }
   }
 

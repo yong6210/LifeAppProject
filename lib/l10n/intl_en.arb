@@ -2,10 +2,6 @@
   "@@locale": "en",
   "app_title": "Life App",
   "tab_home": "Home",
-  "tab_tasks": "Tasks",
-  "tab_focus": "Focus",
-  "tab_record": "Record",
-  "tab_my": "My",
   "tab_more": "More",
   "tab_profile": "Profile",
   "more_title": "More",
@@ -18,48 +14,6 @@
   "more_item_journal": "Journal",
   "more_item_stats": "Stats",
   "more_item_backup": "Backup",
-  "schedule_page_title": "Today's Plan",
-  "schedule_add_block": "Add Task",
-  "schedule_edit_block": "Edit Task",
-  "schedule_empty_state": "No tasks scheduled yet.",
-  "schedule_empty_cta": "Add First Task",
-  "schedule_loading_title": "Loading your tasks",
-  "schedule_loading_message": "Preparing items for today's execution.",
-  "schedule_error_title": "Couldn't load tasks",
-  "schedule_error_retry": "Try again",
-  "schedule_filter_all": "All",
-  "schedule_filter_tasks": "Tasks",
-  "schedule_filter_routine": "Routine",
-  "schedule_filter_done": "Done",
-  "schedule_section_now_title": "Do Now",
-  "schedule_section_routine_title": "Routine",
-  "schedule_section_now_empty": "No immediate tasks right now.",
-  "schedule_section_routine_empty": "No routines added yet.",
-  "schedule_status_urgent": "Urgent",
-  "schedule_status_normal": "Normal",
-  "schedule_status_done": "Done",
-  "schedule_action_edit": "Edit",
-  "schedule_action_delete": "Delete",
-  "schedule_default_focus": "Default focus session",
-  "schedule_field_title": "Title",
-  "schedule_field_title_hint": "e.g. Morning focus session",
-  "schedule_field_title_required": "Please enter a title.",
-  "schedule_field_start": "Start time",
-  "schedule_field_end": "End time",
-  "schedule_field_repeat": "Repeat",
-  "schedule_repeat_none": "No repeat",
-  "schedule_repeat_daily": "Daily",
-  "schedule_repeat_weekdays": "Weekdays",
-  "schedule_repeat_weekend": "Weekend",
-  "schedule_field_routine_type": "Routine type",
-  "schedule_routine_type_builtIn": "Built-in routine",
-  "schedule_routine_type_custom": "Custom routine",
-  "schedule_field_select_custom": "Select custom routine",
-  "schedule_field_built_in_label": "Built-in routine",
-  "schedule_field_built_in_helper": "Built-in routines are used as default recommendations.",
-  "schedule_field_notes": "Notes",
-  "schedule_field_notes_hint": "Add optional notes for this task.",
-  "schedule_field_notes_helper": "Use notes for context or reminders.",
   "home_greeting": "Hello again",
   "home_routine_focus_title": "Deep focus",
   "home_routine_focus_body": "Stay in flow with balanced work and break intervals.",
@@ -150,50 +104,19 @@
   "account_logout_button": "Sign Out",
   "account_processing": "Processing...",
   "account_upgrade_hint": "Email and other sign-in upgrades will be added later.",
-  "account_casual_subtitle": "Control account, subscription, and data safety in one place.",
-  "account_casual_badge": "ACCOUNT HUB",
-  "account_profile_guest": "Guest user",
-  "account_profile_anonymous": "Anonymous user",
-  "account_profile_user": "User",
-  "account_sync_connected": "Cloud connected",
-  "account_sync_local": "Local-only mode",
-  "account_backup_none": "No backup history",
-  "account_backup_fresh": "Backup up to date",
-  "account_backup_days_ago": "Backup {days}d ago",
-  "@account_backup_days_ago": {
-    "placeholders": {
-      "days": {}
-    }
-  },
-  "account_safety_needs_check": "Backup check recommended",
-  "account_safety_good": "Data safety looks good",
-  "account_manage_plan": "Manage plan",
-  "account_plan_badge_premium": "PREMIUM",
-  "account_plan_badge_standard": "STANDARD",
-  "account_checklist_title": "Readiness checklist",
-  "account_checklist_risk_high_title": "Needs attention",
-  "account_checklist_risk_high_body": "Backups are stale and risk of data loss is increasing.",
-  "account_checklist_risk_medium_title": "Review recommended",
-  "account_checklist_risk_medium_body": "Tighten your backup cadence to improve resilience.",
-  "account_checklist_risk_low_title": "Stable state",
-  "account_checklist_risk_low_body": "Your account safety posture looks healthy.",
-  "account_checklist_backup_action": "Backup",
-  "account_checklist_task_backup_title": "Backup status",
-  "account_checklist_task_backup_done": "Recent backups are complete and your data looks safe.",
-  "account_checklist_task_backup_pending": "Backup is outdated. Refresh it now.",
-  "account_checklist_task_policy_title": "Data policy check",
-  "account_checklist_task_policy_subtitle": "Review retention and sync defaults for this device.",
-  "account_checklist_task_plan_title": "Plan check",
-  "account_checklist_task_plan_premium": "Premium is active.",
-  "account_checklist_task_plan_free": "Upgrade to unlock advanced flows.",
-  "account_section_identity_title": "Identity & Plan",
-  "account_section_identity_subtitle": "Account state, subscription, and readiness checks.",
-  "account_section_preferences_title": "Preferences & Policy",
-  "account_section_preferences_subtitle": "Language, personalization, accessibility, and policy.",
-  "account_section_safety_title": "Data & Safety",
-  "account_section_safety_subtitle": "Backup history, diagnostics, and destructive actions.",
   "account_language_title": "App language",
   "account_language_description": "Switch languages any time. Content updates instantly.",
+  "account_theme_title": "Appearance",
+  "account_theme_description": "Light is the default product look. Use dark only when you want a dimmer workspace.",
+  "account_theme_light": "Light",
+  "account_theme_dark": "Dark",
+  "account_theme_system": "System",
+  "account_theme_updated": "Appearance updated to {theme}.",
+  "@account_theme_updated": {
+    "placeholders": {
+      "theme": {}
+    }
+  },
   "account_language_system": "System default",
   "account_language_english": "English",
   "account_language_korean": "Korean",
@@ -487,6 +410,66 @@
   "home_dashboard_state_error_message": "Check your connection or pull to refresh.",
   "home_dashboard_state_retry": "Retry",
   "home_dashboard_routines_title": "Your routines",
+  "home_dashboard_progress_title": "Today's progress",
+  "home_dashboard_integrations_title": "Integrations",
+  "home_dashboard_integrations_wearables_title": "Wearables",
+  "home_dashboard_integrations_wearables_subtitle": "Connect your device",
+  "home_dashboard_integrations_backup_title": "Backup",
+  "home_dashboard_integrations_backup_subtitle": "Auto sync enabled",
+  "home_dashboard_premium_title": "Upgrade to Premium",
+  "home_dashboard_premium_subtitle": "Advanced insights and extra features",
+  "home_dashboard_premium_cta": "Start 7-day free trial",
+  "home_dashboard_routine_stat_today": "Today {value}",
+  "@home_dashboard_routine_stat_today": {
+    "description": "Label for a routine's recorded time today",
+    "placeholders": {
+      "value": {
+        "example": "1h 20m"
+      }
+    }
+  },
+  "home_dashboard_routine_stat_streak": "{days}-day streak",
+  "@home_dashboard_routine_stat_streak": {
+    "description": "Label for user's current routine streak days",
+    "placeholders": {
+      "days": {
+        "example": "5"
+      }
+    }
+  },
+  "home_dashboard_life_buddy_label": "Life Buddy",
+  "home_dashboard_today_label": "Today",
+  "common_percent_symbol": "%",
+  "common_percent_value": "{value}%",
+  "@common_percent_value": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "home_dashboard_focus_card_title": "Focus",
+  "home_dashboard_move_card_title": "Move",
+  "home_dashboard_goal_minutes_label": "/ {minutes} min",
+  "@home_dashboard_goal_minutes_label": {
+    "placeholders": {
+      "minutes": {}
+    }
+  },
+  "home_dashboard_rest_card_title": "Rest & recovery",
+  "home_dashboard_sleep_goal_label_one": "/ {hours}h",
+  "@home_dashboard_sleep_goal_label_one": {
+    "placeholders": {
+      "hours": {}
+    }
+  },
+  "home_dashboard_sleep_goal_label_other": "/ {hours}h",
+  "@home_dashboard_sleep_goal_label_other": {
+    "placeholders": {
+      "hours": {}
+    }
+  },
+  "home_dashboard_stats_cta_title": "View stats",
+  "home_dashboard_stats_cta_subtitle": "Insights and trends",
+  "home_dashboard_routines_today_title": "Today's routines",
   "home_dashboard_routines_count_zero": "No routines",
   "home_dashboard_routines_count_one": "{count} routine",
   "@home_dashboard_routines_count_one": {
@@ -745,6 +728,18 @@
   "timer_focus_card_view": "View active session",
   "timer_focus_card_resume": "Resume focus",
   "timer_focus_card_start": "Start focus",
+  "timer_focus_quick_routine_title": "Quick focus routines",
+  "timer_focus_quick_preset_25": "25-min Pomodoro",
+  "timer_focus_quick_preset_45": "45-min Deep Focus",
+  "timer_focus_quick_preset_90": "90-min Flow",
+  "timer_mascot_title_focus": "Get ready to focus",
+  "timer_mascot_title_sleep": "Get ready for sleep",
+  "timer_mascot_title_workout": "Get ready to move",
+  "timer_mascot_title_default": "Timer ready",
+  "timer_mascot_subtitle_focus": "Pick a routine and start right away.",
+  "timer_mascot_subtitle_sleep": "Review your sleep length and wake window.",
+  "timer_mascot_subtitle_workout": "Check your route and target, then head out.",
+  "timer_mascot_subtitle_default": "Choose a mode to start your timer.",
   "timer_sleep_card_title": "Sleep prep",
   "timer_sleep_card_subtitle": "{minutes}-minute wind-down",
   "@timer_sleep_card_subtitle": {
@@ -889,14 +884,30 @@
   },
   "community_daily_complete": "Complete daily quest",
   "community_daily_completed": "Quest completed",
-  "community_daily_reward": "+25 coins added to your balance",
+  "community_daily_reward": "+15 coins added to your balance",
   "community_store_button": "Rewards",
   "community_coin_label": "coins",
   "community_buy": "Buy",
-  "community_store_music_pack": "Unlock premium sound pack",
-  "community_store_premium_month": "Redeem Premium month",
-  "community_purchase_music": "Unlocked a premium sound pack!",
-  "community_purchase_premium_month": "Premium month pass granted. Enjoy!",
+  "community_store_music_pack": "Unlock focus sound pack",
+  "community_routine_boost_passes": "{count} routine boost pass(es)",
+  "@community_routine_boost_passes": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "community_store_routine_boost_week": "Redeem 7-day routine boost",
+  "community_routine_boost_active_until": "Routine boost active until {date}",
+  "@community_routine_boost_active_until": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "community_store_premium_notice": "Community rewards do not unlock app Premium. Premium follows subscription status only.",
+  "community_store_premium_active_notice": "Your Premium is active by subscription. Community rewards are optional extras.",
+  "community_store_premium_month": "Redeem 7-day routine boost",
+  "community_purchase_music": "Unlocked the focus sound pack!",
+  "community_purchase_routine_boost": "7-day routine boost activated.",
+  "community_purchase_premium_month": "7-day routine boost activated.",
   "community_purchase_insufficient": "Not enough coins yet. Keep going!",
   "wearable_title": "Wearable insights",
   "wearable_connected": "Connected to {source}",
@@ -972,22 +983,6 @@
   "timer_button_start": "Start",
   "timer_button_pause": "Pause",
   "timer_button_reset": "Reset",
-  "timer_advanced_controls_title": "Advanced controls",
-  "timer_advanced_controls_subtitle": "Adjust sound, segment timeline, and quick presets.",
-  "timer_advanced_controls_show": "Show",
-  "timer_advanced_controls_hide": "Hide",
-  "timer_section_switch_title": "Control level",
-  "timer_section_switch_subtitle": "Switch between simple flow and advanced setup.",
-  "timer_section_basic_label": "Basic",
-  "timer_section_advanced_label": "Advanced",
-  "timer_mode_mascot_focus_title": "Focus session ready",
-  "timer_mode_mascot_sleep_title": "Sleep routine ready",
-  "timer_mode_mascot_workout_title": "Workout session ready",
-  "timer_mode_mascot_default_title": "Timer ready",
-  "timer_mode_mascot_focus_subtitle": "Pick a routine and start right away.",
-  "timer_mode_mascot_sleep_subtitle": "Check sleep duration and wake guidance.",
-  "timer_mode_mascot_workout_subtitle": "Review route and target before you go.",
-  "timer_mode_mascot_default_subtitle": "Select a mode to start the timer.",
   "timer_sound_switch_title": "Background sound",
   "timer_sound_switch_enabled": "Current profile: {profile}",
   "timer_sound_switch_disabled": "Sound off",
@@ -1184,78 +1179,6 @@
   "stats_trend_toggle_table": "Show table",
   "stats_table_period": "Period",
   "stats_table_total": "Total",
-  "stats_casual_subtitle": "Track execution quality and balance at a glance.",
-  "stats_casual_lifetime": "Lifetime total",
-  "stats_casual_level": "Consistency level",
-  "stats_casual_best_focus_title": "Best focus day this week",
-  "stats_casual_best_focus_empty": "No focus record yet this week.",
-  "stats_casual_trend_title": "Recent execution trend",
-  "stats_casual_no_trend": "No trend data yet. Complete a session to start tracking.",
-  "stats_casual_share_label": "Domain balance",
-  "stats_casual_open_advanced": "Open advanced analytics",
-  "analytics_dashboard_title": "Cross-domain analytics",
-  "analytics_dashboard_export": "Export PDF",
-  "analytics_dashboard_loading_title": "Building your analytics dashboard",
-  "analytics_dashboard_loading_message": "Collecting focus, sleep, and mood signals.",
-  "analytics_dashboard_error_title": "Unable to load analytics",
-  "analytics_dashboard_range_label": "Range",
-  "analytics_dashboard_range_7": "7 days",
-  "analytics_dashboard_range_14": "14 days",
-  "analytics_dashboard_range_30": "30 days",
-  "analytics_dashboard_last_updated": "Last updated: {date}",
-  "analytics_dashboard_avg_focus": "Average focus",
-  "analytics_dashboard_avg_sleep": "Average sleep",
-  "analytics_dashboard_avg_mood": "Average mood",
-  "analytics_dashboard_summary_minutes": "{minutes} min",
-  "analytics_dashboard_sleep_debt": "Sleep debt",
-  "analytics_dashboard_sleep_debt_hours": "{hours} hr",
-  "analytics_dashboard_correlation_focus_sleep": "Focus vs sleep",
-  "analytics_dashboard_correlation_sleep_mood": "Sleep vs mood",
-  "analytics_dashboard_correlation_focus_mood": "Focus vs mood",
-  "analytics_dashboard_correlation_positive": "Positive correlation",
-  "analytics_dashboard_correlation_negative": "Negative correlation",
-  "analytics_dashboard_correlation_neutral": "Neutral / weak correlation",
-  "analytics_dashboard_highlight_focus": "Best focus day",
-  "analytics_dashboard_highlight_sleep": "Best sleep day",
-  "analytics_dashboard_highlight_mood": "Lowest mood day",
-  "analytics_dashboard_highlight_missing": "No record",
-  "analytics_dashboard_chart_label_focus": "Focus",
-  "analytics_dashboard_chart_label_sleep": "Sleep",
-  "analytics_dashboard_chart_label_mood": "Mood",
-  "analytics_dashboard_table_header_date": "Date",
-  "analytics_dashboard_table_header_focus": "Focus (min)",
-  "analytics_dashboard_table_header_sleep": "Sleep (min)",
-  "analytics_dashboard_table_header_mood": "Mood",
-  "analytics_dashboard_table_header_journal_sleep": "Journal sleep (hr)",
-  "analytics_dashboard_empty_title": "No analytics data yet",
-  "analytics_dashboard_empty": "Complete sessions and journal logs to generate analytics.",
-  "analytics_dashboard_export_success": "PDF exported to: {path}",
-  "analytics_dashboard_export_error": "Export failed: {error}",
-  "@analytics_dashboard_last_updated": {
-    "placeholders": {
-      "date": {}
-    }
-  },
-  "@analytics_dashboard_summary_minutes": {
-    "placeholders": {
-      "minutes": {}
-    }
-  },
-  "@analytics_dashboard_sleep_debt_hours": {
-    "placeholders": {
-      "hours": {}
-    }
-  },
-  "@analytics_dashboard_export_success": {
-    "placeholders": {
-      "path": {}
-    }
-  },
-  "@analytics_dashboard_export_error": {
-    "placeholders": {
-      "error": {}
-    }
-  },
   "@stats_total_label": {
     "placeholders": {
       "duration": {}
@@ -1335,24 +1258,12 @@
   "paywall_focus_body": "Unlock detailed stats, smart alarms, and multi-mode presets to stay on track longer.",
   "paywall_backup_title": "Keep your data safe everywhere",
   "paywall_backup_body": "Automated backups and cross-device restores ensure you never lose progress.",
-  "paywall_coach_title": "Turn streaks into measurable progress",
-  "paywall_coach_body": "Get weekly coaching reports and execution feedback that make your next week sharper.",
   "paywall_focus_benefit_1": "Detailed session & routine insights",
   "paywall_focus_benefit_2": "Smart alarms and sleep mixer for focus & rest modes",
   "paywall_focus_benefit_3": "Unlimited presets synced across devices",
   "paywall_backup_benefit_1": "Automatic weekly backups with restore history",
   "paywall_backup_benefit_2": "Light sync to move between devices quickly",
   "paywall_backup_benefit_3": "Priority support and early access to new features",
-  "paywall_coach_benefit_1": "Weekly AI performance summary with habit drift detection",
-  "paywall_coach_benefit_2": "Suggested plan adjustments from your real completion data",
-  "paywall_coach_benefit_3": "Priority access to guided routines tuned to your weak spots",
-  "paywall_value_section_title": "What you unlock",
-  "paywall_value_section_subtitle": "Premium gives stronger execution and clearer progress evidence.",
-  "paywall_plan_section_title": "Choose your plan",
-  "paywall_plan_section_subtitle": "Select one option and continue with a single checkout.",
-  "paywall_badge_best_value": "Best value",
-  "paywall_checkout_title": "Ready to start Premium?",
-  "paywall_checkout_subtitle": "Selected plan details and checkout action.",
   "paywall_package_semantics_label": "Subscription option {product} for {price}",
   "@paywall_package_semantics_label": {
     "placeholders": {
@@ -1419,7 +1330,6 @@
   "common_open_settings": "Open settings",
   "common_cancel": "Cancel",
   "common_save": "Save",
-  "common_retry": "Retry",
   "permission_notification_required": "Notification permission is required to deliver timer alerts.",
   "permission_exact_title": "Allow exact alarms",
   "permission_exact_message": "Enable exact alarms so scheduled timers fire precisely. Open settings?",
@@ -1662,6 +1572,8 @@
   },
   "common_ok": "OK",
   "home_dashboard_today_activity": "Today's activity",
+  "home_dashboard_streak_label": "Streak",
+  "home_dashboard_level_label": "Level",
   "home_dashboard_overall_progress_title": "Overall progress",
   "home_dashboard_overall_progress_complete": "{percent}% complete",
   "@home_dashboard_overall_progress_complete": {
@@ -1982,6 +1894,936 @@
   "home_dashboard_next_action_complete_title": "You're on track",
   "home_dashboard_next_action_complete_subtitle": "Everything looks good. Review your stats to plan tomorrow.",
   "home_dashboard_next_action_cta_complete": "View stats",
+  "home_lb_hero": "You can do enough today",
+  "home_lb_subhero": "LifeBuddy picked one routine for today",
+  "home_lb_cta": "Start today's routine",
+  "home_lb_empty": "Recommendations are loading. Start with a light 10-minute routine?",
+  "home_lb_error": "Couldn't load recommendations. You can start with a default routine now.",
+  "home_lb_reco_success": "Highest chance of success",
+  "home_lb_reco_challenge": "A routine to level up today",
+  "home_lb_reco_recovery": "A lighter recovery routine",
+  "lifebuddy_header": "Your routine coach for today",
+  "lifebuddy_quest_title": "Today's one-session quest",
+  "lifebuddy_quest_cta": "Start now",
+  "lifebuddy_quest_done": "Quest complete! Keep the same rhythm tomorrow?",
+  "lifebuddy_feedback_depleted": "You're okay. Let's start light for 10 minutes.",
+  "lifebuddy_feedback_low": "Let's rebuild momentum with one short session.",
+  "lifebuddy_feedback_steady": "Nice pace. One session is enough for today.",
+  "lifebuddy_feedback_thriving": "Great. Ready for one level-up challenge today?",
+  "lifebuddy_feedback_radiant": "Perfect flow. Let's carry this rhythm into tomorrow.",
+  "lifebuddy_recovery_suggestion": "If time is tight, switch to a 10-minute routine.",
+  "lifebuddy_page_title": "LifeBuddy",
+  "lifebuddy_state_error": "Couldn't load LifeBuddy data.",
+  "lifebuddy_retry": "Retry",
+  "lifebuddy_reload": "Reload",
+  "lifebuddy_level_max": "🎉 You've reached the max level!",
+  "lifebuddy_next_level_xp": "{xp} XP to next level",
+  "@lifebuddy_next_level_xp": {
+    "placeholders": {
+      "xp": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_level_badge": "Level {level}",
+  "@lifebuddy_level_badge": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_buffs_empty": "Collect decor items to activate persistent buffs.",
+  "lifebuddy_buffs_title": "Active buffs",
+  "lifebuddy_buffs_subtitle": "Collected decor bonuses stack across all LifeBuddies.",
+  "lifebuddy_quest_subtitle_with_level": "Complete a routine to earn coins. Current level {level}.",
+  "@lifebuddy_quest_subtitle_with_level": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_quest_already_claimed": "You've already claimed today's reward.",
+  "lifebuddy_quest_status_checking": "Checking reward status...",
+  "lifebuddy_quest_status_error": "Couldn't load reward status. Please try again shortly.",
+  "lifebuddy_quest_loading_short": "Checking status...",
+  "lifebuddy_quest_claim_button": "Claim daily quest reward",
+  "lifebuddy_coins_title": "My coin balance",
+  "lifebuddy_coins_amount": "{coins} coins",
+  "@lifebuddy_coins_amount": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_premium_active": "Premium active",
+  "lifebuddy_premium_inactive": "No premium",
+  "lifebuddy_premium_notice": "Premium decor is available after subscription.",
+  "lifebuddy_inventory_error": "Couldn't load inventory.",
+  "lifebuddy_upcoming_done": "All decor is already unlocked. Stay tuned for updates!",
+  "lifebuddy_upcoming_preview": "Preview decor that unlocks on your next level-ups.",
+  "lifebuddy_upcoming_title": "Upcoming unlock rewards",
+  "lifebuddy_upcoming_empty": "No decor unlocks available at level {level}.",
+  "@lifebuddy_upcoming_empty": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_upcoming_item_meta": "Unlock at level {level} • {coins} coins",
+  "@lifebuddy_upcoming_item_meta": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_premium_badge": "Premium",
+  "lifebuddy_quest_claim_success": "You earned {coins} coins as a reward!",
+  "@lifebuddy_quest_claim_success": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_quest_claim_done": "Quest completed.",
+  "lifebuddy_reward_unavailable": "Reward unavailable: {error}",
+  "@lifebuddy_reward_unavailable": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_unknown_error": "Unknown error",
+  "lifebuddy_error_with_message": "An error occurred: {error}",
+  "@lifebuddy_error_with_message": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_buff_sources": "Applied decor: {sources}",
+  "@lifebuddy_buff_sources": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_unlock_button": "Unlock for {coins} coins",
+  "@lifebuddy_unlock_button": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_unequip": "Unequip",
+  "lifebuddy_locked_premium_only": "Premium-only item.",
+  "lifebuddy_locked_unlock_level": "Unlocks at level {level}",
+  "@lifebuddy_locked_unlock_level": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_locked_unlock_affordable": "Can be unlocked for {coins} coins.",
+  "@lifebuddy_locked_unlock_affordable": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_locked_unlock_need_more": "{coins} coins needed (you have {current})",
+  "@lifebuddy_locked_unlock_need_more": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_decor_error": "Couldn't load decor data.",
+  "lifebuddy_unlock_success": "{name} has been unlocked!",
+  "@lifebuddy_unlock_success": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_unlock_failed": "Couldn't unlock item: {error}",
+  "@lifebuddy_unlock_failed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_unlock_error_with_message": "Error while unlocking: {error}",
+  "@lifebuddy_unlock_error_with_message": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_mood_title_depleted": "Feeling drained",
+  "lifebuddy_mood_title_low": "A little low",
+  "lifebuddy_mood_title_steady": "Steady",
+  "lifebuddy_mood_title_thriving": "Thriving",
+  "lifebuddy_mood_title_radiant": "Radiant",
+  "lifebuddy_buff_focus_label": "Focus XP +{percent}%",
+  "@lifebuddy_buff_focus_label": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_buff_focus_desc": "Focus session experience gains are increased.",
+  "lifebuddy_buff_rest_label": "Rest recovery +{percent}%",
+  "@lifebuddy_buff_rest_label": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_buff_rest_desc": "Recover faster even with short breaks.",
+  "lifebuddy_buff_sleep_label": "Sleep quality +{percent}%",
+  "@lifebuddy_buff_sleep_label": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_buff_sleep_desc": "Sleep analysis and wake condition improve.",
+  "lifebuddy_slot_bed": "Bed",
+  "lifebuddy_slot_desk": "Desk",
+  "lifebuddy_slot_lighting": "Lighting",
+  "lifebuddy_slot_wall": "Wall decor",
+  "lifebuddy_slot_floor": "Floor",
+  "lifebuddy_slot_accent": "Accessory",
+  "lifebuddy_decor_bed_basic_name": "Calming Cotton Sheets",
+  "lifebuddy_decor_bed_basic_description": "Simple sheets that make winding down easier.",
+  "lifebuddy_decor_desk_focus_name": "Focus Desk",
+  "lifebuddy_decor_desk_focus_description": "A decluttered workspace that keeps you on task.",
+  "lifebuddy_decor_lamp_mellow_name": "Mellow Lamp",
+  "lifebuddy_decor_lamp_mellow_description": "Warm lighting that helps you relax before sleep.",
+  "lifebuddy_decor_poster_motivation_name": "Motivation Poster",
+  "lifebuddy_decor_poster_motivation_description": "A daily reminder to keep your streak alive.",
+  "lifebuddy_decor_rug_grounded_name": "Grounding Rug",
+  "lifebuddy_decor_rug_grounded_description": "A soft rug that encourages mindful breaks.",
+  "lifebuddy_decor_plant_companion_name": "Leafy Companion",
+  "lifebuddy_decor_plant_companion_description": "A plant friend that keeps your buddy cheerful.",
+  "lifebuddy_decor_lamp_sunrise_name": "Sunrise Simulator",
+  "lifebuddy_decor_lamp_sunrise_description": "Premium light that boosts wake-up freshness.",
+  "journal_title": "Sleep & Mood Journal",
+  "journal_sleep_hours_label": "Sleep hours: {hours} h",
+  "@journal_sleep_hours_label": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "journal_notes_label": "Notes (optional)",
+  "journal_notes_hint": "How was your day? Any thoughts or reflections...",
+  "journal_notes_helper": "Capture your thoughts and feelings",
+  "journal_add_entry": "Add entry",
+  "journal_timeline_title": "Timeline",
+  "journal_entry_saved": "Entry saved",
+  "journal_suggestion_morning_stretch_title": "10-min morning stretch",
+  "journal_suggestion_morning_stretch_description": "Wake up your energy with a light full-body stretch.",
+  "journal_suggestion_deep_relax_title": "Deep relax sleep routine",
+  "journal_suggestion_deep_relax_description": "Add deep relaxing sounds to your bedtime routine for better recovery.",
+  "journal_suggestion_breathing_title": "5-min breathing meditation",
+  "journal_suggestion_breathing_description": "Calm your mind with a breathing routine before sleep.",
+  "journal_suggestion_recovery_title": "After-work recovery routine",
+  "journal_suggestion_recovery_description": "Release tension with lower-back stretches and a warm drink.",
+  "journal_suggestion_reflect_title": "Daily reflection",
+  "journal_suggestion_reflect_description": "Use a short journal prompt to plan tomorrow's routine.",
+  "journal_entry_date_label": "Entry date",
+  "journal_mood_required": "Please select your mood for today",
+  "journal_mood_title": "Today's mood",
+  "journal_mood_good": "Feeling good",
+  "journal_mood_proud": "Feeling proud",
+  "journal_mood_excited": "Feeling excited",
+  "journal_mood_tired": "Feeling tired",
+  "journal_mood_drained": "Feeling drained",
+  "journal_mood_worried": "Feeling worried",
+  "journal_energy_level_label": "Energy level",
+  "journal_energy_low": "Low",
+  "journal_energy_balanced": "Balanced",
+  "journal_energy_energetic": "Energetic",
+  "journal_timeline_empty": "No recent entries yet. Want to log your day in a few lines?",
+  "journal_timeline_error": "Couldn't load your journal. Please try again shortly.",
+  "journal_calendar_error": "Couldn't load the calendar.",
+  "common_retry": "Retry",
+  "common_close": "Close",
+  "journal_calendar_prev_month": "Previous month",
+  "journal_calendar_next_month": "Next month",
+  "journal_weekday_sun": "Sun",
+  "journal_weekday_mon": "Mon",
+  "journal_weekday_tue": "Tue",
+  "journal_weekday_wed": "Wed",
+  "journal_weekday_thu": "Thu",
+  "journal_weekday_fri": "Fri",
+  "journal_weekday_sat": "Sat",
+  "journal_calendar_no_entry": "No entry",
+  "journal_detail_empty_message": "No entry for this date yet. Want to add one now?",
+  "journal_detail_write_entry": "Write for this date",
+  "journal_detail_sleep_with_energy": "Sleep {sleep} h · Energy {energy}",
+  "@journal_detail_sleep_with_energy": {
+    "placeholders": {
+      "sleep": {
+        "type": "String"
+      },
+      "energy": {
+        "type": "String"
+      }
+    }
+  },
+  "journal_detail_sleep_only": "Sleep {sleep} h",
+  "@journal_detail_sleep_only": {
+    "placeholders": {
+      "sleep": {
+        "type": "String"
+      }
+    }
+  },
+  "journal_detail_new_entry_for_date": "Create a new entry for this date",
+  "journal_sleep_hours_short": "{hours} h",
+  "@journal_sleep_hours_short": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "journal_stat_sleep": "Sleep",
+  "journal_stat_energy": "Energy",
+  "journal_comment_title": "Life Buddy comment",
+  "journal_suggestions_title": "Recommended routines",
+  "journal_buddy_comment_empty": "Log your day and I will keep the conversation going. Want to leave one line now?",
+  "journal_buddy_comment_first_entry": "First journal entry always feels exciting and a little awkward. Write like you're talking to a friend 😊",
+  "journal_buddy_comment_three_positive": "Your energy has been great lately. Three positive days in a row, high five 🙌",
+  "journal_buddy_comment_three_negative": "The last three days felt heavy. Let's keep tomorrow light and recovery-focused.",
+  "journal_buddy_comment_overtime": "Overtime day, huh? Rest comes first tonight. I'll set up a deeper sleep routine for you.",
+  "journal_buddy_comment_lonely": "Feeling alone can be tough. I'll stay with you a little longer today.",
+  "journal_buddy_comment_exam": "Feeling nervous before an important event is normal. Let's break your prep routine into smaller steps. You've got this!",
+  "journal_buddy_comment_time_short": "Time felt tight again today. Tomorrow, let's tackle the heaviest routine first.",
+  "journal_buddy_comment_gratitude": "I love that you captured gratitude today. Want to add a weekly gratitude routine?",
+  "journal_buddy_comment_long_entry": "Thanks for sharing that much today. I'll keep tomorrow's routine simple and manageable.",
+  "journal_buddy_comment_no_workout": "Low-energy day. Tomorrow, let's wake your body up with a light stretch routine first.",
+  "journal_buddy_comment_focus_failed": "Focus was hard today. Rest well tonight and start with a shorter session tomorrow.",
+  "journal_buddy_comment_sleep_missed": "You carried a lot of worry today. Let's add a 5-minute breathing routine before sleep.",
+  "journal_buddy_comment_short_positive": "Short but powerful. Even one line captured your momentum 😎",
+  "journal_buddy_comment_no_entry_today": "Looks like you chose rest over writing today. Let's catch up tomorrow.",
+  "journal_buddy_comment_fallback": "Thanks for sharing today. I'll keep tuning tomorrow's routine gently with you.",
+  "journal_premium_preview_title": "Premium report preview",
+  "journal_premium_preview_body": "Your mood/sleep graph and AI coaching will be summarized in one screen. Coming in Stage 1.",
+  "journal_delete_entry": "Delete entry",
+  "journal_energy_chip_label": "Energy {energy}",
+  "@journal_energy_chip_label": {
+    "placeholders": {
+      "energy": {
+        "type": "String"
+      }
+    }
+  },
+  "journal_recap_streak_days": "{days}-day journal streak!",
+  "@journal_recap_streak_days": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "journal_recap_streak_start": "Log today to start a new streak.",
+  "journal_recap_common_mood": "This month, \"{mood}\" was your most frequent mood.",
+  "@journal_recap_common_mood": {
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "journal_recap_common_mood_empty": "Record mood keywords to unlock deeper recap insights.",
+  "journal_recap_dominant_energy": "Your most common energy level was {energy}.",
+  "@journal_recap_dominant_energy": {
+    "placeholders": {
+      "energy": {
+        "type": "String"
+      }
+    }
+  },
+  "journal_recap_dominant_energy_empty": "Selecting an energy level helps us personalize suggestions.",
+  "journal_recap_average_sleep": "Over the last 30 days, your average sleep was {hours} h.",
+  "@journal_recap_average_sleep": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "journal_recap_weekly_entries": "This week you logged {days} days, and your latest entry is dated {date}.",
+  "@journal_recap_weekly_entries": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "journal_recap_title": "Monthly recap",
+  "journal_recap_free_plan_note": "Free plan recap covers the latest 30 days. More detailed graphs are coming soon.",
+  "journal_recap_empty": "Monthly recap is generated automatically after you log entries during the last 30 days.",
+  "common_add": "Add",
+  "schedule_page_title": "Schedule",
+  "schedule_add_block": "Add block",
+  "schedule_edit_block": "Edit block",
+  "schedule_empty_state": "No schedule blocks yet.",
+  "schedule_default_focus": "Focus routine",
+  "schedule_field_title": "Title",
+  "schedule_field_title_hint": "e.g. Morning focus session",
+  "schedule_field_title_error_empty": "Title cannot be empty",
+  "schedule_field_title_required": "Title is required",
+  "schedule_field_start": "Start time",
+  "schedule_field_end": "End time",
+  "schedule_field_repeat": "Repeat",
+  "schedule_field_routine_type": "Routine type",
+  "schedule_field_select_custom": "Select custom routine",
+  "schedule_field_built_in_label": "Built-in routine",
+  "schedule_field_built_in_helper": "This uses the current built-in routine setup.",
+  "schedule_field_notes": "Notes",
+  "schedule_field_notes_hint": "Optional notes about this schedule block",
+  "schedule_field_notes_helper": "Add any relevant details or reminders",
+  "schedule_repeat_none": "Do not repeat",
+  "schedule_repeat_daily": "Every day",
+  "schedule_repeat_weekdays": "Weekdays",
+  "schedule_repeat_weekend": "Weekend",
+  "schedule_routine_type_builtIn": "Built-in",
+  "schedule_routine_type_custom": "Custom",
+  "timer_nav_session_complete": "Session complete",
+  "timer_nav_time_remaining": "Time remaining {time}",
+  "@timer_nav_time_remaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_target_distance": "Target • {distance} km",
+  "@timer_nav_target_distance": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_target_duration": "Target • {minutes} min",
+  "@timer_nav_target_duration": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_voice_on": "Voice guidance • On",
+  "timer_nav_voice_off": "Voice guidance • Off",
+  "timer_nav_last_cue": "Last cue • {ago}",
+  "@timer_nav_last_cue": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_next_cue_in": "Next cue in {time}",
+  "@timer_nav_next_cue_in": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_just_now": "Just now",
+  "timer_nav_seconds_ago": "{seconds}s ago",
+  "@timer_nav_seconds_ago": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_minutes_ago": "{minutes}m ago",
+  "@timer_nav_minutes_ago": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_hours_ago": "{hours}h ago",
+  "@timer_nav_hours_ago": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_hours_minutes_ago": "{hours}h {minutes}m ago",
+  "@timer_nav_hours_minutes_ago": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_remaining_clock": "{minutes}:{seconds}",
+  "@timer_nav_remaining_clock": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_remaining_hours_minutes": "{hours}h {minutes}m",
+  "@timer_nav_remaining_hours_minutes": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_state_on": "On",
+  "timer_nav_state_off": "Off",
+  "timer_nav_checklist_count_one": "1 item",
+  "timer_nav_checklist_count_other": "{count} items",
+  "@timer_nav_checklist_count_other": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_target_distance_value": "{distance} km distance",
+  "@timer_nav_target_distance_value": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_target_duration_value": "{minutes} min duration",
+  "@timer_nav_target_duration_value": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_summary_title": "Workout navigator summary",
+  "timer_nav_summary_completed_at": "Completed at {time}",
+  "@timer_nav_summary_completed_at": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_summary_duration": "Duration • {duration}",
+  "@timer_nav_summary_duration": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_summary_target": "Target • {target}",
+  "@timer_nav_summary_target": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_summary_voice": "Voice guidance • {state}",
+  "@timer_nav_summary_voice": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_summary_checklist": "Checklist • {count}",
+  "@timer_nav_summary_checklist": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "community_join_button": "Join challenge",
+  "community_privacy_label": "Privacy",
+  "community_create_name_label": "Challenge name",
+  "community_create_description_label": "Description",
+  "community_create_duration_label": "Duration: {days} days",
+  "@community_create_duration_label": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "community_create_goal_label": "Daily goal: {minutes} min",
+  "@community_create_goal_label": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "community_create_submit": "Create challenge",
+  "community_create_success": "Challenge created successfully",
+  "community_copy_invite": "Copy invite code",
+  "community_copy_invite_success": "Invite code copied",
+  "community_item_unlocked": "Unlocked",
+  "community_join_title": "Join challenge",
+  "community_join_description": "Enter an invite code to join a challenge.",
+  "community_join_placeholder": "Invite code",
+  "community_join_submit": "Join",
+  "community_join_success": "Joined challenge",
+  "community_join_error": "Failed to join challenge",
+  "community_invite_code": "Invite code: {code}",
+  "@community_invite_code": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_workout_metrics_refreshed": "Workout metrics refreshed.",
+  "wearable_permission_denied": "Permission denied: {error}",
+  "@wearable_permission_denied": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "automation_section_title": "Automations",
+  "automation_calendar_title": "Calendar",
+  "automation_calendar_description": "Connect your calendar and surface upcoming events.",
+  "automation_calendar_connect": "Connect calendar",
+  "automation_calendar_connected": "Calendar connected",
+  "automation_calendar_permission_error": "Calendar permission was not granted.",
+  "automation_calendar_no_events": "No upcoming events",
+  "automation_calendar_next_event": "Next: {title} at {time}",
+  "@automation_calendar_next_event": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "automation_calendar_failed": "Failed to load calendar events.",
+  "automation_shortcuts_title": "Shortcuts",
+  "automation_shortcuts_description": "Register quick actions for starting routines faster.",
+  "automation_shortcuts_register": "Register shortcuts",
+  "automation_shortcuts_registered": "Shortcuts registered",
+  "automation_shortcuts_failed": "Failed to register shortcuts.",
+  "sleep_builder_title": "Sleep Routine Builder",
+  "sleep_builder_clear_button": "Clear",
+  "sleep_builder_goal_label": "Goal",
+  "sleep_builder_goal_rest": "Rest",
+  "sleep_builder_goal_standard": "Standard",
+  "sleep_builder_goal_recovery": "Recovery",
+  "sleep_builder_intent_label": "Plan by",
+  "sleep_builder_intent_duration": "Duration",
+  "sleep_builder_intent_wake_time": "Wake-up time",
+  "sleep_builder_save_button": "Save selection",
+  "sleep_builder_duration_value": "Target sleep: {duration}",
+  "@sleep_builder_duration_value": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "sleep_builder_wake_time_label": "Wake-up time",
+  "sleep_builder_summary_header": "Recommended: sleep at {bed}, wake at {wake} ({duration})",
+  "@sleep_builder_summary_header": {
+    "placeholders": {
+      "bed": {
+        "type": "String"
+      },
+      "wake": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "sleep_builder_duration_hours_minutes": "{hours} hr {minutes} min",
+  "@sleep_builder_duration_hours_minutes": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "sleep_builder_duration_hours_only": "{hours} hr",
+  "@sleep_builder_duration_hours_only": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "sleep_builder_duration_minutes_only": "{minutes} min",
+  "@sleep_builder_duration_minutes_only": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_sleep_smart_alarm_title": "Smart alarm",
+  "timer_sleep_smart_alarm_on": "Enabled",
+  "timer_sleep_smart_alarm_off": "Disabled",
+  "journal_reminder_notification_title": "Journal reminder",
+  "journal_reminder_notification_body": "Take a minute to log your mood and sleep.",
+  "timer_workout_tts_round_start": "Round {round} of {total}. Let's go.",
+  "@timer_workout_tts_round_start": {
+    "placeholders": {
+      "round": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_workout_tts_rest": "Rest for {seconds} seconds.",
+  "@timer_workout_tts_rest": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_workout_tts_complete": "Workout complete. Great job.",
+  "analytics_dashboard_title": "Cross-Domain Dashboard",
+  "analytics_dashboard_export": "Export PDF",
+  "analytics_dashboard_export_success": "Exported to {path}",
+  "@analytics_dashboard_export_success": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "analytics_dashboard_export_error": "Export failed: {error}",
+  "@analytics_dashboard_export_error": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "analytics_dashboard_last_updated": "Last updated: {date}",
+  "@analytics_dashboard_last_updated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "analytics_dashboard_range_label": "Range",
+  "analytics_dashboard_range_7": "Last 7 days",
+  "analytics_dashboard_range_14": "Last 14 days",
+  "analytics_dashboard_range_30": "Last 30 days",
+  "analytics_dashboard_avg_focus": "Avg focus",
+  "analytics_dashboard_avg_sleep": "Avg sleep",
+  "analytics_dashboard_avg_mood": "Avg mood",
+  "analytics_dashboard_summary_minutes": "{minutes} min",
+  "@analytics_dashboard_summary_minutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "analytics_dashboard_sleep_debt": "Sleep debt",
+  "analytics_dashboard_sleep_debt_hours": "{hours} hr",
+  "@analytics_dashboard_sleep_debt_hours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "analytics_dashboard_correlation_focus_sleep": "Focus ↔ Sleep",
+  "analytics_dashboard_correlation_sleep_mood": "Sleep ↔ Mood",
+  "analytics_dashboard_correlation_focus_mood": "Focus ↔ Mood",
+  "analytics_dashboard_correlation_positive": "Positive correlation",
+  "analytics_dashboard_correlation_neutral": "Neutral correlation",
+  "analytics_dashboard_correlation_negative": "Negative correlation",
+  "analytics_dashboard_highlight_focus": "Best focus day",
+  "analytics_dashboard_highlight_sleep": "Best sleep day",
+  "analytics_dashboard_highlight_mood": "Lowest mood day",
+  "analytics_dashboard_highlight_missing": "N/A",
+  "analytics_dashboard_chart_label_focus": "Focus",
+  "analytics_dashboard_chart_label_sleep": "Sleep",
+  "analytics_dashboard_chart_label_mood": "Mood",
+  "analytics_dashboard_table_header_date": "Date",
+  "analytics_dashboard_table_header_focus": "Focus (min)",
+  "analytics_dashboard_table_header_sleep": "Sleep (min)",
+  "analytics_dashboard_table_header_mood": "Mood",
+  "analytics_dashboard_table_header_journal_sleep": "Journal sleep (h)",
+  "analytics_dashboard_empty": "No data available for this range.",
+  "analytics_dashboard_pdf_generated_on": "Generated on {date}",
+  "@analytics_dashboard_pdf_generated_on": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "analytics_dashboard_pdf_correlations_heading": "Correlation analysis",
+  "analytics_dashboard_pdf_metric": "Metric",
+  "analytics_dashboard_pdf_coefficient": "Coefficient",
+  "analytics_dashboard_pdf_interpretation": "Interpretation",
+  "workout_route_run_park_loop_title": "Park Loop (5 km)",
+  "workout_route_run_park_loop_description": "Flat paved loop with two gradual inclines. Ideal for an even tempo.",
+  "workout_route_run_park_loop_offline_summary": "- Warm up with 5 minutes of easy jogging.\n- Settle into a steady tempo for 20 minutes.\n- Finish with a 7 minute push, then walk to cool down.",
+  "workout_route_run_park_loop_segment_1_focus": "Warm-up",
+  "workout_route_run_park_loop_segment_1_cue": "Start with a light jog and focus on relaxed breathing.",
+  "workout_route_run_park_loop_segment_2_focus": "Steady pace",
+  "workout_route_run_park_loop_segment_2_cue": "Hold conversational pace, reset shoulders at the midpoint.",
+  "workout_route_run_park_loop_segment_3_focus": "Finish strong",
+  "workout_route_run_park_loop_segment_3_cue": "Increase cadence on the final incline and cool down at the gate.",
+  "workout_route_run_park_loop_voice_1": "Head into your steady pace and keep breathing rhythmically.",
+  "workout_route_run_park_loop_voice_2": "Final push coming up, lift your knees slightly and stay tall.",
+  "workout_route_run_river_trail_title": "River Trail Cruise (8 km)",
+  "workout_route_run_river_trail_description": "Gravel path along the river with light shade. Minimal traffic on weekday mornings.",
+  "workout_route_run_river_trail_offline_summary": "- Jog lightly for 10 minutes while warming up.\n- Maintain conversation pace along the river loop.\n- Cool down with a relaxed jog and finish walking.",
+  "workout_route_run_river_trail_segment_1_focus": "Easy jog",
+  "workout_route_run_river_trail_segment_1_cue": "Stay relaxed and let your breathing guide the effort.",
+  "workout_route_run_river_trail_segment_2_focus": "Cruise",
+  "workout_route_run_river_trail_segment_2_cue": "Hold a pace where you can chat in short sentences.",
+  "workout_route_run_river_trail_segment_3_focus": "Cool-down",
+  "workout_route_run_river_trail_segment_3_cue": "Ease to a jog and finish with a short walk by the bridge.",
+  "workout_route_run_river_trail_voice_1": "Find your cruise effort, aim for conversation pace.",
+  "workout_route_run_river_trail_voice_2": "Ease off the throttle and prepare to cool down.",
+  "workout_route_run_neighborhood_easy_title": "Neighborhood Shake-out (3 km)",
+  "workout_route_run_neighborhood_easy_description": "Short residential loop with minimal traffic. Perfect for recovery pace runs.",
+  "workout_route_run_neighborhood_easy_offline_summary": "- Brisk walk for 5 minutes.\n- Jog easily around your block, focusing on relaxed strides.\n- Finish with a short walk and light stretching.",
+  "workout_route_run_neighborhood_easy_segment_1_focus": "Walk & mobilise",
+  "workout_route_run_neighborhood_easy_segment_1_cue": "Start with a brisk walk and ankle rolls.",
+  "workout_route_run_neighborhood_easy_segment_2_focus": "Shake-out jog",
+  "workout_route_run_neighborhood_easy_segment_2_cue": "Keep the pace gentle; focus on smooth strides.",
+  "workout_route_run_neighborhood_easy_segment_3_focus": "Cooldown walk",
+  "workout_route_run_neighborhood_easy_segment_3_cue": "Gradually slow to a walk and let your breathing settle.",
+  "workout_route_run_neighborhood_easy_voice_1": "Ease into a gentle jog; this is all about recovery.",
+  "workout_route_ride_greenbelt_title": "Greenbelt Spin (12 km)",
+  "workout_route_ride_greenbelt_description": "Smooth cycling path with gentle rollers. Watch for families near the playground section.",
+  "workout_route_ride_greenbelt_offline_summary": "- Spin up for 7 minutes and check posture.\n- Maintain steady effort through rolling hills.\n- Cool down with an easy spin back to the start.",
+  "workout_route_ride_greenbelt_segment_1_focus": "Spin-up",
+  "workout_route_ride_greenbelt_segment_1_cue": "Spin comfortably at 85 RPM and check posture.",
+  "workout_route_ride_greenbelt_segment_2_focus": "Rolling effort",
+  "workout_route_ride_greenbelt_segment_2_cue": "Hold steady effort; shift smoothly on rollers.",
+  "workout_route_ride_greenbelt_segment_3_focus": "Easy spin",
+  "workout_route_ride_greenbelt_segment_3_cue": "Downshift and let the legs flush out before finishing.",
+  "workout_route_ride_greenbelt_voice_1": "Roll into your main effort and keep cadence in the 90 range.",
+  "workout_route_ride_commute_intervals_title": "City Commute Sprint (18 km)",
+  "workout_route_ride_commute_intervals_description": "Urban bike lanes with two timed traffic light sections. Great for interval style ride.",
+  "workout_route_ride_commute_intervals_offline_summary": "- Easy spin for 5 minutes.\n- Perform 2-minute surges followed by 2-minute steady spins for 25 minutes.\n- Finish with an easy 10-minute commute pace cooldown.",
+  "workout_route_ride_commute_intervals_segment_1_focus": "Warm-up spin",
+  "workout_route_ride_commute_intervals_segment_1_cue": "Stay in easy gear and bring cadence to 90 RPM.",
+  "workout_route_ride_commute_intervals_segment_2_focus": "Intervals",
+  "workout_route_ride_commute_intervals_segment_2_cue": "Alternate 2 minutes strong / 2 minutes steady. Use traffic lights as recovery.",
+  "workout_route_ride_commute_intervals_segment_3_focus": "Cool-down",
+  "workout_route_ride_commute_intervals_segment_3_cue": "Shift down and cruise back, rolling shoulders and relaxing grip.",
+  "workout_route_ride_commute_intervals_voice_1": "First hard effort: stand for 30 seconds, then settle.",
+  "workout_route_ride_commute_intervals_voice_2": "Last push, focus on clean pedal strokes.",
+  "workout_route_tip_pacing_light": "Keep your heart rate low and focus on smooth breathing.",
+  "workout_route_tip_pacing_moderate": "Aim for sustainable effort, breathing harder but still able to talk.",
+  "workout_route_tip_pacing_vigorous": "Use intervals: short surges followed by controlled recovery sections.",
+  "workout_route_tip_hydrate": "Hydrate before starting. Bring a small bottle if you expect warmer weather.",
+  "workout_route_tip_map_preview": "Preview the map image before you head out so you recognise key turns.",
+  "workout_route_tip_landmarks": "Decide on your loop in advance; note landmarks to keep track of distance.",
+  "workout_route_dynamic_intensity_light": "Easy",
+  "workout_route_dynamic_intensity_moderate": "Steady",
+  "workout_route_dynamic_intensity_vigorous": "Power",
+  "workout_route_dynamic_discipline_running": "Neighborhood Run",
+  "workout_route_dynamic_discipline_cycling": "City Ride",
+  "workout_route_dynamic_title": "{intensity} {discipline}",
+  "@workout_route_dynamic_title": {
+    "placeholders": {
+      "intensity": {
+        "type": "String"
+      },
+      "discipline": {
+        "type": "String"
+      }
+    }
+  },
+  "workout_route_dynamic_description": "Aim for {distance} km over about {minutes} minutes. Split your effort into warm-up, steady work, and cooldown.",
+  "@workout_route_dynamic_description": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "workout_route_dynamic_offline_summary": "- Warm up for 3 minutes.\n- Hold your target effort through the middle of the session.\n- Finish with a short cooldown walk or spin.",
+  "workout_route_dynamic_segment_1_focus": "Warm-up",
+  "workout_route_dynamic_segment_1_cue": "Keep the opening minutes relaxed and let breathing settle.",
+  "workout_route_dynamic_segment_2_focus": "Main effort",
+  "workout_route_dynamic_segment_2_cue": "Stay within sustainable effort. Adjust pace if breathing spikes.",
+  "workout_route_dynamic_segment_3_focus": "Cooldown",
+  "workout_route_dynamic_segment_3_cue": "Ease off the effort and finish with light breathing work.",
+  "workout_route_dynamic_voice_1": "Move into your main effort; keep shoulders relaxed.",
+  "workout_route_dynamic_voice_2": "Final minutes, focus on smooth form before cooling down.",
   "figma_workout_current_step": "Current step: {step}",
   "@figma_workout_current_step": {
     "placeholders": {
@@ -1989,662 +2831,5 @@
         "type": "String"
       }
     }
-  },
-  "casual_home_quick_focus": "Start focus",
-  "casual_home_quick_workout": "Workout routine",
-  "casual_home_quick_sleep": "Sleep routine",
-  "casual_home_quick_journal": "Write journal",
-  "casual_home_quick_stats": "View stats",
-  "casual_home_quick_guided": "Guided Sessions",
-  "casual_home_quick_title": "Quick links",
-  "casual_home_quick_subtitle": "Jump straight to your most-used tools.",
-  "casual_home_topbar_streak": "{days}-day routine streak",
-  "@casual_home_topbar_streak": {
-    "placeholders": {
-      "days": {
-        "type": "String"
-      }
-    }
-  },
-  "casual_home_overview_title": "Today's rhythm summary",
-  "casual_home_overview_subtitle": "See focus, workout, and sleep at a glance.",
-  "casual_home_overview_stats_cta": "Detailed stats",
-  "casual_home_hours_value": "{hours}h",
-  "@casual_home_hours_value": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
-  "casual_home_next_focus_title": "Focus block comes first",
-  "casual_home_next_focus_subtitle": "{minutes} min left to hit today’s target.",
-  "@casual_home_next_focus_subtitle": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "casual_home_next_focus_cta": "Start focus",
-  "casual_home_next_workout_title": "Keep momentum with movement",
-  "casual_home_next_workout_subtitle": "A short routine can quickly boost energy.",
-  "casual_home_next_workout_cta": "Open workout",
-  "casual_home_next_sleep_title": "Start sleep prep early",
-  "casual_home_next_sleep_subtitle": "Your bedtime routine shapes tomorrow’s focus.",
-  "casual_home_next_sleep_cta": "Sleep routine",
-  "casual_home_next_done_title": "All daily goals completed",
-  "casual_home_next_done_subtitle": "Wrap up your day with stats and journaling.",
-  "casual_home_next_done_cta": "View stats",
-  "casual_home_signal_streak": "{days}d streak",
-  "@casual_home_signal_streak": {
-    "placeholders": {
-      "days": {
-        "type": "String"
-      }
-    }
-  },
-  "casual_home_signal_focus_low": "Focus is low",
-  "casual_home_signal_focus_ok": "Focus is stable",
-  "casual_home_signal_workout_low": "Need movement",
-  "casual_home_signal_workout_ok": "Workout active",
-  "casual_home_signal_sleep_low": "Sleep prep needed",
-  "casual_home_signal_sleep_ok": "Sleep rhythm is good",
-  "casual_home_flow_title": "Daily routine flow",
-  "casual_home_flow_subtitle": "Move through your steps in order.",
-  "casual_home_flow_done_count": "{done}/{total} complete",
-  "@casual_home_flow_done_count": {
-    "placeholders": {
-      "done": {
-        "type": "String"
-      },
-      "total": {
-        "type": "String"
-      }
-    }
-  },
-  "casual_home_flow_done": "Goal done",
-  "casual_home_flow_focus_title": "Focus session",
-  "casual_home_flow_focus_progress": "{current}/{goal} min",
-  "@casual_home_flow_focus_progress": {
-    "placeholders": {
-      "current": {
-        "type": "String"
-      },
-      "goal": {
-        "type": "String"
-      }
-    }
-  },
-  "casual_home_flow_workout_title": "Workout routine",
-  "casual_home_flow_workout_progress": "{current}/30 min",
-  "@casual_home_flow_workout_progress": {
-    "placeholders": {
-      "current": {
-        "type": "String"
-      }
-    }
-  },
-  "casual_home_flow_sleep_title": "Sleep routine",
-  "casual_home_flow_sleep_progress": "{current}/8h",
-  "@casual_home_flow_sleep_progress": {
-    "placeholders": {
-      "current": {
-        "type": "String"
-      }
-    }
-  },
-  "casual_home_flow_journal_title": "Day journal",
-  "casual_home_flow_journal_after_done": "Write your routine reflection",
-  "casual_home_flow_journal_before_done": "Leave a short status note",
-  "casual_home_state_done": "Done",
-  "casual_home_state_ready": "In progress",
-  "casual_home_state_suggested": "Suggested",
-  "casual_home_insight_focus_title": "Insight: focus is the key variable",
-  "casual_home_insight_focus_message": "Improving focus raises total completion fastest.",
-  "casual_home_insight_focus_action": "Fill {minutes} min of focus",
-  "@casual_home_insight_focus_action": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "casual_home_insight_workout_title": "Insight: energy balance is low",
-  "casual_home_insight_workout_message": "Short movement improves both stamina and clarity.",
-  "casual_home_insight_workout_action": "Do {minutes} min workout",
-  "@casual_home_insight_workout_action": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "casual_home_insight_sleep_title": "Insight: sleep prep matters most",
-  "casual_home_insight_sleep_message": "Early wind-down reduces tomorrow’s focus swings.",
-  "casual_home_insight_sleep_action": "Recover {hours}h sleep",
-  "@casual_home_insight_sleep_action": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
-  "more_hub_title": "Life Hub",
-  "more_hub_subtitle": "Manage execution, tracking, and backup by purpose.",
-  "more_hub_section_now_title": "Do now",
-  "more_hub_section_now_subtitle": "Start today’s routine immediately.",
-  "more_hub_section_tracking_title": "Track and review",
-  "more_hub_section_tracking_subtitle": "Record today and inspect long-term trends.",
-  "more_hub_section_data_title": "Data management",
-  "more_hub_section_data_subtitle": "Keep your history safe and recoverable.",
-  "more_hub_action_focus_title": "Start focus",
-  "more_hub_action_focus_subtitle_done": "Today's focus target is complete.",
-  "more_hub_action_focus_subtitle_pending": "Launch a focus timer now.",
-  "more_hub_action_workout_title": "Workout routine",
-  "more_hub_action_workout_subtitle_done": "Workout target complete.",
-  "more_hub_action_workout_subtitle_pending": "Boost condition with a short session.",
-  "more_hub_action_sleep_title": "Sleep routine",
-  "more_hub_action_sleep_subtitle_done": "Sleep target complete today.",
-  "more_hub_action_sleep_subtitle_pending": "Run your wind-down plan before bed.",
-  "more_hub_action_journal_title": "Journal",
-  "more_hub_action_journal_subtitle": "Capture today’s status and thoughts.",
-  "more_hub_action_journal_status": "Recommended: 3-line summary",
-  "more_hub_action_stats_title": "Stats",
-  "more_hub_action_stats_subtitle": "Check trend and routine changes.",
-  "more_hub_action_stats_status": "Completion {percent}%",
-  "@more_hub_action_stats_status": {
-    "placeholders": {
-      "percent": {
-        "type": "String"
-      }
-    }
-  },
-  "more_hub_action_backup_title": "Backup",
-  "more_hub_action_backup_subtitle": "Keep your data safe.",
-  "more_hub_action_backup_status_none": "No backup history",
-  "more_hub_action_backup_status_days": "Last backup {days} days ago",
-  "@more_hub_action_backup_status_days": {
-    "placeholders": {
-      "days": {
-        "type": "String"
-      }
-    }
-  },
-  "more_hub_action_guided_title": "Guided Session",
-  "more_hub_action_guided_subtitle": "Run curated multi-step routines.",
-  "more_hub_action_guided_status": "Coach flow available",
-  "more_hub_status_done": "Done",
-  "more_hub_status_minutes_left": "{minutes}m left",
-  "@more_hub_status_minutes_left": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "more_hub_status_hours_left": "{hours}h left",
-  "@more_hub_status_hours_left": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
-  "more_hub_tag_now": "Now",
-  "more_hub_tag_recommended": "Recommended",
-  "more_hub_tag_evening": "Evening",
-  "more_hub_tag_record": "Record",
-  "more_hub_tag_analysis": "Analysis",
-  "more_hub_tag_safe": "Safe",
-  "more_hub_summary_title": "Today's recommended run",
-  "more_hub_summary_body_done": "All major routines are complete. Wrap up with review.",
-  "more_hub_summary_body_pending": "Start the most needed routine right now.",
-  "more_hub_summary_chip_focus_done": "Focus done",
-  "more_hub_summary_chip_focus_left": "Focus {minutes}m left",
-  "@more_hub_summary_chip_focus_left": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "more_hub_summary_chip_workout_done": "Workout done",
-  "more_hub_summary_chip_workout_left": "Workout {minutes}m left",
-  "@more_hub_summary_chip_workout_left": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "more_hub_summary_chip_sleep_done": "Sleep done",
-  "more_hub_summary_chip_sleep_left": "Sleep {hours}h left",
-  "@more_hub_summary_chip_sleep_left": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
-  "more_hub_summary_focus_cta": "Start focus",
-  "more_hub_summary_stats_cta": "Open stats",
-  "more_hub_pinned_title": "Pinned shortcuts",
-  "guided_sessions_title": "Guided sessions",
-  "guided_sessions_intro": "Multi-step session templates for focus, energy, and sleep.",
-  "guided_session_step_item": "{mode} {minutes}m",
-  "@guided_session_step_item": {
-    "placeholders": {
-      "mode": {
-        "type": "String"
-      },
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "guided_session_start_button": "Start now ({minutes}m)",
-  "@guided_session_start_button": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "guided_session_focus_boost_title": "Focus Boost 45",
-  "guided_session_focus_boost_subtitle": "Two focus blocks with one reset break.",
-  "guided_session_energy_reset_title": "Energy Reset Sprint",
-  "guided_session_energy_reset_subtitle": "Wake up body first, then lock into focus.",
-  "guided_session_sleep_landing_title": "Sleep Landing",
-  "guided_session_sleep_landing_subtitle": "Soft transition from rest to sleep flow.",
-  "guided_session_badge_focus": "Focus",
-  "guided_session_badge_energy": "Energy",
-  "guided_session_badge_night": "Night",
-  "guided_session_voice_step_start": "Step {step} of {total}. {mode} for {minutes} minutes.",
-  "@guided_session_voice_step_start": {
-    "placeholders": {
-      "step": {
-        "type": "String"
-      },
-      "total": {
-        "type": "String"
-      },
-      "mode": {
-        "type": "String"
-      },
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "guided_session_voice_complete": "Guided session complete. Great consistency today.",
-  "guided_session_progress_title": "Guided run status",
-  "guided_session_progress_count": "Step {current}/{total}",
-  "@guided_session_progress_count": {
-    "placeholders": {
-      "current": {
-        "type": "String"
-      },
-      "total": {
-        "type": "String"
-      }
-    }
-  },
-  "guided_session_progress_now": "Now: {segment}",
-  "@guided_session_progress_now": {
-    "placeholders": {
-      "segment": {
-        "type": "String"
-      }
-    }
-  },
-  "guided_session_progress_next": "Next: {segment}",
-  "@guided_session_progress_next": {
-    "placeholders": {
-      "segment": {
-        "type": "String"
-      }
-    }
-  },
-  "guided_session_progress_all_done": "Final step in progress",
-  "guided_session_now_badge": "Now",
-  "guided_session_complete_title": "Guided session completed",
-  "guided_session_complete_body": "You completed {title}. Keep the rhythm going.",
-  "@guided_session_complete_body": {
-    "placeholders": {
-      "title": {
-        "type": "String"
-      }
-    }
-  },
-  "guided_session_complete_summary": "{steps} steps · {minutes} minutes",
-  "@guided_session_complete_summary": {
-    "placeholders": {
-      "steps": {
-        "type": "String"
-      },
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "guided_session_complete_restart": "Run again",
-  "guided_session_complete_home": "Back to home",
-  "recommendation_focus_title": "Recommendation: strengthen focus first",
-  "recommendation_focus_message": "Completing focus target gives the fastest daily quality gain.",
-  "recommendation_focus_message_streak": "Your streak is solid. One more focus block keeps momentum.",
-  "recommendation_focus_action": "Add {minutes}m focus",
-  "@recommendation_focus_action": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "recommendation_workout_title": "Recommendation: add a movement break",
-  "recommendation_workout_message": "A short workout improves both stamina and concentration.",
-  "recommendation_workout_action": "Do {minutes}m workout",
-  "@recommendation_workout_action": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "recommendation_sleep_title": "Recommendation: secure sleep before night",
-  "recommendation_sleep_message": "Early wind-down stabilizes tomorrow’s mental performance.",
-  "recommendation_sleep_action": "Recover {hours}h sleep",
-  "@recommendation_sleep_action": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
-  "recommendation_dismiss_tooltip": "Hide recommendation for today",
-  "paywall_proof_title": "Your current momentum",
-  "paywall_proof_body": "Premium becomes more valuable as your routine consistency grows.",
-  "paywall_proof_streak": "{days}-day streak",
-  "@paywall_proof_streak": {
-    "placeholders": {
-      "days": {
-        "type": "String"
-      }
-    }
-  },
-  "paywall_proof_completion": "{percent}% complete today",
-  "@paywall_proof_completion": {
-    "placeholders": {
-      "percent": {
-        "type": "String"
-      }
-    }
-  },
-  "paywall_preview_title": "Your 7-day performance preview",
-  "paywall_preview_subtitle": "Premium turns this weekly pattern into measurable improvements.",
-  "paywall_preview_weekly_total": "{minutes}m tracked this week",
-  "@paywall_preview_weekly_total": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "paywall_preview_daily_average": "{minutes}m daily average",
-  "@paywall_preview_daily_average": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "paywall_preview_momentum_score": "Momentum score {score}/100",
-  "@paywall_preview_momentum_score": {
-    "placeholders": {
-      "score": {
-        "type": "String"
-      }
-    }
-  },
-  "paywall_preview_next_milestone": "{days} days to your {target}-day streak milestone",
-  "@paywall_preview_next_milestone": {
-    "placeholders": {
-      "days": {
-        "type": "String"
-      },
-      "target": {
-        "type": "String"
-      }
-    }
-  },
-  "paywall_preview_goal_reached": "Milestone reached. Keep compounding your streak.",
-  "sleep_analysis_privacy_title": "Privacy note",
-  "sleep_analysis_privacy_body": "Sleep sound analysis runs on-device. You can delete local summary and recording anytime.",
-  "sleep_analysis_delete_data_tooltip": "Delete local sleep data",
-  "sleep_analysis_delete_data_title": "Delete sleep sound data?",
-  "sleep_analysis_delete_data_message": "This removes the latest analysis summary and local recording file from this device.",
-  "sleep_analysis_delete_data_confirm": "Delete now",
-  "sleep_analysis_delete_data_done": "Local sleep sound data deleted.",
-  "onboarding_skip_button": "Skip for now",
-  "casual_home_detail_title": "Today detail insight",
-  "casual_home_detail_subtitle": "Open to see flow health and recommendation",
-  "timer_focus_quick_routine_title": "Quick focus routine",
-  "timer_focus_quick_preset_25": "25m Pomodoro",
-  "timer_focus_quick_preset_45": "45m Deep Work",
-  "timer_focus_quick_preset_90": "90m Flow",
-  "timer_workout_overlay_distance_km": "{distance} km",
-  "@timer_workout_overlay_distance_km": {
-    "placeholders": {
-      "distance": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_overlay_estimated_min": "{minutes} min",
-  "@timer_workout_overlay_estimated_min": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_overlay_map_preview_fallback": "Map preview coming soon",
-  "timer_workout_overlay_session_complete": "Session complete",
-  "timer_workout_overlay_time_remaining": "Time remaining {time}",
-  "@timer_workout_overlay_time_remaining": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_overlay_target_distance": "Target • {distance} km",
-  "@timer_workout_overlay_target_distance": {
-    "placeholders": {
-      "distance": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_overlay_target_duration": "Target • {minutes} min",
-  "@timer_workout_overlay_target_duration": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_overlay_voice_on": "Voice guidance • On",
-  "timer_workout_overlay_voice_off": "Voice guidance • Off",
-  "timer_workout_overlay_last_cue": "Last cue • {ago}",
-  "@timer_workout_overlay_last_cue": {
-    "placeholders": {
-      "ago": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_overlay_next_cue_in": "Next cue in {time}",
-  "@timer_workout_overlay_next_cue_in": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_overlay_offline_instructions": "Offline instructions",
-  "timer_workout_overlay_cue_just_now": "Just now",
-  "timer_workout_overlay_cue_seconds_ago": "{seconds}s ago",
-  "@timer_workout_overlay_cue_seconds_ago": {
-    "placeholders": {
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_overlay_cue_minutes_ago": "{minutes}m ago",
-  "@timer_workout_overlay_cue_minutes_ago": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_overlay_cue_hours_ago": "{hours}h ago",
-  "@timer_workout_overlay_cue_hours_ago": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_overlay_cue_hours_minutes_ago": "{hours}h {minutes}m ago",
-  "@timer_workout_overlay_cue_hours_minutes_ago": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      },
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_duration_hours_short": "{hours}h",
-  "@timer_duration_hours_short": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_duration_hours_minutes_short": "{hours}h {minutes}m",
-  "@timer_duration_hours_minutes_short": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      },
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_duration_minutes_short": "{minutes}m",
-  "@timer_duration_minutes_short": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_duration_minutes_seconds_short": "{minutes}m {seconds}s",
-  "@timer_duration_minutes_seconds_short": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      },
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_duration_seconds_short": "{seconds}s",
-  "@timer_duration_seconds_short": {
-    "placeholders": {
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_summary_voice_on": "On",
-  "timer_workout_summary_voice_off": "Off",
-  "timer_workout_summary_checklist_one": "1 item",
-  "timer_workout_summary_checklist_many": "{count} items",
-  "@timer_workout_summary_checklist_many": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_summary_target_distance": "{distance} km distance",
-  "@timer_workout_summary_target_distance": {
-    "placeholders": {
-      "distance": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_summary_target_duration": "{minutes} min duration",
-  "@timer_workout_summary_target_duration": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_summary_title": "Workout navigator summary",
-  "timer_workout_summary_completed_at": "Completed at {time}",
-  "@timer_workout_summary_completed_at": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_summary_badge_duration": "Duration • {duration}",
-  "@timer_workout_summary_badge_duration": {
-    "placeholders": {
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_summary_badge_target": "Target • {target}",
-  "@timer_workout_summary_badge_target": {
-    "placeholders": {
-      "target": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_summary_badge_voice_guidance": "Voice guidance • {status}",
-  "@timer_workout_summary_badge_voice_guidance": {
-    "placeholders": {
-      "status": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_summary_badge_checklist": "Checklist • {count}",
-  "@timer_workout_summary_badge_checklist": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
-  "figma_sleep_input_target_minute_hint": "0-59",
-  "figma_sleep_science_tip_room": "🌙 Cool, dark room = better sleep",
-  "figma_sleep_science_tip_screens": "✨ No screens 1 hour before bed",
-  "figma_sleep_science_tip_consistency": "🌟 Consistent sleep schedule helps"
+  }
 }

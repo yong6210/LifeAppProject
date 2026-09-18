@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:life_app/design/app_theme.dart';
+import 'package:life_app/design/design_tokens.dart';
 import 'package:life_app/features/timer/timer_controller.dart';
 import 'package:life_app/features/workout/models/workout_navigator_models.dart';
 import 'package:life_app/features/workout/workout_navigator_controller.dart';
+import 'package:life_app/features/workout/workout_navigator_localization.dart';
 import 'package:life_app/l10n/app_localizations.dart';
 import 'package:life_app/services/analytics/analytics_service.dart';
+import 'package:life_app/widgets/glass_card.dart';
+import 'package:life_app/widgets/page_frame.dart';
 
 class WorkoutNavigatorPage extends ConsumerStatefulWidget {
   const WorkoutNavigatorPage({super.key});
@@ -23,20 +28,21 @@ class WorkoutNavigatorPage extends ConsumerStatefulWidget {
 class _WorkoutNavigatorPageState extends ConsumerState<WorkoutNavigatorPage> {
   final Map<String, bool> _checklistState = {};
   List<_ChecklistItem> _checklistItems(AppLocalizations l10n) => [
-    _ChecklistItem(
-      id: 'hydrate',
-      label: l10n.tr('workoutNavigatorChecklistHydrate'),
-    ),
-    _ChecklistItem(
-      id: 'warmup',
-      label: l10n.tr('workoutNavigatorChecklistWarmup'),
-    ),
-    _ChecklistItem(id: 'gear', label: l10n.tr('workoutNavigatorChecklistGear')),
-    _ChecklistItem(
-      id: 'volume',
-      label: l10n.tr('workoutNavigatorChecklistVolume'),
-    ),
-  ];
+        _ChecklistItem(
+          id: 'hydrate',
+          label: l10n.tr('workoutNavigatorChecklistHydrate'),
+        ),
+        _ChecklistItem(
+          id: 'warmup',
+          label: l10n.tr('workoutNavigatorChecklistWarmup'),
+        ),
+        _ChecklistItem(
+            id: 'gear', label: l10n.tr('workoutNavigatorChecklistGear')),
+        _ChecklistItem(
+          id: 'volume',
+          label: l10n.tr('workoutNavigatorChecklistVolume'),
+        ),
+      ];
 
   @override
   void initState() {
@@ -51,68 +57,154 @@ class _WorkoutNavigatorPageState extends ConsumerState<WorkoutNavigatorPage> {
     final l10n = context.l10n;
     final navigatorState = ref.watch(workoutNavigatorProvider);
     final recommendation = navigatorState.recommendation;
+    final localizedRoute = localizeWorkoutNavigatorRoute(
+      recommendation.route,
+      l10n,
+    );
+    final localizedTips = localizedWorkoutNavigatorTips(localizedRoute, l10n);
     final theme = Theme.of(context);
     final navigator = Navigator.of(context);
     final checklistItems = _checklistItems(l10n);
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.tr('workoutNavigatorTitle'))),
-      body: ListView(
-        padding: const EdgeInsets.all(24),
-        children: [
-          Text(
-            l10n.tr('workoutNavigatorChooseActivity'),
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: _SelectableCard(
-                  isSelected:
-                      navigatorState.discipline == WorkoutDiscipline.running,
-                  icon: Icons.directions_run,
-                  title: l10n.tr('workoutNavigatorRunLabel'),
-                  subtitle: l10n.tr('workoutNavigatorRunSubtitle'),
-                  onTap: () => ref
-                      .read(workoutNavigatorProvider.notifier)
-                      .setDiscipline(WorkoutDiscipline.running),
-                ),
+      body: AppPageFrame(
+        maxWidth: 960,
+        safeArea: false,
+        child: ListView(
+          padding: DesignSpacing.screenPadding,
+          children: [
+            GlassCard(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 52,
+                    height: 52,
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.primaryContainer,
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    alignment: Alignment.center,
+                    child: const Icon(
+                      Icons.route_rounded,
+                      color: AppTheme.brandPrimary,
+                      size: 28,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    l10n.tr('workoutNavigatorTitle'),
+                    style: theme.textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(l10n.tr('workoutNavigatorConditionsSubtitle')),
+                  const SizedBox(height: 16),
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: [
+                      _InfoBadge(
+                        icon: localizedRoute.discipline ==
+                                WorkoutDiscipline.running
+                            ? Icons.directions_run_rounded
+                            : Icons.directions_bike_rounded,
+                        label: localizedRoute.title,
+                      ),
+                      _InfoBadge(
+                        icon: Icons.bolt_outlined,
+                        label:
+                            _labelForIntensity(l10n, localizedRoute.intensity),
+                      ),
+                      _InfoBadge(
+                        icon: Icons.schedule_outlined,
+                        label: l10n.tr('workoutNavigatorDurationMinutes', {
+                          'minutes': localizedRoute.estimatedMinutes
+                              .round()
+                              .toString(),
+                        }),
+                      ),
+                    ],
+                  ),
+                ],
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: _SelectableCard(
-                  isSelected:
-                      navigatorState.discipline == WorkoutDiscipline.cycling,
-                  icon: Icons.directions_bike,
-                  title: l10n.tr('workoutNavigatorRideLabel'),
-                  subtitle: l10n.tr('workoutNavigatorRideSubtitle'),
-                  onTap: () => ref
-                      .read(workoutNavigatorProvider.notifier)
-                      .setDiscipline(WorkoutDiscipline.cycling),
-                ),
+            ),
+            const SizedBox(height: 24),
+            Text(
+              l10n.tr('workoutNavigatorChooseActivity'),
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w600,
               ),
-            ],
-          ),
-          const SizedBox(height: 20),
-          Card(
-            color: theme.colorScheme.surfaceContainerHighest.withValues(
-              alpha: 0.65,
             ),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20),
+            const SizedBox(height: 12),
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final stacked = constraints.maxWidth < 640;
+                final cards = [
+                  _SelectableCard(
+                    isSelected:
+                        navigatorState.discipline == WorkoutDiscipline.running,
+                    icon: Icons.directions_run_rounded,
+                    title: l10n.tr('workoutNavigatorRunLabel'),
+                    subtitle: l10n.tr('workoutNavigatorRunSubtitle'),
+                    onTap: () => ref
+                        .read(workoutNavigatorProvider.notifier)
+                        .setDiscipline(WorkoutDiscipline.running),
+                  ),
+                  _SelectableCard(
+                    isSelected:
+                        navigatorState.discipline == WorkoutDiscipline.cycling,
+                    icon: Icons.directions_bike_rounded,
+                    title: l10n.tr('workoutNavigatorRideLabel'),
+                    subtitle: l10n.tr('workoutNavigatorRideSubtitle'),
+                    onTap: () => ref
+                        .read(workoutNavigatorProvider.notifier)
+                        .setDiscipline(WorkoutDiscipline.cycling),
+                  ),
+                ];
+
+                if (stacked) {
+                  return Column(
+                    children: [
+                      for (var i = 0; i < cards.length; i++) ...[
+                        cards[i],
+                        if (i != cards.length - 1) const SizedBox(height: 12),
+                      ],
+                    ],
+                  );
+                }
+
+                return Row(
+                  children: [
+                    Expanded(child: cards[0]),
+                    const SizedBox(width: 12),
+                    Expanded(child: cards[1]),
+                  ],
+                );
+              },
             ),
-            child: Padding(
+            const SizedBox(height: 20),
+            GlassCard(
               padding: const EdgeInsets.all(20),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(
-                    Icons.cloud_outlined,
-                    size: 28,
-                    color: theme.colorScheme.primary,
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.primaryContainer,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    alignment: Alignment.center,
+                    child: const Icon(
+                      Icons.cloud_outlined,
+                      size: 22,
+                      color: AppTheme.brandPrimary,
+                    ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -136,126 +228,122 @@ class _WorkoutNavigatorPageState extends ConsumerState<WorkoutNavigatorPage> {
                 ],
               ),
             ),
-          ),
-          const SizedBox(height: 20),
-          Text(
-            l10n.tr('workoutNavigatorIntensity'),
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 12,
-            runSpacing: 12,
-            children: WorkoutIntensity.values
-                .map((intensity) {
-                  return _SelectableCard(
-                    isSelected: navigatorState.intensity == intensity,
-                    icon: _iconForIntensity(intensity),
-                    title: _labelForIntensity(l10n, intensity),
-                    subtitle: _descriptionForIntensity(l10n, intensity),
-                    onTap: () => ref
-                        .read(workoutNavigatorProvider.notifier)
-                        .setIntensity(intensity),
-                    dense: true,
-                  );
-                })
-                .toList(growable: false),
-          ),
-          const SizedBox(height: 24),
-          Text(
-            l10n.tr('workoutNavigatorGoal'),
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 12),
-          SegmentedButton<WorkoutTargetType>(
-            segments: [
-              ButtonSegment(
-                value: WorkoutTargetType.distance,
-                label: Text(l10n.tr('workoutNavigatorTargetDistance')),
-                icon: const Icon(Icons.route_outlined),
+            const SizedBox(height: 20),
+            Text(
+              l10n.tr('workoutNavigatorIntensity'),
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w600,
               ),
-              ButtonSegment(
-                value: WorkoutTargetType.duration,
-                label: Text(l10n.tr('workoutNavigatorTargetDuration')),
-                icon: const Icon(Icons.timer_outlined),
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              children: WorkoutIntensity.values.map((intensity) {
+                return _SelectableCard(
+                  isSelected: navigatorState.intensity == intensity,
+                  icon: _iconForIntensity(intensity),
+                  title: _labelForIntensity(l10n, intensity),
+                  subtitle: _descriptionForIntensity(l10n, intensity),
+                  onTap: () => ref
+                      .read(workoutNavigatorProvider.notifier)
+                      .setIntensity(intensity),
+                  dense: true,
+                );
+              }).toList(growable: false),
+            ),
+            const SizedBox(height: 24),
+            Text(
+              l10n.tr('workoutNavigatorGoal'),
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w600,
               ),
-            ],
-            selected: <WorkoutTargetType>{navigatorState.targetType},
-            onSelectionChanged: (selection) {
-              ref
-                  .read(workoutNavigatorProvider.notifier)
-                  .setTargetType(selection.first);
-            },
-          ),
-          const SizedBox(height: 12),
-          _GoalPresetChips(
-            l10n: l10n,
-            discipline: navigatorState.discipline,
-            targetType: navigatorState.targetType,
-            distanceKm: navigatorState.distanceKm,
-            durationMinutes: navigatorState.durationMinutes,
-            onDistanceSelected: (value) => ref
-                .read(workoutNavigatorProvider.notifier)
-                .setDistanceKm(value),
-            onDurationSelected: (value) => ref
-                .read(workoutNavigatorProvider.notifier)
-                .setDurationMinutes(value),
-          ),
-          const SizedBox(height: 12),
-          if (navigatorState.targetType == WorkoutTargetType.distance)
-            _SliderTile(
-              label: l10n.tr('workoutNavigatorSliderDistanceLabel'),
-              value: navigatorState.distanceKm,
-              min: 2,
-              max: 20,
-              divisions: 18,
-              valueFormatter: (value) => l10n.tr('workoutNavigatorUnitKm', {
-                'value': value.toStringAsFixed(1),
-              }),
-              onChanged: (value) => ref
+            ),
+            const SizedBox(height: 12),
+            SegmentedButton<WorkoutTargetType>(
+              segments: [
+                ButtonSegment(
+                  value: WorkoutTargetType.distance,
+                  label: Text(l10n.tr('workoutNavigatorTargetDistance')),
+                  icon: const Icon(Icons.route_outlined),
+                ),
+                ButtonSegment(
+                  value: WorkoutTargetType.duration,
+                  label: Text(l10n.tr('workoutNavigatorTargetDuration')),
+                  icon: const Icon(Icons.timer_outlined),
+                ),
+              ],
+              selected: <WorkoutTargetType>{navigatorState.targetType},
+              onSelectionChanged: (selection) {
+                ref
+                    .read(workoutNavigatorProvider.notifier)
+                    .setTargetType(selection.first);
+              },
+            ),
+            const SizedBox(height: 12),
+            _GoalPresetChips(
+              l10n: l10n,
+              discipline: navigatorState.discipline,
+              targetType: navigatorState.targetType,
+              distanceKm: navigatorState.distanceKm,
+              durationMinutes: navigatorState.durationMinutes,
+              onDistanceSelected: (value) => ref
                   .read(workoutNavigatorProvider.notifier)
                   .setDistanceKm(value),
-            )
-          else
-            _SliderTile(
-              label: l10n.tr('workoutNavigatorSliderDurationLabel'),
-              value: navigatorState.durationMinutes,
-              min: 20,
-              max: 90,
-              divisions: 14,
-              valueFormatter: (value) => l10n.tr(
-                'workoutNavigatorUnitMinutes',
-                {'value': value.toStringAsFixed(0)},
-              ),
-              onChanged: (value) => ref
+              onDurationSelected: (value) => ref
                   .read(workoutNavigatorProvider.notifier)
                   .setDurationMinutes(value),
             ),
-          const SizedBox(height: 24),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
+            const SizedBox(height: 12),
+            if (navigatorState.targetType == WorkoutTargetType.distance)
+              _SliderTile(
+                label: l10n.tr('workoutNavigatorSliderDistanceLabel'),
+                value: navigatorState.distanceKm,
+                min: 2,
+                max: 20,
+                divisions: 18,
+                valueFormatter: (value) => l10n.tr('workoutNavigatorUnitKm', {
+                  'value': value.toStringAsFixed(1),
+                }),
+                onChanged: (value) => ref
+                    .read(workoutNavigatorProvider.notifier)
+                    .setDistanceKm(value),
+              )
+            else
+              _SliderTile(
+                label: l10n.tr('workoutNavigatorSliderDurationLabel'),
+                value: navigatorState.durationMinutes,
+                min: 20,
+                max: 90,
+                divisions: 14,
+                valueFormatter: (value) => l10n.tr(
+                  'workoutNavigatorUnitMinutes',
+                  {'value': value.toStringAsFixed(0)},
+                ),
+                onChanged: (value) => ref
+                    .read(workoutNavigatorProvider.notifier)
+                    .setDurationMinutes(value),
+              ),
+            const SizedBox(height: 24),
+            GlassCard(
+              padding: const EdgeInsets.all(20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    recommendation.route.title,
+                    localizedRoute.title,
                     style: theme.textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(height: 6),
-                  Text(recommendation.route.description),
-                  if (recommendation.route.mapAssetPath != null) ...[
+                  Text(localizedRoute.description),
+                  if (localizedRoute.mapAssetPath != null) ...[
                     const SizedBox(height: 12),
                     ClipRRect(
                       borderRadius: BorderRadius.circular(12),
                       child: Image.asset(
-                        recommendation.route.mapAssetPath!,
+                        localizedRoute.mapAssetPath!,
                         fit: BoxFit.cover,
                         height: 180,
                         width: double.infinity,
@@ -280,24 +368,21 @@ class _WorkoutNavigatorPageState extends ConsumerState<WorkoutNavigatorPage> {
                       _InfoBadge(
                         icon: Icons.social_distance_outlined,
                         label: l10n.tr('workoutNavigatorUnitKm', {
-                          'value': recommendation.route.distanceKm
-                              .toStringAsFixed(1),
+                          'value': localizedRoute.distanceKm.toStringAsFixed(1),
                         }),
                       ),
                       _InfoBadge(
                         icon: Icons.schedule_outlined,
                         label: l10n.tr('workoutNavigatorDurationMinutes', {
-                          'minutes': recommendation.route.estimatedMinutes
+                          'minutes': localizedRoute.estimatedMinutes
                               .round()
                               .toString(),
                         }),
                       ),
                       _InfoBadge(
                         icon: Icons.bolt_outlined,
-                        label: _labelForIntensity(
-                          l10n,
-                          recommendation.route.intensity,
-                        ),
+                        label:
+                            _labelForIntensity(l10n, localizedRoute.intensity),
                       ),
                     ],
                   ),
@@ -309,7 +394,7 @@ class _WorkoutNavigatorPageState extends ConsumerState<WorkoutNavigatorPage> {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  ...recommendation.tips.map(
+                  ...localizedTips.map(
                     (tip) => Padding(
                       padding: const EdgeInsets.only(bottom: 6),
                       child: Row(
@@ -323,7 +408,7 @@ class _WorkoutNavigatorPageState extends ConsumerState<WorkoutNavigatorPage> {
                       ),
                     ),
                   ),
-                  if (recommendation.route.segments.isNotEmpty) ...[
+                  if (localizedRoute.segments.isNotEmpty) ...[
                     const SizedBox(height: 16),
                     Text(
                       l10n.tr('workoutNavigatorPlanTitle'),
@@ -332,7 +417,7 @@ class _WorkoutNavigatorPageState extends ConsumerState<WorkoutNavigatorPage> {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    ...recommendation.route.segments.map(
+                    ...localizedRoute.segments.map(
                       (segment) => Padding(
                         padding: const EdgeInsets.only(bottom: 6),
                         child: Column(
@@ -351,7 +436,7 @@ class _WorkoutNavigatorPageState extends ConsumerState<WorkoutNavigatorPage> {
                       ),
                     ),
                   ],
-                  if (recommendation.route.voiceCues.isNotEmpty) ...[
+                  if (localizedRoute.voiceCues.isNotEmpty) ...[
                     const SizedBox(height: 16),
                     Text(
                       l10n.tr('workoutNavigatorVoicePreviewTitle'),
@@ -360,7 +445,7 @@ class _WorkoutNavigatorPageState extends ConsumerState<WorkoutNavigatorPage> {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    ...recommendation.route.voiceCues.map(
+                    ...localizedRoute.voiceCues.map(
                       (cue) => Padding(
                         padding: const EdgeInsets.only(bottom: 6),
                         child: Text(
@@ -406,50 +491,53 @@ class _WorkoutNavigatorPageState extends ConsumerState<WorkoutNavigatorPage> {
                   const SizedBox(height: 12),
                   TextButton.icon(
                     onPressed: () =>
-                        _showOfflineFallback(context, recommendation),
+                        _showOfflineFallback(context, localizedRoute),
                     icon: const Icon(Icons.download_outlined),
                     label: Text(l10n.tr('workoutNavigatorOfflineButton')),
                   ),
                   const SizedBox(height: 8),
-                  FilledButton.icon(
-                    onPressed: () async {
-                      final target = navigatorState.target;
-                      final checked = _checklistState.entries
-                          .where((entry) => entry.value)
-                          .length;
-                      await AnalyticsService.logEvent(
-                        'workout_navigator_start_button',
-                        {
-                          'route_id': recommendation.route.id,
-                          'discipline': recommendation.route.discipline.name,
-                          'intensity': recommendation.route.intensity.name,
-                          'target_type': target.type.name,
-                          'target_value': target.value,
-                          'voice_guidance_enabled':
-                              navigatorState.voiceGuidanceEnabled,
-                          'checklist_checked_count': checked,
-                        },
-                      );
-                      await ref
-                          .read(timerControllerProvider.notifier)
-                          .startNavigatorWorkout(
-                            route: recommendation.route,
-                            target: target,
-                            voiceGuidanceEnabled:
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      onPressed: () async {
+                        final target = navigatorState.target;
+                        final checked = _checklistState.entries
+                            .where((entry) => entry.value)
+                            .length;
+                        await AnalyticsService.logEvent(
+                          'workout_navigator_start_button',
+                          {
+                            'route_id': localizedRoute.id,
+                            'discipline': localizedRoute.discipline.name,
+                            'intensity': localizedRoute.intensity.name,
+                            'target_type': target.type.name,
+                            'target_value': target.value,
+                            'voice_guidance_enabled':
                                 navigatorState.voiceGuidanceEnabled,
-                            checklistCheckedCount: checked,
-                          );
-                      if (!mounted) return;
-                      navigator.pop();
-                    },
-                    icon: const Icon(Icons.play_arrow_rounded),
-                    label: Text(l10n.tr('workoutNavigatorStartButton')),
+                            'checklist_checked_count': checked,
+                          },
+                        );
+                        await ref
+                            .read(timerControllerProvider.notifier)
+                            .startNavigatorWorkout(
+                              route: localizedRoute,
+                              target: target,
+                              voiceGuidanceEnabled:
+                                  navigatorState.voiceGuidanceEnabled,
+                              checklistCheckedCount: checked,
+                            );
+                        if (!mounted) return;
+                        navigator.pop();
+                      },
+                      icon: const Icon(Icons.play_arrow_rounded),
+                      label: Text(l10n.tr('workoutNavigatorStartButton')),
+                    ),
                   ),
                 ],
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -492,7 +580,7 @@ class _WorkoutNavigatorPageState extends ConsumerState<WorkoutNavigatorPage> {
 
   Future<void> _showOfflineFallback(
     BuildContext context,
-    WorkoutNavigatorRecommendation recommendation,
+    WorkoutNavigatorRoute route,
   ) {
     final l10n = context.l10n;
     return showModalBottomSheet<void>(
@@ -508,12 +596,12 @@ class _WorkoutNavigatorPageState extends ConsumerState<WorkoutNavigatorPage> {
                 Text(
                   l10n.tr('workoutNavigatorOfflineTitle'),
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+                        fontWeight: FontWeight.w700,
+                      ),
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  recommendation.route.offlineSummary,
+                  route.offlineSummary,
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 12),
@@ -579,9 +667,8 @@ class _GoalPresetChips extends StatelessWidget {
     final presets = targetType == WorkoutTargetType.distance
         ? _distancePresets(discipline)
         : _durationPresets(discipline);
-    final selectedValue = targetType == WorkoutTargetType.distance
-        ? distanceKm
-        : durationMinutes;
+    final selectedValue =
+        targetType == WorkoutTargetType.distance ? distanceKm : durationMinutes;
 
     return Wrap(
       spacing: 8,
@@ -648,42 +735,69 @@ class _SelectableCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final selectedColor = theme.colorScheme.primaryContainer;
-    final baseColor = theme.colorScheme.surfaceContainerHighest;
+    final baseColor = theme.colorScheme.surface;
+    final borderColor = isSelected
+        ? AppTheme.brandPrimary.withValues(alpha: 0.22)
+        : theme.colorScheme.outline.withValues(alpha: 0.55);
+    final iconBackground = isSelected
+        ? AppTheme.brandPrimary.withValues(alpha: 0.12)
+        : theme.colorScheme.surfaceContainerHighest;
 
     return Material(
-      color: isSelected ? selectedColor : baseColor,
-      borderRadius: BorderRadius.circular(20),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(20),
-        onTap: onTap,
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: 16,
-            vertical: dense ? 14 : 20,
-          ),
-          child: Row(
-            crossAxisAlignment: dense
-                ? CrossAxisAlignment.center
-                : CrossAxisAlignment.start,
-            children: [
-              Icon(icon, size: dense ? 22 : 26),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(subtitle, style: theme.textTheme.bodySmall),
-                  ],
+      color: Colors.transparent,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        decoration: BoxDecoration(
+          color: isSelected ? selectedColor : baseColor,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: borderColor),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(20),
+          onTap: onTap,
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: dense ? 14 : 20,
+            ),
+            child: Row(
+              crossAxisAlignment:
+                  dense ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: dense ? 40 : 44,
+                  height: dense ? 40 : 44,
+                  decoration: BoxDecoration(
+                    color: iconBackground,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  alignment: Alignment.center,
+                  child: Icon(
+                    icon,
+                    size: dense ? 20 : 22,
+                    color: isSelected
+                        ? AppTheme.brandPrimary
+                        : theme.colorScheme.onSurface,
+                  ),
                 ),
-              ),
-            ],
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(subtitle, style: theme.textTheme.bodySmall),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -722,25 +836,34 @@ class _SliderTile extends StatelessWidget {
     final displayValue = valueFormatter != null
         ? valueFormatter!(value)
         : value.toStringAsFixed(1);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(label, style: Theme.of(context).textTheme.titleSmall),
-            Text(displayValue),
-          ],
-        ),
-        Slider(
-          value: value,
-          min: min,
-          max: max,
-          divisions: divisions,
-          label: displayValue,
-          onChanged: onChanged,
-        ),
-      ],
+    return GlassCard(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(label, style: Theme.of(context).textTheme.titleSmall),
+              Text(
+                displayValue,
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      color: AppTheme.brandPrimary,
+                      fontWeight: FontWeight.w700,
+                    ),
+              ),
+            ],
+          ),
+          Slider(
+            value: value,
+            min: min,
+            max: max,
+            divisions: divisions,
+            label: displayValue,
+            onChanged: onChanged,
+          ),
+        ],
+      ),
     );
   }
 }
@@ -757,11 +880,18 @@ class _InfoBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surfaceContainerHighest,
+        border: Border.all(
+          color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.4),
+        ),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
-        children: [Icon(icon, size: 18), const SizedBox(width: 6), Text(label)],
+        children: [
+          Icon(icon, size: 18, color: AppTheme.brandPrimary),
+          const SizedBox(width: 6),
+          Text(label),
+        ],
       ),
     );
   }

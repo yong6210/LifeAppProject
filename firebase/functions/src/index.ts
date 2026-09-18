@@ -35,6 +35,12 @@ const decorCatalog: Record<string, DecorItemConfig> = {
 
 const defaultOwnedItems = new Set<string>(['bed_basic']);
 const MAX_BUFF_VALUE = 1.0;
+const COMMUNITY_DAILY_REWARD_COINS = 15;
+const COMMUNITY_ROUTINE_PASS_EVERY_DAYS = 45;
+const COMMUNITY_ROUTINE_BOOST_DAYS = 7;
+const COMMUNITY_MUSIC_PACK_COST_COINS = 200;
+const COMMUNITY_REWARD_SCHEMA_VERSION = 1;
+const COMMUNITY_CHALLENGE_MEMBERS_SUBCOLLECTION = 'members';
 
 const moodPriority: Record<string, number> = {
   depleted: 0,
@@ -224,6 +230,369 @@ function areSlotMapsEqual(a: Record<string, string>, b: Record<string, string>):
   return true;
 }
 
+type CommunityRewardId = 'music_pack' | 'routine_boost_7d';
+
+interface CommunityRewardState {
+  coins: number;
+  streakDays: number;
+  totalCompletedDays: number;
+  routineBoostPasses: number;
+  routineBoostActiveUntil: Date | null;
+  musicUnlocked: boolean;
+  lastQuestDateKey: number;
+}
+
+interface SerializedCommunityRewardState {
+  coins: number;
+  streakDays: number;
+  totalCompletedDays: number;
+  routineBoostPasses: number;
+  routineBoostActiveUntil: string | null;
+  musicUnlocked: boolean;
+  lastQuestDateKey: number;
+  dailyQuestCompleted: boolean;
+}
+
+interface CommunityRewardCallableResult {
+  ok: true;
+  state: SerializedCommunityRewardState;
+  reward?: {
+    coinsGranted: number;
+    passGranted: number;
+  };
+  applied?: {
+    rewardId: CommunityRewardId;
+    coinsSpent: number;
+    passesSpent: number;
+    musicUnlocked: boolean;
+    routineBoostActiveUntil: string | null;
+  };
+}
+
+function parseIdempotencyKey(raw: unknown): string {
+  if (typeof raw !== 'string') {
+    throw new functions.https.HttpsError(
+      'invalid-argument',
+      'idempotencyKey is required',
+    );
+  }
+  const normalized = raw.trim();
+  if (!/^[a-zA-Z0-9:_-]{8,160}$/.test(normalized)) {
+    throw new functions.https.HttpsError(
+      'invalid-argument',
+      'idempotencyKey must be 8-160 characters ([a-zA-Z0-9:_-])',
+    );
+  }
+  return normalized;
+}
+
+function parseCommunityRewardId(raw: unknown): CommunityRewardId {
+  if (raw === 'music_pack' || raw === 'routine_boost_7d') {
+    return raw;
+  }
+  throw new functions.https.HttpsError(
+    'not-found',
+    'Unsupported community rewardId',
+  );
+}
+
+function toUtcDateKey(now: Date): number {
+  return now.getUTCFullYear() * 10000 + (now.getUTCMonth() + 1) * 100 + now.getUTCDate();
+}
+
+function parseDateLike(raw: unknown): Date | null {
+  if (!raw) {
+    return null;
+  }
+  if (raw instanceof admin.firestore.Timestamp) {
+    return raw.toDate();
+  }
+  if (raw instanceof Date) {
+    return Number.isNaN(raw.getTime()) ? null : raw;
+  }
+  if (typeof raw === 'string') {
+    const parsed = new Date(raw);
+    return Number.isNaN(parsed.getTime()) ? null : parsed;
+  }
+  return null;
+}
+
+function normalizeCommunityRewardState(raw: FirebaseFirestore.DocumentData | undefined): CommunityRewardState {
+  const doc = raw ?? {};
+  return {
+    coins: Number.isFinite(doc.coins) ? Math.max(0, Math.floor(Number(doc.coins))) : 0,
+    streakDays: Number.isFinite(doc.streakDays) ? Math.max(0, Math.floor(Number(doc.streakDays))) : 0,
+    totalCompletedDays: Number.isFinite(doc.totalCompletedDays)
+      ? Math.max(0, Math.floor(Number(doc.totalCompletedDays)))
+      : 0,
+    routineBoostPasses: Number.isFinite(doc.routineBoostPasses)
+      ? Math.max(0, Math.floor(Number(doc.routineBoostPasses)))
+      : 0,
+    routineBoostActiveUntil: parseDateLike(doc.routineBoostActiveUntil),
+    musicUnlocked: Boolean(doc.musicUnlocked),
+    lastQuestDateKey: Number.isFinite(doc.lastQuestDateKey)
+      ? Math.max(0, Math.floor(Number(doc.lastQuestDateKey)))
+      : 0,
+  };
+}
+
+function serializeCommunityRewardState(
+  state: CommunityRewardState,
+  todayUtcDateKey: number,
+): SerializedCommunityRewardState {
+  return {
+    coins: state.coins,
+    streakDays: state.streakDays,
+    totalCompletedDays: state.totalCompletedDays,
+    routineBoostPasses: state.routineBoostPasses,
+    routineBoostActiveUntil: state.routineBoostActiveUntil?.toISOString() ?? null,
+    musicUnlocked: state.musicUnlocked,
+    lastQuestDateKey: state.lastQuestDateKey,
+    dailyQuestCompleted: state.lastQuestDateKey === todayUtcDateKey,
+  };
+}
+
+function toNonNegativeInt(raw: unknown): number {
+  if (typeof raw === 'number' && Number.isFinite(raw)) {
+    return Math.max(0, Math.floor(raw));
+  }
+  if (typeof raw === 'string') {
+    const parsed = Number(raw);
+    if (Number.isFinite(parsed)) {
+      return Math.max(0, Math.floor(parsed));
+    }
+  }
+  return 0;
+}
+
+function toBool(raw: unknown): boolean {
+  if (typeof raw === 'boolean') {
+    return raw;
+  }
+  if (typeof raw === 'string') {
+    return raw.trim().toLowerCase() === 'true';
+  }
+  return false;
+}
+
+function normalizePremiumTier(
+  rawTier: unknown,
+  rawLegacyIsPremium: unknown,
+): 'free' | 'premium' {
+  if (typeof rawTier === 'string') {
+    const normalized = rawTier.trim().toLowerCase();
+    if (
+      normalized === 'premium' ||
+      normalized === 'pro' ||
+      normalized === 'plus'
+    ) {
+      return 'premium';
+    }
+    if (normalized === 'free' || normalized === 'basic') {
+      return 'free';
+    }
+  }
+  if (typeof rawLegacyIsPremium === 'boolean') {
+    return rawLegacyIsPremium ? 'premium' : 'free';
+  }
+  return 'free';
+}
+
+interface ChallengeMemberSnapshot {
+  id: string;
+  data: Record<string, unknown>;
+}
+
+function normalizeChallengeMemberSnapshot(
+  raw: unknown,
+): ChallengeMemberSnapshot | null {
+  if (!raw || typeof raw !== 'object') {
+    return null;
+  }
+
+  const value = raw as Record<string, unknown>;
+  const id = typeof value.id === 'string' ? value.id.trim() : '';
+  if (!id) {
+    return null;
+  }
+
+  const displayName = sanitizeDisplayName(value.displayName) ?? 'Unknown';
+  const joinedAt = parseDateLike(value.joinedAt);
+  const avatarUrl = typeof value.avatarUrl === 'string'
+    ? value.avatarUrl.trim()
+    : '';
+
+  const data: Record<string, unknown> = {
+    id,
+    displayName,
+    focusMinutes: toNonNegativeInt(value.focusMinutes),
+    restMinutes: toNonNegativeInt(value.restMinutes),
+    joinedAt: joinedAt ? admin.firestore.Timestamp.fromDate(joinedAt) : null,
+    completed: toBool(value.completed),
+    premiumTier: normalizePremiumTier(value.premiumTier, value.isPremium),
+  };
+  if (avatarUrl) {
+    data.avatarUrl = avatarUrl;
+  }
+
+  return {id, data};
+}
+
+function normalizeChallengeMemberSnapshots(raw: unknown): ChallengeMemberSnapshot[] {
+  if (!Array.isArray(raw)) {
+    return [];
+  }
+
+  const seen = new Set<string>();
+  const normalized: ChallengeMemberSnapshot[] = [];
+  for (const value of raw) {
+    const parsed = normalizeChallengeMemberSnapshot(value);
+    if (!parsed) {
+      continue;
+    }
+    if (seen.has(parsed.id)) {
+      continue;
+    }
+    seen.add(parsed.id);
+    normalized.push(parsed);
+  }
+  return normalized;
+}
+
+function normalizeChallengeMemberIds(raw: unknown): string[] {
+  if (!Array.isArray(raw)) {
+    return [];
+  }
+  const seen = new Set<string>();
+  const ids: string[] = [];
+  for (const value of raw) {
+    if (typeof value !== 'string') {
+      continue;
+    }
+    const id = value.trim();
+    if (!id || seen.has(id)) {
+      continue;
+    }
+    seen.add(id);
+    ids.push(id);
+  }
+  return ids;
+}
+
+function areStringListsEqual(a: string[], b: string[]): boolean {
+  if (a.length !== b.length) {
+    return false;
+  }
+  for (let index = 0; index < a.length; index += 1) {
+    if (a[index] !== b[index]) {
+      return false;
+    }
+  }
+  return true;
+}
+
+async function clearChallengeMembersSubcollection(
+  challengeRef: FirebaseFirestore.DocumentReference,
+): Promise<number> {
+  const memberSnap = await challengeRef
+    .collection(COMMUNITY_CHALLENGE_MEMBERS_SUBCOLLECTION)
+    .get();
+  if (memberSnap.empty) {
+    return 0;
+  }
+
+  const batch = admin.firestore().batch();
+  for (const doc of memberSnap.docs) {
+    batch.delete(doc.ref);
+  }
+  await batch.commit();
+  return memberSnap.docs.length;
+}
+
+export async function syncChallengeMembersSubcollection({
+  challengeRef,
+  challengeData,
+  serverTimestamp,
+}: {
+  challengeRef: FirebaseFirestore.DocumentReference;
+  challengeData: FirebaseFirestore.DocumentData;
+  serverTimestamp: () => FirebaseFirestore.FieldValue;
+}): Promise<{
+  syncedMembers: number;
+  removedMembers: number;
+  memberIdsUpdated: boolean;
+  skipped: boolean;
+}> {
+  const normalizedMembers = normalizeChallengeMemberSnapshots(
+    challengeData.members,
+  );
+  if (normalizedMembers.length === 0) {
+    return {
+      syncedMembers: 0,
+      removedMembers: 0,
+      memberIdsUpdated: false,
+      skipped: true,
+    };
+  }
+
+  const nextMemberIds = normalizedMembers.map((member) => member.id);
+  const currentMemberIds = normalizeChallengeMemberIds(challengeData.memberIds);
+  const existingMembersSnap = await challengeRef
+    .collection(COMMUNITY_CHALLENGE_MEMBERS_SUBCOLLECTION)
+    .get();
+  const nextIdSet = new Set(nextMemberIds);
+
+  const batch = admin.firestore().batch();
+  let mutationCount = 0;
+  for (const member of normalizedMembers) {
+    batch.set(
+      challengeRef
+        .collection(COMMUNITY_CHALLENGE_MEMBERS_SUBCOLLECTION)
+        .doc(member.id),
+      {
+        ...member.data,
+        updatedAt: serverTimestamp(),
+      },
+      {merge: true},
+    );
+    mutationCount += 1;
+  }
+
+  let removedMembers = 0;
+  for (const doc of existingMembersSnap.docs) {
+    if (nextIdSet.has(doc.id)) {
+      continue;
+    }
+    batch.delete(doc.ref);
+    mutationCount += 1;
+    removedMembers += 1;
+  }
+
+  const memberIdsUpdated = !areStringListsEqual(currentMemberIds, nextMemberIds);
+  if (memberIdsUpdated) {
+    batch.set(
+      challengeRef,
+      {
+        memberIds: nextMemberIds,
+        updatedAt: serverTimestamp(),
+      },
+      {merge: true},
+    );
+    mutationCount += 1;
+  }
+
+  if (mutationCount > 0) {
+    await batch.commit();
+  }
+
+  return {
+    syncedMembers: normalizedMembers.length,
+    removedMembers,
+    memberIdsUpdated,
+    skipped: false,
+  };
+}
+
 export async function applyLifeBuddyStateWrite({
   beforeData,
   afterData,
@@ -341,6 +710,42 @@ export const onLifeBuddyStateWrite = functions.firestore
           error: (eventError as Error).message,
         });
       }
+    }
+
+    return null;
+  });
+
+export const onCommunityChallengeWrite = functions.firestore
+  .document('challenges/{challengeId}')
+  .onWrite(async (change, context) => {
+    const challengeId = context.params.challengeId as string;
+
+    if (!change.after.exists) {
+      const removedMembers = await clearChallengeMembersSubcollection(
+        change.before.ref,
+      );
+      if (removedMembers > 0) {
+        functions.logger.info('Cleared challenge member subcollection', {
+          challengeId,
+          removedMembers,
+        });
+      }
+      return null;
+    }
+
+    const afterData = change.after.data();
+    if (!afterData) {
+      return null;
+    }
+
+    const legacyMembers = Array.isArray(afterData.members)
+      ? afterData.members.length
+      : 0;
+    if (legacyMembers > 0) {
+      functions.logger.warn('Legacy challenge members array detected', {
+        challengeId,
+        legacyMembers,
+      });
     }
 
     return null;
@@ -495,6 +900,357 @@ export const unlockDecorItem = functions.https.onCall(async (data, context) => {
     remainingCoins: writeResult.softCurrency,
     requiresPremium: decor.requiresPremium,
   };
+});
+
+export const communityGetRewardState = functions.https.onCall(async (_data, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError('unauthenticated', 'Login required');
+  }
+
+  const uid = context.auth.uid;
+  const stateRef = admin.firestore().doc(`users/${uid}/community_rewards/state`);
+  const snap = await stateRef.get();
+  const todayUtcDateKey = toUtcDateKey(new Date());
+  const state = normalizeCommunityRewardState(snap.data());
+
+  return {
+    ok: true,
+    initialized: snap.exists,
+    state: serializeCommunityRewardState(state, todayUtcDateKey),
+  };
+});
+
+export const communityClaimDailyQuest = functions.https.onCall(async (data, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError('unauthenticated', 'Login required');
+  }
+
+  const uid = context.auth.uid;
+  const idempotencyKey = parseIdempotencyKey(data?.idempotencyKey);
+  const stateRef = admin.firestore().doc(`users/${uid}/community_rewards/state`);
+  const operationRef = admin.firestore().doc(
+    `users/${uid}/community_rewards/state/operations/${idempotencyKey}`,
+  );
+  const eventRef = admin.firestore()
+    .collection(`users/${uid}/community_rewards/state/events`)
+    .doc();
+  const todayUtcDateKey = toUtcDateKey(new Date());
+  const requestHash = `communityClaimDailyQuest:v1:${todayUtcDateKey}`;
+  const serverTimestamp = admin.firestore.FieldValue.serverTimestamp;
+
+  try {
+    const result = await admin.firestore().runTransaction<CommunityRewardCallableResult>(
+      async (tx) => {
+      const [operationSnap, stateSnap] = await Promise.all([
+        tx.get(operationRef),
+        tx.get(stateRef),
+      ]);
+
+      if (operationSnap.exists) {
+        const operationData = operationSnap.data() ?? {};
+        if (operationData.requestHash !== requestHash) {
+          throw new functions.https.HttpsError(
+            'failed-precondition',
+            'idempotencyKey already used with a different request',
+          );
+        }
+        const cached = operationData.resultSnapshot;
+        if (!cached || typeof cached !== 'object') {
+          throw new functions.https.HttpsError(
+            'internal',
+            'Stored operation result is invalid',
+          );
+        }
+        return cached as CommunityRewardCallableResult;
+      }
+
+      const currentState = normalizeCommunityRewardState(stateSnap.data());
+      if (currentState.lastQuestDateKey === todayUtcDateKey) {
+        throw new functions.https.HttpsError(
+          'failed-precondition',
+          'Daily quest already claimed today',
+        );
+      }
+
+      const nextTotalCompletedDays = currentState.totalCompletedDays + 1;
+      const passGranted = nextTotalCompletedDays % COMMUNITY_ROUTINE_PASS_EVERY_DAYS === 0 ? 1 : 0;
+      const nextState: CommunityRewardState = {
+        ...currentState,
+        coins: currentState.coins + COMMUNITY_DAILY_REWARD_COINS,
+        streakDays: currentState.streakDays + 1,
+        totalCompletedDays: nextTotalCompletedDays,
+        routineBoostPasses: currentState.routineBoostPasses + passGranted,
+        lastQuestDateKey: todayUtcDateKey,
+      };
+
+      tx.set(
+        stateRef,
+        {
+          coins: nextState.coins,
+          streakDays: nextState.streakDays,
+          totalCompletedDays: nextState.totalCompletedDays,
+          routineBoostPasses: nextState.routineBoostPasses,
+          routineBoostActiveUntil: nextState.routineBoostActiveUntil
+            ? admin.firestore.Timestamp.fromDate(nextState.routineBoostActiveUntil)
+            : null,
+          musicUnlocked: nextState.musicUnlocked,
+          lastQuestDateKey: nextState.lastQuestDateKey,
+          schemaVersion: COMMUNITY_REWARD_SCHEMA_VERSION,
+          updatedAt: serverTimestamp(),
+        },
+        {merge: true},
+      );
+
+      const resultSnapshot: CommunityRewardCallableResult = {
+        ok: true,
+        reward: {
+          coinsGranted: COMMUNITY_DAILY_REWARD_COINS,
+          passGranted,
+        },
+        state: serializeCommunityRewardState(nextState, todayUtcDateKey),
+      };
+
+      tx.set(
+        operationRef,
+        {
+          operationType: 'communityClaimDailyQuest',
+          requestHash,
+          resultSnapshot,
+          createdAt: serverTimestamp(),
+        },
+        {merge: false},
+      );
+
+      tx.set(
+        eventRef,
+        {
+          type: 'quest_claimed',
+          delta: {
+            coins: COMMUNITY_DAILY_REWARD_COINS,
+            routineBoostPasses: passGranted,
+          },
+          idempotencyKey,
+          createdAt: serverTimestamp(),
+          meta: {
+            dateKey: todayUtcDateKey,
+          },
+        },
+        {merge: false},
+      );
+
+        return resultSnapshot;
+      },
+    );
+
+    functions.logger.info('community_reward_daily_claim_success', {
+      uid,
+      idempotencyKey,
+      coinsGranted: result.reward?.coinsGranted ?? 0,
+      passGranted: result.reward?.passGranted ?? 0,
+      coinsBalance: result.state.coins,
+      streakDays: result.state.streakDays,
+      totalCompletedDays: result.state.totalCompletedDays,
+      routineBoostPasses: result.state.routineBoostPasses,
+    });
+
+    return result;
+  } catch (error) {
+    const errorCode = error instanceof functions.https.HttpsError
+      ? error.code
+      : 'unknown';
+    functions.logger.warn('community_reward_daily_claim_failed', {
+      uid,
+      idempotencyKey,
+      errorCode,
+      error: (error as Error).message,
+    });
+    throw error;
+  }
+});
+
+export const communityRedeemReward = functions.https.onCall(async (data, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError('unauthenticated', 'Login required');
+  }
+
+  const uid = context.auth.uid;
+  const rewardId = parseCommunityRewardId(data?.rewardId);
+  const idempotencyKey = parseIdempotencyKey(data?.idempotencyKey);
+
+  const stateRef = admin.firestore().doc(`users/${uid}/community_rewards/state`);
+  const operationRef = admin.firestore().doc(
+    `users/${uid}/community_rewards/state/operations/${idempotencyKey}`,
+  );
+  const eventRef = admin.firestore()
+    .collection(`users/${uid}/community_rewards/state/events`)
+    .doc();
+  const todayUtcDateKey = toUtcDateKey(new Date());
+  const requestHash = `communityRedeemReward:v1:${rewardId}`;
+  const serverTimestamp = admin.firestore.FieldValue.serverTimestamp;
+
+  try {
+    const result = await admin.firestore().runTransaction<CommunityRewardCallableResult>(
+      async (tx) => {
+      const [operationSnap, stateSnap] = await Promise.all([
+        tx.get(operationRef),
+        tx.get(stateRef),
+      ]);
+
+      if (operationSnap.exists) {
+        const operationData = operationSnap.data() ?? {};
+        if (operationData.requestHash !== requestHash) {
+          throw new functions.https.HttpsError(
+            'failed-precondition',
+            'idempotencyKey already used with a different request',
+          );
+        }
+        const cached = operationData.resultSnapshot;
+        if (!cached || typeof cached !== 'object') {
+          throw new functions.https.HttpsError(
+            'internal',
+            'Stored operation result is invalid',
+          );
+        }
+        return cached as CommunityRewardCallableResult;
+      }
+
+      const currentState = normalizeCommunityRewardState(stateSnap.data());
+      let coinsSpent = 0;
+      let passesSpent = 0;
+      let nextRoutineBoostUntil = currentState.routineBoostActiveUntil;
+      let nextMusicUnlocked = currentState.musicUnlocked;
+
+      if (rewardId === 'music_pack') {
+        if (currentState.musicUnlocked) {
+          throw new functions.https.HttpsError(
+            'failed-precondition',
+            'Music pack already unlocked',
+          );
+        }
+        if (currentState.coins < COMMUNITY_MUSIC_PACK_COST_COINS) {
+          throw new functions.https.HttpsError(
+            'failed-precondition',
+            'Not enough coins',
+          );
+        }
+        coinsSpent = COMMUNITY_MUSIC_PACK_COST_COINS;
+        nextMusicUnlocked = true;
+      } else {
+        if (currentState.routineBoostPasses <= 0) {
+          throw new functions.https.HttpsError(
+            'failed-precondition',
+            'Not enough routine boost passes',
+          );
+        }
+        passesSpent = 1;
+        const now = new Date();
+        const activeBase =
+          currentState.routineBoostActiveUntil &&
+          currentState.routineBoostActiveUntil.getTime() > now.getTime()
+            ? currentState.routineBoostActiveUntil
+            : now;
+        nextRoutineBoostUntil = new Date(
+          activeBase.getTime() + COMMUNITY_ROUTINE_BOOST_DAYS * 24 * 60 * 60 * 1000,
+        );
+      }
+
+      const nextState: CommunityRewardState = {
+        ...currentState,
+        coins: Math.max(0, currentState.coins - coinsSpent),
+        routineBoostPasses: Math.max(0, currentState.routineBoostPasses - passesSpent),
+        routineBoostActiveUntil: nextRoutineBoostUntil,
+        musicUnlocked: nextMusicUnlocked,
+      };
+
+      tx.set(
+        stateRef,
+        {
+          coins: nextState.coins,
+          streakDays: nextState.streakDays,
+          totalCompletedDays: nextState.totalCompletedDays,
+          routineBoostPasses: nextState.routineBoostPasses,
+          routineBoostActiveUntil: nextState.routineBoostActiveUntil
+            ? admin.firestore.Timestamp.fromDate(nextState.routineBoostActiveUntil)
+            : null,
+          musicUnlocked: nextState.musicUnlocked,
+          lastQuestDateKey: nextState.lastQuestDateKey,
+          schemaVersion: COMMUNITY_REWARD_SCHEMA_VERSION,
+          updatedAt: serverTimestamp(),
+        },
+        {merge: true},
+      );
+
+      const resultSnapshot: CommunityRewardCallableResult = {
+        ok: true,
+        applied: {
+          rewardId,
+          coinsSpent,
+          passesSpent,
+          musicUnlocked: nextState.musicUnlocked,
+          routineBoostActiveUntil: nextState.routineBoostActiveUntil?.toISOString() ?? null,
+        },
+        state: serializeCommunityRewardState(nextState, todayUtcDateKey),
+      };
+
+      tx.set(
+        operationRef,
+        {
+          operationType: 'communityRedeemReward',
+          requestHash,
+          resultSnapshot,
+          createdAt: serverTimestamp(),
+        },
+        {merge: false},
+      );
+
+      tx.set(
+        eventRef,
+        {
+          type: rewardId === 'music_pack' ? 'music_unlocked' : 'routine_boost_activated',
+          delta: {
+            coins: -coinsSpent,
+            routineBoostPasses: -passesSpent,
+          },
+          idempotencyKey,
+          createdAt: serverTimestamp(),
+          meta: {
+            rewardId,
+            routineBoostActiveUntil: resultSnapshot.applied?.routineBoostActiveUntil ?? null,
+          },
+        },
+        {merge: false},
+      );
+
+        return resultSnapshot;
+      },
+    );
+
+    functions.logger.info('community_reward_redeem_success', {
+      uid,
+      idempotencyKey,
+      rewardId,
+      coinsSpent: result.applied?.coinsSpent ?? 0,
+      passesSpent: result.applied?.passesSpent ?? 0,
+      coinsBalance: result.state.coins,
+      routineBoostPasses: result.state.routineBoostPasses,
+      musicUnlocked: result.state.musicUnlocked,
+      routineBoostActiveUntil: result.applied?.routineBoostActiveUntil ?? null,
+    });
+
+    return result;
+  } catch (error) {
+    const errorCode = error instanceof functions.https.HttpsError
+      ? error.code
+      : 'unknown';
+    functions.logger.warn('community_reward_redeem_failed', {
+      uid,
+      idempotencyKey,
+      rewardId,
+      errorCode,
+      error: (error as Error).message,
+    });
+    throw error;
+  }
 });
 
 async function appendPartyActivity(partyId: string, data: {
@@ -922,6 +1678,10 @@ export const __testHelpers = {
   sanitizeBuffSnapshot,
   aggregateBuffMaps,
   pickAverageMood,
+  normalizeChallengeMemberSnapshot,
+  normalizeChallengeMemberSnapshots,
+  normalizeChallengeMemberIds,
+  areStringListsEqual,
   decorCatalog,
   allowedSlots,
 };

@@ -20,14 +20,22 @@ class UserProfile {
   final String premiumTier;
 
   factory UserProfile.fromFirestore(DocumentSnapshot doc) {
-    final data = doc.data() as Map<String, dynamic>;
+    final raw = doc.data();
+    final data = raw is Map<String, dynamic> ? raw : const <String, dynamic>{};
+    final displayName = _nonEmptyOrFallback(
+      _asNullableString(data['displayName']),
+      'Anonymous User',
+    );
     return UserProfile(
       uid: doc.id,
-      displayName: data['displayName'] as String,
-      email: data['email'] as String?,
-      avatarUrl: data['avatarUrl'] as String?,
-      timezone: data['timezone'] as String?,
-      premiumTier: data['premiumTier'] as String? ?? 'free',
+      displayName: displayName,
+      email: _asNullableString(data['email']),
+      avatarUrl: _asNullableString(data['avatarUrl']),
+      timezone: _asNullableString(data['timezone']),
+      premiumTier: _normalizePremiumTier(
+        data['premiumTier'],
+        legacyIsPremium: data['isPremium'],
+      ),
     );
   }
 
@@ -40,6 +48,42 @@ class UserProfile {
       'premiumTier': premiumTier,
     };
   }
+}
+
+String? _asNullableString(dynamic value) {
+  if (value is! String) {
+    return null;
+  }
+  final trimmed = value.trim();
+  return trimmed.isEmpty ? null : trimmed;
+}
+
+String _nonEmptyOrFallback(String? value, String fallback) {
+  final trimmed = value?.trim() ?? '';
+  return trimmed.isEmpty ? fallback : trimmed;
+}
+
+String _normalizePremiumTier(dynamic raw, {dynamic legacyIsPremium}) {
+  if (raw is bool) {
+    return raw ? 'premium' : 'free';
+  }
+  if (raw is String) {
+    final normalized = raw.trim().toLowerCase();
+    if (normalized == 'premium' ||
+        normalized == 'pro' ||
+        normalized == 'plus') {
+      return 'premium';
+    }
+    if (normalized == 'free' || normalized == 'basic') {
+      return 'free';
+    }
+  }
+
+  if (legacyIsPremium is bool) {
+    return legacyIsPremium ? 'premium' : 'free';
+  }
+
+  return 'free';
 }
 
 class ProfileRepository {

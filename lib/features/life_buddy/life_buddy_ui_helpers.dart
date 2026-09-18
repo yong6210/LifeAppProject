@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:life_app/design/app_theme.dart';
 import 'package:life_app/features/life_buddy/life_buddy_models.dart';
+import 'package:life_app/l10n/app_localizations.dart';
 
 class LifeBuddyMoodDetails {
   const LifeBuddyMoodDetails({
@@ -15,41 +17,45 @@ class LifeBuddyMoodDetails {
   final String emoji;
 }
 
-LifeBuddyMoodDetails describeMood(LifeBuddyMood mood, ThemeData theme) {
+LifeBuddyMoodDetails describeMood(
+  LifeBuddyMood mood,
+  ThemeData theme,
+  AppLocalizations l10n,
+) {
   switch (mood) {
     case LifeBuddyMood.depleted:
-      return const LifeBuddyMoodDetails(
-        title: '지친 상태',
-        description: '휴식과 수면을 챙겨 라이프 버디의 컨디션을 회복시켜 주세요.',
-        color: Colors.redAccent,
+      return LifeBuddyMoodDetails(
+        title: l10n.tr('lifebuddy_mood_title_depleted'),
+        description: l10n.tr('lifebuddy_feedback_depleted'),
+        color: AppTheme.brandSecondary,
         emoji: '😴',
       );
     case LifeBuddyMood.low:
-      return const LifeBuddyMoodDetails(
-        title: '살짝 저조해요',
-        description: '수면 비중을 조금 더 늘리면 활력이 돌아올 거예요.',
-        color: Colors.deepOrange,
+      return LifeBuddyMoodDetails(
+        title: l10n.tr('lifebuddy_mood_title_low'),
+        description: l10n.tr('lifebuddy_feedback_low'),
+        color: AppTheme.brandSecondary,
         emoji: '🥱',
       );
     case LifeBuddyMood.steady:
       return LifeBuddyMoodDetails(
-        title: '안정적이에요',
-        description: '현재 루틴을 유지하면 좋은 컨디션을 지속할 수 있어요.',
+        title: l10n.tr('lifebuddy_mood_title_steady'),
+        description: l10n.tr('lifebuddy_feedback_steady'),
         color: theme.colorScheme.primary,
         emoji: '🙂',
       );
     case LifeBuddyMood.thriving:
-      return const LifeBuddyMoodDetails(
-        title: '매우 활기차요',
-        description: '집중과 휴식의 균형이 잘 맞춰졌어요. 계속 이어가 볼까요?',
-        color: Colors.teal,
+      return LifeBuddyMoodDetails(
+        title: l10n.tr('lifebuddy_mood_title_thriving'),
+        description: l10n.tr('lifebuddy_feedback_thriving'),
+        color: AppTheme.brandPrimary,
         emoji: '😄',
       );
     case LifeBuddyMood.radiant:
-      return const LifeBuddyMoodDetails(
-        title: '빛이 나요',
-        description: '완벽한 루틴 덕분에 라이프 버디가 최고 컨디션이에요!',
-        color: Colors.purple,
+      return LifeBuddyMoodDetails(
+        title: l10n.tr('lifebuddy_mood_title_radiant'),
+        description: l10n.tr('lifebuddy_feedback_radiant'),
+        color: AppTheme.brandPrimary,
         emoji: '🤩',
       );
   }
@@ -62,40 +68,56 @@ class LifeBuddyBuffDetails {
   final String description;
 }
 
-LifeBuddyBuffDetails describeBuff(LifeBuffType type, double value) {
+LifeBuddyBuffDetails describeBuff(
+  LifeBuffType type,
+  double value,
+  AppLocalizations l10n,
+) {
   final percent = (value * 100).toStringAsFixed(0);
   switch (type) {
     case LifeBuffType.focusXpMultiplier:
       return LifeBuddyBuffDetails(
-        label: '집중 XP +$percent%',
-        description: '집중 세션 경험치가 증가합니다.',
+        label: l10n.tr('lifebuddy_buff_focus_label', {'percent': percent}),
+        description: l10n.tr('lifebuddy_buff_focus_desc'),
       );
     case LifeBuffType.restRecoveryMultiplier:
       return LifeBuddyBuffDetails(
-        label: '휴식 회복 +$percent%',
-        description: '짧은 휴식으로도 더 빠르게 회복합니다.',
+        label: l10n.tr('lifebuddy_buff_rest_label', {'percent': percent}),
+        description: l10n.tr('lifebuddy_buff_rest_desc'),
       );
     case LifeBuffType.sleepQualityBonus:
       return LifeBuddyBuffDetails(
-        label: '수면 품질 +$percent%',
-        description: '수면 분석과 기상 상태가 개선됩니다.',
+        label: l10n.tr('lifebuddy_buff_sleep_label', {'percent': percent}),
+        description: l10n.tr('lifebuddy_buff_sleep_desc'),
       );
   }
 }
 
-String slotLabel(DecorSlot slot) {
+String slotLabel(DecorSlot slot, AppLocalizations l10n) {
   switch (slot) {
     case DecorSlot.bed:
-      return '침대';
+      return l10n.tr('lifebuddy_slot_bed');
     case DecorSlot.desk:
-      return '책상';
+      return l10n.tr('lifebuddy_slot_desk');
     case DecorSlot.lighting:
-      return '조명';
+      return l10n.tr('lifebuddy_slot_lighting');
     case DecorSlot.wall:
-      return '벽 장식';
+      return l10n.tr('lifebuddy_slot_wall');
     case DecorSlot.floor:
-      return '바닥';
+      return l10n.tr('lifebuddy_slot_floor');
     case DecorSlot.accent:
-      return '악세서리';
+      return l10n.tr('lifebuddy_slot_accent');
   }
+}
+
+String decorItemName(DecorItem item, AppLocalizations l10n) {
+  final key = 'lifebuddy_decor_${item.id}_name';
+  final localized = l10n.tr(key);
+  return localized == key ? item.name : localized;
+}
+
+String decorItemDescription(DecorItem item, AppLocalizations l10n) {
+  final key = 'lifebuddy_decor_${item.id}_description';
+  final localized = l10n.tr(key);
+  return localized == key ? item.description : localized;
 }

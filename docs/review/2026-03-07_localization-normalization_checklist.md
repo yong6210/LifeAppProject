@@ -1,0 +1,353 @@
+# 로컬라이징/정규화 체크리스트 (2026-03-07)
+
+Status: Completed (Closed)
+Owner: Engineering
+Last Updated: 2026-03-07
+Related: `docs/strategy/2026-03_lifebuddy_routine_detailed_spec.md`
+
+## 진행 상태
+
+- [완료] 1. Workout Navigator 라우트/팁 로컬라이징 경로 정리
+- [완료] 2. Timer 화면 하드코딩 텍스트 제거(빠른 루틴/마스코트/요약)
+- [완료] 3. Journal mood 값 canonical code 도입 + 레거시 하위호환
+- [완료] 4. Life Buddy 코멘트 생성 경로 번역 콜백 연동
+- [완료] 5. Backup provider 값 canonical(`auto/other`) 전환 + 레거시 alias 허용
+- [완료] 6. 테스트/분석/ARB 정합성 검증
+- [완료] 7. review 문서 인덱스 갱신 및 완료 근거 기록
+- [완료] 8. Backup provider 옵션 설정/원격 주입 경로 도입
+- [완료] 9. Life Buddy comment fallback 하드코딩 문자열 제거(i18n key 기반)
+- [완료] 10. `backup_provider_options` 원격 설정 운영 계약 문서화
+- [완료] 11. 운영 체크리스트를 release readiness 문서에 연결
+- [완료] 12. `backup_provider_options` 스테이징 템플릿 JSON 추가
+- [완료] 13. `backup_provider_options` 파싱/폴백 관측 지표(analytics) 적용
+- [완료] 14. `backup_provider_config_resolved` 대시보드/알람 임계치 정의
+- [완료] 15. 도구별 운영 대시보드/알람 런북 + BigQuery 집계 SQL 템플릿 추가
+- [완료] 16. 실채널/실오너 주입용 Ops handoff 템플릿 추가
+- [완료] 17. 운영 점검 자동화 스크립트(`tool/ops/check_backup_provider_config_health.sh`) 추가
+- [완료] 18. GitHub Actions 운영 자동 점검 워크플로우 추가 + 릴리즈 게이트 연동
+- [완료] 19. health-check 스크립트 BigQuery location 지원 + 쿼리 실패 메시지 개선
+- [완료] 20. GitHub repo 변수/시크릿 부트스트랩 스크립트 추가
+- [완료] 21. BigQuery dataset/location 자동 탐색 스크립트 추가
+- [완료] 22. 다중 프로젝트(BigQuery source) 교차 탐색 스크립트 추가
+- [완료] 23. GA4 export 연결 점검 체크리스트 문서 추가
+- [완료] 24. 환경 진단 스크립트(권한/스코프/교차탐색 요약) 추가
+- [완료] 25. `backup_provider_options` payload/rollback 계약 검증 스크립트 추가
+- [완료] 26. Firestore remote_config snapshot 추출 + 프로젝트별 계약 검증 증적화
+- [완료] 27. snapshot+계약검증 매트릭스 자동 실행 스크립트 및 summary 증적 추가
+- [완료] 28. dev remote_config payload 적용 + payload 모드 실환경 검증 확보
+- [완료] 29. staging remote_config payload 적용 + payload 모드 검증 확보
+- [완료] 30. prod remote_config payload 적용 + payload 모드 검증 완료
+- [완료] 31. BigQuery dataset 전수 열거 탐색 스크립트 추가 + all-projects 증적화
+- [완료] 32. 환경 진단 스크립트(v2) 확장(cross + enumeration 통합) 및 증적 갱신
+- [완료] 33. health workflow 수동 게이트 스크립트 `gh` 인증 경로 확장(`gh auth login` + `GH_TOKEN/GITHUB_TOKEN`)
+- [완료] 34. 환경 진단 스크립트(v3) GitHub auth 상태 포함 및 증적 갱신
+- [완료] 35. health workflow 차단 해소용 실행 플레이북 문서화
+- [완료] 36. 환경 진단 스크립트(v4) BQ region metadata 권한 probe 포함 및 증적 갱신
+- [완료] 37. measurementId/projectNumber/analyticsPropertyId 자동 수집 및 후보군 증적화
+- [완료] 38. analyticsPropertyId heuristic 반영(v5 진단 포함) 증적화
+- [완료] 39. health 차단 preflight 통합 실행 스크립트/요약 증적화
+- [완료] 40. preflight dataset 후보군(projectNumber + propertyId) 확장 및 재진단 증적화
+- [완료] 41. 환경 진단 v7(GA4 BigQueryLinks probe 포함) 및 preflight readiness 필드 확장 증적화
+- [완료] 42. 환경 진단 v8(BQ transfer-config probe 포함) + markdown here-doc 안전 보강 증적화
+- [완료] 43. OAuth token scope probe + preflight readiness(analytics scope flag) 확장 증적화
+- [완료] 44. backup health unblock action-items(2026-03-08) 문서화
+- [완료] 45. preflight blockers/next_actions 자동 분류 증적화
+- [완료] 46. preflight summary 기반 action-items 자동 생성 스크립트 추가
+- [완료] 47. unblock iteration 통합 실행 스크립트 추가 + 1회 실행 증적화
+- [완료] 48. iteration manual-gate 연동 옵션 확장 + 재실행 증적화
+- [완료] 49. iteration/action-items 권장 다음 실행 명령 자동 노출 증적화
+- [완료] 50. 사용자 인증 반영 후 최신 blocker 세트 재검증(2026-03-08)
+
+## 완료 근거
+
+### 코드 반영
+- `lib/features/workout/workout_navigator_page.dart`
+- `lib/features/workout/workout_navigator_localization.dart`
+- `lib/features/timer/timer_page.dart`
+- `lib/features/timer/timer_plan.dart`
+- `lib/features/timer/timer_controller.dart`
+- `lib/features/journal/journal_page.dart`
+- `lib/providers/journal_providers.dart`
+- `lib/services/journal/journal_mood_codec.dart`
+- `lib/services/journal/life_buddy_comment_service.dart`
+- `lib/features/backup/backup_page.dart`
+- `lib/features/account/account_page.dart`
+- `lib/models/settings.dart`
+- `lib/l10n/intl_en.arb`
+- `lib/l10n/intl_ko.arb`
+- `lib/services/backup/backup_provider_catalog.dart`
+- `lib/providers/backup_providers.dart`
+- `lib/services/remote_config/remote_config_service.dart`
+- `docs/review/2026-03-07_backup-provider-options_remote-config_contract.md`
+- `docs/review/2026-03-07_backup-provider-options_staging-template.json`
+- `docs/review/2026-03-07_backup-provider-options_observability.md`
+- `docs/review/2026-03-07_backup-provider-options_dashboard-runbook.md`
+- `docs/review/2026-03-07_backup-provider-options_bigquery-metrics.sql`
+- `docs/review/2026-03-07_backup-provider-options_ops-handoff-template.md`
+- `docs/review/2026-03-07_backup-provider-options_ga4-export-verification-checklist.md`
+- `docs/review/2026-03-07_backup-provider-options_rollback-template.json`
+- `docs/review/2026-03-07_backup-provider-options_remote-config-snapshot-report.md`
+- `docs/review/2026-03-07_backup-provider-options_apply.life-app-dev.payload.json`
+- `docs/review/2026-03-07_backup-provider-options_apply.life-app-ed218.payload.json`
+- `docs/review/2026-03-07_backup-provider-options_apply.life-app-prod-8b6e4.payload.print-only.txt`
+- `docs/review/2026-03-07_backup-provider-options_apply.life-app-prod-8b6e4.payload.json`
+- `docs/release_readiness.md`
+- `lib/services/analytics/backup_provider_config_analytics.dart`
+- `tool/ops/check_backup_provider_config_health.sh`
+- `tool/ops/discover_backup_health_bq_source.sh`
+- `tool/ops/discover_backup_health_bq_cross_project.sh`
+- `tool/ops/diagnose_backup_health_environment.sh`
+- `tool/ops/bootstrap_backup_health_repo_config.sh`
+- `tool/ops/generate_backup_health_unblock_action_items.sh`
+- `tool/ops/run_backup_health_manual_gate_with_snapshots.sh`
+- `tool/ops/run_backup_health_unblock_iteration.sh`
+- `tool/ops/validate_backup_provider_options_contract.sh`
+- `tool/ops/fetch_backup_provider_options_snapshot.sh`
+- `tool/ops/run_backup_provider_snapshot_validation_matrix.sh`
+- `tool/ops/apply_backup_provider_options_remote_config.sh`
+- `tool/ops/discover_backup_health_bq_by_enumeration.sh`
+- `.github/workflows/backup-provider-config-health.yml`
+
+### 테스트 반영
+- `test/features/workout/workout_navigator_localization_test.dart`
+- `test/services/journal_life_buddy_comment_service_test.dart`
+- `test/features/journal/journal_calendar_test.dart`
+- `test/features/journal/journal_calendar_performance_test.dart`
+- `test/features/account/account_page_widget_test.dart`
+- `test/features/account/backup_summary_test.dart`
+- `test/services/backup_provider_catalog_test.dart`
+- `test/providers/backup_providers_test.dart`
+
+### 검증 로그
+- 분석:
+  - `flutter analyze lib/features/account/account_page.dart`
+  - `flutter analyze lib/features/account/account_page.dart lib/features/backup/backup_page.dart lib/features/journal/journal_page.dart lib/features/timer/timer_page.dart lib/features/timer/timer_plan.dart lib/features/timer/timer_controller.dart lib/features/workout/workout_navigator_page.dart lib/features/workout/workout_navigator_localization.dart lib/providers/journal_providers.dart lib/services/journal/life_buddy_comment_service.dart lib/services/journal/journal_mood_codec.dart`
+  - 결과: `No issues found`
+- 테스트:
+  - `flutter test test/services/journal_life_buddy_comment_service_test.dart test/features/journal/journal_calendar_test.dart test/features/journal/journal_calendar_performance_test.dart test/features/account/account_page_widget_test.dart test/features/workout/workout_navigator_localization_test.dart`
+  - 결과: `All tests passed`
+  - `flutter test test/services/backup_provider_catalog_test.dart test/features/account/account_page_widget_test.dart test/features/account/backup_summary_test.dart`
+  - 결과: `All tests passed`
+- 추가 분석:
+  - `flutter analyze lib/services/backup/backup_provider_catalog.dart lib/providers/backup_providers.dart lib/services/remote_config/remote_config_service.dart lib/features/backup/backup_page.dart lib/features/account/account_page.dart test/services/backup_provider_catalog_test.dart`
+  - 결과: `No issues found`
+- 저널 fallback 정리 분석:
+  - `flutter analyze lib/services/journal/life_buddy_comment_service.dart lib/providers/journal_providers.dart lib/features/journal/journal_page.dart test/services/journal_life_buddy_comment_service_test.dart`
+  - 결과: `No issues found`
+- 저널 fallback 정리 테스트:
+  - `flutter test test/services/journal_life_buddy_comment_service_test.dart test/features/journal/journal_calendar_test.dart test/features/journal/journal_calendar_performance_test.dart`
+  - 결과: `All tests passed`
+- 통합 회귀(백업+저널):
+  - `flutter test test/services/backup_provider_catalog_test.dart test/features/account/account_page_widget_test.dart test/features/account/backup_summary_test.dart test/services/journal_life_buddy_comment_service_test.dart test/features/journal/journal_calendar_test.dart test/features/journal/journal_calendar_performance_test.dart`
+  - 결과: `All tests passed`
+  - `flutter analyze lib/services/backup/backup_provider_catalog.dart lib/providers/backup_providers.dart lib/services/remote_config/remote_config_service.dart lib/features/backup/backup_page.dart lib/features/account/account_page.dart lib/services/journal/life_buddy_comment_service.dart test/services/backup_provider_catalog_test.dart test/services/journal_life_buddy_comment_service_test.dart`
+  - 결과: `No issues found`
+- 관측 지표 계측 검증:
+  - `flutter analyze lib/services/backup/backup_provider_catalog.dart lib/services/analytics/backup_provider_config_analytics.dart lib/providers/backup_providers.dart test/services/backup_provider_catalog_test.dart test/providers/backup_providers_test.dart`
+  - 결과: `No issues found`
+  - `flutter test test/services/backup_provider_catalog_test.dart test/providers/backup_providers_test.dart`
+  - 결과: `All tests passed`
+- 운영 점검 스크립트 검증:
+  - `bash -n tool/ops/check_backup_provider_config_health.sh`
+  - `tool/ops/check_backup_provider_config_health.sh --help`
+  - 결과: 스크립트 구문/usage 출력 정상
+- 워크플로우 YAML 검증:
+  - `ruby -e 'require "yaml"; YAML.load_file(".github/workflows/backup-provider-config-health.yml"); puts "ok"'`
+  - 결과: `ok`
+- health-check dry-run 실행 검증:
+  - `tool/ops/check_backup_provider_config_health.sh --project life-app-prod-8b6e4 --location US --dry-run`
+  - 결과: 실행 경로 정상, 현재 환경은 `analytics_life_app_prod_8b6e4` dataset 미존재로 실패(실데이터셋/위치 주입 필요)
+- repo config bootstrap 스크립트 검증:
+  - `bash -n tool/ops/bootstrap_backup_health_repo_config.sh`
+  - `tool/ops/bootstrap_backup_health_repo_config.sh --help`
+  - `tool/ops/bootstrap_backup_health_repo_config.sh --print-only --repo yumin/life_app --project life-app-prod-8b6e4 --dataset analytics_life_app_prod_8b6e4 --location US --dry-run false`
+  - `tool/ops/bootstrap_backup_health_repo_config.sh --print-only --repo yumin/life_app --project life-app-prod-8b6e4 --auto-discover`
+  - `tool/ops/bootstrap_backup_health_repo_config.sh --project life-app-prod-8b6e4`
+  - 결과: 구문/usage/print-only 정상, auto-discover 실패 시 탐색 로그와 함께 안전 중단, 미로그인 환경에서 `gh auth login` 가드 메시지로 안전 중단 확인
+- BigQuery source 탐색 스크립트 검증:
+  - `bash -n tool/ops/discover_backup_health_bq_source.sh`
+  - `tool/ops/discover_backup_health_bq_source.sh --help`
+  - `tool/ops/discover_backup_health_bq_source.sh --project life-app-prod-8b6e4 --locations US,asia-northeast3 --json /tmp/backup_bq_discovery.json`
+  - 결과: 스크립트/JSON 출력 정상, 현재 환경에서는 매칭 dataset/location 미발견(운영 GA4 export 실제 값 확인 필요)
+  - 추가 확인:
+    - `tool/ops/discover_backup_health_bq_source.sh --project life-app-dev --locations US,asia-northeast3 --json /tmp/life-app-dev_bq_discovery.json`
+    - `tool/ops/discover_backup_health_bq_source.sh --project life-app-ed218 --locations US,asia-northeast3 --json /tmp/life-app-ed218_bq_discovery.json`
+    - `tool/ops/discover_backup_health_bq_source.sh --project life-app-prod-8b6e4 --locations US,asia-northeast3 --json /tmp/life-app-prod-8b6e4_bq_discovery.json`
+  - 결과: dev/staging/prod 모두 매칭 0건
+- 교차 프로젝트 탐색 스크립트 검증:
+  - `bash -n tool/ops/discover_backup_health_bq_cross_project.sh`
+  - `tool/ops/discover_backup_health_bq_cross_project.sh --help`
+  - `tool/ops/discover_backup_health_bq_cross_project.sh --projects life-app-dev,life-app-ed218,life-app-prod-8b6e4 --locations US,asia-northeast3 --json /tmp/backup_bq_cross_discovery.json`
+  - 결과: 스크립트/집계 JSON 출력 정상, 3개 프로젝트 모두 매칭 0건
+- 환경 진단 스크립트 검증:
+  - `bash -n tool/ops/diagnose_backup_health_environment.sh`
+  - `tool/ops/diagnose_backup_health_environment.sh --help`
+  - `tool/ops/diagnose_backup_health_environment.sh --projects life-app-dev,life-app-ed218,life-app-prod-8b6e4 --locations US,asia-northeast3 --markdown /tmp/backup_health_env_diag.md --json /tmp/backup_health_env_diag.json`
+  - 결과: 진단 보고서 생성 정상, 상태 `blocked`, 원인 `No BigQuery source match found` + `Analytics Admin API scope 부족`
+- region 스키마 조회 점검:
+  - `bq query --project_id=life-app-prod-8b6e4 --location=us --use_legacy_sql=false --format=json --quiet "SELECT schema_name FROM \`region-us\`.INFORMATION_SCHEMA.SCHEMATA ORDER BY schema_name"`
+  - 결과: `[]` (가시 dataset 없음)
+- prod 프로젝트 식별자 확인:
+  - `jq -r '.project_info.project_id' android/app/src/prod/google-services.json`
+  - 결과: `life-app-prod-8b6e4`
+- remote config 계약 검증 스크립트 검증:
+  - `bash -n tool/ops/validate_backup_provider_options_contract.sh`
+  - `tool/ops/validate_backup_provider_options_contract.sh --payload-file docs/review/2026-03-07_backup-provider-options_staging-template.json --mode payload --json /tmp/backup_provider_contract_payload.json --markdown /tmp/backup_provider_contract_payload.md`
+  - `tool/ops/validate_backup_provider_options_contract.sh --payload-file docs/review/2026-03-07_backup-provider-options_rollback-template.json --mode rollback --json /tmp/backup_provider_contract_rollback.json --markdown /tmp/backup_provider_contract_rollback.md`
+  - 결과: payload/rollback 검증 통과, JSON/Markdown 증적 파일 생성 정상
+- remote config 계약 검증 실패 케이스 확인:
+  - 입력: `/tmp/backup_provider_contract_invalid.json` (`value=Auto` 포함)
+  - `tool/ops/validate_backup_provider_options_contract.sh --payload-file /tmp/backup_provider_contract_invalid.json --mode payload`
+  - 결과: `non_canonical_values_present`로 실패(exit=1), 비정규 값 차단 확인
+- remote config snapshot 추출/검증:
+  - `tool/ops/fetch_backup_provider_options_snapshot.sh --project life-app-dev --output docs/review/2026-03-07_backup-provider-options_snapshot.life-app-dev.json --validator-input docs/review/2026-03-07_backup-provider-options_validator-input.life-app-dev.json`
+  - `tool/ops/fetch_backup_provider_options_snapshot.sh --project life-app-ed218 --output docs/review/2026-03-07_backup-provider-options_snapshot.life-app-ed218.json --validator-input docs/review/2026-03-07_backup-provider-options_validator-input.life-app-ed218.json`
+  - `tool/ops/fetch_backup_provider_options_snapshot.sh --project life-app-prod-8b6e4 --output docs/review/2026-03-07_backup-provider-options_snapshot.life-app-prod-8b6e4.json --validator-input docs/review/2026-03-07_backup-provider-options_validator-input.life-app-prod-8b6e4.json`
+  - `tool/ops/validate_backup_provider_options_contract.sh --payload-file docs/review/2026-03-07_backup-provider-options_validator-input.life-app-dev.json --mode payload --json docs/review/2026-03-07_backup-provider-options_contract-validation.life-app-dev.json --markdown docs/review/2026-03-07_backup-provider-options_contract-validation.life-app-dev.md`
+  - `tool/ops/validate_backup_provider_options_contract.sh --payload-file docs/review/2026-03-07_backup-provider-options_validator-input.life-app-ed218.json --mode payload --json docs/review/2026-03-07_backup-provider-options_contract-validation.life-app-ed218.json --markdown docs/review/2026-03-07_backup-provider-options_contract-validation.life-app-ed218.md`
+  - `gcloud services enable firestore.googleapis.com --project life-app-prod-8b6e4`
+  - `gcloud services list --enabled --project life-app-prod-8b6e4 --filter='NAME:firestore.googleapis.com' --format='value(NAME)'`
+  - `tool/ops/validate_backup_provider_options_contract.sh --payload-file docs/review/2026-03-07_backup-provider-options_validator-input.life-app-prod-8b6e4.json --mode rollback --json docs/review/2026-03-07_backup-provider-options_contract-validation.life-app-prod-8b6e4.json --markdown docs/review/2026-03-07_backup-provider-options_contract-validation.life-app-prod-8b6e4.md`
+  - `tool/ops/run_backup_provider_snapshot_validation_matrix.sh --prefix 2026-03-07_backup-provider-options`
+  - 결과:
+    - dev/staging: `found` + payload 모드 검증 `pass`
+    - prod: `found` + payload 모드 검증 `pass`
+    - prod 프로젝트 `firestore.googleapis.com` 활성 상태 확인 완료
+    - summary 산출: `docs/review/2026-03-07_backup-provider-options_snapshot-validation-summary.json/.md`
+- remote config payload 적용(dev) 검증:
+  - `tool/ops/apply_backup_provider_options_remote_config.sh --project life-app-dev --mode payload --payload-file docs/review/2026-03-07_backup-provider-options_staging-template.json --response-json docs/review/2026-03-07_backup-provider-options_apply.life-app-dev.payload.json`
+  - `tool/ops/fetch_backup_provider_options_snapshot.sh --project life-app-dev --output docs/review/2026-03-07_backup-provider-options_snapshot.life-app-dev.json --validator-input docs/review/2026-03-07_backup-provider-options_validator-input.life-app-dev.json`
+  - `tool/ops/validate_backup_provider_options_contract.sh --payload-file docs/review/2026-03-07_backup-provider-options_validator-input.life-app-dev.json --mode payload --json docs/review/2026-03-07_backup-provider-options_contract-validation.life-app-dev.json --markdown docs/review/2026-03-07_backup-provider-options_contract-validation.life-app-dev.md`
+  - 결과: dev payload 적용 성공, snapshot `status=found`, payload 계약 검증 `pass`
+- remote config payload 적용(staging) 검증:
+  - `tool/ops/apply_backup_provider_options_remote_config.sh --project life-app-ed218 --mode payload --payload-file docs/review/2026-03-07_backup-provider-options_staging-template.json --response-json docs/review/2026-03-07_backup-provider-options_apply.life-app-ed218.payload.json`
+  - `tool/ops/fetch_backup_provider_options_snapshot.sh --project life-app-ed218 --output docs/review/2026-03-07_backup-provider-options_snapshot.life-app-ed218.json --validator-input docs/review/2026-03-07_backup-provider-options_validator-input.life-app-ed218.json`
+  - `tool/ops/validate_backup_provider_options_contract.sh --payload-file docs/review/2026-03-07_backup-provider-options_validator-input.life-app-ed218.json --mode payload --json docs/review/2026-03-07_backup-provider-options_contract-validation.life-app-ed218.json --markdown docs/review/2026-03-07_backup-provider-options_contract-validation.life-app-ed218.md`
+  - 결과: staging payload 적용 성공, snapshot `status=found`, payload 계약 검증 `pass`
+- prod payload 적용 준비(print-only):
+  - `tool/ops/apply_backup_provider_options_remote_config.sh --project life-app-prod-8b6e4 --mode payload --payload-file docs/review/2026-03-07_backup-provider-options_staging-template.json --print-only > docs/review/2026-03-07_backup-provider-options_apply.life-app-prod-8b6e4.payload.print-only.txt`
+  - 결과: 실제 PATCH 전 요청 본문/URL 검증 완료
+- remote config payload 적용(prod) 검증:
+  - `tool/ops/apply_backup_provider_options_remote_config.sh --project life-app-prod-8b6e4 --mode payload --payload-file docs/review/2026-03-07_backup-provider-options_staging-template.json --response-json docs/review/2026-03-07_backup-provider-options_apply.life-app-prod-8b6e4.payload.json`
+  - `tool/ops/fetch_backup_provider_options_snapshot.sh --project life-app-prod-8b6e4 --output docs/review/2026-03-07_backup-provider-options_snapshot.life-app-prod-8b6e4.json --validator-input docs/review/2026-03-07_backup-provider-options_validator-input.life-app-prod-8b6e4.json`
+  - `tool/ops/validate_backup_provider_options_contract.sh --payload-file docs/review/2026-03-07_backup-provider-options_validator-input.life-app-prod-8b6e4.json --mode payload --json docs/review/2026-03-07_backup-provider-options_contract-validation.life-app-prod-8b6e4.json --markdown docs/review/2026-03-07_backup-provider-options_contract-validation.life-app-prod-8b6e4.md`
+  - 결과: prod payload 적용 성공, snapshot `status=found`, payload 계약 검증 `pass`
+- BigQuery dataset 전수 열거 탐색:
+  - `tool/ops/discover_backup_health_bq_by_enumeration.sh --json docs/review/2026-03-07_backup-provider-health_bq-enumeration-discovery.all-projects.json`
+  - 결과: `total_projects=8`, `projects_with_events_tables=0` (events_* dataset 미발견)
+  - 요약: `docs/review/2026-03-07_backup-provider-health_bq-enumeration-summary.md`
+- 환경 진단(v2) 갱신:
+  - `tool/ops/diagnose_backup_health_environment.sh --projects life-app-dev,life-app-ed218,life-app-prod-8b6e4 --locations US,asia-northeast3 --markdown docs/review/2026-03-07_backup-provider-health_env-diagnosis.v2.md --json docs/review/2026-03-07_backup-provider-health_env-diagnosis.v2.json`
+  - 결과: `cross_discovery=0`, `enumeration_discovery=0`, `analytics_admin_probe=insufficient scopes`, 상태 `blocked`
+- GitHub 인증 경로 확장 보강:
+  - `bash -n tool/ops/bootstrap_backup_health_repo_config.sh`
+  - `bash -n tool/ops/run_backup_health_workflow_manual_gate.sh`
+  - `tool/ops/run_backup_health_workflow_manual_gate.sh --repo yong6210/Flutter_Project_1 --project life-app-prod-8b6e4 --dry-run true`
+  - 결과: 인증 미구성 시 `gh auth login` 또는 `GH_TOKEN/GITHUB_TOKEN` 안내 메시지 출력 확인
+- 환경 진단(v3) 갱신:
+  - `bash -n tool/ops/diagnose_backup_health_environment.sh`
+  - `tool/ops/diagnose_backup_health_environment.sh --projects life-app-dev,life-app-ed218,life-app-prod-8b6e4 --locations US,asia-northeast3 --markdown docs/review/2026-03-07_backup-provider-health_env-diagnosis.v3.md --json docs/review/2026-03-07_backup-provider-health_env-diagnosis.v3.json`
+  - 결과: `status=blocked`, `reason=No BigQuery source match found`,
+    `github_auth.status=missing`, `github_auth.token_env_present=false`
+- 차단 해소 플레이북 추가:
+  - `docs/review/2026-03-07_backup-provider-health_unblock-playbook.md`
+  - 결과: 인증/데이터셋/수동게이트 재개 순서와 완료 판정 기준 문서화
+- 환경 진단(v4) 갱신:
+  - `tool/ops/diagnose_backup_health_environment.sh --projects life-app-dev,life-app-ed218,life-app-prod-8b6e4 --locations US,asia-northeast3 --markdown docs/review/2026-03-07_backup-provider-health_env-diagnosis.v4.md --json docs/review/2026-03-07_backup-provider-health_env-diagnosis.v4.json`
+  - 결과: `reason=No BigQuery source match found (region metadata permission denied)`,
+    `bq_region_metadata_probe.status=permission_denied`, `github_auth.status=missing`
+- measurementId/projectNumber/analyticsPropertyId 및 강제 후보 탐색:
+  - `tool/ops/collect_firebase_measurement_ids.sh --projects life-app-dev,life-app-ed218,life-app-prod-8b6e4 --json docs/review/2026-03-07_backup-provider-health_measurement-ids.json --markdown docs/review/2026-03-07_backup-provider-health_measurement-ids.md`
+  - `tool/ops/discover_backup_health_bq_cross_project.sh --projects life-app-dev,life-app-ed218,life-app-prod-8b6e4 --locations US,asia-northeast3,asia-northeast1,EU --datasets analytics_403475731321,analytics_233339081421,analytics_345179516231 --json docs/review/2026-03-07_backup-provider-health_bq-cross-discovery.project-number-candidates.json`
+  - 결과:
+    - `measurementId/projectNumber` 수집 완료
+    - `analytics_property_id` 수집 완료(dev/staging/prod):
+      `507824767` / `507730865` / `507768467`
+    - `analytics_<projectNumber>` 후보 탐색 `match_count=0`
+- analyticsPropertyId heuristic + v5 진단:
+  - `tool/ops/discover_backup_health_bq_source.sh --project life-app-prod-8b6e4 --locations US,asia-northeast3,asia-northeast1,EU --json docs/review/2026-03-07_backup-provider-health_bq-discovery.with-propertyid-heuristic.json`
+  - `tool/ops/diagnose_backup_health_environment.sh --projects life-app-dev,life-app-ed218,life-app-prod-8b6e4 --locations US,asia-northeast3 --markdown docs/review/2026-03-07_backup-provider-health_env-diagnosis.v5.md --json docs/review/2026-03-07_backup-provider-health_env-diagnosis.v5.json`
+  - 결과: `analytics_507768467` 후보 자동 추가 확인, 최종 상태 `blocked`
+- preflight 통합 실행:
+  - `tool/ops/run_backup_health_unblock_preflight.sh --projects life-app-dev,life-app-ed218,life-app-prod-8b6e4 --locations US,asia-northeast3 --target-project life-app-prod-8b6e4 --prefix docs/review/2026-03-07_backup-provider-health_preflight`
+  - 결과: `overall_status=blocked`, 요약 산출물(`*_preflight_summary.md/json`) 생성
+- preflight 후보군 확장 재실행(projectNumber + propertyId):
+  - `tool/ops/run_backup_health_unblock_preflight.sh --projects life-app-dev,life-app-ed218,life-app-prod-8b6e4 --locations US,asia-northeast3 --target-project life-app-prod-8b6e4 --prefix docs/review/2026-03-07_backup-provider-health_preflight`
+  - 결과:
+    - `dataset_candidates_csv=analytics_233339081421,analytics_345179516231,analytics_403475731321,analytics_507730865,analytics_507768467,analytics_507824767`
+    - `cross_matched_projects(dataset candidates)=0`
+    - 산출물: `docs/review/2026-03-07_backup-provider-health_preflight_bq-cross.dataset-candidates.json`
+- 환경 진단 v7 + preflight readiness 확장:
+  - `tool/ops/diagnose_backup_health_environment.sh --projects life-app-dev,life-app-ed218,life-app-prod-8b6e4 --locations US,asia-northeast3 --target-project life-app-prod-8b6e4 --markdown docs/review/2026-03-07_backup-provider-health_env-diagnosis.v7.md --json docs/review/2026-03-07_backup-provider-health_env-diagnosis.v7.json`
+  - `tool/ops/run_backup_health_unblock_preflight.sh --projects life-app-dev,life-app-ed218,life-app-prod-8b6e4 --locations US,asia-northeast3 --target-project life-app-prod-8b6e4 --prefix docs/review/2026-03-07_backup-provider-health_preflight`
+  - 결과:
+    - `diagnosis_reason=No BigQuery source match found (analytics scope insufficient + region metadata permission denied)`
+    - `ga4_bigquery_links_probe.status=error`, `message=Request had insufficient authentication scopes.`
+    - `preflight.readiness.ga4_bigquery_links_status=error`, `ga4_bigquery_links_count=0`
+- 환경 진단 v8 + here-doc 안전 보강:
+  - `tool/ops/diagnose_backup_health_environment.sh --projects life-app-dev,life-app-ed218,life-app-prod-8b6e4 --locations US,asia-northeast3 --target-project life-app-prod-8b6e4 --markdown docs/review/2026-03-07_backup-provider-health_env-diagnosis.v8.md --json docs/review/2026-03-07_backup-provider-health_env-diagnosis.v8.json`
+  - `tool/ops/run_backup_health_unblock_preflight.sh --projects life-app-dev,life-app-ed218,life-app-prod-8b6e4 --locations US,asia-northeast3 --target-project life-app-prod-8b6e4 --prefix docs/review/2026-03-07_backup-provider-health_preflight`
+  - `bash -n tool/ops/diagnose_backup_health_environment.sh`
+  - 결과:
+    - `bq_transfer_config_probe.status=empty`, `total=0`
+    - `preflight.readiness.bq_transfer_config_probe_status=empty`, `bq_transfer_config_probe_total=0`
+    - Next Action markdown 출력에서 backtick command substitution 이슈 재발 없음
+- OAuth scope probe + preflight readiness 확장:
+  - `tool/ops/diagnose_backup_health_environment.sh --projects life-app-dev,life-app-ed218,life-app-prod-8b6e4 --locations US,asia-northeast3 --target-project life-app-prod-8b6e4 --markdown docs/review/2026-03-07_backup-provider-health_env-diagnosis.v8.md --json docs/review/2026-03-07_backup-provider-health_env-diagnosis.v8.json`
+  - `tool/ops/run_backup_health_unblock_preflight.sh --projects life-app-dev,life-app-ed218,life-app-prod-8b6e4 --locations US,asia-northeast3 --target-project life-app-prod-8b6e4 --prefix docs/review/2026-03-07_backup-provider-health_preflight`
+  - 결과:
+    - `oauth_token_probe.status=ok`
+    - `oauth_has_analytics_readonly=false`, `oauth_has_analytics_edit=false`
+    - `preflight.readiness.oauth_token_probe_status=ok`
+    - `preflight.readiness.oauth_has_analytics_readonly=false`
+- preflight blockers/next_actions 자동 분류:
+  - `tool/ops/run_backup_health_unblock_preflight.sh --projects life-app-dev,life-app-ed218,life-app-prod-8b6e4 --locations US,asia-northeast3 --target-project life-app-prod-8b6e4 --prefix docs/review/2026-03-07_backup-provider-health_preflight`
+  - 결과:
+    - `preflight_summary.json.blockers` 생성
+    - `preflight_summary.json.next_actions` 생성
+    - markdown summary에 `## Blockers` / `## Next Actions` 섹션 생성
+- preflight summary -> action-items 자동 생성:
+  - `bash -n tool/ops/generate_backup_health_unblock_action_items.sh`
+  - `tool/ops/generate_backup_health_unblock_action_items.sh --summary-json docs/review/2026-03-08_backup-provider-health_preflight_summary.json --markdown docs/review/2026-03-08_backup-provider-health_unblock_action-items.md --repo yong6210/Flutter_Project_1 --preflight-prefix docs/review/2026-03-08_backup-provider-health_preflight`
+  - 결과:
+    - `docs/review/2026-03-08_backup-provider-health_unblock_action-items.md` 자동 재생성
+    - `preflight_summary.json.blockers/next_actions` 기준 실행 명령 템플릿 동기화
+- unblock iteration 통합 실행:
+  - `bash -n tool/ops/run_backup_health_unblock_iteration.sh`
+  - `bash tool/ops/run_backup_health_unblock_iteration.sh --repo yong6210/Flutter_Project_1 --target-project life-app-prod-8b6e4 --projects life-app-dev,life-app-ed218,life-app-prod-8b6e4 --locations US,asia-northeast3 --date-tag 2026-03-08`
+  - 결과:
+    - `docs/review/2026-03-08_backup-provider-health_unblock-iteration_summary.md` 생성
+    - `docs/review/2026-03-08_backup-provider-health_unblock-iteration_summary.json` 생성
+    - `overall_status=blocked` (차단 신호 재현)
+- iteration manual-gate 연동 옵션 확장:
+  - `bash -n tool/ops/run_backup_health_unblock_iteration.sh`
+  - `bash -n tool/ops/generate_backup_health_unblock_action_items.sh`
+  - `bash tool/ops/run_backup_health_unblock_iteration.sh --repo yong6210/Flutter_Project_1 --target-project life-app-prod-8b6e4 --projects life-app-dev,life-app-ed218,life-app-prod-8b6e4 --locations US,asia-northeast3 --date-tag 2026-03-08`
+  - `bash tool/ops/run_backup_health_unblock_iteration.sh --repo yong6210/Flutter_Project_1 --target-project life-app-prod-8b6e4 --projects life-app-dev,life-app-ed218,life-app-prod-8b6e4 --locations US,asia-northeast3 --date-tag 2026-03-08 --attempt-manual-gate-if-ready true`
+  - 결과:
+    - `step_status.manual_gate.status=skipped` (reason: `preflight not ready_for_manual_gate`)
+    - action-items에 “빠른 재실행(권장)” 섹션 자동 반영
+- 권장 다음 실행 명령 자동 노출:
+  - `bash -n tool/ops/generate_backup_health_unblock_action_items.sh`
+  - `bash -n tool/ops/run_backup_health_unblock_iteration.sh`
+  - `bash tool/ops/run_backup_health_unblock_iteration.sh --repo yong6210/Flutter_Project_1 --target-project life-app-prod-8b6e4 --projects life-app-dev,life-app-ed218,life-app-prod-8b6e4 --locations US,asia-northeast3 --date-tag 2026-03-08 --attempt-manual-gate-if-ready true`
+  - 결과:
+    - `unblock_action-items.md` 빠른 재실행 명령에 `--attempt-manual-gate-if-ready true` 포함
+    - `unblock-iteration_summary.json.recommended_rerun_command` 생성
+- 사용자 인증 반영 후 최신 blocker 세트 재검증:
+  - `bash tool/ops/run_backup_health_unblock_iteration.sh --repo yong6210/Flutter_Project_1 --target-project life-app-prod-8b6e4 --projects life-app-dev,life-app-ed218,life-app-prod-8b6e4 --locations US,asia-northeast3 --date-tag 2026-03-08 --attempt-manual-gate-if-ready true`
+  - 결과:
+    - `github_auth_status=authenticated` 확인
+    - `github_auth_missing` blocker 제거 확인
+    - 남은 blockers:
+      `analytics_scope_missing,bq_region_metadata_permission_denied,ga4_bigquery_links_probe_error,bq_transfer_configs_not_found,bq_source_unresolved`
+
+## 판단 근거
+
+- 이번 트랙의 목표는 "사용자 노출 문자열 다국어 일관성"과 "저장 값 canonical화"를 동시에 맞추는 것이었습니다.
+- UI 문자열은 ARB key 기반으로 정리하고, 저장/판정 경로는 canonical code(`good/proud/...`, `auto/other`) 기준으로 정리해 로케일 의존 동작을 제거했습니다.
+- 레거시 값(alias)은 decode/normalize 단계에서만 허용해 하위호환을 유지하고, 신규 저장 경로는 canonical만 쓰도록 제한했습니다.
+
+## 다음 백로그
+
+1. Firebase/GA4 BigQuery export 연결 상태(프로젝트/리전/권한) 확인 및 export 활성화(필요 시) 후 실제 dataset/location 확정, 운영 환경 변수/시크릿 실값 입력(`BACKUP_HEALTH_BQ_DATASET`, `BACKUP_HEALTH_BQ_LOCATION` 포함) + workflow 수동/스케줄 실행 URL 및 health-check 증적 링크 채우기

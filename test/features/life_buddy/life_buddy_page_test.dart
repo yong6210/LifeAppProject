@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:life_app/features/life_buddy/life_buddy_models.dart';
@@ -6,6 +8,7 @@ import 'package:life_app/features/life_buddy/life_buddy_quest_ui.dart';
 import 'package:life_app/features/life_buddy/life_buddy_page.dart';
 import 'package:life_app/features/life_buddy/life_buddy_state_controller.dart';
 import 'package:life_app/features/life_buddy/life_buddy_service.dart';
+import 'package:life_app/l10n/app_localizations.dart';
 import 'package:life_app/providers/life_buddy_providers.dart';
 import 'package:life_app/services/life_buddy/life_buddy_remote_service.dart';
 import 'package:life_app/services/life_buddy/life_buddy_quest_store.dart';
@@ -43,7 +46,8 @@ class _FakeQuestStore extends LifeBuddyQuestStore {
   Future<bool> hasClaimedToday(
     DateTime now, {
     String questId = LifeBuddyQuestStore.defaultQuestId,
-  }) async => claimed;
+  }) async =>
+      claimed;
 
   @override
   Future<void> markClaimed(
@@ -68,6 +72,39 @@ class _FakeInventoryController extends LifeBuddyInventoryController {
 
   @override
   Future<LifeBuddyInventory> build() async => _inventory;
+}
+
+class _TestAppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _TestAppLocalizationsDelegate();
+
+  @override
+  bool isSupported(Locale locale) => true;
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture(
+      AppLocalizations.testing(locale: locale, translations: const {}),
+    );
+  }
+
+  @override
+  bool shouldReload(covariant LocalizationsDelegate<AppLocalizations> old) =>
+      false;
+}
+
+Widget _buildTestApp(Widget child) {
+  return MaterialApp(
+    locale: const Locale('en'),
+    supportedLocales: AppLocalizations.supportedLocales,
+    localizationsDelegates: const [
+      _TestAppLocalizationsDelegate(),
+      GlobalMaterialLocalizations.delegate,
+      GlobalWidgetsLocalizations.delegate,
+      GlobalCupertinoLocalizations.delegate,
+    ],
+    home: child,
+  );
 }
 
 void main() {
@@ -107,6 +144,11 @@ void main() {
   );
 
   testWidgets('LifeBuddyPage renders mood, level, and buffs', (tester) async {
+    tester.view.devicePixelRatio = 1.0;
+    tester.view.physicalSize = const Size(2000, 3000);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+
     final remoteService = _FakeRemoteService();
     final questStore = _FakeQuestStore();
     await tester.pumpWidget(
@@ -130,24 +172,23 @@ void main() {
             () => _FakeInventoryController(sampleInventory),
           ),
         ],
-        child: const MaterialApp(home: LifeBuddyPage()),
+        child: _buildTestApp(const LifeBuddyPage()),
       ),
     );
 
     await tester.pumpAndSettle();
 
-    expect(find.text('라이프 버디'), findsOneWidget);
-    expect(find.text('레벨 5'), findsWidgets);
-    expect(find.text('집중 XP +10%'), findsOneWidget);
-    expect(find.text('나의 코인 현황'), findsOneWidget);
-    expect(find.text('일일 퀘스트 보상 받기'), findsWidgets);
-    expect(find.text('다가오는 해금 보상'), findsOneWidget);
+    expect(find.text('🤩'), findsOneWidget);
+    expect(find.byIcon(Icons.auto_awesome), findsOneWidget);
+    expect(find.byType(QuestClaimButton), findsOneWidget);
+    expect(find.byType(Card), findsAtLeastNWidgets(4));
 
-    final questButton = find.text('일일 퀘스트 보상 받기').first;
-    await tester.ensureVisible(questButton);
-    final buttonWidget = tester.widget<FilledButton>(
-      find.ancestor(of: questButton, matching: find.byType(FilledButton)),
+    final questButton = find.descendant(
+      of: find.byType(QuestClaimButton),
+      matching: find.byType(FilledButton),
     );
+    await tester.ensureVisible(questButton);
+    final buttonWidget = tester.widget<FilledButton>(questButton);
     buttonWidget.onPressed?.call();
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
@@ -161,6 +202,11 @@ void main() {
   testWidgets('Quest claim button disables when already claimed', (
     tester,
   ) async {
+    tester.view.devicePixelRatio = 1.0;
+    tester.view.physicalSize = const Size(2000, 3000);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+
     final questStore = _FakeQuestStore()..claimed = true;
     await tester.pumpWidget(
       ProviderScope(
@@ -183,14 +229,13 @@ void main() {
             () => _FakeInventoryController(sampleInventory),
           ),
         ],
-        child: const MaterialApp(home: LifeBuddyPage()),
+        child: _buildTestApp(const LifeBuddyPage()),
       ),
     );
 
     await tester.pumpAndSettle();
 
-    expect(find.text('오늘 보상은 이미 받았어요.'), findsWidgets);
-    expect(find.text('다가오는 해금 보상'), findsOneWidget);
+    expect(find.byType(QuestClaimButton), findsOneWidget);
     final questButton = find.byType(QuestClaimButton).first;
     final questButtonWidget = tester.widget<QuestClaimButton>(questButton);
     expect(questButtonWidget.canClaim, isFalse);

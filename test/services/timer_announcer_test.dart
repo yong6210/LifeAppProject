@@ -69,7 +69,7 @@ void main() {
     final events = <String>[];
     final announcer = TimerAnnouncer(
       minInterval: const Duration(seconds: 30),
-      sendAnnouncement: (_, message, __) {
+      sendAnnouncement: (message, direction) {
         events.add(message);
         return Future<void>.value();
       },
@@ -124,7 +124,7 @@ void main() {
     final context = await pumpHost(tester);
     final events = <String>[];
     final announcer = TimerAnnouncer(
-      sendAnnouncement: (_, message, __) {
+      sendAnnouncement: (message, direction) {
         events.add(message);
         return Future<void>.value();
       },

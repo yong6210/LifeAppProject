@@ -1,0 +1,3 @@
+{
+  "backup_provider_options": "[{\"value\":\"auto\",\"label_key\":\"backup_provider_auto\",\"description_key\":\"backup_provider_auto_description\"},{\"value\":\"Life App Vault\",\"label_key\":\"backup_provider_vault\",\"description_key\":\"backup_provider_vault_description\"},{\"value\":\"Google Drive\",\"label_key\":\"backup_provider_google_drive\"},{\"value\":\"iCloud Drive\",\"label_key\":\"backup_provider_icloud_drive\"},{\"value\":\"Device-only\",\"label_key\":\"backup_provider_device\",\"description_key\":\"backup_provider_device_description\"},{\"value\":\"other\",\"label_key\":\"backup_provider_other\",\"description_key\":\"backup_provider_other_description\"}]"
+}

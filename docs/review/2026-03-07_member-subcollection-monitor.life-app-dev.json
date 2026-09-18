@@ -1,0 +1,19 @@
+{
+  "scannedCount": 0,
+  "nextCursor": null,
+  "summary": {
+    "scanned": 0,
+    "withLegacyMembers": 0,
+    "withSubcollectionMembers": 0,
+    "legacyOnly": 0,
+    "memberIdsOnly": 0,
+    "subcollectionOnly": 0,
+    "noMemberSource": 0,
+    "memberIdsMissing": 0,
+    "memberIdsWithoutSubcollection": 0,
+    "legacyOnlySamples": [],
+    "memberIdsMissingSamples": [],
+    "memberIdsWithoutSubcollectionSamples": []
+  },
+  "generatedAt": "2026-03-06T18:34:43.945Z"
+}

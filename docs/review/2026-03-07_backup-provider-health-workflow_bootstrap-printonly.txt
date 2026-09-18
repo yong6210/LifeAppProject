@@ -1,0 +1,5 @@
+Planned actions for repo yong6210/Flutter_Project_1:
+  - gh variable set BACKUP_HEALTH_GCP_PROJECT --repo yong6210/Flutter_Project_1 --body life-app-prod-8b6e4
+  - gh variable set BACKUP_HEALTH_BQ_DATASET --repo yong6210/Flutter_Project_1 --body analytics_life_app_prod_8b6e4
+  - gh variable set BACKUP_HEALTH_DRY_RUN --repo yong6210/Flutter_Project_1 --body true
+print-only mode: no changes applied.

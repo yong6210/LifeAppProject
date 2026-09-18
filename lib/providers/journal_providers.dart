@@ -4,9 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:life_app/features/journal/journal_entry.dart';
+import 'package:life_app/l10n/l10n_loader.dart';
 import 'package:life_app/services/journal/journal_reminder_service.dart';
 import 'package:life_app/services/journal/journal_store.dart';
 import 'package:life_app/services/journal/life_buddy_comment_service.dart';
+import 'package:life_app/services/journal/journal_mood_codec.dart';
 import 'package:life_app/services/subscription/revenuecat_service.dart';
 
 class JournalEntriesNotifier extends AsyncNotifier<List<JournalEntry>> {
@@ -64,8 +66,8 @@ class JournalEntriesNotifier extends AsyncNotifier<List<JournalEntry>> {
 
 final journalEntriesProvider =
     AsyncNotifierProvider<JournalEntriesNotifier, List<JournalEntry>>(
-      JournalEntriesNotifier.new,
-    );
+  JournalEntriesNotifier.new,
+);
 
 final latestJournalEntryProvider = FutureProvider<JournalEntry?>((ref) async {
   final entries = await ref.watch(journalEntriesProvider.future);
@@ -88,8 +90,9 @@ final journalBuddyCommentProvider = FutureProvider<LifeBuddyComment?>((
   ref,
 ) async {
   final entries = await ref.watch(journalEntriesProvider.future);
+  final l10n = await loadAppLocalizations();
   const engine = LifeBuddyCommentEngine();
-  return engine.generate(entries);
+  return engine.generate(entries, tr: l10n.tr);
 });
 
 class JournalSummary {
@@ -123,7 +126,7 @@ class JournalSummary {
 
     final averageSleep =
         sample.fold<double>(0, (sum, entry) => sum + entry.sleepHours) /
-        sample.length;
+            sample.length;
 
     final restorativeNights =
         sample.where((entry) => entry.sleepHours >= 7).length;
@@ -136,9 +139,9 @@ class JournalSummary {
       } else {
         final mean = averageSleep;
         final variance = sleepValues.fold<double>(0, (sum, value) {
-          final delta = value - mean;
-          return sum + delta * delta;
-        }) /
+              final delta = value - mean;
+              return sum + delta * delta;
+            }) /
             sleepValues.length;
         final stdDeviation = math.sqrt(variance);
         final normalized = (1 - (stdDeviation / mean)).clamp(0.0, 1.0);
@@ -150,45 +153,40 @@ class JournalSummary {
         .map((entry) => DateUtils.dateOnly(entry.date))
         .toSet()
         .length;
-    final sampleDayCount = sample
-        .map((entry) => DateUtils.dateOnly(entry.date))
-        .toSet()
-        .length;
+    final sampleDayCount =
+        sample.map((entry) => DateUtils.dateOnly(entry.date)).toSet().length;
 
     final moodCounts = <String, int>{};
     final energyCounts = <String, int>{};
     for (final entry in sample) {
-      final mood = entry.mood.trim();
-      if (mood.isNotEmpty) {
-        moodCounts[mood] = (moodCounts[mood] ?? 0) + 1;
+      final moodCode = JournalMoodCodec.normalize(entry.mood);
+      if (moodCode != null) {
+        moodCounts[moodCode] = (moodCounts[moodCode] ?? 0) + 1;
       }
-      final energy = entry.energyLevel?.trim();
-      if (energy != null && energy.isNotEmpty) {
-        energyCounts[energy] = (energyCounts[energy] ?? 0) + 1;
+      final energyCode = _normalizeEnergy(entry.energyLevel);
+      if (energyCode != null) {
+        energyCounts[energyCode] = (energyCounts[energyCode] ?? 0) + 1;
       }
     }
 
     String? topMood;
     if (moodCounts.isNotEmpty) {
-      topMood = moodCounts.entries
-          .reduce((a, b) => a.value >= b.value ? a : b)
-          .key;
+      topMood =
+          moodCounts.entries.reduce((a, b) => a.value >= b.value ? a : b).key;
     }
 
     String? dominantEnergy;
     if (energyCounts.isNotEmpty) {
-      dominantEnergy = energyCounts.entries
-          .reduce((a, b) => a.value >= b.value ? a : b)
-          .key;
+      dominantEnergy =
+          energyCounts.entries.reduce((a, b) => a.value >= b.value ? a : b).key;
     }
 
     final streak = _computeStreak(entries);
 
     return JournalSummary(
       averageSleepHours: averageSleep,
-      entriesThisWeek: weeklyEntries.isNotEmpty
-          ? weeklyDayCount
-          : sampleDayCount,
+      entriesThisWeek:
+          weeklyEntries.isNotEmpty ? weeklyDayCount : sampleDayCount,
       streakDays: streak,
       latestEntry: entries.first,
       restorativeNights: restorativeNights,
@@ -200,9 +198,11 @@ class JournalSummary {
 
   static int _computeStreak(List<JournalEntry> entries) {
     if (entries.isEmpty) return 0;
-    final uniqueDates =
-        entries.map((entry) => DateUtils.dateOnly(entry.date)).toSet().toList()
-          ..sort((a, b) => b.compareTo(a));
+    final uniqueDates = entries
+        .map((entry) => DateUtils.dateOnly(entry.date))
+        .toSet()
+        .toList()
+      ..sort((a, b) => b.compareTo(a));
 
     var streak = 1;
     for (var i = 1; i < uniqueDates.length; i++) {
@@ -216,5 +216,16 @@ class JournalSummary {
       }
     }
     return streak;
+  }
+
+  static String? _normalizeEnergy(String? raw) {
+    if (raw == null) return null;
+    final value = raw.trim().toLowerCase();
+    return switch (value) {
+      'low' => 'low',
+      'balanced' => 'balanced',
+      'energetic' => 'energetic',
+      _ => null,
+    };
   }
 }

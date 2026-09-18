@@ -1,0 +1,176 @@
+Using default branch ref: main
+Auto-discovery did not find a valid dataset/location; continuing without auto-populated values.
+Discovery exit code: 1
+No matching dataset/location found.
+Tip: pass explicit --datasets and --locations from your GA4 export settings.
+[1/4] Setting repository variables
+Skipping BACKUP_HEALTH_BQ_DATASET update (dataset unset).
+Warning: dataset is unset and BACKUP_HEALTH_BQ_DATASET is missing on repo.
+Workflow may fallback to default analytics_<project> and fail if GA4 export dataset differs.
+[2/4] Setting repository secrets (if provided)
+[3/4] Triggering workflow_dispatch run
+https://github.com/yong6210/LifeAppProject/actions/runs/22823646058
+[4/4] Fetching latest workflow run
+Run started: 22823646058
+
+* main Backup Provider Config Health yong6210/LifeAppProject#9 · 22823646058
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+* health-check (ID 66200278787)
+
+For more information about the job, try: gh run view --job=66200278787
+View this run on GitHub: https://github.com/yong6210/LifeAppProject/actions/runs/22823646058
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main Backup Provider Config Health yong6210/LifeAppProject#9 · 22823646058
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+* health-check (ID 66200278787)
+  * Set up job
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main Backup Provider Config Health yong6210/LifeAppProject#9 · 22823646058
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+* health-check (ID 66200278787)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Resolve runtime inputs
+  ✓ Authenticate to GCP
+  * Setup gcloud
+  * Run health check
+  * Upload health-check artifacts
+  * Fail workflow when thresholds are breached
+  * Post Authenticate to GCP
+  * Post Run actions/checkout@v4
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main Backup Provider Config Health yong6210/LifeAppProject#9 · 22823646058
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+* health-check (ID 66200278787)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Resolve runtime inputs
+  ✓ Authenticate to GCP
+  * Setup gcloud
+  * Run health check
+  * Upload health-check artifacts
+  * Fail workflow when thresholds are breached
+  * Post Authenticate to GCP
+  * Post Run actions/checkout@v4
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main Backup Provider Config Health yong6210/LifeAppProject#9 · 22823646058
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+* health-check (ID 66200278787)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Resolve runtime inputs
+  ✓ Authenticate to GCP
+  * Setup gcloud
+  * Run health check
+  * Upload health-check artifacts
+  * Fail workflow when thresholds are breached
+  * Post Authenticate to GCP
+  * Post Run actions/checkout@v4
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main Backup Provider Config Health yong6210/LifeAppProject#9 · 22823646058
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+* health-check (ID 66200278787)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Resolve runtime inputs
+  ✓ Authenticate to GCP
+  * Setup gcloud
+  * Run health check
+  * Upload health-check artifacts
+  * Fail workflow when thresholds are breached
+  * Post Authenticate to GCP
+  * Post Run actions/checkout@v4
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main Backup Provider Config Health yong6210/LifeAppProject#9 · 22823646058
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+* health-check (ID 66200278787)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Resolve runtime inputs
+  ✓ Authenticate to GCP
+  * Setup gcloud
+  * Run health check
+  * Upload health-check artifacts
+  * Fail workflow when thresholds are breached
+  * Post Authenticate to GCP
+  * Post Run actions/checkout@v4
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main Backup Provider Config Health yong6210/LifeAppProject#9 · 22823646058
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+* health-check (ID 66200278787)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Resolve runtime inputs
+  ✓ Authenticate to GCP
+  ✓ Setup gcloud
+  * Run health check
+  * Upload health-check artifacts
+  * Fail workflow when thresholds are breached
+  * Post Authenticate to GCP
+  * Post Run actions/checkout@v4
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main Backup Provider Config Health yong6210/LifeAppProject#9 · 22823646058
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+* health-check (ID 66200278787)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Resolve runtime inputs
+  ✓ Authenticate to GCP
+  ✓ Setup gcloud
+  ✓ Run health check
+  * Upload health-check artifacts
+  * Fail workflow when thresholds are breached
+  * Post Authenticate to GCP
+  * Post Run actions/checkout@v4
+X main Backup Provider Config Health yong6210/LifeAppProject#9 · 22823646058
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+X health-check in 32s (ID 66200278787)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Resolve runtime inputs
+  ✓ Authenticate to GCP
+  ✓ Setup gcloud
+  ✓ Run health check
+  ✓ Upload health-check artifacts
+  X Fail workflow when thresholds are breached
+  ✓ Post Authenticate to GCP
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+X Process completed with exit code 1.
+health-check: .github#27
+
+! No files were found with the provided path: /home/runner/work/_temp/backup_provider_health.md
+/home/runner/work/_temp/backup_provider_health.json. No artifacts will be uploaded.
+health-check: .github#34
+
+{"conclusion":"failure","status":"completed","url":"https://github.com/yong6210/LifeAppProject/actions/runs/22823646058"}

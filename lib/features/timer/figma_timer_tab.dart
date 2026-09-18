@@ -3,13 +3,16 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:life_app/design/app_theme.dart';
-import 'package:life_app/design/ui_tokens.dart';
 import 'package:life_app/features/stats/stats_page.dart';
 import 'package:life_app/features/timer/timer_controller.dart';
 import 'package:life_app/l10n/app_localizations.dart';
 import 'package:life_app/services/analytics/analytics_service.dart';
 import 'package:life_app/widgets/circular_progress_ring.dart';
 import 'package:life_app/widgets/glass_card.dart';
+import 'package:life_app/widgets/page_frame.dart';
+import 'package:life_app/widgets/product_primitives.dart';
+
+part 'figma_timer_tab_sections.dart';
 
 /// Timer preset configuration matching Figma design
 class TimerPreset {
@@ -225,44 +228,80 @@ class _FigmaTimerTabState extends ConsumerState<FigmaTimerTab>
   }) async {
     final l10n = context.l10n;
     final controller = TextEditingController(text: currentValue.toString());
-    return showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(title),
-        content: TextField(
-          controller: controller,
-          keyboardType: TextInputType.number,
-          decoration: InputDecoration(
-            hintText: hintText,
-            border: const OutlineInputBorder(),
+    try {
+      return showDialog(
+        context: context,
+        builder: (dialogContext) => Dialog(
+          backgroundColor: Colors.transparent,
+          insetPadding: const EdgeInsets.symmetric(
+            horizontal: 24,
+            vertical: 24,
           ),
-          autofocus: true,
-          onSubmitted: (value) {
-            final num = int.tryParse(value);
-            if (num != null && num >= 0 && num <= maxValue) {
-              onSubmit(num);
-              Navigator.pop(context);
-            }
-          },
+          child: GlassCard(
+            padding: const EdgeInsets.all(24),
+            borderRadius: 24,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppSectionHeader(
+                  title: title,
+                  action: const AppIconBadge(
+                    icon: Icons.timer_outlined,
+                    size: 44,
+                    iconSize: 20,
+                    borderRadius: 14,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                TextField(
+                  controller: controller,
+                  keyboardType: TextInputType.number,
+                  decoration: InputDecoration(
+                    hintText: hintText,
+                    border: const OutlineInputBorder(),
+                  ),
+                  autofocus: true,
+                  onSubmitted: (value) {
+                    final num = int.tryParse(value);
+                    if (num != null && num >= 0 && num <= maxValue) {
+                      onSubmit(num);
+                      Navigator.pop(dialogContext);
+                    }
+                  },
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: () => Navigator.pop(dialogContext),
+                        child: Text(l10n.tr('common_cancel')),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: FilledButton(
+                        onPressed: () {
+                          final num = int.tryParse(controller.text);
+                          if (num != null && num >= 0 && num <= maxValue) {
+                            onSubmit(num);
+                            Navigator.pop(dialogContext);
+                          }
+                        },
+                        child: Text(l10n.tr('common_ok')),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(l10n.tr('common_cancel')),
-          ),
-          FilledButton(
-            onPressed: () {
-              final num = int.tryParse(controller.text);
-              if (num != null && num >= 0 && num <= maxValue) {
-                onSubmit(num);
-                Navigator.pop(context);
-              }
-            },
-            child: Text(l10n.tr('common_ok')),
-          ),
-        ],
-      ),
-    );
+      );
+    } finally {
+      controller.dispose();
+    }
   }
 
   Future<void> _handlePlayPause() async {
@@ -316,15 +355,15 @@ class _FigmaTimerTabState extends ConsumerState<FigmaTimerTab>
     }
   }
 
+  void _updateTimerView(VoidCallback updater) {
+    setState(updater);
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final l10n = context.l10n;
-    final backgroundColors = [
-      theme.colorScheme.surface,
-      theme.colorScheme.surfaceContainerLowest,
-    ];
     final customTimeLabel = _customHours > 0
         ? l10n.tr('figma_timer_time_label_hours_minutes', {
             'hours': '$_customHours',
@@ -334,7 +373,6 @@ class _FigmaTimerTabState extends ConsumerState<FigmaTimerTab>
             'minutes': '$_customMinutes',
           });
 
-    // Watch timer state from TimerController
     final timerState = ref.watch(timerControllerProvider);
     final timeRemaining = timerState.segmentRemainingSeconds;
     final isRunning = timerState.isRunning;
@@ -343,714 +381,15 @@ class _FigmaTimerTabState extends ConsumerState<FigmaTimerTab>
         ? ((totalSeconds - timeRemaining) / totalSeconds) * 100
         : 0.0;
 
-    return Scaffold(
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: backgroundColors,
-          ),
-        ),
-        child: Stack(
-          children: [
-            // Animated background blobs
-            Positioned(
-              top: 100,
-              left: MediaQuery.of(context).size.width * 0.25,
-              child: AnimatedBuilder(
-                animation: _glowController,
-                builder: (context, child) {
-                  return Container(
-                    width: 200,
-                    height: 200,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: RadialGradient(
-                        colors: [
-                          const Color(0xFFFF9A56).withValues(
-                            alpha: 0.12 + _glowController.value * 0.12,
-                          ),
-                          Colors.transparent,
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-            Positioned(
-              bottom: 200,
-              right: MediaQuery.of(context).size.width * 0.25,
-              child: AnimatedBuilder(
-                animation: _glowController,
-                builder: (context, child) {
-                  return Container(
-                    width: 200,
-                    height: 200,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: RadialGradient(
-                        colors: [
-                          const Color(0xFFFFD93D).withValues(
-                            alpha: 0.12 + (1 - _glowController.value) * 0.12,
-                          ),
-                          Colors.transparent,
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-            // Content
-            SafeArea(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  children: [
-                    // Back button
-                    Row(
-                      children: [
-                        GlassCard(
-                          onTap: () => Navigator.of(context).pop(),
-                          padding: const EdgeInsets.all(12),
-                          borderRadius: 12,
-                          child: Icon(
-                            Icons.arrow_back_ios_new,
-                            size: 20,
-                            color:
-                                isDark ? Colors.white : const Color(0xFFFF9A56),
-                          ),
-                        ),
-                        const Spacer(),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                    // Header badge
-                    GlassCard(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 8),
-                      margin: const EdgeInsets.only(bottom: 16),
-                      borderRadius: 20,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(
-                            Icons.psychology_rounded,
-                            size: 18,
-                            color: Color(0xFFFF9A56),
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            _badgeLabel(l10n),
-                            style: theme.textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w600,
-                              color: isDark
-                                  ? Colors.white
-                                  : const Color(0xFFFF9A56),
-                            ),
-                          ),
-                          const SizedBox(width: 4),
-                          const Icon(
-                            Icons.auto_awesome_rounded,
-                            size: 14,
-                            color: AppTheme.lime,
-                          ),
-                        ],
-                      ),
-                    ),
-                    // Preset name
-                    ShaderMask(
-                      shaderCallback: (bounds) => const LinearGradient(
-                        colors: [
-                          Color(0xFFFF9A56),
-                          Color(0xFFFFD93D),
-                        ],
-                      ).createShader(bounds),
-                      child: Text(
-                        _selectedPreset.label(l10n),
-                        style: theme.textTheme.headlineLarge?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      l10n.tr('figma_timer_session_duration', {
-                        'minutes': '${_selectedPreset.duration}',
-                      }),
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        color: isDark
-                            ? const Color(0xFFFF9A56).withValues(alpha: 0.8)
-                            : const Color(0xFFFF9A56),
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: 40),
-                    // Circular timer with glow
-                    Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        // Outer glow
-                        AnimatedBuilder(
-                          animation: _glowController,
-                          builder: (context, child) {
-                            return Container(
-                              width: 280,
-                              height: 280,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: const Color(0xFFFF9A56).withValues(
-                                      alpha: 0.3 + _glowController.value * 0.3,
-                                    ),
-                                    blurRadius: 60,
-                                    spreadRadius: 10,
-                                  ),
-                                ],
-                              ),
-                            );
-                          },
-                        ),
-                        // Circular progress ring
-                        CircularProgressRing(
-                          progress: progress,
-                          size: 260,
-                          strokeWidth: 14,
-                          color: const Color(0xFFFF9A56),
-                          centerText: '',
-                        ),
-                        // Timer content
-                        Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              _selectedPreset.emoji,
-                              style: const TextStyle(fontSize: 48),
-                            ),
-                            const SizedBox(height: 12),
-                            Text(
-                              _formatTime(timeRemaining),
-                              style: theme.textTheme.displayLarge?.copyWith(
-                                fontSize: 56,
-                                fontWeight: FontWeight.w700,
-                                color: isDark
-                                    ? Colors.white
-                                    : theme.colorScheme.onSurface,
-                                height: 1,
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              isRunning
-                                  ? l10n.tr('figma_timer_status_active', {
-                                      'mode': _modeLabel(l10n),
-                                    })
-                                  : l10n.tr('figma_timer_status_ready', {
-                                      'mode': _modeLabel(l10n),
-                                    }),
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                color: isDark
-                                    ? const Color(0xFFFF9A56)
-                                        .withValues(alpha: 0.8)
-                                    : const Color(0xFFFF9A56),
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 40),
-                    // Primary action
-                    Container(
-                      height: 56,
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: isRunning
-                              ? [
-                                  Colors.grey.shade600,
-                                  Colors.grey.shade700,
-                                ]
-                              : [
-                                  const Color(0xFFFF9A56),
-                                  const Color(0xFFFFD93D),
-                                ],
-                        ),
-                        borderRadius: BorderRadius.circular(UiRadii.lg),
-                        boxShadow: [
-                          BoxShadow(
-                            color: (isRunning
-                                    ? Colors.grey
-                                    : const Color(0xFFFF9A56))
-                                .withValues(alpha: 0.35),
-                            blurRadius: 16,
-                            offset: const Offset(0, 8),
-                          ),
-                        ],
-                      ),
-                      child: Material(
-                        color: Colors.transparent,
-                        child: InkWell(
-                          onTap: _handlePlayPause,
-                          borderRadius: BorderRadius.circular(UiRadii.lg),
-                          child: Center(
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  isRunning
-                                      ? Icons.pause_rounded
-                                      : Icons.play_arrow_rounded,
-                                  color: Colors.white,
-                                ),
-                                const SizedBox(width: 8),
-                                Text(
-                                  isRunning
-                                      ? l10n.tr('figma_timer_action_pause')
-                                      : l10n.tr('figma_timer_action_start'),
-                                  style: theme.textTheme.titleMedium?.copyWith(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        GlassCard(
-                          onTap: _handleReset,
-                          padding: const EdgeInsets.all(12),
-                          borderRadius: 14,
-                          child: Icon(
-                            Icons.refresh_rounded,
-                            size: 22,
-                            color:
-                                isDark ? Colors.white : const Color(0xFFFF9A56),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        GlassCard(
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute<void>(
-                                builder: (_) => const StatsPage(),
-                              ),
-                            );
-                          },
-                          padding: const EdgeInsets.all(12),
-                          borderRadius: 14,
-                          child: Icon(
-                            Icons.bolt,
-                            size: 22,
-                            color:
-                                isDark ? Colors.white : const Color(0xFFFF9A56),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 32),
-                    // Custom time picker
-                    GlassCard(
-                      padding: const EdgeInsets.all(20),
-                      borderRadius: 20,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Icon(
-                                Icons.schedule_rounded,
-                                size: 18,
-                                color: isDark
-                                    ? Colors.white
-                                    : const Color(0xFFFF9A56),
-                              ),
-                              const SizedBox(width: 8),
-                              Text(
-                                l10n.tr('figma_timer_custom_title'),
-                                style: theme.textTheme.titleMedium?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                  color: isDark
-                                      ? Colors.white
-                                      : theme.colorScheme.onSurface,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 20),
-                          // iOS-style time picker
-                          Container(
-                            height: 180,
-                            padding: const EdgeInsets.symmetric(horizontal: 20),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                // Hour picker
-                                Expanded(
-                                  child: Column(
-                                    children: [
-                                      GestureDetector(
-                                        onTap: () => _showDirectInputDialog(
-                                          context: context,
-                                          title: l10n.tr(
-                                            'figma_timer_input_hours_title',
-                                          ),
-                                          hintText: l10n.tr(
-                                            'figma_timer_input_hours_hint',
-                                          ),
-                                          maxValue: 24,
-                                          currentValue: _customHours,
-                                          onSubmit: (value) {
-                                            setState(() {
-                                              _customHours = value;
-                                              _hourController.jumpToItem(value);
-                                            });
-                                          },
-                                        ),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            Text(
-                                              l10n.tr(
-                                                'figma_timer_picker_hours',
-                                              ),
-                                              style: theme.textTheme.bodySmall
-                                                  ?.copyWith(
-                                                color: isDark
-                                                    ? Colors.white
-                                                        .withValues(alpha: 0.5)
-                                                    : const Color(0xFFFF9A56)
-                                                        .withValues(alpha: 0.5),
-                                              ),
-                                            ),
-                                            const SizedBox(width: 4),
-                                            Icon(
-                                              Icons.edit_rounded,
-                                              size: 12,
-                                              color: isDark
-                                                  ? Colors.white
-                                                      .withValues(alpha: 0.3)
-                                                  : const Color(0xFFFF9A56)
-                                                      .withValues(alpha: 0.3),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      const SizedBox(height: 8),
-                                      Expanded(
-                                        child: CupertinoPicker(
-                                          scrollController: _hourController,
-                                          itemExtent: 50,
-                                          onSelectedItemChanged: (index) {
-                                            setState(() {
-                                              _customHours = index;
-                                            });
-                                          },
-                                          selectionOverlay: Container(
-                                            decoration: BoxDecoration(
-                                              border: Border.symmetric(
-                                                horizontal: BorderSide(
-                                                  color: const Color(0xFFFF9A56)
-                                                      .withValues(alpha: 0.3),
-                                                  width: 2,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                          children: List.generate(25, (index) {
-                                            return Center(
-                                              child: Text(
-                                                '$index',
-                                                style: theme
-                                                    .textTheme.headlineSmall
-                                                    ?.copyWith(
-                                                  color: isDark
-                                                      ? Colors.white
-                                                      : const Color(0xFFFF9A56),
-                                                  fontWeight: FontWeight.w700,
-                                                ),
-                                              ),
-                                            );
-                                          }),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(width: 20),
-                                // Minute picker
-                                Expanded(
-                                  child: Column(
-                                    children: [
-                                      GestureDetector(
-                                        onTap: () => _showDirectInputDialog(
-                                          context: context,
-                                          title: l10n.tr(
-                                            'figma_timer_input_minutes_title',
-                                          ),
-                                          hintText: l10n.tr(
-                                            'figma_timer_input_minutes_hint',
-                                          ),
-                                          maxValue: 55,
-                                          currentValue: _customMinutes,
-                                          onSubmit: (value) {
-                                            // Round to nearest 5
-                                            final roundedValue =
-                                                (value / 5).round() * 5;
-                                            setState(() {
-                                              _customMinutes = roundedValue;
-                                              _minuteController.jumpToItem(
-                                                  roundedValue ~/ 5);
-                                            });
-                                          },
-                                        ),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            Text(
-                                              l10n.tr(
-                                                'figma_timer_picker_minutes',
-                                              ),
-                                              style: theme.textTheme.bodySmall
-                                                  ?.copyWith(
-                                                color: isDark
-                                                    ? Colors.white
-                                                        .withValues(alpha: 0.5)
-                                                    : const Color(0xFFFF9A56)
-                                                        .withValues(alpha: 0.5),
-                                              ),
-                                            ),
-                                            const SizedBox(width: 4),
-                                            Icon(
-                                              Icons.edit_rounded,
-                                              size: 12,
-                                              color: isDark
-                                                  ? Colors.white
-                                                      .withValues(alpha: 0.3)
-                                                  : const Color(0xFFFF9A56)
-                                                      .withValues(alpha: 0.3),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      const SizedBox(height: 8),
-                                      Expanded(
-                                        child: CupertinoPicker(
-                                          scrollController: _minuteController,
-                                          itemExtent: 50,
-                                          onSelectedItemChanged: (index) {
-                                            setState(() {
-                                              _customMinutes = index * 5;
-                                            });
-                                          },
-                                          selectionOverlay: Container(
-                                            decoration: BoxDecoration(
-                                              border: Border.symmetric(
-                                                horizontal: BorderSide(
-                                                  color: const Color(0xFFFF9A56)
-                                                      .withValues(alpha: 0.3),
-                                                  width: 2,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                          children: List.generate(12, (index) {
-                                            final minute = index * 5;
-                                            return Center(
-                                              child: Text(
-                                                '$minute',
-                                                style: theme
-                                                    .textTheme.headlineSmall
-                                                    ?.copyWith(
-                                                  color: isDark
-                                                      ? Colors.white
-                                                      : const Color(0xFFFF9A56),
-                                                  fontWeight: FontWeight.w700,
-                                                ),
-                                              ),
-                                            );
-                                          }),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                          // Set button
-                          SizedBox(
-                            width: double.infinity,
-                            child: FilledButton(
-                              onPressed:
-                                  isRunning ? null : _handleCustomTimeSet,
-                              style: FilledButton.styleFrom(
-                                backgroundColor: const Color(0xFFFF9A56),
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 12),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                              ),
-                              child: Text(
-                                l10n.tr('figma_timer_set_button', {
-                                  'label': customTimeLabel,
-                                }),
-                                style: theme.textTheme.titleSmall?.copyWith(
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.white,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                    // Preset grid
-                    GridView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        crossAxisSpacing: 12,
-                        mainAxisSpacing: 12,
-                        childAspectRatio: 1.4,
-                      ),
-                      itemCount: _currentPresets.length,
-                      itemBuilder: (context, index) {
-                        final preset = _currentPresets[index];
-                        final isSelected = preset.id == _selectedPreset.id;
-                        return GlassCard(
-                          onTap: isRunning
-                              ? null
-                              : () => _handlePresetSelect(preset),
-                          padding: const EdgeInsets.all(16),
-                          borderRadius: 20,
-                          gradient: isSelected
-                              ? LinearGradient(
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
-                                  colors: isDark
-                                      ? [
-                                          const Color(0xFFFF9A56)
-                                              .withValues(alpha: 0.3),
-                                          const Color(0xFFFFD93D)
-                                              .withValues(alpha: 0.2),
-                                        ]
-                                      : [
-                                          const Color(0xFFFF9A56)
-                                              .withValues(alpha: 0.15),
-                                          const Color(0xFFFFD93D)
-                                              .withValues(alpha: 0.1),
-                                        ],
-                                )
-                              : null,
-                          shadowColor:
-                              isSelected ? const Color(0xFFFF9A56) : null,
-                          shadowOpacity: isSelected ? 0.3 : 0.2,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                preset.emoji,
-                                style: const TextStyle(fontSize: 28),
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                preset.label(l10n),
-                                style: theme.textTheme.titleMedium?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                  color: isDark
-                                      ? Colors.white
-                                      : theme.colorScheme.onSurface,
-                                ),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                l10n.tr('figma_timer_preset_duration', {
-                                  'minutes': '${preset.duration}',
-                                }),
-                                style: theme.textTheme.bodySmall?.copyWith(
-                                  color: isDark
-                                      ? const Color(0xFFFF9A56)
-                                          .withValues(alpha: 0.8)
-                                      : const Color(0xFFFF9A56),
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ],
-                          ),
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 24),
-                    // Focus tips
-                    GlassCard(
-                      padding: const EdgeInsets.all(20),
-                      borderRadius: 20,
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text(
-                            '🧠',
-                            style: TextStyle(fontSize: 28),
-                          ),
-                          const SizedBox(width: 16),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  l10n.tr('figma_timer_focus_tip_title'),
-                                  style: theme.textTheme.titleMedium?.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                    color: isDark
-                                        ? Colors.white
-                                        : theme.colorScheme.onSurface,
-                                  ),
-                                ),
-                                const SizedBox(height: 8),
-                                Text(
-                                  l10n.tr('figma_timer_focus_tip_body'),
-                                  style: theme.textTheme.bodyMedium?.copyWith(
-                                    color: isDark
-                                        ? Colors.white.withValues(alpha: 0.7)
-                                        : theme.colorScheme.onSurfaceVariant,
-                                    height: 1.5,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
+    return _buildTimerScaffold(
+      context: context,
+      theme: theme,
+      isDark: isDark,
+      l10n: l10n,
+      customTimeLabel: customTimeLabel,
+      timeRemaining: timeRemaining,
+      isRunning: isRunning,
+      progress: progress,
     );
   }
 }

@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-03-08T16:09:51Z",
+  "overall_status": "ready",
+  "target_project": "life-app-prod-8b6e4",
+  "active_account": "yong6gi@gmail.com",
+  "active_project": "life-app-dev",
+  "github_auth": {
+    "gh_cli": "installed",
+    "status": "authenticated",
+    "message": "gh auth session is active",
+    "token_env_present": false
+  },
+  "oauth_token_probe": {
+    "status": "ok",
+    "message": "token scopes resolved",
+    "token_source": "application_default",
+    "scopes_csv": "https://www.googleapis.com/auth/analytics.readonly,https://www.googleapis.com/auth/cloud-platform",
+    "has_analytics_readonly": true,
+    "has_analytics_edit": false,
+    "has_cloud_platform": true,
+    "has_bigquery": false
+  },
+  "bq_region_metadata_probe": {
+    "status": "ok",
+    "message": "project metadata query succeeded"
+  },
+  "blockers": [],
+  "next_actions": []
+}

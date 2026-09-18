@@ -1,0 +1,249 @@
+{
+  "summary": {
+    "total_projects": 3,
+    "matched_projects": 0,
+    "datasets": "analytics_233339081421,analytics_345179516231,analytics_403475731321,analytics_507730865,analytics_507768467,analytics_507824767"
+  },
+  "projects": [
+    {
+      "project_id": "life-app-dev",
+      "exit_code": 1,
+      "match_count": 0,
+      "stderr_preview": "No matching dataset/location found. Tip: pass explicit --datasets and --locations from your GA4 export settings. ",
+      "rows": [
+        {
+          "dataset": "analytics_233339081421",
+          "location": "US",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- dev:bqjob_r30e32c62303a8cf4_0000019cce00c0c4_1': Not found: Dataset life-app- "
+        },
+        {
+          "dataset": "analytics_345179516231",
+          "location": "US",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- dev:bqjob_r1d49e3965ec226a7_0000019cce00c7e7_1': Not found: Dataset life-app- "
+        },
+        {
+          "dataset": "analytics_403475731321",
+          "location": "US",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- dev:bqjob_r7888203920b535e3_0000019cce00cea7_1': Not found: Dataset life-app- "
+        },
+        {
+          "dataset": "analytics_507730865",
+          "location": "US",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- dev:bqjob_r391eb6a1ed6ab37_0000019cce00d52b_1': Not found: Dataset life-app- "
+        },
+        {
+          "dataset": "analytics_507768467",
+          "location": "US",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- dev:bqjob_r63bec2fcd693a513_0000019cce00dbf8_1': Not found: Dataset life-app- "
+        },
+        {
+          "dataset": "analytics_507824767",
+          "location": "US",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- dev:bqjob_r26edbedc65ae8dd6_0000019cce00e49a_1': Not found: Dataset life-app- "
+        },
+        {
+          "dataset": "analytics_233339081421",
+          "location": "asia-northeast3",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- dev:bqjob_r65e6e8a70ad6242b_0000019cce00ebfc_1': Not found: Dataset life-app- "
+        },
+        {
+          "dataset": "analytics_345179516231",
+          "location": "asia-northeast3",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- dev:bqjob_r256d158d3dd10e58_0000019cce00f389_1': Not found: Dataset life-app- "
+        },
+        {
+          "dataset": "analytics_403475731321",
+          "location": "asia-northeast3",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- dev:bqjob_r1c889435d1746fbf_0000019cce00fa51_1': Not found: Dataset life-app- "
+        },
+        {
+          "dataset": "analytics_507730865",
+          "location": "asia-northeast3",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- dev:bqjob_r61132e6c52afad90_0000019cce0100f2_1': Not found: Dataset life-app- "
+        },
+        {
+          "dataset": "analytics_507768467",
+          "location": "asia-northeast3",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- dev:bqjob_r44cfddc3770b0294_0000019cce010797_1': Not found: Dataset life-app- "
+        },
+        {
+          "dataset": "analytics_507824767",
+          "location": "asia-northeast3",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- dev:bqjob_r41398afafdbefb5a_0000019cce010e34_1': Not found: Dataset life-app- "
+        }
+      ]
+    },
+    {
+      "project_id": "life-app-ed218",
+      "exit_code": 1,
+      "match_count": 0,
+      "stderr_preview": "No matching dataset/location found. Tip: pass explicit --datasets and --locations from your GA4 export settings. ",
+      "rows": [
+        {
+          "dataset": "analytics_233339081421",
+          "location": "US",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- ed218:bqjob_r6e5c4d4e84affd11_0000019cce011c31_1': Not found: Dataset life-app- "
+        },
+        {
+          "dataset": "analytics_345179516231",
+          "location": "US",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- ed218:bqjob_r27e7fa8eeec342b6_0000019cce012329_1': Not found: Dataset life-app- "
+        },
+        {
+          "dataset": "analytics_403475731321",
+          "location": "US",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- ed218:bqjob_r2dd9aa4ea22c4056_0000019cce0129fd_1': Not found: Dataset life-app- "
+        },
+        {
+          "dataset": "analytics_507730865",
+          "location": "US",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- ed218:bqjob_r2f3a54a3bd5ba2d5_0000019cce013093_1': Not found: Dataset life-app- "
+        },
+        {
+          "dataset": "analytics_507768467",
+          "location": "US",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- ed218:bqjob_r1b5a448bbfc8ed33_0000019cce01385d_1': Not found: Dataset life-app- "
+        },
+        {
+          "dataset": "analytics_507824767",
+          "location": "US",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- ed218:bqjob_r5896ee99cc42dc26_0000019cce013f6f_1': Not found: Dataset life-app- "
+        },
+        {
+          "dataset": "analytics_233339081421",
+          "location": "asia-northeast3",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- ed218:bqjob_r4e96dae49dbc4c14_0000019cce014624_1': Not found: Dataset life-app- "
+        },
+        {
+          "dataset": "analytics_345179516231",
+          "location": "asia-northeast3",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- ed218:bqjob_r2a7631ffa5259219_0000019cce014cc3_1': Not found: Dataset life-app- "
+        },
+        {
+          "dataset": "analytics_403475731321",
+          "location": "asia-northeast3",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- ed218:bqjob_r4d1bf636e45b84ed_0000019cce01535e_1': Not found: Dataset life-app- "
+        },
+        {
+          "dataset": "analytics_507730865",
+          "location": "asia-northeast3",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- ed218:bqjob_r6e169ddfd693c436_0000019cce015a33_1': Not found: Dataset life-app- "
+        },
+        {
+          "dataset": "analytics_507768467",
+          "location": "asia-northeast3",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- ed218:bqjob_r685426427f156e0a_0000019cce0161b2_1': Not found: Dataset life-app- "
+        },
+        {
+          "dataset": "analytics_507824767",
+          "location": "asia-northeast3",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- ed218:bqjob_r40b41ae01c4f9650_0000019cce01688e_1': Not found: Dataset life-app- "
+        }
+      ]
+    },
+    {
+      "project_id": "life-app-prod-8b6e4",
+      "exit_code": 1,
+      "match_count": 0,
+      "stderr_preview": "No matching dataset/location found. Tip: pass explicit --datasets and --locations from your GA4 export settings. ",
+      "rows": [
+        {
+          "dataset": "analytics_233339081421",
+          "location": "US",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- prod-8b6e4:bqjob_r4ce110fce9fb8e91_0000019cce0178ad_1': Not found: Dataset life- "
+        },
+        {
+          "dataset": "analytics_345179516231",
+          "location": "US",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- prod-8b6e4:bqjob_r49352cb5b0d48f8c_0000019cce017f97_1': Not found: Dataset life- "
+        },
+        {
+          "dataset": "analytics_403475731321",
+          "location": "US",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- prod-8b6e4:bqjob_r1050af8011460e06_0000019cce018636_1': Not found: Dataset life- "
+        },
+        {
+          "dataset": "analytics_507730865",
+          "location": "US",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- prod-8b6e4:bqjob_r75b810412b5d09ba_0000019cce018e0d_1': Not found: Dataset life- "
+        },
+        {
+          "dataset": "analytics_507768467",
+          "location": "US",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- prod-8b6e4:bqjob_r6c7ecbb655a18d83_0000019cce0194c4_1': Not found: Dataset life- "
+        },
+        {
+          "dataset": "analytics_507824767",
+          "location": "US",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- prod-8b6e4:bqjob_r5a7aad61dfcbbe11_0000019cce019bb8_1': Not found: Dataset life- "
+        },
+        {
+          "dataset": "analytics_233339081421",
+          "location": "asia-northeast3",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- prod-8b6e4:bqjob_r1ffa96436e44ec20_0000019cce01a264_1': Not found: Dataset life- "
+        },
+        {
+          "dataset": "analytics_345179516231",
+          "location": "asia-northeast3",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- prod-8b6e4:bqjob_r2f0c1cbd21a84bf3_0000019cce01a926_1': Not found: Dataset life- "
+        },
+        {
+          "dataset": "analytics_403475731321",
+          "location": "asia-northeast3",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- prod-8b6e4:bqjob_r74f523997e265d3_0000019cce01afa5_1': Not found: Dataset life- "
+        },
+        {
+          "dataset": "analytics_507730865",
+          "location": "asia-northeast3",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- prod-8b6e4:bqjob_r551724b1464887ea_0000019cce01b74a_1': Not found: Dataset life- "
+        },
+        {
+          "dataset": "analytics_507768467",
+          "location": "asia-northeast3",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- prod-8b6e4:bqjob_r79a954b6f1321f_0000019cce01be09_1': Not found: Dataset life- "
+        },
+        {
+          "dataset": "analytics_507824767",
+          "location": "asia-northeast3",
+          "status": "error",
+          "error": "BigQuery error in query operation: Error processing job 'life-app- prod-8b6e4:bqjob_r3d9283d71e9fcafb_0000019cce01c55b_1': Not found: Dataset life- "
+        }
+      ]
+    }
+  ]
+}

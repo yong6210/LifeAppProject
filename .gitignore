@@ -1,32 +1,48 @@
-# Secrets / Credentials
-.env
-.env.*
-!.env.example
-!.env.sample
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.metadata
+.packages
+.pub/
+.pub-cache/
+build/
+coverage/
 
-# Firebase config (contains project IDs / API keys)
-**/google-services.json
-**/GoogleService-Info.plist
-**/firebase-adminsdk*.json
-**/serviceAccount*.json
-**/service-account*.json
-**/gcp-key*.json
-**/google-credentials*.json
+# IDE / Editor
+.idea/
+.vscode/
+*.iml
 
-# Android signing
+# OS
+.DS_Store
+
+# Android
+android/.gradle/
+android/.kotlin/
+android/local.properties
 android/key.properties
-*.jks
-*.keystore
+android/app/*.jks
+android/app/*.keystore
+android/**/build/
 
-# Apple signing / provisioning
-*.p12
-*.pfx
-*.pem
-*.key
-*.crt
-*.cer
-*.der
-*.mobileprovision
+# iOS
+ios/.symlinks/
+ios/Pods/
+ios/Flutter/ephemeral/
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+ios/**/build/
 
-# Bundled dependencies (avoid committing vendor directories)
-macos/vendor/
+# macOS
+macos/Pods/
+macos/Flutter/ephemeral/
+macos/**/build/
+macos/vendor/bundle/
+
+# Linux / Windows
+linux/**/build/
+windows/**/build/
+
+# Firebase Functions
+firebase/functions/node_modules/

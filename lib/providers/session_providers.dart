@@ -8,6 +8,7 @@ import 'package:life_app/providers/db_provider.dart';
 import 'package:life_app/providers/settings_providers.dart';
 import 'package:life_app/repositories/session_repository.dart';
 import 'package:life_app/utils/date_range.dart';
+import 'package:life_app/widgets/glass_card.dart';
 
 /// ───── 오늘 요약 모델 ─────
 class TodaySummary {
@@ -186,30 +187,28 @@ class TodaySummaryCard extends ConsumerWidget {
       return l10n.tr('duration_minutes_only', {'minutes': '$mins'});
     }
 
-    return Card(
+    return GlassCard(
       margin: const EdgeInsets.all(12),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.tr('home_daily_totals_title'),
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(height: 8),
-            Text('${l10n.tr('session_type_focus')}  ${formatMinutes(t.focus)}'),
-            Text('${l10n.tr('session_type_rest')}  ${formatMinutes(t.rest)}'),
-            Text(
-              '${l10n.tr('session_type_workout')}  ${formatMinutes(t.workout)}',
-            ),
-            Text('${l10n.tr('session_type_sleep')}  ${formatMinutes(t.sleep)}'),
-            const Divider(height: 16),
-            Text(
-              '${l10n.tr('today_summary_total_label')}  ${formatMinutes(t.total)}',
-            ),
-          ],
-        ),
+      borderRadius: 18,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.tr('home_daily_totals_title'),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 8),
+          Text('${l10n.tr('session_type_focus')}  ${formatMinutes(t.focus)}'),
+          Text('${l10n.tr('session_type_rest')}  ${formatMinutes(t.rest)}'),
+          Text(
+            '${l10n.tr('session_type_workout')}  ${formatMinutes(t.workout)}',
+          ),
+          Text('${l10n.tr('session_type_sleep')}  ${formatMinutes(t.sleep)}'),
+          const Divider(height: 16),
+          Text(
+            '${l10n.tr('today_summary_total_label')}  ${formatMinutes(t.total)}',
+          ),
+        ],
       ),
     );
   }

@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-03-08T14:50:46Z",
+  "repo": "yong6210/Flutter_Project_1",
+  "workflow": "backup-provider-config-health.yml",
+  "limit": 20,
+  "command_exit_codes": {
+    "variables": 0,
+    "secrets": 0,
+    "runs": 1
+  },
+  "command_errors": {
+    "variables": "",
+    "secrets": "",
+    "runs": "HTTP 404: workflow backup-provider-config-health.yml not found on the default branch (https://api.github.com/repositories/1054035585/actions/workflows/backup-provider-config-health.yml)"
+  },
+  "required_checks": {
+    "variables": {
+      "BACKUP_HEALTH_GCP_PROJECT": true,
+      "BACKUP_HEALTH_BQ_DATASET": false,
+      "BACKUP_HEALTH_BQ_LOCATION": false,
+      "BACKUP_HEALTH_DRY_RUN": true
+    },
+    "secrets": {
+      "GCP_SERVICE_ACCOUNT_KEY": true,
+      "BACKUP_HEALTH_SLACK_WEBHOOK_URL": false
+    }
+  },
+  "variables": [
+    {
+      "createdAt": "2026-03-08T14:47:28Z",
+      "name": "BACKUP_HEALTH_DRY_RUN",
+      "updatedAt": "2026-03-08T14:50:42Z",
+      "value": "true",
+      "visibility": ""
+    },
+    {
+      "createdAt": "2026-03-08T14:47:27Z",
+      "name": "BACKUP_HEALTH_GCP_PROJECT",
+      "updatedAt": "2026-03-08T14:50:41Z",
+      "value": "life-app-prod-8b6e4",
+      "visibility": ""
+    }
+  ],
+  "secrets": [
+    {
+      "name": "GCP_SERVICE_ACCOUNT_KEY",
+      "updatedAt": "2026-03-08T14:47:29Z",
+      "visibility": ""
+    }
+  ],
+  "runs": []
+}

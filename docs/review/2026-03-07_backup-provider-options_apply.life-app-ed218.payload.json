@@ -1,0 +1,10 @@
+{
+  "name": "projects/life-app-ed218/databases/(default)/documents/remote_config/app",
+  "fields": {
+    "backup_provider_options": {
+      "stringValue": "[{\"value\":\"auto\",\"label_key\":\"backup_provider_auto\",\"description_key\":\"backup_provider_auto_description\"},{\"value\":\"Life App Vault\",\"label_key\":\"backup_provider_vault\",\"description_key\":\"backup_provider_vault_description\"},{\"value\":\"Google Drive\",\"label_key\":\"backup_provider_google_drive\"},{\"value\":\"iCloud Drive\",\"label_key\":\"backup_provider_icloud_drive\"},{\"value\":\"Device-only\",\"label_key\":\"backup_provider_device\",\"description_key\":\"backup_provider_device_description\"},{\"value\":\"other\",\"label_key\":\"backup_provider_other\",\"description_key\":\"backup_provider_other_description\"}]"
+    }
+  },
+  "createTime": "2026-03-07T05:22:30.003979Z",
+  "updateTime": "2026-03-07T05:22:30.003979Z"
+}

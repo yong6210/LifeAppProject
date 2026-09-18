@@ -1,0 +1,24 @@
+{
+  "generated_at": "2026-03-07T05:19:03Z",
+  "mode": "rollback",
+  "input_file": "docs/review/2026-03-07_backup-provider-options_rollback-template.json",
+  "input_shape": "null",
+  "status": "pass",
+  "counts": {
+    "raw_rows": 0,
+    "valid_rows": 0,
+    "invalid_rows": 0,
+    "duplicate_rows": 0,
+    "applied_rows": 0,
+    "non_canonical_rows": 0
+  },
+  "fail_reasons": [],
+  "duplicate_values": [],
+  "localization": {
+    "required_keys": [],
+    "missing_en_keys": [],
+    "missing_ko_keys": []
+  },
+  "non_canonical_rows": [],
+  "rows": []
+}

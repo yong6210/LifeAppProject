@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:riverpod/misc.dart' show Override;
+import 'package:riverpod/src/framework.dart' show Override;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:life_app/features/onboarding/onboarding_page.dart';
@@ -176,7 +176,7 @@ Future<void> pumpOnboarding(
           GlobalCupertinoLocalizations.delegate,
         ],
         supportedLocales: const [Locale('en')],
-        home: const OnboardingPage(),
+        home: OnboardingPage(),
       ),
     ),
   );

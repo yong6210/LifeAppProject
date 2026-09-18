@@ -1,15 +1,19 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:life_app/l10n/l10n_loader.dart';
+import 'package:life_app/providers/remote_config_providers.dart';
 import 'package:life_app/providers/db_provider.dart';
 import 'package:life_app/providers/settings_providers.dart';
 import 'package:life_app/repositories/settings_repository.dart';
+import 'package:life_app/services/analytics/backup_provider_config_analytics.dart';
 import 'package:life_app/services/backup/backup_service.dart';
 import 'package:life_app/services/backup/encryption_key_manager.dart';
 import 'package:life_app/services/backup/backup_reminder_service.dart';
 import 'package:life_app/services/backup/backup_banner_service.dart';
+import 'package:life_app/services/backup/backup_provider_catalog.dart';
 import 'package:life_app/services/db.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:share_plus/share_plus.dart';
@@ -106,4 +110,20 @@ final backupBannerServiceProvider = FutureProvider<BackupBannerService>((
   ref,
 ) async {
   return BackupBannerService.create();
+});
+
+final backupProviderOptionsProvider = Provider<List<BackupProviderOption>>((
+  ref,
+) {
+  final remoteConfig = ref.watch(remoteConfigProvider);
+  return remoteConfig.maybeWhen(
+    data: (snapshot) {
+      final result = parseBackupProviderOptions(
+        snapshot.backupProviderOptionsJson,
+      );
+      unawaited(BackupProviderConfigAnalytics.logConfigResolved(result));
+      return result.options;
+    },
+    orElse: () => defaultBackupProviderOptions,
+  );
 });

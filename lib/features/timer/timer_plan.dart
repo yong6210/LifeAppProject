@@ -41,8 +41,8 @@ class SmartAlarmConfig {
     required this.windowMinutes,
     required this.intervalMinutes,
     this.fallbackExactAlarm = true,
-  }) : assert(windowMinutes >= 0),
-       assert(intervalMinutes > 0);
+  })  : assert(windowMinutes >= 0),
+        assert(intervalMinutes > 0);
 
   final int windowMinutes;
   final int intervalMinutes;
@@ -141,8 +141,7 @@ class TimerPlanFactory {
     if (serializedSegments.isEmpty) return null;
     final segments = <TimerSegment>[];
     for (final raw in serializedSegments) {
-      final durationSeconds =
-          (raw['durationSeconds'] as num?)?.toInt() ??
+      final durationSeconds = (raw['durationSeconds'] as num?)?.toInt() ??
           (raw['duration'] as num?)?.toInt() ??
           0;
       if (durationSeconds <= 0) continue;
@@ -179,7 +178,6 @@ class TimerPlanFactory {
           id: 'focus_$sessionNumber',
           type: 'focus',
           duration: Duration(minutes: settings.focusMinutes),
-          label: 'Focus $sessionNumber',
           localizationKey: 'timer_plan_focus_segment_label',
           localizationArgs: {'number': '$sessionNumber'},
           playSoundProfile: 'focus',
@@ -187,15 +185,13 @@ class TimerPlanFactory {
       );
       if (sessionNumber < cycleCount) {
         final isLongBreak = sessionNumber % 2 == 0;
-        final breakMinutes = isLongBreak
-            ? settings.restMinutes * 2
-            : settings.restMinutes;
+        final breakMinutes =
+            isLongBreak ? settings.restMinutes * 2 : settings.restMinutes;
         segments.add(
           TimerSegment(
             id: 'break_$sessionNumber',
             type: 'rest',
             duration: Duration(minutes: breakMinutes),
-            label: isLongBreak ? 'Long break' : 'Short break',
             localizationKey: isLongBreak
                 ? 'timer_plan_focus_long_break_label'
                 : 'timer_plan_focus_short_break_label',
@@ -214,7 +210,6 @@ class TimerPlanFactory {
         id: 'rest_intro',
         type: 'rest',
         duration: const Duration(minutes: 2),
-        label: 'Stretch',
         localizationKey: 'timer_plan_rest_stretch_label',
         recordSession: false,
         playSoundProfile: 'rest',
@@ -223,7 +218,6 @@ class TimerPlanFactory {
         id: 'rest_breath',
         type: 'rest',
         duration: Duration(minutes: settings.restMinutes),
-        label: 'Breathing',
         localizationKey: 'timer_plan_rest_breath_label',
         recordSession: false,
         playSoundProfile: 'breath',
@@ -232,7 +226,6 @@ class TimerPlanFactory {
         id: 'rest_focus',
         type: 'rest',
         duration: const Duration(minutes: 2),
-        label: 'Reset',
         localizationKey: 'timer_plan_rest_reflect_label',
         recordSession: false,
         playSoundProfile: 'calm',
@@ -257,7 +250,6 @@ class TimerPlanFactory {
           id: 'workout_active_$idx',
           type: 'workout',
           duration: const Duration(seconds: activeSeconds),
-          label: 'Round $idx',
           localizationKey: 'timer_plan_workout_active_label',
           localizationArgs: {'number': '$idx'},
           playSoundProfile: 'workout',
@@ -269,7 +261,6 @@ class TimerPlanFactory {
             id: 'workout_rest_$idx',
             type: 'rest',
             duration: const Duration(seconds: restSeconds),
-            label: 'Rest',
             localizationKey: 'timer_plan_workout_rest_label',
             recordSession: false,
             playSoundProfile: 'rest',
@@ -281,12 +272,10 @@ class TimerPlanFactory {
   }
 
   static TimerPlan _buildSleepPlan(Settings settings) {
-    final windowMinutes = settings.sleepSmartAlarmWindowMinutes
-        .clamp(0, 120)
-        .toInt();
-    final intervalMinutes = settings.sleepSmartAlarmIntervalMinutes
-        .clamp(1, 15)
-        .toInt();
+    final windowMinutes =
+        settings.sleepSmartAlarmWindowMinutes.clamp(0, 120).toInt();
+    final intervalMinutes =
+        settings.sleepSmartAlarmIntervalMinutes.clamp(1, 15).toInt();
     final smartAlarm = windowMinutes > 0
         ? SmartAlarmConfig(
             windowMinutes: windowMinutes,
@@ -299,7 +288,6 @@ class TimerPlanFactory {
         id: 'sleep_prepare',
         type: 'sleep',
         duration: const Duration(minutes: 5),
-        label: 'Wind down',
         localizationKey: 'timer_plan_sleep_prepare_label',
         recordSession: false,
         playSoundProfile: 'sleep_prepare',
@@ -308,7 +296,6 @@ class TimerPlanFactory {
         id: 'sleep_relax',
         type: 'sleep',
         duration: const Duration(minutes: 10),
-        label: 'Relax',
         localizationKey: 'timer_plan_sleep_relax_label',
         recordSession: false,
         playSoundProfile: 'sleep_relax',
@@ -317,7 +304,6 @@ class TimerPlanFactory {
         id: 'sleep_main',
         type: 'sleep',
         duration: Duration(minutes: settings.sleepMinutes),
-        label: 'Sleep',
         localizationKey: 'timer_plan_sleep_main_label',
         playSoundProfile: 'sleep',
         smartAlarm: smartAlarm,

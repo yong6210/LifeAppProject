@@ -46,7 +46,8 @@ class _FakeCommunityRepository implements CommunityRepository {
   }
 
   @override
-  Future<void> joinChallenge(String challengeId, ChallengeMember member) async {}
+  Future<void> joinChallenge(
+      String challengeId, ChallengeMember member) async {}
 
   @override
   Future<void> leaveChallenge(String challengeId, String memberId) async {
@@ -100,6 +101,9 @@ void main() {
             (ref) => const UserProfile(
               uid: 'test_user_id',
               displayName: 'Tester',
+              avatarUrl: 'https://cdn.example.com/tester.png',
+              premiumTier: 'premium',
+              timezone: 'Asia/Seoul',
             ),
           ),
         ],
@@ -179,6 +183,9 @@ void main() {
       expect(created?.title, 'New Sprint');
       expect(created?.ownerId, 'test_user_id');
       expect(created?.members.first.id, 'test_user_id');
+      expect(created?.members.first.avatarUrl,
+          'https://cdn.example.com/tester.png');
+      expect(created?.members.first.premiumTier, 'premium');
     });
 
     test('leave calls repository with correct challengeId', () async {

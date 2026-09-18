@@ -2,10 +2,6 @@
   "@@locale": "ko",
   "app_title": "Life App",
   "tab_home": "홈",
-  "tab_tasks": "할일",
-  "tab_focus": "집중",
-  "tab_record": "기록",
-  "tab_my": "내정보",
   "tab_more": "더보기",
   "tab_profile": "프로필",
   "more_title": "더보기",
@@ -18,48 +14,6 @@
   "more_item_journal": "저널",
   "more_item_stats": "통계",
   "more_item_backup": "백업",
-  "schedule_page_title": "오늘의 실행",
-  "schedule_add_block": "할 일 추가",
-  "schedule_edit_block": "할 일 수정",
-  "schedule_empty_state": "아직 등록된 할 일이 없어요.",
-  "schedule_empty_cta": "첫 항목 추가",
-  "schedule_loading_title": "할 일 불러오는 중",
-  "schedule_loading_message": "오늘 실행할 항목을 준비하고 있어요.",
-  "schedule_error_title": "할 일을 불러오지 못했어요",
-  "schedule_error_retry": "다시 시도",
-  "schedule_filter_all": "전체",
-  "schedule_filter_tasks": "할 일",
-  "schedule_filter_routine": "루틴",
-  "schedule_filter_done": "완료",
-  "schedule_section_now_title": "지금 해야 할 일",
-  "schedule_section_routine_title": "루틴",
-  "schedule_section_now_empty": "지금 실행할 할 일이 없습니다.",
-  "schedule_section_routine_empty": "등록된 루틴이 없습니다.",
-  "schedule_status_urgent": "긴급",
-  "schedule_status_normal": "보통",
-  "schedule_status_done": "완료",
-  "schedule_action_edit": "수정",
-  "schedule_action_delete": "삭제",
-  "schedule_default_focus": "기본 집중 세션",
-  "schedule_field_title": "제목",
-  "schedule_field_title_hint": "예: 오전 집중 세션",
-  "schedule_field_title_required": "제목을 입력해주세요.",
-  "schedule_field_start": "시작 시간",
-  "schedule_field_end": "종료 시간",
-  "schedule_field_repeat": "반복",
-  "schedule_repeat_none": "반복 안 함",
-  "schedule_repeat_daily": "매일",
-  "schedule_repeat_weekdays": "주중",
-  "schedule_repeat_weekend": "주말",
-  "schedule_field_routine_type": "루틴 유형",
-  "schedule_routine_type_builtIn": "기본 루틴",
-  "schedule_routine_type_custom": "사용자 루틴",
-  "schedule_field_select_custom": "사용자 루틴 선택",
-  "schedule_field_built_in_label": "기본 루틴",
-  "schedule_field_built_in_helper": "기본 루틴은 자동 추천 기준으로 사용됩니다.",
-  "schedule_field_notes": "메모",
-  "schedule_field_notes_hint": "필요한 메모를 남겨보세요.",
-  "schedule_field_notes_helper": "세부 조건이나 알림 내용을 적어두면 좋아요.",
   "home_greeting": "오늘도 반가워요",
   "home_routine_focus_title": "집중 루틴",
   "home_routine_focus_body": "일·휴식 사이 균형을 잡아주는 포모도로 패턴입니다.",
@@ -145,50 +99,19 @@
   "account_logout_button": "로그아웃",
   "account_processing": "처리 중...",
   "account_upgrade_hint": "향후 이메일 연동 등 업그레이드 옵션을 추가할 수 있습니다.",
-  "account_casual_subtitle": "계정, 구독, 데이터 안전을 한곳에서 관리하세요.",
-  "account_casual_badge": "계정 허브",
-  "account_profile_guest": "게스트 사용자",
-  "account_profile_anonymous": "익명 사용자",
-  "account_profile_user": "사용자",
-  "account_sync_connected": "클라우드 연결됨",
-  "account_sync_local": "로컬 모드",
-  "account_backup_none": "백업 기록 없음",
-  "account_backup_fresh": "백업 최신",
-  "account_backup_days_ago": "백업 {days}일 전",
-  "@account_backup_days_ago": {
-    "placeholders": {
-      "days": {}
-    }
-  },
-  "account_safety_needs_check": "백업 점검 필요",
-  "account_safety_good": "데이터 보호 양호",
-  "account_manage_plan": "플랜 관리",
-  "account_plan_badge_premium": "프리미엄",
-  "account_plan_badge_standard": "스탠다드",
-  "account_checklist_title": "관리 체크리스트",
-  "account_checklist_risk_high_title": "주의 필요",
-  "account_checklist_risk_high_body": "백업이 오래되어 데이터 손실 위험이 커지고 있습니다.",
-  "account_checklist_risk_medium_title": "점검 권장",
-  "account_checklist_risk_medium_body": "백업 주기를 조금 더 짧게 가져가면 안정성이 높아집니다.",
-  "account_checklist_risk_low_title": "안정 상태",
-  "account_checklist_risk_low_body": "현재 계정 데이터 보호 상태가 양호합니다.",
-  "account_checklist_backup_action": "백업",
-  "account_checklist_task_backup_title": "백업 상태 확인",
-  "account_checklist_task_backup_done": "최근 백업이 완료되어 데이터가 안전한 상태입니다.",
-  "account_checklist_task_backup_pending": "백업이 오래됐어요. 지금 업데이트하세요.",
-  "account_checklist_task_policy_title": "데이터 정책 점검",
-  "account_checklist_task_policy_subtitle": "이 기기의 보관/동기화 기본값을 확인하세요.",
-  "account_checklist_task_plan_title": "플랜 확인",
-  "account_checklist_task_plan_premium": "프리미엄이 활성화되어 있습니다.",
-  "account_checklist_task_plan_free": "업그레이드하면 고급 기능을 사용할 수 있습니다.",
-  "account_section_identity_title": "계정 & 플랜",
-  "account_section_identity_subtitle": "로그인 상태, 구독, 관리 체크리스트를 점검하세요.",
-  "account_section_preferences_title": "환경설정 & 정책",
-  "account_section_preferences_subtitle": "언어, 개인화, 접근성, 정책 정보를 조정하세요.",
-  "account_section_safety_title": "데이터 & 보안",
-  "account_section_safety_subtitle": "백업 기록, 진단, 계정 삭제를 관리하세요.",
   "account_language_title": "앱 언어",
   "account_language_description": "언제든 언어를 바꿀 수 있어요. 화면이 즉시 갱신됩니다.",
+  "account_theme_title": "화면 테마",
+  "account_theme_description": "기본 제품 느낌은 라이트예요. 더 어두운 작업 환경이 필요할 때만 다크를 사용하세요.",
+  "account_theme_light": "라이트",
+  "account_theme_dark": "다크",
+  "account_theme_system": "시스템",
+  "account_theme_updated": "화면 테마가 {theme}(으)로 변경되었어요.",
+  "@account_theme_updated": {
+    "placeholders": {
+      "theme": {}
+    }
+  },
   "account_language_system": "시스템 기본값",
   "account_language_english": "영어",
   "account_language_korean": "한국어",
@@ -767,6 +690,18 @@
   "timer_focus_card_view": "진행 중 세션 보기",
   "timer_focus_card_resume": "집중 재개",
   "timer_focus_card_start": "집중 시작",
+  "timer_focus_quick_routine_title": "빠른 집중 루틴",
+  "timer_focus_quick_preset_25": "25분 포모도로",
+  "timer_focus_quick_preset_45": "45분 몰입",
+  "timer_focus_quick_preset_90": "90분 플로우",
+  "timer_mascot_title_focus": "집중 세션 준비",
+  "timer_mascot_title_sleep": "수면 루틴 준비",
+  "timer_mascot_title_workout": "운동 세션 준비",
+  "timer_mascot_title_default": "타이머 준비",
+  "timer_mascot_subtitle_focus": "원하는 루틴을 골라 바로 시작하세요.",
+  "timer_mascot_subtitle_sleep": "수면 시간과 기상 알림을 확인하세요.",
+  "timer_mascot_subtitle_workout": "코스와 목표를 확인하고 출발해요.",
+  "timer_mascot_subtitle_default": "모드를 선택해 타이머를 시작하세요.",
   "timer_sleep_card_title": "수면 준비",
   "timer_sleep_card_subtitle": "{minutes}분 취침 루틴",
   "@timer_sleep_card_subtitle": {
@@ -911,14 +846,30 @@
   },
   "community_daily_complete": "일일 퀘스트 완료",
   "community_daily_completed": "오늘은 완료했습니다",
-  "community_daily_reward": "코인 25개가 적립되었어요",
+  "community_daily_reward": "코인 15개가 적립되었어요",
   "community_store_button": "보상",
   "community_coin_label": "코인",
   "community_buy": "구매",
-  "community_store_music_pack": "프리미엄 사운드팩 해제",
-  "community_store_premium_month": "프리미엄 1달권 교환",
-  "community_purchase_music": "프리미엄 사운드를 잠금 해제했어요!",
-  "community_purchase_premium_month": "프리미엄 1달권이 지급되었습니다!",
+  "community_store_music_pack": "집중 사운드팩 해제",
+  "community_routine_boost_passes": "루틴 부스트 패스 {count}개",
+  "@community_routine_boost_passes": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "community_store_routine_boost_week": "7일 루틴 부스트 교환",
+  "community_routine_boost_active_until": "루틴 부스트 적용 중 · {date}까지",
+  "@community_routine_boost_active_until": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "community_store_premium_notice": "커뮤니티 보상은 앱 프리미엄을 해제하지 않아요. 프리미엄 상태는 구독 기준으로만 판단됩니다.",
+  "community_store_premium_active_notice": "현재 프리미엄은 구독으로 유지 중입니다. 커뮤니티 보상은 선택형 추가 혜택입니다.",
+  "community_store_premium_month": "7일 루틴 부스트 교환",
+  "community_purchase_music": "집중 사운드팩을 잠금 해제했어요!",
+  "community_purchase_routine_boost": "7일 루틴 부스트가 적용되었어요.",
+  "community_purchase_premium_month": "7일 루틴 부스트가 적용되었어요.",
   "community_purchase_insufficient": "코인이 부족합니다. 조금만 더 모아보세요!",
   "wearable_title": "웨어러블 연동",
   "wearable_connected": "{source}와 연결됨",
@@ -994,22 +945,6 @@
   "timer_button_start": "시작",
   "timer_button_pause": "일시정지",
   "timer_button_reset": "리셋",
-  "timer_advanced_controls_title": "고급 제어",
-  "timer_advanced_controls_subtitle": "사운드, 루틴 타임라인, 빠른 프리셋을 조정할 수 있습니다.",
-  "timer_advanced_controls_show": "열기",
-  "timer_advanced_controls_hide": "닫기",
-  "timer_section_switch_title": "제어 레벨",
-  "timer_section_switch_subtitle": "기본 동선과 고급 설정 화면을 전환하세요.",
-  "timer_section_basic_label": "기본",
-  "timer_section_advanced_label": "고급",
-  "timer_mode_mascot_focus_title": "집중 세션 준비",
-  "timer_mode_mascot_sleep_title": "수면 루틴 준비",
-  "timer_mode_mascot_workout_title": "운동 세션 준비",
-  "timer_mode_mascot_default_title": "타이머 준비",
-  "timer_mode_mascot_focus_subtitle": "원하는 루틴을 골라 바로 시작하세요.",
-  "timer_mode_mascot_sleep_subtitle": "수면 시간과 기상 알림을 확인하세요.",
-  "timer_mode_mascot_workout_subtitle": "코스와 목표를 확인하고 출발해요.",
-  "timer_mode_mascot_default_subtitle": "모드를 선택해 타이머를 시작하세요.",
   "timer_sound_switch_title": "백그라운드 사운드",
   "timer_sound_switch_enabled": "현재 프로필: {profile}",
   "timer_sound_switch_disabled": "사운드 끔",
@@ -1205,78 +1140,6 @@
   "stats_trend_toggle_table": "표로 보기",
   "stats_table_period": "기간",
   "stats_table_total": "총합",
-  "stats_casual_subtitle": "실행 품질과 루틴 균형을 한눈에 확인하세요.",
-  "stats_casual_lifetime": "누적 합계",
-  "stats_casual_level": "일관성 레벨",
-  "stats_casual_best_focus_title": "이번 주 최고 집중일",
-  "stats_casual_best_focus_empty": "이번 주 집중 기록이 아직 없습니다.",
-  "stats_casual_trend_title": "최근 실행 추이",
-  "stats_casual_no_trend": "아직 추이 데이터가 없습니다. 세션을 완료해 추적을 시작하세요.",
-  "stats_casual_share_label": "영역별 비중",
-  "stats_casual_open_advanced": "고급 분석 열기",
-  "analytics_dashboard_title": "통합 분석",
-  "analytics_dashboard_export": "PDF 내보내기",
-  "analytics_dashboard_loading_title": "통합 분석을 준비하고 있어요",
-  "analytics_dashboard_loading_message": "집중, 수면, 기분 데이터를 모으는 중입니다.",
-  "analytics_dashboard_error_title": "분석 데이터를 불러오지 못했어요",
-  "analytics_dashboard_range_label": "기간",
-  "analytics_dashboard_range_7": "7일",
-  "analytics_dashboard_range_14": "14일",
-  "analytics_dashboard_range_30": "30일",
-  "analytics_dashboard_last_updated": "마지막 업데이트: {date}",
-  "analytics_dashboard_avg_focus": "평균 집중",
-  "analytics_dashboard_avg_sleep": "평균 수면",
-  "analytics_dashboard_avg_mood": "평균 기분",
-  "analytics_dashboard_summary_minutes": "{minutes}분",
-  "analytics_dashboard_sleep_debt": "수면 부채",
-  "analytics_dashboard_sleep_debt_hours": "{hours}시간",
-  "analytics_dashboard_correlation_focus_sleep": "집중 vs 수면",
-  "analytics_dashboard_correlation_sleep_mood": "수면 vs 기분",
-  "analytics_dashboard_correlation_focus_mood": "집중 vs 기분",
-  "analytics_dashboard_correlation_positive": "양의 상관",
-  "analytics_dashboard_correlation_negative": "음의 상관",
-  "analytics_dashboard_correlation_neutral": "중립/약한 상관",
-  "analytics_dashboard_highlight_focus": "최고 집중일",
-  "analytics_dashboard_highlight_sleep": "최고 수면일",
-  "analytics_dashboard_highlight_mood": "최저 기분일",
-  "analytics_dashboard_highlight_missing": "기록 없음",
-  "analytics_dashboard_chart_label_focus": "집중",
-  "analytics_dashboard_chart_label_sleep": "수면",
-  "analytics_dashboard_chart_label_mood": "기분",
-  "analytics_dashboard_table_header_date": "날짜",
-  "analytics_dashboard_table_header_focus": "집중(분)",
-  "analytics_dashboard_table_header_sleep": "수면(분)",
-  "analytics_dashboard_table_header_mood": "기분",
-  "analytics_dashboard_table_header_journal_sleep": "저널 수면(시간)",
-  "analytics_dashboard_empty_title": "아직 분석 데이터가 없어요",
-  "analytics_dashboard_empty": "세션과 저널 기록을 쌓으면 분석이 표시됩니다.",
-  "analytics_dashboard_export_success": "PDF를 내보냈어요: {path}",
-  "analytics_dashboard_export_error": "내보내기 실패: {error}",
-  "@analytics_dashboard_last_updated": {
-    "placeholders": {
-      "date": {}
-    }
-  },
-  "@analytics_dashboard_summary_minutes": {
-    "placeholders": {
-      "minutes": {}
-    }
-  },
-  "@analytics_dashboard_sleep_debt_hours": {
-    "placeholders": {
-      "hours": {}
-    }
-  },
-  "@analytics_dashboard_export_success": {
-    "placeholders": {
-      "path": {}
-    }
-  },
-  "@analytics_dashboard_export_error": {
-    "placeholders": {
-      "error": {}
-    }
-  },
   "@stats_total_label": {
     "placeholders": {
       "duration": {}
@@ -1356,24 +1219,12 @@
   "paywall_focus_body": "고급 통계와 스마트 알람으로 루틴의 완주율을 높이고 더 오래 집중하세요.",
   "paywall_backup_title": "데이터를 안전하게 지키는 방법",
   "paywall_backup_body": "자동 백업과 교차 기기 권한으로 언제든 손쉽게 복원하고 이어서 사용하세요.",
-  "paywall_coach_title": "연속 기록을 실제 성과로 바꾸세요",
-  "paywall_coach_body": "주간 코칭 리포트와 실행 피드백으로 다음 주 루틴 품질을 끌어올립니다.",
   "paywall_focus_benefit_1": "세션 및 루틴별 상세 통계 제공",
   "paywall_focus_benefit_2": "집중·수면 루틴에 스마트 알람 & 믹서",
   "paywall_focus_benefit_3": "무제한 프리셋 저장 및 기기에 동기화",
   "paywall_backup_benefit_1": "자동 주간 백업 및 복원 히스토리",
   "paywall_backup_benefit_2": "기기간 데이터 이전을 위한 라이트 동기화",
   "paywall_backup_benefit_3": "프리미엄 서포트 및 신규 기능 우선 접근",
-  "paywall_coach_benefit_1": "주간 AI 성과 요약과 습관 이탈 감지",
-  "paywall_coach_benefit_2": "실제 완료 데이터 기반 루틴 조정 제안",
-  "paywall_coach_benefit_3": "취약 영역에 맞춘 가이드 루틴 우선 제공",
-  "paywall_value_section_title": "프리미엄으로 열리는 가치",
-  "paywall_value_section_subtitle": "실행 완주율과 성과 가시성을 함께 강화합니다.",
-  "paywall_plan_section_title": "요금제 선택",
-  "paywall_plan_section_subtitle": "원하는 플랜을 선택하고 바로 결제를 진행하세요.",
-  "paywall_badge_best_value": "가성비 추천",
-  "paywall_checkout_title": "프리미엄 시작 준비 완료",
-  "paywall_checkout_subtitle": "선택한 플랜 정보와 결제 버튼입니다.",
   "paywall_package_semantics_label": "구독 옵션 {product}, 가격 {price}",
   "@paywall_package_semantics_label": {
     "placeholders": {
@@ -1440,7 +1291,6 @@
   "common_open_settings": "설정 열기",
   "common_cancel": "취소",
   "common_save": "저장",
-  "common_retry": "다시 시도",
   "permission_notification_required": "알림 권한을 허용해야 타이머 알림을 받을 수 있어요.",
   "permission_exact_title": "정확한 알람 권한 필요",
   "permission_exact_message": "정확한 알람을 허용하면 예약된 타이머가 정확히 울려요. 설정으로 이동할까요?",
@@ -1624,6 +1474,59 @@
     }
   },
   "@timer_init_save_error": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "generic_error_short": "오류: {error}",
+  "@generic_error_short": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "sleep_analysis_no_data_title": "수면 분석 데이터가 없어요",
+  "sleep_analysis_no_data_body": "수면 타이머를 사용하면 수면 품질 인사이트를 확인할 수 있어요.",
+  "sleep_analysis_restful_title": "대체로 편안한 수면",
+  "sleep_analysis_moderate_title": "일부 방해 요소 감지",
+  "sleep_analysis_disrupted_title": "수면 방해가 감지되었어요",
+  "sleep_analysis_restful_minutes": "수면 중 약 {minutes}분이 편안한 상태였어요.",
+  "@sleep_analysis_restful_minutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "sleep_analysis_loud_events": "큰 소음 이벤트가 {count}회 감지되었어요.",
+  "@sleep_analysis_loud_events": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sleep_analysis_detail_title": "수면 분석 상세",
+  "sleep_detail_total_duration": "총 수면 시간",
+  "sleep_detail_restful_ratio": "편안한 수면 비율",
+  "sleep_detail_restful_minutes": "편안한 수면 시간",
+  "sleep_detail_loud_events": "큰 소음 이벤트",
+  "sleep_detail_max_amplitude": "최대 진폭",
+  "sleep_detail_noise_timeline": "소음 이벤트 타임라인",
+  "sleep_detail_noise_event_at": "{time} 소음 이벤트",
+  "@sleep_detail_noise_event_at": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "sleep_detail_noise_event_duration": "지속 시간: {duration}",
+  "@sleep_detail_noise_event_duration": {
+    "placeholders": {
+      "duration": {}
+    }
+  },
+  "community_auth_required": "커뮤니티 기능을 사용하려면 로그인해 주세요.",
+  "community_action_failed": "작업 실패: {error}",
+  "@community_action_failed": {
     "placeholders": {
       "error": {}
     }
@@ -1950,6 +1853,936 @@
   "home_dashboard_next_action_complete_title": "오늘 목표 달성",
   "home_dashboard_next_action_complete_subtitle": "모든 목표를 달성했어요. 통계를 확인해 내일을 계획해보세요.",
   "home_dashboard_next_action_cta_complete": "통계 보기",
+  "home_lb_hero": "오늘도 충분히 해낼 수 있어요",
+  "home_lb_subhero": "라이프버디가 오늘의 1개 루틴을 골라뒀어요",
+  "home_lb_cta": "오늘 루틴 시작",
+  "home_lb_empty": "오늘 추천을 준비 중이에요. 가벼운 10분 루틴부터 시작해볼까요?",
+  "home_lb_error": "추천을 불러오지 못했어요. 기본 루틴으로 바로 시작할 수 있어요.",
+  "home_lb_reco_success": "가장 성공 확률이 높은 루틴",
+  "home_lb_reco_challenge": "오늘 조금 더 성장하는 루틴",
+  "home_lb_reco_recovery": "부담을 낮춘 회복 루틴",
+  "lifebuddy_header": "오늘의 루틴 코치, 라이프버디",
+  "lifebuddy_quest_title": "오늘의 1회 실행 퀘스트",
+  "lifebuddy_quest_cta": "지금 시작",
+  "lifebuddy_quest_done": "오늘 퀘스트 완료! 내일도 같은 리듬으로 가볼까요?",
+  "lifebuddy_feedback_depleted": "괜찮아요. 오늘은 10분만 가볍게 시작해요.",
+  "lifebuddy_feedback_low": "흐름을 다시 만들 시간이에요. 짧게 한 번 해봐요.",
+  "lifebuddy_feedback_steady": "좋은 페이스예요. 오늘 1회만 채우면 충분해요.",
+  "lifebuddy_feedback_thriving": "좋아요. 오늘은 한 단계 더 도전해볼까요?",
+  "lifebuddy_feedback_radiant": "완벽한 흐름이에요. 이 리듬을 내일까지 이어가요.",
+  "lifebuddy_recovery_suggestion": "시간이 부족하면 10분 루틴으로 전환해도 좋아요.",
+  "lifebuddy_page_title": "라이프 버디",
+  "lifebuddy_state_error": "라이프 버디 정보를 불러오지 못했어요.",
+  "lifebuddy_retry": "다시 시도",
+  "lifebuddy_reload": "다시 불러오기",
+  "lifebuddy_level_max": "🎉 최고 레벨에 도달했어요!",
+  "lifebuddy_next_level_xp": "다음 레벨까지 {xp} XP",
+  "@lifebuddy_next_level_xp": {
+    "placeholders": {
+      "xp": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_level_badge": "레벨 {level}",
+  "@lifebuddy_level_badge": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_buffs_empty": "장식 아이템을 모아서 지속 버프를 활성화해 보세요.",
+  "lifebuddy_buffs_title": "활성 버프",
+  "lifebuddy_buffs_subtitle": "수집한 장식 보너스는 모든 라이프 버디에게 누적 적용돼요.",
+  "lifebuddy_quest_subtitle_with_level": "루틴을 완료하면 코인을 받을 수 있어요. 현재 레벨 {level}",
+  "@lifebuddy_quest_subtitle_with_level": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_quest_already_claimed": "오늘 보상은 이미 받았어요.",
+  "lifebuddy_quest_status_checking": "보상 상태를 확인하고 있어요...",
+  "lifebuddy_quest_status_error": "보상 상태를 불러올 수 없어요. 잠시 후 다시 시도해 주세요.",
+  "lifebuddy_quest_loading_short": "상태 확인 중...",
+  "lifebuddy_quest_claim_button": "일일 퀘스트 보상 받기",
+  "lifebuddy_coins_title": "나의 코인 현황",
+  "lifebuddy_coins_amount": "{coins}개",
+  "@lifebuddy_coins_amount": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_premium_active": "프리미엄 이용 중",
+  "lifebuddy_premium_inactive": "프리미엄 미보유",
+  "lifebuddy_premium_notice": "프리미엄 장식은 구독 후 사용할 수 있어요.",
+  "lifebuddy_inventory_error": "인벤토리를 불러올 수 없어요.",
+  "lifebuddy_upcoming_done": "이미 모든 장식을 해금했어요. 다음 업데이트를 기대해 주세요!",
+  "lifebuddy_upcoming_preview": "다음 레벨 업으로 해금될 장식을 미리 확인해 보세요.",
+  "lifebuddy_upcoming_title": "다가오는 해금 보상",
+  "lifebuddy_upcoming_empty": "레벨 {level} 기준으로 잠금 해제할 장식이 없습니다.",
+  "@lifebuddy_upcoming_empty": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_upcoming_item_meta": "해금 레벨 {level} • {coins} 코인",
+  "@lifebuddy_upcoming_item_meta": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_premium_badge": "프리미엄",
+  "lifebuddy_quest_claim_success": "보상으로 코인 {coins}개를 획득했어요!",
+  "@lifebuddy_quest_claim_success": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_quest_claim_done": "퀘스트가 완료됐어요.",
+  "lifebuddy_reward_unavailable": "보상을 받을 수 없어요: {error}",
+  "@lifebuddy_reward_unavailable": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_unknown_error": "알 수 없는 오류",
+  "lifebuddy_error_with_message": "오류가 발생했어요: {error}",
+  "@lifebuddy_error_with_message": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_buff_sources": "적용 장식: {sources}",
+  "@lifebuddy_buff_sources": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_unlock_button": "{coins} 코인으로 해금",
+  "@lifebuddy_unlock_button": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_unequip": "해제",
+  "lifebuddy_locked_premium_only": "프리미엄 전용 아이템입니다.",
+  "lifebuddy_locked_unlock_level": "레벨 {level}에서 잠금 해제",
+  "@lifebuddy_locked_unlock_level": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_locked_unlock_affordable": "코인 {coins}개로 해금할 수 있어요.",
+  "@lifebuddy_locked_unlock_affordable": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_locked_unlock_need_more": "코인 {coins}개 필요 (현재 {current}개)",
+  "@lifebuddy_locked_unlock_need_more": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_decor_error": "장식 정보를 불러오지 못했어요.",
+  "lifebuddy_unlock_success": "{name}을(를) 해금했어요!",
+  "@lifebuddy_unlock_success": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_unlock_failed": "해금할 수 없어요: {error}",
+  "@lifebuddy_unlock_failed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_unlock_error_with_message": "해금 중 오류가 발생했어요: {error}",
+  "@lifebuddy_unlock_error_with_message": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_mood_title_depleted": "지친 상태",
+  "lifebuddy_mood_title_low": "살짝 저조해요",
+  "lifebuddy_mood_title_steady": "안정적이에요",
+  "lifebuddy_mood_title_thriving": "매우 활기차요",
+  "lifebuddy_mood_title_radiant": "빛이 나요",
+  "lifebuddy_buff_focus_label": "집중 XP +{percent}%",
+  "@lifebuddy_buff_focus_label": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_buff_focus_desc": "집중 세션 경험치가 증가합니다.",
+  "lifebuddy_buff_rest_label": "휴식 회복 +{percent}%",
+  "@lifebuddy_buff_rest_label": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_buff_rest_desc": "짧은 휴식으로도 더 빠르게 회복합니다.",
+  "lifebuddy_buff_sleep_label": "수면 품질 +{percent}%",
+  "@lifebuddy_buff_sleep_label": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "lifebuddy_buff_sleep_desc": "수면 분석과 기상 상태가 개선됩니다.",
+  "lifebuddy_slot_bed": "침대",
+  "lifebuddy_slot_desk": "책상",
+  "lifebuddy_slot_lighting": "조명",
+  "lifebuddy_slot_wall": "벽 장식",
+  "lifebuddy_slot_floor": "바닥",
+  "lifebuddy_slot_accent": "악세서리",
+  "lifebuddy_decor_bed_basic_name": "포근한 코튼 시트",
+  "lifebuddy_decor_bed_basic_description": "하루를 차분히 마무리하도록 도와주는 기본 침구예요.",
+  "lifebuddy_decor_desk_focus_name": "집중 데스크",
+  "lifebuddy_decor_desk_focus_description": "산만함을 줄이고 할 일에 몰입하게 도와주는 책상이에요.",
+  "lifebuddy_decor_lamp_mellow_name": "무드 램프",
+  "lifebuddy_decor_lamp_mellow_description": "잠들기 전 긴장을 풀어주는 따뜻한 조명이에요.",
+  "lifebuddy_decor_poster_motivation_name": "루틴 포스터",
+  "lifebuddy_decor_poster_motivation_description": "루틴 흐름을 이어가도록 매일 동기를 주는 포스터예요.",
+  "lifebuddy_decor_rug_grounded_name": "그라운딩 러그",
+  "lifebuddy_decor_rug_grounded_description": "짧은 휴식에도 몸과 마음을 안정시키는 부드러운 러그예요.",
+  "lifebuddy_decor_plant_companion_name": "리피 컴패니언",
+  "lifebuddy_decor_plant_companion_description": "라이프버디의 기분을 환기해주는 작은 식물 친구예요.",
+  "lifebuddy_decor_lamp_sunrise_name": "선라이즈 라이트",
+  "lifebuddy_decor_lamp_sunrise_description": "상쾌한 기상을 돕는 프리미엄 조명이에요.",
+  "journal_title": "수면 & 기분 저널",
+  "journal_sleep_hours_label": "수면 시간: {hours}시간",
+  "@journal_sleep_hours_label": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "journal_notes_label": "메모 (선택)",
+  "journal_notes_hint": "오늘 하루는 어땠나요? 생각이나 느낌을 남겨보세요.",
+  "journal_notes_helper": "생각과 감정을 간단히 기록해 보세요",
+  "journal_add_entry": "기록 추가",
+  "journal_timeline_title": "타임라인",
+  "journal_entry_saved": "기록이 저장되었어요",
+  "journal_suggestion_morning_stretch_title": "모닝 스트레칭 10분",
+  "journal_suggestion_morning_stretch_description": "가벼운 전신 스트레칭으로 하루 에너지를 깨워보세요.",
+  "journal_suggestion_deep_relax_title": "딥 릴랙스 수면 루틴",
+  "journal_suggestion_deep_relax_description": "취침 루틴에 깊은 릴랙스 사운드를 추가해 회복을 돕습니다.",
+  "journal_suggestion_breathing_title": "5분 호흡 명상",
+  "journal_suggestion_breathing_description": "잠들기 전 숨 고르기 루틴으로 마음을 안정시켜요.",
+  "journal_suggestion_recovery_title": "퇴근 후 회복 루틴",
+  "journal_suggestion_recovery_description": "허리 스트레칭과 따뜻한 음료로 긴장을 풀어보세요.",
+  "journal_suggestion_reflect_title": "오늘 하루 복기",
+  "journal_suggestion_reflect_description": "짧은 저널 프롬프트로 내일의 루틴을 정리해요.",
+  "journal_entry_date_label": "기록 날짜",
+  "journal_mood_required": "오늘의 감정을 선택해 주세요",
+  "journal_mood_title": "오늘의 기분",
+  "journal_mood_good": "좋아요",
+  "journal_mood_proud": "뿌듯해요",
+  "journal_mood_excited": "설레요",
+  "journal_mood_tired": "피곤해요",
+  "journal_mood_drained": "무기력해요",
+  "journal_mood_worried": "걱정돼요",
+  "journal_energy_level_label": "에너지 레벨",
+  "journal_energy_low": "낮음",
+  "journal_energy_balanced": "보통",
+  "journal_energy_energetic": "높음",
+  "journal_timeline_empty": "최근 기록이 없어요. 오늘 하루를 짧게 남겨볼까요?",
+  "journal_timeline_error": "저널을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.",
+  "journal_calendar_error": "캘린더를 불러오지 못했어요.",
+  "common_retry": "다시 시도",
+  "common_close": "닫기",
+  "journal_calendar_prev_month": "이전 달",
+  "journal_calendar_next_month": "다음 달",
+  "journal_weekday_sun": "일",
+  "journal_weekday_mon": "월",
+  "journal_weekday_tue": "화",
+  "journal_weekday_wed": "수",
+  "journal_weekday_thu": "목",
+  "journal_weekday_fri": "금",
+  "journal_weekday_sat": "토",
+  "journal_calendar_no_entry": "기록 없음",
+  "journal_detail_empty_message": "이 날짜에는 기록이 없어요. 간단하게 하루를 남겨볼까요?",
+  "journal_detail_write_entry": "이 날짜에 기록하기",
+  "journal_detail_sleep_with_energy": "수면 {sleep}시간 · 에너지 {energy}",
+  "@journal_detail_sleep_with_energy": {
+    "placeholders": {
+      "sleep": {
+        "type": "String"
+      },
+      "energy": {
+        "type": "String"
+      }
+    }
+  },
+  "journal_detail_sleep_only": "수면 {sleep}시간",
+  "@journal_detail_sleep_only": {
+    "placeholders": {
+      "sleep": {
+        "type": "String"
+      }
+    }
+  },
+  "journal_detail_new_entry_for_date": "이 날짜로 새 기록 작성",
+  "journal_sleep_hours_short": "{hours}시간",
+  "@journal_sleep_hours_short": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "journal_stat_sleep": "수면",
+  "journal_stat_energy": "에너지",
+  "journal_comment_title": "Life Buddy 코멘트",
+  "journal_suggestions_title": "추천 루틴",
+  "journal_buddy_comment_empty": "오늘 하루를 남기면 내가 바로 이야기를 이어갈게. 지금 한 줄만 남겨볼까?",
+  "journal_buddy_comment_first_entry": "첫 저널이라 설렘 반 긴장 반이지? 친구한테 말하듯 편하게 남겨줘도 괜찮아 😊",
+  "journal_buddy_comment_three_positive": "요즘 에너지 최고! 연속 3일 긍정 모드 달성, 하이파이브 🙌",
+  "journal_buddy_comment_three_negative": "3일째 마음이 무겁네. 내일은 회복 하루로 두고 루틴을 가볍게 만들어둘게.",
+  "journal_buddy_comment_overtime": "야근했구나… 오늘은 휴식이 우선이야. 수면 루틴에 딥 릴랙스 사운드를 넣어둘게.",
+  "journal_buddy_comment_lonely": "혼자라는 느낌이 들었구나. 내가 오늘은 특별히 오래 곁을 지켜줄게.",
+  "journal_buddy_comment_exam": "중요한 일정 앞두고 떨리는 건 당연해. 준비 루틴을 조금 더 세분화해볼게. 넌 할 수 있어!",
+  "journal_buddy_comment_time_short": "시간이 늘 빠듯했지? 내일은 가장 부담 큰 루틴부터 함께 정리해볼게.",
+  "journal_buddy_comment_gratitude": "고마운 마음을 남겨줘서 나도 뿌듯해. 감사 루틴을 일주일에 한 번 넣어볼까?",
+  "journal_buddy_comment_long_entry": "마음속 이야기를 털어줘서 고마워. 오늘은 루틴을 단순하게 정리해둘게.",
+  "journal_buddy_comment_no_workout": "기운이 빠진 날이네… 내일은 가벼운 스트레칭 루틴으로 몸을 먼저 깨워보자.",
+  "journal_buddy_comment_focus_failed": "오늘은 집중이 쉽지 않았구나. 남은 밤은 편하게 쉬고 내일은 짧은 세션으로 시작해보자.",
+  "journal_buddy_comment_sleep_missed": "걱정이 많았구나. 잠들기 전 5분 숨 고르기 루틴을 함께 추가해볼게.",
+  "journal_buddy_comment_short_positive": "짧지만 강렬하네! 한 줄로도 오늘의 빛이 다 느껴졌어 😎",
+  "journal_buddy_comment_no_entry_today": "오늘은 기록 대신 휴식을 택했구나. 내일 다시 만나서 이야기를 들려줘!",
+  "journal_buddy_comment_fallback": "오늘 이야기 고마워. 내일도 네 곁에서 루틴을 부드럽게 조정해 줄게.",
+  "journal_premium_preview_title": "프리미엄 리포트 미리보기",
+  "journal_premium_preview_body": "감정·수면 그래프와 AI 코칭이 한 화면에 정리됩니다. Stage 1에서 공개될 예정이에요.",
+  "journal_delete_entry": "기록 삭제",
+  "journal_energy_chip_label": "에너지 {energy}",
+  "@journal_energy_chip_label": {
+    "placeholders": {
+      "energy": {
+        "type": "String"
+      }
+    }
+  },
+  "journal_recap_streak_days": "{days}일 연속으로 저널을 남겼어요!",
+  "@journal_recap_streak_days": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "journal_recap_streak_start": "오늘 기록을 남기면 새로운 연속 기록이 시작돼요.",
+  "journal_recap_common_mood": "이번 달에는 \"{mood}\" 느낌을 가장 자주 남겼네요.",
+  "@journal_recap_common_mood": {
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "journal_recap_common_mood_empty": "감정 키워드를 기록하면 다음 리캡에서 더 많이 도와줄 수 있어요.",
+  "journal_recap_dominant_energy": "에너지 레벨은 {energy} 상태가 가장 많았어요.",
+  "@journal_recap_dominant_energy": {
+    "placeholders": {
+      "energy": {
+        "type": "String"
+      }
+    }
+  },
+  "journal_recap_dominant_energy_empty": "에너지 레벨도 선택해 두면 맞춤 제안을 준비할 수 있어요.",
+  "journal_recap_average_sleep": "지난 30일 동안 평균 수면은 {hours}시간이었어요.",
+  "@journal_recap_average_sleep": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "journal_recap_weekly_entries": "이번 주에는 {days}일 기록했고, 마지막 기록은 {date} 기준이에요.",
+  "@journal_recap_weekly_entries": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "journal_recap_title": "월간 리캡",
+  "journal_recap_free_plan_note": "무료 플랜은 최근 30일 데이터를 기준으로 요약해요. 더 상세한 그래프는 곧 만나볼 수 있어요!",
+  "journal_recap_empty": "월간 리캡은 최근 30일 동안 기록을 남기면 자동으로 만들어져요.",
+  "common_add": "추가",
+  "schedule_page_title": "스케줄",
+  "schedule_add_block": "블록 추가",
+  "schedule_edit_block": "블록 수정",
+  "schedule_empty_state": "아직 스케줄 블록이 없어요.",
+  "schedule_default_focus": "집중 루틴",
+  "schedule_field_title": "제목",
+  "schedule_field_title_hint": "예: 아침 집중 세션",
+  "schedule_field_title_error_empty": "제목은 비워둘 수 없어요",
+  "schedule_field_title_required": "제목을 입력해 주세요",
+  "schedule_field_start": "시작 시간",
+  "schedule_field_end": "종료 시간",
+  "schedule_field_repeat": "반복",
+  "schedule_field_routine_type": "루틴 유형",
+  "schedule_field_select_custom": "커스텀 루틴 선택",
+  "schedule_field_built_in_label": "기본 루틴",
+  "schedule_field_built_in_helper": "현재 설정된 기본 루틴 구성을 사용합니다.",
+  "schedule_field_notes": "메모",
+  "schedule_field_notes_hint": "이 스케줄 블록에 대한 메모를 남겨보세요",
+  "schedule_field_notes_helper": "관련 메모나 리마인더를 추가해 보세요",
+  "schedule_repeat_none": "반복 안 함",
+  "schedule_repeat_daily": "매일",
+  "schedule_repeat_weekdays": "평일",
+  "schedule_repeat_weekend": "주말",
+  "schedule_routine_type_builtIn": "기본",
+  "schedule_routine_type_custom": "커스텀",
+  "timer_nav_session_complete": "세션 완료",
+  "timer_nav_time_remaining": "남은 시간 {time}",
+  "@timer_nav_time_remaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_target_distance": "목표 • {distance} km",
+  "@timer_nav_target_distance": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_target_duration": "목표 • {minutes}분",
+  "@timer_nav_target_duration": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_voice_on": "음성 안내 • 켜짐",
+  "timer_nav_voice_off": "음성 안내 • 꺼짐",
+  "timer_nav_last_cue": "마지막 큐 • {ago}",
+  "@timer_nav_last_cue": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_next_cue_in": "{time} 후 다음 큐",
+  "@timer_nav_next_cue_in": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_just_now": "방금 전",
+  "timer_nav_seconds_ago": "{seconds}초 전",
+  "@timer_nav_seconds_ago": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_minutes_ago": "{minutes}분 전",
+  "@timer_nav_minutes_ago": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_hours_ago": "{hours}시간 전",
+  "@timer_nav_hours_ago": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_hours_minutes_ago": "{hours}시간 {minutes}분 전",
+  "@timer_nav_hours_minutes_ago": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_remaining_clock": "{minutes}:{seconds}",
+  "@timer_nav_remaining_clock": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_remaining_hours_minutes": "{hours}시간 {minutes}분",
+  "@timer_nav_remaining_hours_minutes": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_state_on": "켜짐",
+  "timer_nav_state_off": "꺼짐",
+  "timer_nav_checklist_count_one": "1개 항목",
+  "timer_nav_checklist_count_other": "{count}개 항목",
+  "@timer_nav_checklist_count_other": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_target_distance_value": "거리 {distance} km",
+  "@timer_nav_target_distance_value": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_target_duration_value": "시간 {minutes}분",
+  "@timer_nav_target_duration_value": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_summary_title": "운동 내비게이터 요약",
+  "timer_nav_summary_completed_at": "{time}에 완료",
+  "@timer_nav_summary_completed_at": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_summary_duration": "시간 • {duration}",
+  "@timer_nav_summary_duration": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_summary_target": "목표 • {target}",
+  "@timer_nav_summary_target": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_summary_voice": "음성 안내 • {state}",
+  "@timer_nav_summary_voice": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_nav_summary_checklist": "체크리스트 • {count}",
+  "@timer_nav_summary_checklist": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "community_join_button": "챌린지 참여",
+  "community_privacy_label": "공개 범위",
+  "community_create_name_label": "챌린지 이름",
+  "community_create_description_label": "설명",
+  "community_create_duration_label": "기간: {days}일",
+  "@community_create_duration_label": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "community_create_goal_label": "일일 목표: {minutes}분",
+  "@community_create_goal_label": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "community_create_submit": "챌린지 생성",
+  "community_create_success": "챌린지를 생성했어요",
+  "community_copy_invite": "초대 코드 복사",
+  "community_copy_invite_success": "초대 코드를 복사했어요",
+  "community_item_unlocked": "잠금 해제됨",
+  "community_join_title": "챌린지 참여",
+  "community_join_description": "초대 코드를 입력해 챌린지에 참여하세요.",
+  "community_join_placeholder": "초대 코드",
+  "community_join_submit": "참여하기",
+  "community_join_success": "챌린지에 참여했어요",
+  "community_join_error": "챌린지 참여에 실패했어요",
+  "community_invite_code": "초대 코드: {code}",
+  "@community_invite_code": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_workout_metrics_refreshed": "운동 지표를 새로고침했어요.",
+  "wearable_permission_denied": "권한이 거부되었어요: {error}",
+  "@wearable_permission_denied": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "automation_section_title": "자동화",
+  "automation_calendar_title": "캘린더",
+  "automation_calendar_description": "캘린더를 연결해 예정된 일정을 표시해요.",
+  "automation_calendar_connect": "캘린더 연결",
+  "automation_calendar_connected": "캘린더가 연결되었어요",
+  "automation_calendar_permission_error": "캘린더 권한이 허용되지 않았어요.",
+  "automation_calendar_no_events": "예정된 일정이 없어요",
+  "automation_calendar_next_event": "다음 일정: {title} ({time})",
+  "@automation_calendar_next_event": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "automation_calendar_failed": "캘린더 일정을 불러오지 못했어요.",
+  "automation_shortcuts_title": "단축어",
+  "automation_shortcuts_description": "루틴을 빠르게 시작할 수 있는 단축어를 등록해요.",
+  "automation_shortcuts_register": "단축어 등록",
+  "automation_shortcuts_registered": "단축어를 등록했어요",
+  "automation_shortcuts_failed": "단축어 등록에 실패했어요.",
+  "sleep_builder_title": "수면 루틴 빌더",
+  "sleep_builder_clear_button": "초기화",
+  "sleep_builder_goal_label": "목표",
+  "sleep_builder_goal_rest": "휴식",
+  "sleep_builder_goal_standard": "표준",
+  "sleep_builder_goal_recovery": "회복",
+  "sleep_builder_intent_label": "기준",
+  "sleep_builder_intent_duration": "수면 시간",
+  "sleep_builder_intent_wake_time": "기상 시간",
+  "sleep_builder_save_button": "선택 저장",
+  "sleep_builder_duration_value": "목표 수면: {duration}",
+  "@sleep_builder_duration_value": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "sleep_builder_wake_time_label": "기상 시간",
+  "sleep_builder_summary_header": "추천: {bed}에 취침, {wake}에 기상 ({duration})",
+  "@sleep_builder_summary_header": {
+    "placeholders": {
+      "bed": {
+        "type": "String"
+      },
+      "wake": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "sleep_builder_duration_hours_minutes": "{hours}시간 {minutes}분",
+  "@sleep_builder_duration_hours_minutes": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "sleep_builder_duration_hours_only": "{hours}시간",
+  "@sleep_builder_duration_hours_only": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "sleep_builder_duration_minutes_only": "{minutes}분",
+  "@sleep_builder_duration_minutes_only": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_sleep_smart_alarm_title": "스마트 알람",
+  "timer_sleep_smart_alarm_on": "켜짐",
+  "timer_sleep_smart_alarm_off": "꺼짐",
+  "journal_reminder_notification_title": "저널 알림",
+  "journal_reminder_notification_body": "기분과 수면을 1분만 기록해 보세요.",
+  "timer_workout_tts_round_start": "{total}라운드 중 {round}라운드 시작합니다.",
+  "@timer_workout_tts_round_start": {
+    "placeholders": {
+      "round": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_workout_tts_rest": "{seconds}초 휴식하세요.",
+  "@timer_workout_tts_rest": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_workout_tts_complete": "운동이 완료되었어요. 수고했어요.",
+  "analytics_dashboard_title": "교차 도메인 대시보드",
+  "analytics_dashboard_export": "PDF 내보내기",
+  "analytics_dashboard_export_success": "{path}로 내보냈어요",
+  "@analytics_dashboard_export_success": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "analytics_dashboard_export_error": "내보내기 실패: {error}",
+  "@analytics_dashboard_export_error": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "analytics_dashboard_last_updated": "마지막 업데이트: {date}",
+  "@analytics_dashboard_last_updated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "analytics_dashboard_range_label": "기간",
+  "analytics_dashboard_range_7": "최근 7일",
+  "analytics_dashboard_range_14": "최근 14일",
+  "analytics_dashboard_range_30": "최근 30일",
+  "analytics_dashboard_avg_focus": "평균 집중",
+  "analytics_dashboard_avg_sleep": "평균 수면",
+  "analytics_dashboard_avg_mood": "평균 기분",
+  "analytics_dashboard_summary_minutes": "{minutes}분",
+  "@analytics_dashboard_summary_minutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "analytics_dashboard_sleep_debt": "수면 부족",
+  "analytics_dashboard_sleep_debt_hours": "{hours}시간",
+  "@analytics_dashboard_sleep_debt_hours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "analytics_dashboard_correlation_focus_sleep": "집중 ↔ 수면",
+  "analytics_dashboard_correlation_sleep_mood": "수면 ↔ 기분",
+  "analytics_dashboard_correlation_focus_mood": "집중 ↔ 기분",
+  "analytics_dashboard_correlation_positive": "양의 상관",
+  "analytics_dashboard_correlation_neutral": "중립",
+  "analytics_dashboard_correlation_negative": "음의 상관",
+  "analytics_dashboard_highlight_focus": "집중 최고일",
+  "analytics_dashboard_highlight_sleep": "수면 최고일",
+  "analytics_dashboard_highlight_mood": "기분 저하일",
+  "analytics_dashboard_highlight_missing": "데이터 없음",
+  "analytics_dashboard_chart_label_focus": "집중",
+  "analytics_dashboard_chart_label_sleep": "수면",
+  "analytics_dashboard_chart_label_mood": "기분",
+  "analytics_dashboard_table_header_date": "날짜",
+  "analytics_dashboard_table_header_focus": "집중 (분)",
+  "analytics_dashboard_table_header_sleep": "수면 (분)",
+  "analytics_dashboard_table_header_mood": "기분",
+  "analytics_dashboard_table_header_journal_sleep": "저널 수면 (시간)",
+  "analytics_dashboard_empty": "선택한 기간에 데이터가 없어요.",
+  "analytics_dashboard_pdf_generated_on": "생성 시각: {date}",
+  "@analytics_dashboard_pdf_generated_on": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "analytics_dashboard_pdf_correlations_heading": "상관 분석",
+  "analytics_dashboard_pdf_metric": "지표",
+  "analytics_dashboard_pdf_coefficient": "계수",
+  "analytics_dashboard_pdf_interpretation": "해석",
+  "workout_route_run_park_loop_title": "공원 루프 (5 km)",
+  "workout_route_run_park_loop_description": "완만한 오르막 두 구간이 있는 평탄한 포장 루프입니다. 일정한 템포 유지에 좋아요.",
+  "workout_route_run_park_loop_offline_summary": "- 5분간 가볍게 조깅하며 워밍업합니다.\n- 20분 동안 일정한 템포로 달립니다.\n- 마지막 7분은 페이스를 올리고, 걸으면서 마무리합니다.",
+  "workout_route_run_park_loop_segment_1_focus": "워밍업",
+  "workout_route_run_park_loop_segment_1_cue": "가벼운 조깅으로 시작하고 호흡을 편안하게 유지하세요.",
+  "workout_route_run_park_loop_segment_2_focus": "안정 페이스",
+  "workout_route_run_park_loop_segment_2_cue": "대화 가능한 페이스를 유지하고, 중간 지점에서 어깨 긴장을 풀어주세요.",
+  "workout_route_run_park_loop_segment_3_focus": "마무리 스퍼트",
+  "workout_route_run_park_loop_segment_3_cue": "마지막 오르막에서 케이던스를 올리고, 게이트에서 쿨다운하세요.",
+  "workout_route_run_park_loop_voice_1": "안정 페이스로 전환하고 리듬감 있게 호흡하세요.",
+  "workout_route_run_park_loop_voice_2": "마지막 스퍼트 구간입니다. 무릎을 조금 더 들고 상체를 곧게 유지하세요.",
+  "workout_route_run_river_trail_title": "강변 트레일 크루즈 (8 km)",
+  "workout_route_run_river_trail_description": "강변의 자갈길 코스로 그늘이 약간 있습니다. 평일 아침에는 통행이 적어요.",
+  "workout_route_run_river_trail_offline_summary": "- 10분간 가볍게 조깅하며 몸을 풉니다.\n- 강변 루프에서 대화 가능한 페이스를 유지합니다.\n- 편안한 조깅 후 걷기로 마무리합니다.",
+  "workout_route_run_river_trail_segment_1_focus": "이지 조깅",
+  "workout_route_run_river_trail_segment_1_cue": "긴장을 풀고 호흡에 맞춰 강도를 조절하세요.",
+  "workout_route_run_river_trail_segment_2_focus": "크루즈 페이스",
+  "workout_route_run_river_trail_segment_2_cue": "짧은 문장으로 대화할 수 있는 페이스를 유지하세요.",
+  "workout_route_run_river_trail_segment_3_focus": "쿨다운",
+  "workout_route_run_river_trail_segment_3_cue": "조깅 강도를 낮추고 다리(브리지) 근처에서 짧게 걸으며 마무리하세요.",
+  "workout_route_run_river_trail_voice_1": "크루즈 강도로 맞추세요. 대화 가능한 페이스가 목표입니다.",
+  "workout_route_run_river_trail_voice_2": "강도를 낮추고 쿨다운 준비를 시작하세요.",
+  "workout_route_run_neighborhood_easy_title": "동네 리커버리 런 (3 km)",
+  "workout_route_run_neighborhood_easy_description": "교통량이 적은 짧은 주거 지역 루프입니다. 회복 러닝에 적합해요.",
+  "workout_route_run_neighborhood_easy_offline_summary": "- 5분간 빠르게 걸으며 시작합니다.\n- 동네를 편하게 조깅하며 보폭을 부드럽게 유지합니다.\n- 짧게 걷고 가벼운 스트레칭으로 마무리합니다.",
+  "workout_route_run_neighborhood_easy_segment_1_focus": "걷기와 가동성",
+  "workout_route_run_neighborhood_easy_segment_1_cue": "빠른 걸음으로 시작하고 발목 가동을 해주세요.",
+  "workout_route_run_neighborhood_easy_segment_2_focus": "리커버리 조깅",
+  "workout_route_run_neighborhood_easy_segment_2_cue": "페이스를 부드럽게 유지하고 편안한 보폭에 집중하세요.",
+  "workout_route_run_neighborhood_easy_segment_3_focus": "쿨다운 워크",
+  "workout_route_run_neighborhood_easy_segment_3_cue": "천천히 걷기로 전환하며 호흡을 안정시키세요.",
+  "workout_route_run_neighborhood_easy_voice_1": "부드러운 조깅으로 전환하세요. 오늘은 회복이 목표입니다.",
+  "workout_route_ride_greenbelt_title": "그린벨트 스핀 (12 km)",
+  "workout_route_ride_greenbelt_description": "완만한 롤러 지형의 부드러운 자전거 길입니다. 놀이터 구간은 가족 이용자가 많으니 주의하세요.",
+  "workout_route_ride_greenbelt_offline_summary": "- 7분간 페달링을 올리며 자세를 점검합니다.\n- 완만한 업다운에서 안정 강도를 유지합니다.\n- 출발 지점까지 가볍게 스핀하며 쿨다운합니다.",
+  "workout_route_ride_greenbelt_segment_1_focus": "스핀업",
+  "workout_route_ride_greenbelt_segment_1_cue": "85RPM 정도로 편안하게 돌리며 자세를 점검하세요.",
+  "workout_route_ride_greenbelt_segment_2_focus": "롤링 구간",
+  "workout_route_ride_greenbelt_segment_2_cue": "강도를 일정하게 유지하고 롤러 구간에서 부드럽게 변속하세요.",
+  "workout_route_ride_greenbelt_segment_3_focus": "이지 스핀",
+  "workout_route_ride_greenbelt_segment_3_cue": "기어를 낮추고 다리에 피로를 풀며 마무리하세요.",
+  "workout_route_ride_greenbelt_voice_1": "메인 강도로 전환하세요. 케이던스는 90 근처를 유지합니다.",
+  "workout_route_ride_commute_intervals_title": "도심 출퇴근 스프린트 (18 km)",
+  "workout_route_ride_commute_intervals_description": "도심 자전거 차로 코스로 신호 대기 구간이 2곳 있습니다. 인터벌 스타일 라이딩에 적합합니다.",
+  "workout_route_ride_commute_intervals_offline_summary": "- 5분간 가볍게 스핀합니다.\n- 25분 동안 2분 강하게, 2분 안정 페이스를 반복합니다.\n- 10분은 출퇴근 페이스로 가볍게 쿨다운합니다.",
+  "workout_route_ride_commute_intervals_segment_1_focus": "워밍업 스핀",
+  "workout_route_ride_commute_intervals_segment_1_cue": "가벼운 기어로 시작하고 케이던스를 90RPM까지 올려주세요.",
+  "workout_route_ride_commute_intervals_segment_2_focus": "인터벌",
+  "workout_route_ride_commute_intervals_segment_2_cue": "2분 강하게 / 2분 안정 페이스를 반복하세요. 신호 구간은 회복으로 활용합니다.",
+  "workout_route_ride_commute_intervals_segment_3_focus": "쿨다운",
+  "workout_route_ride_commute_intervals_segment_3_cue": "기어를 낮추고 어깨와 그립을 풀며 복귀하세요.",
+  "workout_route_ride_commute_intervals_voice_1": "첫 강한 구간입니다. 30초는 일어서서 밟고 이후 안정화하세요.",
+  "workout_route_ride_commute_intervals_voice_2": "마지막 스퍼트입니다. 페달 스트로크를 깔끔하게 유지하세요.",
+  "workout_route_tip_pacing_light": "심박을 낮게 유지하고 부드러운 호흡에 집중하세요.",
+  "workout_route_tip_pacing_moderate": "지속 가능한 강도를 유지하세요. 숨은 차지만 대화는 가능한 수준이 좋습니다.",
+  "workout_route_tip_pacing_vigorous": "짧은 고강도 구간과 회복 구간을 반복하는 인터벌로 진행하세요.",
+  "workout_route_tip_hydrate": "시작 전에 수분을 보충하세요. 더운 날씨라면 작은 물병을 챙기세요.",
+  "workout_route_tip_map_preview": "출발 전에 지도 미리보기를 확인해 주요 회전 지점을 익혀두세요.",
+  "workout_route_tip_landmarks": "루프를 미리 정하고, 거리 확인을 위해 기준 랜드마크를 정해두세요.",
+  "workout_route_dynamic_intensity_light": "가벼운",
+  "workout_route_dynamic_intensity_moderate": "안정",
+  "workout_route_dynamic_intensity_vigorous": "고강도",
+  "workout_route_dynamic_discipline_running": "동네 러닝",
+  "workout_route_dynamic_discipline_cycling": "도심 라이딩",
+  "workout_route_dynamic_title": "{intensity} {discipline}",
+  "@workout_route_dynamic_title": {
+    "placeholders": {
+      "intensity": {
+        "type": "String"
+      },
+      "discipline": {
+        "type": "String"
+      }
+    }
+  },
+  "workout_route_dynamic_description": "약 {minutes}분 동안 {distance}km를 목표로 진행해요. 워밍업, 메인 구간, 쿨다운으로 나눠 안정적으로 완주하세요.",
+  "@workout_route_dynamic_description": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "workout_route_dynamic_offline_summary": "- 3분간 워밍업합니다.\n- 중간 구간에서 목표 강도를 유지합니다.\n- 짧은 쿨다운 걷기 또는 스핀으로 마무리합니다.",
+  "workout_route_dynamic_segment_1_focus": "워밍업",
+  "workout_route_dynamic_segment_1_cue": "초반은 편안하게 진행하고 호흡을 안정시키세요.",
+  "workout_route_dynamic_segment_2_focus": "메인 구간",
+  "workout_route_dynamic_segment_2_cue": "지속 가능한 강도를 유지하세요. 호흡이 급해지면 페이스를 조절하세요.",
+  "workout_route_dynamic_segment_3_focus": "쿨다운",
+  "workout_route_dynamic_segment_3_cue": "강도를 낮추고 가벼운 호흡 정리로 마무리하세요.",
+  "workout_route_dynamic_voice_1": "메인 구간으로 전환합니다. 어깨 힘을 빼고 리듬을 유지하세요.",
+  "workout_route_dynamic_voice_2": "마지막 구간입니다. 쿨다운 전까지 자세를 안정적으로 유지하세요.",
   "figma_workout_current_step": "현재 단계: {step}",
   "@figma_workout_current_step": {
     "placeholders": {
@@ -1957,662 +2790,5 @@
         "type": "String"
       }
     }
-  },
-  "casual_home_quick_focus": "집중 시작",
-  "casual_home_quick_workout": "운동 루틴",
-  "casual_home_quick_sleep": "수면 루틴",
-  "casual_home_quick_journal": "저널 기록",
-  "casual_home_quick_stats": "통계 보기",
-  "casual_home_quick_guided": "가이드 세션",
-  "casual_home_quick_title": "빠른 이동",
-  "casual_home_quick_subtitle": "자주 쓰는 기능으로 바로 이동하세요.",
-  "casual_home_topbar_streak": "{days}일 연속 루틴",
-  "@casual_home_topbar_streak": {
-    "placeholders": {
-      "days": {
-        "type": "String"
-      }
-    }
-  },
-  "casual_home_overview_title": "오늘 리듬 요약",
-  "casual_home_overview_subtitle": "집중·운동·수면 진행률을 한 번에 확인하세요.",
-  "casual_home_overview_stats_cta": "상세 통계",
-  "casual_home_hours_value": "{hours}시간",
-  "@casual_home_hours_value": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
-  "casual_home_next_focus_title": "지금은 집중 블록이 우선이에요",
-  "casual_home_next_focus_subtitle": "오늘 목표까지 {minutes}분 남았어요.",
-  "@casual_home_next_focus_subtitle": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "casual_home_next_focus_cta": "집중 시작",
-  "casual_home_next_workout_title": "짧은 운동으로 리듬을 이어가요",
-  "casual_home_next_workout_subtitle": "10~15분 움직임만 해도 컨디션이 올라가요.",
-  "casual_home_next_workout_cta": "운동 열기",
-  "casual_home_next_sleep_title": "수면 준비를 미리 시작해요",
-  "casual_home_next_sleep_subtitle": "취침 전 루틴이 내일 집중력에 직접 연결돼요.",
-  "casual_home_next_sleep_cta": "수면 루틴",
-  "casual_home_next_done_title": "오늘 목표를 모두 달성했어요",
-  "casual_home_next_done_subtitle": "통계와 저널로 하루를 정리해 보세요.",
-  "casual_home_next_done_cta": "통계 보기",
-  "casual_home_signal_streak": "{days}일 연속",
-  "@casual_home_signal_streak": {
-    "placeholders": {
-      "days": {
-        "type": "String"
-      }
-    }
-  },
-  "casual_home_signal_focus_low": "집중 부족",
-  "casual_home_signal_focus_ok": "집중 안정",
-  "casual_home_signal_workout_low": "움직임 필요",
-  "casual_home_signal_workout_ok": "운동 진행중",
-  "casual_home_signal_sleep_low": "수면 준비 필요",
-  "casual_home_signal_sleep_ok": "수면 리듬 양호",
-  "casual_home_flow_title": "오늘 루틴 플로우",
-  "casual_home_flow_subtitle": "지금 단계에 맞춰 순서대로 진행해 보세요.",
-  "casual_home_flow_done_count": "{done}/{total} 완료",
-  "@casual_home_flow_done_count": {
-    "placeholders": {
-      "done": {
-        "type": "String"
-      },
-      "total": {
-        "type": "String"
-      }
-    }
-  },
-  "casual_home_flow_done": "목표 완료",
-  "casual_home_flow_focus_title": "집중 세션",
-  "casual_home_flow_focus_progress": "현재 {current}/{goal}분",
-  "@casual_home_flow_focus_progress": {
-    "placeholders": {
-      "current": {
-        "type": "String"
-      },
-      "goal": {
-        "type": "String"
-      }
-    }
-  },
-  "casual_home_flow_workout_title": "운동 루틴",
-  "casual_home_flow_workout_progress": "현재 {current}/30분",
-  "@casual_home_flow_workout_progress": {
-    "placeholders": {
-      "current": {
-        "type": "String"
-      }
-    }
-  },
-  "casual_home_flow_sleep_title": "수면 루틴",
-  "casual_home_flow_sleep_progress": "현재 {current}/8시간",
-  "@casual_home_flow_sleep_progress": {
-    "placeholders": {
-      "current": {
-        "type": "String"
-      }
-    }
-  },
-  "casual_home_flow_journal_title": "하루 기록",
-  "casual_home_flow_journal_after_done": "오늘 루틴 소감 기록하기",
-  "casual_home_flow_journal_before_done": "지금 상태를 짧게 남기기",
-  "casual_home_state_done": "완료",
-  "casual_home_state_ready": "진행",
-  "casual_home_state_suggested": "추천",
-  "casual_home_insight_focus_title": "오늘 인사이트: 집중이 핵심 변수예요",
-  "casual_home_insight_focus_message": "집중이 올라가면 하루 전체 완성도가 가장 빠르게 개선됩니다.",
-  "casual_home_insight_focus_action": "집중 {minutes}분 채우기",
-  "@casual_home_insight_focus_action": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "casual_home_insight_workout_title": "오늘 인사이트: 에너지 밸런스가 부족해요",
-  "casual_home_insight_workout_message": "짧은 운동 루틴이 집중 지속시간과 컨디션을 동시에 올립니다.",
-  "casual_home_insight_workout_action": "운동 {minutes}분 진행",
-  "@casual_home_insight_workout_action": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "casual_home_insight_sleep_title": "오늘 인사이트: 수면 준비가 중요해요",
-  "casual_home_insight_sleep_message": "수면 루틴을 미리 시작하면 내일의 집중력 변동이 줄어듭니다.",
-  "casual_home_insight_sleep_action": "수면 {hours}h 보완",
-  "@casual_home_insight_sleep_action": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
-  "more_hub_title": "Life Hub",
-  "more_hub_subtitle": "루틴 실행, 기록, 백업을 목적별로 관리하세요.",
-  "more_hub_section_now_title": "지금 실행",
-  "more_hub_section_now_subtitle": "오늘 루틴을 바로 시작할 수 있는 기능",
-  "more_hub_section_tracking_title": "기록과 리뷰",
-  "more_hub_section_tracking_subtitle": "하루 기록과 장기 흐름 확인",
-  "more_hub_section_data_title": "데이터 관리",
-  "more_hub_section_data_subtitle": "백업과 데이터 안정성 관리",
-  "more_hub_action_focus_title": "집중 시작",
-  "more_hub_action_focus_subtitle_done": "오늘 목표를 달성했어요",
-  "more_hub_action_focus_subtitle_pending": "바로 타이머 세션 시작",
-  "more_hub_action_workout_title": "운동 루틴",
-  "more_hub_action_workout_subtitle_done": "오늘 운동 목표 완료",
-  "more_hub_action_workout_subtitle_pending": "짧은 움직임으로 컨디션 관리",
-  "more_hub_action_sleep_title": "수면 루틴",
-  "more_hub_action_sleep_subtitle_done": "오늘 수면 목표 달성",
-  "more_hub_action_sleep_subtitle_pending": "취침 전 루틴 진행",
-  "more_hub_action_journal_title": "저널",
-  "more_hub_action_journal_subtitle": "오늘 상태와 생각 기록",
-  "more_hub_action_journal_status": "추천: 3줄 요약",
-  "more_hub_action_stats_title": "통계",
-  "more_hub_action_stats_subtitle": "루틴 추세와 변화 확인",
-  "more_hub_action_stats_status": "완성도 {percent}%",
-  "@more_hub_action_stats_status": {
-    "placeholders": {
-      "percent": {
-        "type": "String"
-      }
-    }
-  },
-  "more_hub_action_backup_title": "백업",
-  "more_hub_action_backup_subtitle": "데이터를 안전하게 저장",
-  "more_hub_action_backup_status_none": "백업 기록 없음",
-  "more_hub_action_backup_status_days": "최근 백업 {days}일 전",
-  "@more_hub_action_backup_status_days": {
-    "placeholders": {
-      "days": {
-        "type": "String"
-      }
-    }
-  },
-  "more_hub_action_guided_title": "가이드 세션",
-  "more_hub_action_guided_subtitle": "구성된 멀티스텝 루틴을 실행해요.",
-  "more_hub_action_guided_status": "코치 플로우 사용 가능",
-  "more_hub_status_done": "완료",
-  "more_hub_status_minutes_left": "남음 {minutes}분",
-  "@more_hub_status_minutes_left": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "more_hub_status_hours_left": "남음 {hours}시간",
-  "@more_hub_status_hours_left": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
-  "more_hub_tag_now": "즉시",
-  "more_hub_tag_recommended": "추천",
-  "more_hub_tag_evening": "저녁",
-  "more_hub_tag_record": "기록",
-  "more_hub_tag_analysis": "분석",
-  "more_hub_tag_safe": "안전",
-  "more_hub_summary_title": "오늘의 추천 루틴",
-  "more_hub_summary_body_done": "오늘 주요 루틴을 모두 완료했어요. 기록과 리뷰로 마무리하세요.",
-  "more_hub_summary_body_pending": "지금 필요한 루틴부터 빠르게 시작하세요.",
-  "more_hub_summary_chip_focus_done": "집중 완료",
-  "more_hub_summary_chip_focus_left": "집중 {minutes}분 남음",
-  "@more_hub_summary_chip_focus_left": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "more_hub_summary_chip_workout_done": "운동 완료",
-  "more_hub_summary_chip_workout_left": "운동 {minutes}분 남음",
-  "@more_hub_summary_chip_workout_left": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "more_hub_summary_chip_sleep_done": "수면 완료",
-  "more_hub_summary_chip_sleep_left": "수면 {hours}h 남음",
-  "@more_hub_summary_chip_sleep_left": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
-  "more_hub_summary_focus_cta": "집중 시작",
-  "more_hub_summary_stats_cta": "통계 확인",
-  "more_hub_pinned_title": "빠른 바로가기",
-  "guided_sessions_title": "가이드 세션",
-  "guided_sessions_intro": "집중, 에너지, 수면을 위한 멀티스텝 세션 템플릿입니다.",
-  "guided_session_step_item": "{mode} {minutes}분",
-  "@guided_session_step_item": {
-    "placeholders": {
-      "mode": {
-        "type": "String"
-      },
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "guided_session_start_button": "지금 시작 ({minutes}분)",
-  "@guided_session_start_button": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "guided_session_focus_boost_title": "포커스 부스트 45",
-  "guided_session_focus_boost_subtitle": "2번의 집중 블록과 1번의 리셋 휴식.",
-  "guided_session_energy_reset_title": "에너지 리셋 스프린트",
-  "guided_session_energy_reset_subtitle": "몸을 먼저 깨우고, 이후 집중으로 전환해요.",
-  "guided_session_sleep_landing_title": "슬립 랜딩",
-  "guided_session_sleep_landing_subtitle": "휴식에서 수면 루틴으로 부드럽게 전환합니다.",
-  "guided_session_badge_focus": "집중",
-  "guided_session_badge_energy": "에너지",
-  "guided_session_badge_night": "야간",
-  "guided_session_voice_step_start": "{step}/{total} 단계. {mode} {minutes}분 진행합니다.",
-  "@guided_session_voice_step_start": {
-    "placeholders": {
-      "step": {
-        "type": "String"
-      },
-      "total": {
-        "type": "String"
-      },
-      "mode": {
-        "type": "String"
-      },
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "guided_session_voice_complete": "가이드 세션을 완료했어요. 오늘 흐름이 좋습니다.",
-  "guided_session_progress_title": "가이드 진행 상태",
-  "guided_session_progress_count": "{current}/{total} 단계",
-  "@guided_session_progress_count": {
-    "placeholders": {
-      "current": {
-        "type": "String"
-      },
-      "total": {
-        "type": "String"
-      }
-    }
-  },
-  "guided_session_progress_now": "지금: {segment}",
-  "@guided_session_progress_now": {
-    "placeholders": {
-      "segment": {
-        "type": "String"
-      }
-    }
-  },
-  "guided_session_progress_next": "다음: {segment}",
-  "@guided_session_progress_next": {
-    "placeholders": {
-      "segment": {
-        "type": "String"
-      }
-    }
-  },
-  "guided_session_progress_all_done": "마지막 단계를 진행 중입니다",
-  "guided_session_now_badge": "진행 중",
-  "guided_session_complete_title": "가이드 세션 완료",
-  "guided_session_complete_body": "{title} 세션을 완료했어요. 이 흐름을 이어가요.",
-  "@guided_session_complete_body": {
-    "placeholders": {
-      "title": {
-        "type": "String"
-      }
-    }
-  },
-  "guided_session_complete_summary": "{steps}단계 · {minutes}분",
-  "@guided_session_complete_summary": {
-    "placeholders": {
-      "steps": {
-        "type": "String"
-      },
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "guided_session_complete_restart": "다시 실행",
-  "guided_session_complete_home": "홈으로 이동",
-  "recommendation_focus_title": "추천: 집중부터 보강하세요",
-  "recommendation_focus_message": "집중 목표를 채우면 하루 완성도가 가장 빠르게 개선됩니다.",
-  "recommendation_focus_message_streak": "연속 루틴이 좋습니다. 집중 블록 하나를 더 이어가요.",
-  "recommendation_focus_action": "집중 {minutes}분 추가",
-  "@recommendation_focus_action": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "recommendation_workout_title": "추천: 짧은 움직임을 추가하세요",
-  "recommendation_workout_message": "짧은 운동 루틴은 체력과 집중력을 동시에 높입니다.",
-  "recommendation_workout_action": "운동 {minutes}분 진행",
-  "@recommendation_workout_action": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "recommendation_sleep_title": "추천: 수면 준비를 앞당기세요",
-  "recommendation_sleep_message": "이른 수면 준비가 내일의 집중력 변동을 줄입니다.",
-  "recommendation_sleep_action": "수면 {hours}h 보완",
-  "@recommendation_sleep_action": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
-  "recommendation_dismiss_tooltip": "오늘 추천 숨기기",
-  "paywall_proof_title": "현재 루틴 모멘텀",
-  "paywall_proof_body": "루틴 일관성이 높을수록 프리미엄 기능의 체감 가치가 커집니다.",
-  "paywall_proof_streak": "{days}일 연속",
-  "@paywall_proof_streak": {
-    "placeholders": {
-      "days": {
-        "type": "String"
-      }
-    }
-  },
-  "paywall_proof_completion": "오늘 완료율 {percent}%",
-  "@paywall_proof_completion": {
-    "placeholders": {
-      "percent": {
-        "type": "String"
-      }
-    }
-  },
-  "paywall_preview_title": "최근 7일 성과 미리보기",
-  "paywall_preview_subtitle": "프리미엄은 현재 패턴을 더 빠른 개선 속도로 연결합니다.",
-  "paywall_preview_weekly_total": "이번 주 누적 {minutes}분",
-  "@paywall_preview_weekly_total": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "paywall_preview_daily_average": "일평균 {minutes}분",
-  "@paywall_preview_daily_average": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "paywall_preview_momentum_score": "모멘텀 점수 {score}/100",
-  "@paywall_preview_momentum_score": {
-    "placeholders": {
-      "score": {
-        "type": "String"
-      }
-    }
-  },
-  "paywall_preview_next_milestone": "{target}일 연속까지 {days}일 남았습니다",
-  "@paywall_preview_next_milestone": {
-    "placeholders": {
-      "days": {
-        "type": "String"
-      },
-      "target": {
-        "type": "String"
-      }
-    }
-  },
-  "paywall_preview_goal_reached": "마일스톤 달성 완료. 현재 흐름을 유지하세요.",
-  "sleep_analysis_privacy_title": "개인정보 안내",
-  "sleep_analysis_privacy_body": "수면 소리 분석은 기기 내에서 처리됩니다. 요약과 녹음 파일은 언제든 삭제할 수 있습니다.",
-  "sleep_analysis_delete_data_tooltip": "로컬 수면 데이터 삭제",
-  "sleep_analysis_delete_data_title": "수면 소리 데이터를 삭제할까요?",
-  "sleep_analysis_delete_data_message": "이 기기에 저장된 최신 분석 요약과 녹음 파일이 삭제됩니다.",
-  "sleep_analysis_delete_data_confirm": "지금 삭제",
-  "sleep_analysis_delete_data_done": "로컬 수면 소리 데이터가 삭제되었습니다.",
-  "onboarding_skip_button": "지금은 건너뛰기",
-  "casual_home_detail_title": "오늘 상세 인사이트",
-  "casual_home_detail_subtitle": "루틴 진행도와 추천 행동을 확인하세요",
-  "timer_focus_quick_routine_title": "빠른 집중 루틴",
-  "timer_focus_quick_preset_25": "25분 포모도로",
-  "timer_focus_quick_preset_45": "45분 딥 워크",
-  "timer_focus_quick_preset_90": "90분 플로우",
-  "timer_workout_overlay_distance_km": "{distance}km",
-  "@timer_workout_overlay_distance_km": {
-    "placeholders": {
-      "distance": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_overlay_estimated_min": "{minutes}분",
-  "@timer_workout_overlay_estimated_min": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_overlay_map_preview_fallback": "지도 미리보기 준비 중",
-  "timer_workout_overlay_session_complete": "세션 완료",
-  "timer_workout_overlay_time_remaining": "남은 시간 {time}",
-  "@timer_workout_overlay_time_remaining": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_overlay_target_distance": "목표 • {distance}km",
-  "@timer_workout_overlay_target_distance": {
-    "placeholders": {
-      "distance": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_overlay_target_duration": "목표 • {minutes}분",
-  "@timer_workout_overlay_target_duration": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_overlay_voice_on": "음성 가이드 • 켜짐",
-  "timer_workout_overlay_voice_off": "음성 가이드 • 꺼짐",
-  "timer_workout_overlay_last_cue": "최근 큐 • {ago}",
-  "@timer_workout_overlay_last_cue": {
-    "placeholders": {
-      "ago": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_overlay_next_cue_in": "다음 큐까지 {time}",
-  "@timer_workout_overlay_next_cue_in": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_overlay_offline_instructions": "오프라인 안내",
-  "timer_workout_overlay_cue_just_now": "방금 전",
-  "timer_workout_overlay_cue_seconds_ago": "{seconds}초 전",
-  "@timer_workout_overlay_cue_seconds_ago": {
-    "placeholders": {
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_overlay_cue_minutes_ago": "{minutes}분 전",
-  "@timer_workout_overlay_cue_minutes_ago": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_overlay_cue_hours_ago": "{hours}시간 전",
-  "@timer_workout_overlay_cue_hours_ago": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_overlay_cue_hours_minutes_ago": "{hours}시간 {minutes}분 전",
-  "@timer_workout_overlay_cue_hours_minutes_ago": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      },
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_duration_hours_short": "{hours}시간",
-  "@timer_duration_hours_short": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_duration_hours_minutes_short": "{hours}시간 {minutes}분",
-  "@timer_duration_hours_minutes_short": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      },
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_duration_minutes_short": "{minutes}분",
-  "@timer_duration_minutes_short": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_duration_minutes_seconds_short": "{minutes}분 {seconds}초",
-  "@timer_duration_minutes_seconds_short": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      },
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_duration_seconds_short": "{seconds}초",
-  "@timer_duration_seconds_short": {
-    "placeholders": {
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_summary_voice_on": "켜짐",
-  "timer_workout_summary_voice_off": "꺼짐",
-  "timer_workout_summary_checklist_one": "항목 1개",
-  "timer_workout_summary_checklist_many": "항목 {count}개",
-  "@timer_workout_summary_checklist_many": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_summary_target_distance": "{distance}km 거리",
-  "@timer_workout_summary_target_distance": {
-    "placeholders": {
-      "distance": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_summary_target_duration": "{minutes}분 시간",
-  "@timer_workout_summary_target_duration": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_summary_title": "운동 네비게이터 요약",
-  "timer_workout_summary_completed_at": "{time} 완료",
-  "@timer_workout_summary_completed_at": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_summary_badge_duration": "시간 • {duration}",
-  "@timer_workout_summary_badge_duration": {
-    "placeholders": {
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_summary_badge_target": "목표 • {target}",
-  "@timer_workout_summary_badge_target": {
-    "placeholders": {
-      "target": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_summary_badge_voice_guidance": "음성 가이드 • {status}",
-  "@timer_workout_summary_badge_voice_guidance": {
-    "placeholders": {
-      "status": {
-        "type": "String"
-      }
-    }
-  },
-  "timer_workout_summary_badge_checklist": "체크리스트 • {count}",
-  "@timer_workout_summary_badge_checklist": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
-  "figma_sleep_input_target_minute_hint": "0-59",
-  "figma_sleep_science_tip_room": "🌙 시원하고 어두운 방이 숙면에 좋아요",
-  "figma_sleep_science_tip_screens": "✨ 잠들기 1시간 전엔 화면을 멀리하세요",
-  "figma_sleep_science_tip_consistency": "🌟 일정한 수면 시간이 숙면을 도와요"
+  }
 }

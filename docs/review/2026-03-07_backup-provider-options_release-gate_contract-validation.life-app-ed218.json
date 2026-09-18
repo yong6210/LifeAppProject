@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-03-07T05:31:42Z",
+  "mode": "payload",
+  "input_file": "docs/review/2026-03-07_backup-provider-options_release-gate_validator-input.life-app-ed218.json",
+  "input_shape": "array",
+  "status": "pass",
+  "counts": {
+    "raw_rows": 6,
+    "valid_rows": 6,
+    "invalid_rows": 0,
+    "duplicate_rows": 0,
+    "applied_rows": 6,
+    "non_canonical_rows": 0
+  },
+  "fail_reasons": [],
+  "duplicate_values": [],
+  "localization": {
+    "required_keys": [
+      "backup_provider_auto",
+      "backup_provider_auto_description",
+      "backup_provider_device",
+      "backup_provider_device_description",
+      "backup_provider_google_drive",
+      "backup_provider_icloud_drive",
+      "backup_provider_other",
+      "backup_provider_other_description",
+      "backup_provider_vault",
+      "backup_provider_vault_description"
+    ],
+    "missing_en_keys": [],
+    "missing_ko_keys": []
+  },
+  "non_canonical_rows": [],
+  "rows": [
+    {
+      "index": 0,
+      "valid": true,
+      "reason": null,
+      "raw_value": "auto",
+      "normalized_value": "auto",
+      "label_key": "backup_provider_auto",
+      "description_key": "backup_provider_auto_description"
+    },
+    {
+      "index": 1,
+      "valid": true,
+      "reason": null,
+      "raw_value": "Life App Vault",
+      "normalized_value": "Life App Vault",
+      "label_key": "backup_provider_vault",
+      "description_key": "backup_provider_vault_description"
+    },
+    {
+      "index": 2,
+      "valid": true,
+      "reason": null,
+      "raw_value": "Google Drive",
+      "normalized_value": "Google Drive",
+      "label_key": "backup_provider_google_drive",
+      "description_key": null
+    },
+    {
+      "index": 3,
+      "valid": true,
+      "reason": null,
+      "raw_value": "iCloud Drive",
+      "normalized_value": "iCloud Drive",
+      "label_key": "backup_provider_icloud_drive",
+      "description_key": null
+    },
+    {
+      "index": 4,
+      "valid": true,
+      "reason": null,
+      "raw_value": "Device-only",
+      "normalized_value": "Device-only",
+      "label_key": "backup_provider_device",
+      "description_key": "backup_provider_device_description"
+    },
+    {
+      "index": 5,
+      "valid": true,
+      "reason": null,
+      "raw_value": "other",
+      "normalized_value": "other",
+      "label_key": "backup_provider_other",
+      "description_key": "backup_provider_other_description"
+    }
+  ]
+}

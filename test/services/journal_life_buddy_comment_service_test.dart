@@ -60,4 +60,31 @@ void main() {
     ]);
     expect(result, isNotNull);
   });
+
+  test('supports canonical mood codes for rule matching', () {
+    final result = engine.generate([
+      entry(id: '1', mood: 'drained'),
+      entry(
+        id: '0',
+        mood: 'balanced',
+        date: DateTime.now().subtract(const Duration(days: 1)),
+      ),
+    ]);
+    expect(result?.ruleId, 'rule_10_no_workout');
+  });
+
+  test('uses translator when provided', () {
+    final result = engine.generate(const [], tr: (key, [params]) {
+      if (key == 'journal_buddy_comment_empty') {
+        return 'Localized empty comment';
+      }
+      return key;
+    });
+    expect(result?.message, 'Localized empty comment');
+  });
+
+  test('returns localization key when translator is absent', () {
+    final result = engine.generate(const []);
+    expect(result?.message, 'journal_buddy_comment_empty');
+  });
 }

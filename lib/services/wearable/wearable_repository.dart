@@ -183,7 +183,7 @@ class HealthWearableRepository implements WearableRepository {
     }
     _authorized = false;
     _poller?.cancel();
-    const summary = WearableSummary.disconnected();
+    final summary = const WearableSummary.disconnected();
     _emit(summary);
     return summary;
   }

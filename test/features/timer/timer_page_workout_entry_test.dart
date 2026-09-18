@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:riverpod/misc.dart' show Override;
 import 'package:life_app/features/timer/timer_controller.dart';
 import 'package:life_app/features/timer/timer_page.dart';
 import 'package:life_app/features/timer/timer_plan.dart';
@@ -113,7 +112,7 @@ class _FakeTimerController extends TimerController {
   }
 
   @override
-  Future<void> reset({String reason = 'manual'}) async {
+  Future<void> reset() async {
     state = TimerState.idle(
       plan: _planFor(state.mode),
       soundEnabled: state.isSoundEnabled,
@@ -132,7 +131,7 @@ class _FakeTimerController extends TimerController {
 }
 
 class _SilentAnnouncer extends TimerAnnouncer {
-  _SilentAnnouncer() : super(sendAnnouncement: (_, __, ___) async {});
+  _SilentAnnouncer() : super(sendAnnouncement: (message, direction) async {});
 }
 
 SleepSoundCatalog _emptyCatalog() {
@@ -225,11 +224,7 @@ void main() {
             timerAnnouncerProvider.overrideWithValue(_SilentAnnouncer()),
             ...extraOverrides,
           ],
-          child: MaterialApp(
-            theme: ThemeData(
-              useMaterial3: true,
-              splashFactory: InkRipple.splashFactory,
-            ),
+          child: const MaterialApp(
             localizationsDelegates: [
               _TestAppLocalizationsDelegate(),
               GlobalMaterialLocalizations.delegate,

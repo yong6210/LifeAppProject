@@ -1,0 +1,14 @@
+Using default branch ref: main
+Auto-discovery did not find a valid dataset/location; continuing without auto-populated values.
+Discovery exit code: 1
+No matching dataset/location found.
+Tip: pass explicit --datasets and --locations from your GA4 export settings.
+[1/4] Setting repository variables
+Skipping BACKUP_HEALTH_BQ_DATASET update (dataset unset).
+Warning: dataset is unset and BACKUP_HEALTH_BQ_DATASET is missing on repo.
+Workflow may fallback to default analytics_<project> and fail if GA4 export dataset differs.
+[2/4] Setting repository secrets (if provided)
+[3/4] Triggering workflow_dispatch run
+https://github.com/yong6210/LifeAppProject/actions/runs/22823541921
+[4/4] Fetching latest workflow run
+No workflow run id found yet. Re-run 'gh run list' after a short delay.

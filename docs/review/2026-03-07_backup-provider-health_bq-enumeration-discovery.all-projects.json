@@ -1,0 +1,57 @@
+{
+  "summary": {
+    "total_projects": 8,
+    "projects_with_events_tables": 0
+  },
+  "projects": [
+    {
+      "project_id": "gen-lang-client-0383256452",
+      "status": "bq_ls_error",
+      "error": "",
+      "scanned_datasets": 0,
+      "event_datasets": []
+    },
+    {
+      "project_id": "life-app-prod-8b6e4",
+      "status": "no_datasets",
+      "scanned_datasets": 0,
+      "event_datasets": []
+    },
+    {
+      "project_id": "life-app-dev",
+      "status": "no_datasets",
+      "scanned_datasets": 0,
+      "event_datasets": []
+    },
+    {
+      "project_id": "life-app-ed218",
+      "status": "no_datasets",
+      "scanned_datasets": 0,
+      "event_datasets": []
+    },
+    {
+      "project_id": "pivotal-surfer-339212",
+      "status": "no_datasets",
+      "scanned_datasets": 0,
+      "event_datasets": []
+    },
+    {
+      "project_id": "rosy-spring-339212",
+      "status": "no_datasets",
+      "scanned_datasets": 0,
+      "event_datasets": []
+    },
+    {
+      "project_id": "inductive-talon-337300",
+      "status": "no_datasets",
+      "scanned_datasets": 0,
+      "event_datasets": []
+    },
+    {
+      "project_id": "tough-flames-314613",
+      "status": "no_datasets",
+      "scanned_datasets": 0,
+      "event_datasets": []
+    }
+  ]
+}

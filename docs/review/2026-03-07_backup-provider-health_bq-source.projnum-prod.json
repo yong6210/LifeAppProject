@@ -1,0 +1,8 @@
+[
+  {
+    "dataset": "analytics_345179516231",
+    "location": "US",
+    "status": "error",
+    "error": "BigQuery error in query operation: Error processing job 'life-app- prod-8b6e4:bqjob_r61761b19efc87a23_0000019cc7153d78_1': Not found: Dataset life- "
+  }
+]

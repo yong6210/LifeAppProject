@@ -23,9 +23,9 @@ class JournalReminderSettings {
   }
 
   factory JournalReminderSettings.defaults() {
-    return const JournalReminderSettings(
+    return JournalReminderSettings(
       enabled: false,
-      timeOfDay: TimeOfDay(hour: _defaultHour, minute: 0),
+      timeOfDay: const TimeOfDay(hour: _defaultHour, minute: 0),
     );
   }
 }

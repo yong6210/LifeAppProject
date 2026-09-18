@@ -8,9 +8,8 @@ String _generateDeviceId() {
   final rand = Random();
   final millis = DateTime.now().millisecondsSinceEpoch;
   final entropy = List<int>.generate(4, (_) => rand.nextInt(1 << 16));
-  final encoded = entropy
-      .map((e) => e.toRadixString(36).padLeft(3, '0'))
-      .join();
+  final encoded =
+      entropy.map((e) => e.toRadixString(36).padLeft(3, '0')).join();
   return 'dev-$millis-$encoded';
 }
 
@@ -33,10 +32,19 @@ class SettingsRepository {
         if (existing.lifeBuddyTone.isEmpty) {
           existing.lifeBuddyTone = 'friend';
         }
-        existing.schemaVersion = 2;
         needsUpdate = true;
       } else if (existing.lifeBuddyTone.isEmpty) {
         existing.lifeBuddyTone = 'friend';
+        needsUpdate = true;
+      }
+      if (existing.schemaVersion < 3) {
+        if (existing.theme.isEmpty || existing.theme == 'system') {
+          existing.theme = 'light';
+        }
+        existing.schemaVersion = 3;
+        needsUpdate = true;
+      } else if (existing.theme.isEmpty) {
+        existing.theme = 'light';
         needsUpdate = true;
       }
       if (needsUpdate) {

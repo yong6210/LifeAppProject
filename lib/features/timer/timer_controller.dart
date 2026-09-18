@@ -17,7 +17,6 @@ import 'package:life_app/providers/session_providers.dart';
 import 'package:life_app/providers/settings_providers.dart';
 import 'package:life_app/providers/feature_flags.dart';
 import 'package:life_app/services/analytics/analytics_service.dart';
-import 'package:life_app/services/analytics/growth_kpi_events.dart';
 import 'package:life_app/providers/accessibility_providers.dart';
 import 'package:life_app/services/audio/sleep_sound_catalog.dart';
 import 'package:life_app/services/audio/sleep_sound_analyzer.dart';
@@ -59,9 +58,6 @@ class TimerController extends Notifier<TimerState> {
   final List<_NavigatorCueTrigger> _navigatorCueTriggers = [];
   bool _navigatorVoiceEnabled = true;
   int _navigatorChecklistCheckedCount = 0;
-  String? _activeRoutineSource;
-  String? _activeRoutineSourceId;
-  String? _activeRoutineName;
 
   static const _prefsKey = 'timer_state_v2';
   static const _prefsWorkoutPresetKey = 'workout_light_preset_id';
@@ -131,34 +127,6 @@ class TimerController extends Notifier<TimerState> {
     );
   }
 
-  void _setRoutineContext({
-    String? source,
-    String? sourceId,
-    String? routineName,
-  }) {
-    _activeRoutineSource = source;
-    _activeRoutineSourceId = sourceId;
-    _activeRoutineName = routineName;
-  }
-
-  void _clearRoutineContext() {
-    _activeRoutineSource = null;
-    _activeRoutineSourceId = null;
-    _activeRoutineName = null;
-  }
-
-  bool get _isGuidedRoutineActive =>
-      state.mode == 'custom_routine' && _activeRoutineSource == 'guided';
-
-  String get _activeGuidedTemplateId =>
-      _activeRoutineSourceId ?? 'guided_custom';
-
-  Future<void> clearLastGuidedSessionCompletion() async {
-    if (state.lastGuidedSessionCompletion == null) return;
-    state = state.copyWith(lastGuidedSessionCompletion: null);
-    await _persistState();
-  }
-
   Future<void> selectMode(String mode) async {
     await _loadPlanAndRestore(mode: mode, forceReset: true);
   }
@@ -198,8 +166,6 @@ class TimerController extends Notifier<TimerState> {
     final plan = TimerPlanFactory.createWorkoutLightPlan(preset);
     _currentPlan = plan;
     _clearNavigatorContext();
-    _clearRoutineContext();
-    _clearRoutineContext();
     await _setWorkoutPreset(preset.id);
     unawaited(
       ref
@@ -221,9 +187,6 @@ class TimerController extends Notifier<TimerState> {
   Future<bool> startCustomRoutine({
     required Routine routine,
     bool autoStart = false,
-    String? source,
-    String? sourceId,
-    String? routineName,
   }) async {
     final plan = TimerPlanFactory.createRoutinePlan(routine);
     if (plan == null) {
@@ -238,17 +201,8 @@ class TimerController extends Notifier<TimerState> {
 
     _currentPlan = plan;
     _clearNavigatorContext();
-    _setRoutineContext(
-      source: source,
-      sourceId: sourceId,
-      routineName: routineName ?? routine.name,
-    );
 
-    state = TimerState.idle(
-      plan: plan,
-      soundEnabled: state.isSoundEnabled,
-      lastGuidedSessionCompletion: null,
-    );
+    state = TimerState.idle(plan: plan, soundEnabled: state.isSoundEnabled);
     await _persistState();
 
     if (autoStart && !state.isRunning) {
@@ -271,7 +225,6 @@ class TimerController extends Notifier<TimerState> {
     await _cancelSleepSoundCapture();
     await _foreground.stop();
 
-    _clearRoutineContext();
     _navigatorRoute = route;
     _navigatorTarget = target;
     _navigatorCueTriggers
@@ -340,8 +293,7 @@ class TimerController extends Notifier<TimerState> {
     }
   }
 
-  Future<void> reset({String reason = 'manual'}) async {
-    await _trackGuidedExitIfNeeded(reason: reason);
+  Future<void> reset() async {
     _clearNavigatorContext();
     final previousPresetId = state.workoutPresetId;
     final plan =
@@ -358,10 +310,7 @@ class TimerController extends Notifier<TimerState> {
     await _background.cancelGuard();
     await _cancelSleepSoundCapture();
     await _persistState();
-    await AnalyticsService.logEvent('session_reset', {
-      'mode': state.mode,
-      'reason': reason,
-    });
+    await AnalyticsService.logEvent('session_reset', {'mode': state.mode});
   }
 
   Future<void> skipSegment() async {
@@ -556,9 +505,6 @@ class TimerController extends Notifier<TimerState> {
         : savedRemainingSeconds;
 
     final navigatorVoiceEnabled = map['navigatorVoiceEnabled'] as bool? ?? true;
-    final routineSource = map['routineSource'] as String?;
-    final routineSourceId = map['routineSourceId'] as String?;
-    final routineName = map['routineName'] as String?;
 
     state = TimerState(
       mode: plan.mode,
@@ -588,11 +534,6 @@ class TimerController extends Notifier<TimerState> {
         navigatorLastCueAt: lastCueAt,
       );
     }
-    _setRoutineContext(
-      source: routineSource,
-      sourceId: routineSourceId,
-      routineName: routineName,
-    );
 
     final l10n = await _localizations();
     if (state.isRunning) {
@@ -698,13 +639,6 @@ class TimerController extends Notifier<TimerState> {
     if (state.mode == 'workout') {
       await _maybeSpeakWorkoutCue(state.currentSegment, l10n);
     }
-    if (_isGuidedRoutineActive && existingSessionStart == null) {
-      await _announceGuidedStepStart(
-        segment: state.currentSegment,
-        stepIndex: state.currentSegmentIndex + 1,
-        l10n: l10n,
-      );
-    }
 
     final sessionStartedAt = state.sessionStartedAt ?? now;
     final elapsed = now.difference(sessionStartedAt).inSeconds;
@@ -722,8 +656,6 @@ class TimerController extends Notifier<TimerState> {
       'navigator_target_value': _navigatorTarget?.value,
       'navigator_voice_enabled': _navigatorVoiceEnabled,
       'navigator_checklist_checked_count': _navigatorChecklistCheckedCount,
-      'routine_source': _activeRoutineSource,
-      'routine_source_id': _activeRoutineSourceId,
     });
   }
 
@@ -837,20 +769,6 @@ class TimerController extends Notifier<TimerState> {
       await _finalizeSleepSoundCapture(saveSummary: record);
     }
 
-    if (_isGuidedRoutineActive) {
-      final stepIndex = state.currentSegmentIndex + 1;
-      final stepMinutes = segment.duration.inMinutes;
-      unawaited(
-        GrowthKpiEvents.guidedStepComplete(
-          templateId: _activeGuidedTemplateId,
-          stepIndex: stepIndex,
-          totalSteps: state.segments.length,
-          mode: segment.type,
-          durationMinutes: stepMinutes,
-        ),
-      );
-    }
-
     await AnalyticsService.logEvent('segment_complete', {
       'mode': state.mode,
       'segment_id': segment.id,
@@ -859,17 +777,11 @@ class TimerController extends Notifier<TimerState> {
       'duration_sec': segment.duration.inSeconds,
       'navigator_route_id': _navigatorRoute?.id,
       'navigator_voice_enabled': _navigatorVoiceEnabled,
-      'routine_source': _activeRoutineSource,
-      'routine_source_id': _activeRoutineSourceId,
     });
 
     if (state.isLastSegment) {
       if (state.mode == 'workout') {
         await _workoutCues.speakComplete(l10n: l10n);
-      }
-      GuidedSessionCompletion? guidedCompletion;
-      if (_isGuidedRoutineActive) {
-        await _workoutCues.speakGuidedComplete(l10n: l10n);
       }
       await _notifications.showDone(mode: state.mode);
       await _audioService.setEnabled(false);
@@ -877,23 +789,6 @@ class TimerController extends Notifier<TimerState> {
       final elapsed = startedAt != null
           ? now.difference(startedAt).inSeconds
           : _currentPlan?.totalSeconds ?? 0;
-      if (_isGuidedRoutineActive) {
-        guidedCompletion = GuidedSessionCompletion(
-          templateId: _activeGuidedTemplateId,
-          title: _activeRoutineName ?? l10n.tr('guided_sessions_title'),
-          totalSteps: state.segments.length,
-          totalMinutes: (state.totalSeconds / 60).round(),
-          completedAt: now,
-        );
-        unawaited(
-          GrowthKpiEvents.guidedComplete(
-            templateId: _activeGuidedTemplateId,
-            totalSteps: state.segments.length,
-            totalMinutes: (state.totalSeconds / 60).round(),
-            elapsedSeconds: elapsed,
-          ),
-        );
-      }
       await AnalyticsService.logEvent('session_end', {
         'mode': state.mode,
         'duration_sec': elapsed,
@@ -903,8 +798,6 @@ class TimerController extends Notifier<TimerState> {
         'navigator_target_value': _navigatorTarget?.value,
         'navigator_voice_enabled': _navigatorVoiceEnabled,
         'navigator_checklist_checked_count': _navigatorChecklistCheckedCount,
-        'routine_source': _activeRoutineSource,
-        'routine_source_id': _activeRoutineSourceId,
       });
       await AnalyticsService.logEvent('routine_complete', {
         'mode': state.mode,
@@ -913,8 +806,6 @@ class TimerController extends Notifier<TimerState> {
         'navigator_route_id': _navigatorRoute?.id,
         'navigator_voice_enabled': _navigatorVoiceEnabled,
         'navigator_checklist_checked_count': _navigatorChecklistCheckedCount,
-        'routine_source': _activeRoutineSource,
-        'routine_source_id': _activeRoutineSourceId,
       });
       NavigatorCompletionSummary? summary;
       if (_navigatorRoute != null) {
@@ -928,17 +819,12 @@ class TimerController extends Notifier<TimerState> {
           checklistCheckedCount: _navigatorChecklistCheckedCount,
         );
       }
-      await reset(reason: 'completed');
+      await reset();
       if (summary != null) {
         state = state.copyWith(
           navigatorLastSummary: summary,
           navigatorLastCueMessage: null,
           navigatorLastCueAt: null,
-        );
-      }
-      if (guidedCompletion != null) {
-        state = state.copyWith(
-          lastGuidedSessionCompletion: guidedCompletion,
         );
       }
       await _clearPersistedState();
@@ -966,13 +852,6 @@ class TimerController extends Notifier<TimerState> {
 
     if (state.mode == 'workout') {
       await _maybeSpeakWorkoutCue(nextSegment, l10n);
-    }
-    if (_isGuidedRoutineActive) {
-      await _announceGuidedStepStart(
-        segment: nextSegment,
-        stepIndex: nextIndex + 1,
-        l10n: l10n,
-      );
     }
 
     if (state.isRunning) {
@@ -1006,37 +885,6 @@ class TimerController extends Notifier<TimerState> {
     }
 
     await _persistState();
-  }
-
-  Future<void> _trackGuidedExitIfNeeded({required String reason}) async {
-    if (reason == 'completed' || !_isGuidedRoutineActive) {
-      return;
-    }
-    final startedAt = state.sessionStartedAt;
-    if (startedAt == null) {
-      return;
-    }
-    final stepIndex =
-        (state.currentSegmentIndex + 1).clamp(1, state.segments.length).toInt();
-    final elapsedSeconds = DateTime.now().difference(startedAt).inSeconds;
-    final templateId = _activeGuidedTemplateId;
-
-    unawaited(
-      GrowthKpiEvents.guidedExit(
-        templateId: templateId,
-        stepIndex: stepIndex,
-        totalSteps: state.segments.length,
-        elapsedSeconds: elapsedSeconds,
-        reason: reason,
-      ),
-    );
-    await AnalyticsService.logEvent('guided_session_exit', {
-      'template_id': templateId,
-      'step_index': stepIndex,
-      'total_steps': state.segments.length,
-      'elapsed_seconds': elapsedSeconds,
-      'reason': reason,
-    });
   }
 
   Future<void> _maybeSpeakWorkoutCue(
@@ -1083,50 +931,6 @@ class TimerController extends Notifier<TimerState> {
     return state.segments
         .where((segment) => segment.id.startsWith('workout_active_'))
         .length;
-  }
-
-  Future<void> _announceGuidedStepStart({
-    required TimerSegment segment,
-    required int stepIndex,
-    required AppLocalizations l10n,
-  }) async {
-    if (!_isGuidedRoutineActive) return;
-    final totalSteps = state.segments.length;
-    final minutes = segment.duration.inMinutes;
-    final modeLabel = _modeLabelForCue(segment.type, l10n);
-
-    await _workoutCues.speakGuidedStepStart(
-      l10n: l10n,
-      step: stepIndex,
-      totalSteps: totalSteps,
-      mode: modeLabel,
-      minutes: minutes,
-    );
-
-    unawaited(
-      GrowthKpiEvents.guidedStepStart(
-        templateId: _activeGuidedTemplateId,
-        stepIndex: stepIndex,
-        totalSteps: totalSteps,
-        mode: segment.type,
-        durationMinutes: minutes,
-      ),
-    );
-  }
-
-  String _modeLabelForCue(String mode, AppLocalizations l10n) {
-    switch (mode) {
-      case 'focus':
-        return l10n.tr('session_type_focus');
-      case 'rest':
-        return l10n.tr('session_type_rest');
-      case 'workout':
-        return l10n.tr('session_type_workout');
-      case 'sleep':
-        return l10n.tr('session_type_sleep');
-      default:
-        return mode;
-    }
   }
 
   Future<void> _startSleepSoundCaptureIfNeeded(TimerSegment segment) async {
@@ -1370,9 +1174,6 @@ class TimerController extends Notifier<TimerState> {
       'navigatorLastCueMessage': state.navigatorLastCueMessage,
       'navigatorLastCueAt': state.navigatorLastCueAt?.toIso8601String(),
       'workoutPresetId': state.workoutPresetId,
-      'routineSource': _activeRoutineSource,
-      'routineSourceId': _activeRoutineSourceId,
-      'routineName': _activeRoutineName,
     };
     if (state.mode == 'custom_routine') {
       data['customPlan'] = {

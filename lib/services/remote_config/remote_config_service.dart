@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
@@ -6,23 +8,27 @@ import 'package:life_app/services/analytics/analytics_service.dart';
 class RemoteConfigSnapshot {
   const RemoteConfigSnapshot({
     this.paywallVariant,
-    this.paywallExperimentId,
-    this.paywallAnnualEmphasis,
     this.onboardingVariant,
     this.telemetryDefault,
     this.fetchedAt,
     this.sleepSoundEnabled,
     this.challengeTemplatesJson,
+    this.communityRewardsRemoteEnabled,
+    this.communityRewardsLocalFallbackEnabled,
+    this.communityRewardsFallbackUntil,
+    this.backupProviderOptionsJson,
   });
 
   final String? paywallVariant;
-  final String? paywallExperimentId;
-  final bool? paywallAnnualEmphasis;
   final String? onboardingVariant;
   final bool? telemetryDefault;
   final DateTime? fetchedAt;
   final bool? sleepSoundEnabled;
   final String? challengeTemplatesJson;
+  final bool? communityRewardsRemoteEnabled;
+  final bool? communityRewardsLocalFallbackEnabled;
+  final String? communityRewardsFallbackUntil;
+  final String? backupProviderOptionsJson;
 
   static const empty = RemoteConfigSnapshot();
 }
@@ -45,13 +51,20 @@ class RemoteConfigService {
       }
       return RemoteConfigSnapshot(
         paywallVariant: data['paywall_variant'] as String?,
-        paywallExperimentId: data['paywall_experiment_id'] as String?,
-        paywallAnnualEmphasis: data['paywall_annual_emphasis'] as bool?,
         onboardingVariant: data['onboarding_variant'] as String?,
         telemetryDefault: data['telemetry_default'] as bool?,
         fetchedAt: DateTime.now().toUtc(),
         sleepSoundEnabled: data['sleep_sound_enabled'] as bool?,
         challengeTemplatesJson: data['challenge_templates'] as String?,
+        communityRewardsRemoteEnabled:
+            data['community_rewards_remote_enabled'] as bool?,
+        communityRewardsLocalFallbackEnabled:
+            data['community_rewards_local_fallback_enabled'] as bool?,
+        communityRewardsFallbackUntil:
+            data['community_rewards_fallback_until'] as String?,
+        backupProviderOptionsJson: _readJsonLike(
+          data['backup_provider_options'],
+        ),
       );
     } catch (error, stack) {
       debugPrint('Remote config fetch failed: $error');
@@ -61,6 +74,20 @@ class RemoteConfigService {
         reason: 'remote_config_fetch_failed',
       );
       return RemoteConfigSnapshot.empty;
+    }
+  }
+
+  static String? _readJsonLike(Object? value) {
+    if (value == null) {
+      return null;
+    }
+    if (value is String) {
+      return value;
+    }
+    try {
+      return jsonEncode(value);
+    } catch (_) {
+      return null;
     }
   }
 }

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:life_app/providers/stats_providers.dart';
 import 'package:life_app/l10n/app_localizations.dart';
+import 'package:life_app/providers/stats_providers.dart';
+import 'package:life_app/widgets/glass_card.dart';
+import 'package:life_app/widgets/product_primitives.dart';
 
 class WeeklySummaryCard extends ConsumerWidget {
   const WeeklySummaryCard({super.key});
@@ -13,45 +15,43 @@ class WeeklySummaryCard extends ConsumerWidget {
     return totalsAsync.when(
       data: (totals) {
         final l10n = context.l10n;
-        return Card(
+        return GlassCard(
           margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.tr('stats_weekly_title'),
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                  ),
+          borderRadius: 18,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.tr('stats_weekly_title'),
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
                 ),
-                const SizedBox(height: 8),
-                _SummaryRow(
-                  label: l10n.tr('session_type_focus'),
-                  minutes: totals.focusMinutes,
-                ),
-                _SummaryRow(
-                  label: l10n.tr('session_type_rest'),
-                  minutes: totals.restMinutes,
-                ),
-                _SummaryRow(
-                  label: l10n.tr('session_type_workout'),
-                  minutes: totals.workoutMinutes,
-                ),
-                _SummaryRow(
-                  label: l10n.tr('session_type_sleep'),
-                  minutes: totals.sleepMinutes,
-                ),
-                const Divider(height: 20),
-                Text(
-                  l10n.tr('stats_total_label', {
-                    'duration': _formatMinutes(totals.totalMinutes, l10n),
-                  }),
-                ),
-              ],
-            ),
+              ),
+              const SizedBox(height: 8),
+              _SummaryRow(
+                label: l10n.tr('session_type_focus'),
+                minutes: totals.focusMinutes,
+              ),
+              _SummaryRow(
+                label: l10n.tr('session_type_rest'),
+                minutes: totals.restMinutes,
+              ),
+              _SummaryRow(
+                label: l10n.tr('session_type_workout'),
+                minutes: totals.workoutMinutes,
+              ),
+              _SummaryRow(
+                label: l10n.tr('session_type_sleep'),
+                minutes: totals.sleepMinutes,
+              ),
+              const Divider(height: 20),
+              Text(
+                l10n.tr('stats_total_label', {
+                  'duration': _formatMinutes(totals.totalMinutes, l10n),
+                }),
+              ),
+            ],
           ),
         );
       },
@@ -73,12 +73,15 @@ class FocusStreakCard extends ConsumerWidget {
     return streakAsync.when(
       data: (streak) {
         final l10n = context.l10n;
-        return Card(
+        return GlassCard(
           margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          borderRadius: 18,
           child: ListTile(
-            leading: const Icon(
-              Icons.local_fire_department_outlined,
-              color: Colors.orange,
+            leading: const AppIconBadge(
+              icon: Icons.local_fire_department_outlined,
+              size: 40,
+              iconSize: 20,
+              borderRadius: 14,
             ),
             title: Text(l10n.tr('stats_streak_title')),
             subtitle: Text(
@@ -137,8 +140,9 @@ class _LoadingCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return GlassCard(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      borderRadius: 18,
       child: ListTile(
         title: Text(title),
         subtitle: const Padding(
@@ -158,15 +162,16 @@ class _ErrorCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      child: ListTile(
-        leading: const Icon(Icons.error_outline, color: Colors.redAccent),
-        title: Text(title),
-        subtitle: Text(
-          context.l10n.tr('stats_error_message', {'error': message}),
-        ),
-      ),
+    return AppFeedbackCard(
+      icon: Icons.error_outline_rounded,
+      message: context.l10n.tr('stats_error_message', {'error': message}),
+      padding: const EdgeInsets.all(16),
+      borderRadius: 18,
+      backgroundColor: Theme.of(context)
+          .colorScheme
+          .errorContainer
+          .withValues(alpha: 0.38),
+      foregroundColor: Theme.of(context).colorScheme.onErrorContainer,
     );
   }
 }

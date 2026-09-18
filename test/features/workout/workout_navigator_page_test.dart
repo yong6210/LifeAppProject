@@ -29,11 +29,11 @@ class _TestAppLocalizationsDelegate
 }
 
 MaterialApp _buildApp() {
-  return const MaterialApp(
-    home: WorkoutNavigatorPage(),
-    locale: Locale('en'),
+  return MaterialApp(
+    home: const WorkoutNavigatorPage(),
+    locale: const Locale('en'),
     supportedLocales: AppLocalizations.supportedLocales,
-    localizationsDelegates: [
+    localizationsDelegates: const [
       _TestAppLocalizationsDelegate(),
       GlobalMaterialLocalizations.delegate,
       GlobalCupertinoLocalizations.delegate,

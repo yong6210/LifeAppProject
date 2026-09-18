@@ -1,13 +1,13 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:flutter/material.dart' show ThemeMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:life_app/models/settings.dart';
 import 'package:life_app/providers/db_provider.dart';
 import 'package:life_app/providers/remote_config_providers.dart';
 import 'package:life_app/repositories/settings_repository.dart';
 import 'package:life_app/services/audio/sleep_sound_catalog.dart';
-import 'package:life_app/services/remote_config/remote_config_service.dart';
 
 /// Isar가 열릴 때까지 정상적으로 기다리는 리포지토리
 final settingsRepoProvider = FutureProvider<SettingsRepository>((ref) async {
@@ -33,7 +33,7 @@ final settingsMutationControllerProvider =
   SettingsMutationController.new,
 );
 
-class SettingsMutationController extends AsyncNotifier<void> {
+class SettingsMutationController extends AutoDisposeAsyncNotifier<void> {
   @override
   FutureOr<void> build() {}
 
@@ -108,80 +108,37 @@ class SettingsMutationController extends AsyncNotifier<void> {
     Future<void> Function(SettingsRepository repo) action,
   ) async {
     state = const AsyncValue.loading();
-    final next = await AsyncValue.guard(() async {
+    state = await AsyncValue.guard(() async {
       final repo = await ref.read(settingsRepoProvider.future);
       await action(repo);
-      if (ref.mounted) {
-        ref.invalidate(settingsFutureProvider);
-      }
+      ref.invalidate(settingsFutureProvider);
     });
-    if (!ref.mounted) return;
-    state = next;
   }
 }
 
-enum PaywallVariant { focusValue, backupSecurity, coachMomentum }
-
-class PaywallExperimentConfig {
-  const PaywallExperimentConfig({
-    required this.variant,
-    required this.experimentId,
-    required this.emphasizeAnnualPlan,
-  });
-
-  final PaywallVariant variant;
-  final String experimentId;
-  final bool emphasizeAnnualPlan;
-}
-
-final paywallExperimentProvider = FutureProvider<PaywallExperimentConfig>((
-  ref,
-) async {
-  RemoteConfigSnapshot? remoteConfig;
-  try {
-    remoteConfig = await ref.watch(remoteConfigProvider.future);
-  } catch (_) {
-    remoteConfig = null;
-  }
-
-  final remoteVariantString = remoteConfig?.paywallVariant;
-  final remoteVariant = switch (remoteVariantString) {
-    'focus_value' => PaywallVariant.focusValue,
-    'backup_security' => PaywallVariant.backupSecurity,
-    'coach_momentum' => PaywallVariant.coachMomentum,
-    _ => null,
-  };
-
-  final variant = remoteVariant ?? await _resolveVariantByDeviceHash(ref);
-  final experimentId =
-      (remoteConfig?.paywallExperimentId?.trim().isNotEmpty ?? false)
-          ? remoteConfig!.paywallExperimentId!.trim()
-          : 'baseline_2026q1';
-  final emphasizeAnnualPlan = remoteConfig?.paywallAnnualEmphasis ?? true;
-
-  return PaywallExperimentConfig(
-    variant: variant,
-    experimentId: experimentId,
-    emphasizeAnnualPlan: emphasizeAnnualPlan,
-  );
-});
-
-Future<PaywallVariant> _resolveVariantByDeviceHash(Ref ref) async {
-  final settings = await ref.watch(settingsFutureProvider.future);
-  final hash = settings.deviceId.hashCode.abs();
-  switch (hash % 3) {
-    case 0:
-      return PaywallVariant.focusValue;
-    case 1:
-      return PaywallVariant.backupSecurity;
-    default:
-      return PaywallVariant.coachMomentum;
-  }
-}
+enum PaywallVariant { focusValue, backupSecurity }
 
 final paywallVariantProvider = FutureProvider<PaywallVariant>((ref) async {
-  final config = await ref.watch(paywallExperimentProvider.future);
-  return config.variant;
+  final remoteConfigAsync = ref.watch(remoteConfigProvider);
+  final remoteVariantString = remoteConfigAsync.maybeWhen(
+    data: (config) => config.paywallVariant,
+    orElse: () => null,
+  );
+  if (remoteVariantString != null) {
+    switch (remoteVariantString) {
+      case 'focus_value':
+        return PaywallVariant.focusValue;
+      case 'backup_security':
+        return PaywallVariant.backupSecurity;
+    }
+  }
+
+  final settings = await ref.watch(settingsFutureProvider.future);
+  final hash = settings.deviceId.hashCode;
+  final bucket = hash.abs() % 2;
+  return bucket == 0
+      ? PaywallVariant.focusValue
+      : PaywallVariant.backupSecurity;
 });
 
 class SleepSmartAlarmInput {
@@ -207,6 +164,18 @@ class SleepSmartAlarmInput {
 final appLocaleControllerProvider =
     NotifierProvider<AppLocaleController, Locale?>(AppLocaleController.new);
 
+final appThemeModeProvider = Provider<ThemeMode>((ref) {
+  final settingsAsync = ref.watch(settingsFutureProvider);
+  return settingsAsync.maybeWhen(
+    data: (settings) => switch (settings.theme) {
+      'dark' => ThemeMode.dark,
+      'system' => ThemeMode.system,
+      _ => ThemeMode.light,
+    },
+    orElse: () => ThemeMode.light,
+  );
+});
+
 class AppLocaleController extends Notifier<Locale?> {
   @override
   Locale? build() {
@@ -225,6 +194,17 @@ class AppLocaleController extends Notifier<Locale?> {
     await repo.update((s) => s.locale = code);
     // settingsFutureProvider를 무효화하면
     // build 메서드가 다시 실행되어 state가 업데이트됩니다.
+    ref.invalidate(settingsFutureProvider);
+  }
+
+  Future<void> setTheme(String code) async {
+    final normalized = switch (code) {
+      'dark' => 'dark',
+      'system' => 'system',
+      _ => 'light',
+    };
+    final repo = await ref.read(settingsRepoProvider.future);
+    await repo.update((s) => s.theme = normalized);
     ref.invalidate(settingsFutureProvider);
   }
 

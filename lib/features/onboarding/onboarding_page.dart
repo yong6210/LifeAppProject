@@ -5,6 +5,8 @@ import 'package:life_app/providers/settings_providers.dart';
 import 'package:life_app/services/analytics/analytics_service.dart';
 import 'package:life_app/services/remote_config/remote_config_service.dart';
 import 'package:life_app/l10n/app_localizations.dart';
+import 'package:life_app/widgets/glass_card.dart';
+import 'package:life_app/widgets/product_primitives.dart';
 
 class OnboardingPage extends ConsumerStatefulWidget {
   const OnboardingPage({super.key});
@@ -46,32 +48,13 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     }
     final pages = _resolvePages(config);
     final totalPages = pages.length;
-    final displayIndex = totalPages == 0
-        ? 0
-        : _currentIndex.clamp(0, totalPages - 1);
+    final displayIndex =
+        totalPages == 0 ? 0 : _currentIndex.clamp(0, totalPages - 1);
     final l10n = context.l10n;
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.tr('onboarding_appbar_title')),
         automaticallyImplyLeading: false,
-        actions: [
-          TextButton(
-            onPressed: () async {
-              final navigator = Navigator.of(context);
-              await ref
-                  .read(settingsMutationControllerProvider.notifier)
-                  .completeOnboarding();
-              await AnalyticsService.logEvent('onboarding_skipped', {
-                'variant': variant,
-                'duration_sec': DateTime.now().difference(_startedAt).inSeconds,
-              });
-              if (!mounted) return;
-              navigator.pop(true);
-            },
-            child: Text(l10n.tr('onboarding_skip_button')),
-          ),
-          const SizedBox(width: 8),
-        ],
       ),
       body: Column(
         children: [
@@ -115,9 +98,8 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                   child: FilledButton(
                     onPressed: () async {
                       final navigator = Navigator.of(context);
-                      final currentPage = totalPages > 0
-                          ? pages[displayIndex]
-                          : null;
+                      final currentPage =
+                          totalPages > 0 ? pages[displayIndex] : null;
                       if (currentPage != null) {
                         await _logStepComplete(
                           currentPage,
@@ -137,9 +119,8 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                             .completeOnboarding();
                         await AnalyticsService.logEvent('onboarding_complete', {
                           'variant': variant,
-                          'duration_sec': DateTime.now()
-                              .difference(_startedAt)
-                              .inSeconds,
+                          'duration_sec':
+                              DateTime.now().difference(_startedAt).inSeconds,
                         });
                         if (!mounted) return;
                         navigator.pop(true);
@@ -248,13 +229,16 @@ class _InfoPageView extends StatelessWidget {
                 Text(
                   l10n.tr(page.titleKey),
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+                        color: Theme.of(context).colorScheme.onSurface,
+                        fontWeight: FontWeight.bold,
+                      ),
                 ),
                 const SizedBox(height: 16),
                 Text(
                   l10n.tr(page.bodyKey),
-                  style: Theme.of(context).textTheme.bodyMedium,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
                 ),
                 const SizedBox(height: 32),
               ],
@@ -297,21 +281,28 @@ class _PersonaSelectionView extends ConsumerWidget {
                 Text(
                   l10n.tr('onboarding_persona_heading'),
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+                        color: Theme.of(context).colorScheme.onSurface,
+                        fontWeight: FontWeight.bold,
+                      ),
                 ),
                 const SizedBox(height: 16),
                 Text(
                   l10n.tr('onboarding_persona_subtitle'),
-                  style: Theme.of(context).textTheme.bodyMedium,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
                 ),
                 const SizedBox(height: 24),
                 ..._personaTemplates.map(
-                  (template) => Card(
+                  (template) => GlassCard(
+                    margin: const EdgeInsets.only(bottom: 12),
+                    borderRadius: 18,
                     child: ListTile(
-                      leading: Icon(
-                        template.icon,
-                        color: Theme.of(context).colorScheme.primary,
+                      leading: AppIconBadge(
+                        icon: template.icon,
+                        size: 42,
+                        iconSize: 20,
+                        borderRadius: 14,
                       ),
                       title: Text(l10n.tr(template.titleKey)),
                       subtitle: Text(l10n.tr(template.bodyKey)),
@@ -344,14 +335,11 @@ class _PersonaSelectionView extends ConsumerWidget {
                           if (context.mounted) Navigator.pop(context, true);
                         } catch (error) {
                           if (context.mounted) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  l10n.tr('onboarding_preset_error', {
-                                    'error': '$error',
-                                  }),
-                                ),
-                              ),
+                            showAppMessageSnackBar(
+                              context,
+                              l10n.tr('onboarding_preset_error', {
+                                'error': '$error',
+                              }),
                             );
                           }
                         }

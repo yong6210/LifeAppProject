@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:life_app/design/app_theme.dart';
+import 'package:life_app/design/design_tokens.dart';
 import 'package:life_app/l10n/app_localizations.dart';
 import 'package:life_app/providers/automation_providers.dart';
 import 'package:life_app/providers/wearable_providers.dart';
 import 'package:life_app/services/wearable/wearable_repository.dart';
 import 'package:life_app/widgets/glass_card.dart';
+import 'package:life_app/widgets/page_frame.dart';
+import 'package:life_app/widgets/product_primitives.dart';
 
 class WearableInsightsPage extends ConsumerWidget {
   const WearableInsightsPage({super.key});
@@ -16,43 +19,33 @@ class WearableInsightsPage extends ConsumerWidget {
     final summaryAsync = ref.watch(wearableSummaryProvider);
     final repository = ref.watch(wearableRepositoryProvider);
     final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
 
     return Scaffold(
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: isDark
-                ? [
-                    const Color(0xFF1a2a32),
-                    const Color(0xFF0f1519),
-                    const Color(0xFF0a0d10),
-                  ]
-                : [
-                    const Color(0xFFE8F4FF),
-                    const Color(0xFFDEEEFF),
-                    const Color(0xFFFFFFFF),
-                  ],
-          ),
+      appBar: AppBar(title: Text(l10n.tr('wearable_title'))),
+      body: summaryAsync.when(
+        data: (summary) => _SummaryView(
+          summary: summary,
+          repository: repository,
         ),
-        child: SafeArea(
-          child: summaryAsync.when(
-            data: (summary) => _SummaryView(
-              summary: summary,
-              repository: repository,
-              isDark: isDark,
-            ),
-            loading: () => const Center(child: CircularProgressIndicator()),
-            error: (error, _) => Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Text(
-                  l10n.tr('wearable_error', {'error': '$error'}),
-                  textAlign: TextAlign.center,
-                ),
+        loading: () => const AppPageFrame(
+          maxWidth: 960,
+          safeArea: false,
+          child: Center(child: CircularProgressIndicator()),
+        ),
+        error: (error, _) => AppPageFrame(
+          maxWidth: 960,
+          safeArea: false,
+          child: Center(
+            child: Padding(
+              padding: DesignSpacing.screenPadding,
+              child: AppFeedbackCard(
+                icon: Icons.error_outline_rounded,
+                message: l10n.tr('wearable_error', {'error': '$error'}),
+                backgroundColor: Theme.of(context)
+                    .colorScheme
+                    .errorContainer
+                    .withValues(alpha: 0.38),
+                foregroundColor: Theme.of(context).colorScheme.onErrorContainer,
               ),
             ),
           ),
@@ -66,252 +59,220 @@ class _SummaryView extends ConsumerWidget {
   const _SummaryView({
     required this.summary,
     required this.repository,
-    required this.isDark,
   });
 
   final WearableSummary summary;
   final WearableRepository repository;
-  final bool isDark;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final lastSyncLabel = summary.lastSync == null
+        ? l10n.tr('wearable_never_synced')
+        : l10n.tr('wearable_last_sync', {
+            'timestamp': DateFormat.yMMMd(locale)
+                .add_Hm()
+                .format(summary.lastSync!.toLocal()),
+          });
 
-    return ListView(
-      padding: const EdgeInsets.all(20),
-      children: [
-        // Back button and title
-        Row(
-          children: [
-            GlassCard(
-              onTap: () => Navigator.of(context).pop(),
-              padding: const EdgeInsets.all(12),
-              borderRadius: 12,
-              child: Icon(
-                Icons.arrow_back_ios_new,
-                size: 20,
-                color: isDark ? Colors.white : AppTheme.electricViolet,
-              ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: ShaderMask(
-                shaderCallback: (bounds) => const LinearGradient(
-                  colors: [
-                    AppTheme.electricViolet,
-                    AppTheme.teal,
-                  ],
-                ).createShader(bounds),
-                child: Text(
-                  l10n.tr('wearable_title'),
-                  style: theme.textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: Colors.white,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 24),
-        // Connection status
-        _InfoTile(
-          icon: Icons.watch,
-          title: summary.connected
-              ? l10n.tr('wearable_connected', {'source': summary.source})
-              : l10n.tr('wearable_disconnected'),
-          subtitle: summary.lastSync == null
-              ? l10n.tr('wearable_never_synced')
-              : l10n.tr('wearable_last_sync', {
-                  'timestamp': DateFormat.yMMMd(
-                    Localizations.localeOf(context).toLanguageTag(),
-                  ).add_Hm().format(summary.lastSync!.toLocal()),
-                }),
-          isDark: isDark,
-        ),
-        const SizedBox(height: 16),
-        // Metrics grid
-        Row(
-          children: [
-            Expanded(
-              child: _MetricTile(
-                icon: Icons.bedtime,
-                label: l10n.tr('wearable_sleep_duration'),
-                value: _formatMinutes(summary.sleepMinutes, l10n),
-                isDark: isDark,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: _MetricTile(
-                icon: Icons.favorite,
-                label: l10n.tr('wearable_resting_hr'),
-                value: l10n.tr('wearable_bpm', {
-                  'value': '${summary.restingHeartRate}',
-                }),
-                isDark: isDark,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        Row(
-          children: [
-            Expanded(
-              child: _MetricTile(
-                icon: Icons.show_chart,
-                label: l10n.tr('wearable_hrv'),
-                value: l10n.tr('wearable_ms', {'value': '${summary.hrvScore}'}),
-                isDark: isDark,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: _MetricTile(
-                icon: Icons.directions_walk,
-                label: l10n.tr('wearable_steps'),
-                value: summary.steps.toString(),
-                isDark: isDark,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 24),
-        // Connect/Refresh button
-        GlassCard(
-          onTap: () async {
-            final previouslyConnected = summary.connected;
-            try {
-              final updated = await repository.requestConnect(
-                forceRefresh: previouslyConnected,
-              );
-              if (!context.mounted) return;
-              final message = previouslyConnected
-                  ? l10n.tr('timer_workout_metrics_refreshed')
-                  : l10n.tr('wearable_connected_toast', {
-                      'source': updated.source,
-                    });
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(SnackBar(content: Text(message)));
-            } on WearableAuthorizationException catch (error) {
-              if (!context.mounted) return;
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    l10n.tr('wearable_permission_denied', {
-                      'error': error.message,
-                    }),
-                  ),
-                ),
-              );
-            } catch (error) {
-              if (!context.mounted) return;
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(l10n.tr('wearable_error', {'error': '$error'})),
-                ),
-              );
-            }
-          },
-          padding: const EdgeInsets.all(20),
-          borderRadius: 20,
-          gradient: LinearGradient(
-            colors: [
-              AppTheme.electricViolet.withValues(alpha: 0.8),
-              AppTheme.teal.withValues(alpha: 0.8),
-            ],
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(Icons.link_rounded, color: Colors.white, size: 20),
-              const SizedBox(width: 8),
-              Text(
-                summary.connected
-                    ? l10n.tr('wearable_refresh')
-                    : l10n.tr('wearable_connect'),
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 16,
-                ),
-              ),
-            ],
-          ),
-        ),
-        if (summary.connected) ...[
-          const SizedBox(height: 12),
+    Future<void> handleConnectOrRefresh() async {
+      final previouslyConnected = summary.connected;
+      try {
+        final updated = await repository.requestConnect(
+          forceRefresh: previouslyConnected,
+        );
+        if (!context.mounted) return;
+        final message = previouslyConnected
+            ? l10n.tr('timer_workout_metrics_refreshed')
+            : l10n.tr('wearable_connected_toast', {
+                'source': updated.source,
+              });
+        showAppMessageSnackBar(context, message);
+      } on WearableAuthorizationException catch (error) {
+        if (!context.mounted) return;
+        showAppMessageSnackBar(
+          context,
+          l10n.tr('wearable_permission_denied', {
+            'error': error.message,
+          }),
+          backgroundColor: Theme.of(context).colorScheme.errorContainer,
+          foregroundColor: Theme.of(context).colorScheme.onErrorContainer,
+        );
+      } catch (error) {
+        if (!context.mounted) return;
+        showAppMessageSnackBar(
+          context,
+          l10n.tr('wearable_error', {'error': '$error'}),
+          backgroundColor: Theme.of(context).colorScheme.errorContainer,
+          foregroundColor: Theme.of(context).colorScheme.onErrorContainer,
+        );
+      }
+    }
+
+    Future<void> handleDisconnect() async {
+      try {
+        await repository.disconnect();
+        if (!context.mounted) return;
+        showAppMessageSnackBar(context, l10n.tr('wearable_disconnect_toast'));
+      } catch (error) {
+        if (!context.mounted) return;
+        showAppMessageSnackBar(
+          context,
+          l10n.tr('wearable_error', {'error': '$error'}),
+          backgroundColor: Theme.of(context).colorScheme.errorContainer,
+          foregroundColor: Theme.of(context).colorScheme.onErrorContainer,
+        );
+      }
+    }
+
+    return AppPageFrame(
+      maxWidth: 960,
+      safeArea: false,
+      child: ListView(
+        padding: DesignSpacing.screenPadding,
+        children: [
           GlassCard(
-            onTap: () async {
-              try {
-                await repository.disconnect();
-                if (!context.mounted) return;
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(l10n.tr('wearable_disconnect_toast'))),
-                );
-              } catch (error) {
-                if (!context.mounted) return;
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      l10n.tr('wearable_error', {'error': '$error'}),
-                    ),
-                  ),
-                );
-              }
-            },
-            padding: const EdgeInsets.all(20),
-            borderRadius: 20,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(
-                  Icons.link_off_rounded,
-                  color: isDark ? AppTheme.teal : AppTheme.electricViolet,
-                  size: 20,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const AppIconBadge(
+                      icon: Icons.watch_rounded,
+                      size: 56,
+                      iconSize: 28,
+                      borderRadius: 18,
+                    ),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: AppSectionHeader(
+                        title: summary.connected
+                            ? l10n.tr('wearable_connected', {
+                                'source': summary.source,
+                              })
+                            : l10n.tr('wearable_disconnected'),
+                        subtitle: lastSyncLabel,
+                        action: AppStatusBadge(
+                          label: summary.connected
+                              ? l10n.tr('wearable_refresh')
+                              : l10n.tr('wearable_connect'),
+                          tone: summary.connected
+                              ? AppStatusBadgeTone.secondary
+                              : AppStatusBadgeTone.neutral,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 8),
-                Text(
-                  l10n.tr('wearable_disconnect'),
-                  style: TextStyle(
-                    color: isDark ? AppTheme.teal : AppTheme.electricViolet,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 16,
-                  ),
+                const SizedBox(height: 20),
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final stacked = constraints.maxWidth < 640;
+                    final primaryButton = FilledButton.icon(
+                      onPressed: handleConnectOrRefresh,
+                      icon: const Icon(Icons.link_rounded),
+                      label: Text(
+                        summary.connected
+                            ? l10n.tr('wearable_refresh')
+                            : l10n.tr('wearable_connect'),
+                      ),
+                    );
+                    final secondaryButton = summary.connected
+                        ? OutlinedButton.icon(
+                            onPressed: handleDisconnect,
+                            icon: const Icon(Icons.link_off_rounded),
+                            label: Text(l10n.tr('wearable_disconnect')),
+                          )
+                        : null;
+
+                    if (stacked) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          primaryButton,
+                          if (secondaryButton != null) ...[
+                            const SizedBox(height: 12),
+                            secondaryButton,
+                          ],
+                        ],
+                      );
+                    }
+
+                    return Row(
+                      children: [
+                        Expanded(child: primaryButton),
+                        if (secondaryButton != null) ...[
+                          const SizedBox(width: 12),
+                          Expanded(child: secondaryButton),
+                        ],
+                      ],
+                    );
+                  },
                 ),
               ],
             ),
           ),
-        ],
-        const SizedBox(height: 24),
-        GlassCard(
-          padding: const EdgeInsets.all(16),
-          borderRadius: 16,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(
-                Icons.info_outline,
-                size: 18,
-                color: isDark ? Colors.white70 : theme.colorScheme.onSurface.withValues(alpha: 0.7),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  l10n.tr('wearable_disclaimer'),
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: isDark ? Colors.white70 : theme.colorScheme.onSurface.withValues(alpha: 0.7),
-                  ),
+          const SizedBox(height: 16),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final isWide = constraints.maxWidth >= 720;
+              final tileWidth = isWide
+                  ? (constraints.maxWidth - 12) / 2
+                  : constraints.maxWidth;
+              final tiles = [
+                _MetricTile(
+                  icon: Icons.bedtime_rounded,
+                  label: l10n.tr('wearable_sleep_duration'),
+                  value: _formatMinutes(summary.sleepMinutes, l10n),
                 ),
-              ),
-            ],
+                _MetricTile(
+                  icon: Icons.favorite_rounded,
+                  label: l10n.tr('wearable_resting_hr'),
+                  value: l10n.tr('wearable_bpm', {
+                    'value': '${summary.restingHeartRate}',
+                  }),
+                ),
+                _MetricTile(
+                  icon: Icons.show_chart_rounded,
+                  label: l10n.tr('wearable_hrv'),
+                  value: l10n.tr('wearable_ms', {
+                    'value': '${summary.hrvScore}',
+                  }),
+                ),
+                _MetricTile(
+                  icon: Icons.directions_walk_rounded,
+                  label: l10n.tr('wearable_steps'),
+                  value: summary.steps.toString(),
+                ),
+              ];
+
+              return Wrap(
+                spacing: 12,
+                runSpacing: 12,
+                children: tiles
+                    .map((tile) => SizedBox(width: tileWidth, child: tile))
+                    .toList(growable: false),
+              );
+            },
           ),
-        ),
-        const SizedBox(height: 32),
-        _AutomationSection(isDark: isDark),
-      ],
+          const SizedBox(height: 16),
+          GlassCard(
+            padding: const EdgeInsets.all(16),
+            child: AppInfoBanner(
+              icon: Icons.info_outline_rounded,
+              message: l10n.tr('wearable_disclaimer'),
+              backgroundColor: AppTheme.brandSecondary.withValues(alpha: 0.16),
+              foregroundColor: theme.colorScheme.onSurface,
+            ),
+          ),
+          const SizedBox(height: 24),
+          const _AutomationSection(),
+        ],
+      ),
     );
   }
 
@@ -330,14 +291,11 @@ class _SummaryView extends ConsumerWidget {
 }
 
 class _AutomationSection extends ConsumerWidget {
-  const _AutomationSection({required this.isDark});
-
-  final bool isDark;
+  const _AutomationSection();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final nextEventAsync = ref.watch(nextCalendarEventProvider);
 
     final Widget calendarStatus = nextEventAsync.when(
@@ -362,189 +320,92 @@ class _AutomationSection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          l10n.tr('automation_section_title'),
-          style: theme.textTheme.titleMedium,
-        ),
+        AppSectionHeader(title: l10n.tr('automation_section_title')),
         const SizedBox(height: 12),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.tr('automation_calendar_title'),
-                  style: theme.textTheme.titleSmall,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  l10n.tr('automation_calendar_description'),
-                  style: theme.textTheme.bodySmall,
-                ),
-                const SizedBox(height: 12),
-                calendarStatus,
-                const SizedBox(height: 12),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: OutlinedButton.icon(
-                    icon: const Icon(Icons.event_available),
-                    label: Text(l10n.tr('automation_calendar_connect')),
-                    onPressed: () async {
-                      try {
-                        final service = ref.read(
-                          calendarAutomationServiceProvider,
-                        );
-                        final granted = await service.requestPermissions();
-                        if (!granted) {
-                          throw Exception('permission_denied');
-                        }
-                        if (!context.mounted) return;
-                        ref.invalidate(upcomingCalendarEventsProvider);
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              l10n.tr('automation_calendar_connected'),
-                            ),
-                          ),
-                        );
-                      } catch (_) {
-                        if (!context.mounted) return;
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              l10n.tr('automation_calendar_permission_error'),
-                            ),
-                          ),
-                        );
-                      }
-                    },
-                  ),
-                ),
-              ],
-            ),
+        GlassCard(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AppSectionHeader(
+                title: l10n.tr('automation_calendar_title'),
+                subtitle: l10n.tr('automation_calendar_description'),
+              ),
+              const SizedBox(height: 12),
+              calendarStatus,
+              const SizedBox(height: 16),
+              OutlinedButton.icon(
+                icon: const Icon(Icons.event_available_rounded),
+                label: Text(l10n.tr('automation_calendar_connect')),
+                onPressed: () async {
+                  try {
+                    final service = ref.read(calendarAutomationServiceProvider);
+                    final granted = await service.requestPermissions();
+                    if (!granted) {
+                      throw Exception('permission_denied');
+                    }
+                    if (!context.mounted) return;
+                    ref.invalidate(upcomingCalendarEventsProvider);
+                    showAppMessageSnackBar(
+                      context,
+                      l10n.tr('automation_calendar_connected'),
+                    );
+                  } catch (_) {
+                    if (!context.mounted) return;
+                    showAppMessageSnackBar(
+                      context,
+                      l10n.tr('automation_calendar_permission_error'),
+                      backgroundColor:
+                          Theme.of(context).colorScheme.errorContainer,
+                      foregroundColor:
+                          Theme.of(context).colorScheme.onErrorContainer,
+                    );
+                  }
+                },
+              ),
+            ],
           ),
         ),
         const SizedBox(height: 12),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.tr('automation_shortcuts_title'),
-                  style: theme.textTheme.titleSmall,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  l10n.tr('automation_shortcuts_description'),
-                  style: theme.textTheme.bodySmall,
-                ),
-                const SizedBox(height: 12),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: OutlinedButton.icon(
-                    icon: const Icon(Icons.shortcut),
-                    label: Text(l10n.tr('automation_shortcuts_register')),
-                    onPressed: () async {
-                      try {
-                        final service = ref.read(
-                          shortcutAutomationServiceProvider,
-                        );
-                        await service.registerShortcuts(defaultTimerShortcuts);
-                        if (!context.mounted) return;
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              l10n.tr('automation_shortcuts_registered'),
-                            ),
-                          ),
-                        );
-                      } catch (_) {
-                        if (!context.mounted) return;
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              l10n.tr('automation_shortcuts_failed'),
-                            ),
-                          ),
-                        );
-                      }
-                    },
-                  ),
-                ),
-              ],
-            ),
+        GlassCard(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AppSectionHeader(
+                title: l10n.tr('automation_shortcuts_title'),
+                subtitle: l10n.tr('automation_shortcuts_description'),
+              ),
+              const SizedBox(height: 16),
+              OutlinedButton.icon(
+                icon: const Icon(Icons.shortcut_rounded),
+                label: Text(l10n.tr('automation_shortcuts_register')),
+                onPressed: () async {
+                  try {
+                    final service = ref.read(shortcutAutomationServiceProvider);
+                    await service.registerShortcuts(defaultTimerShortcuts);
+                    if (!context.mounted) return;
+                    showAppMessageSnackBar(
+                      context,
+                      l10n.tr('automation_shortcuts_registered'),
+                    );
+                  } catch (_) {
+                    if (!context.mounted) return;
+                    showAppMessageSnackBar(
+                      context,
+                      l10n.tr('automation_shortcuts_failed'),
+                      backgroundColor:
+                          Theme.of(context).colorScheme.errorContainer,
+                      foregroundColor:
+                          Theme.of(context).colorScheme.onErrorContainer,
+                    );
+                  }
+                },
+              ),
+            ],
           ),
         ),
       ],
-    );
-  }
-}
-
-class _InfoTile extends StatelessWidget {
-  const _InfoTile({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.isDark,
-  });
-
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final bool isDark;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return GlassCard(
-      padding: const EdgeInsets.all(20),
-      borderRadius: 20,
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  AppTheme.electricViolet.withValues(alpha: 0.3),
-                  AppTheme.teal.withValues(alpha: 0.3),
-                ],
-              ),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(
-              icon,
-              color: isDark ? AppTheme.teal : AppTheme.electricViolet,
-              size: 24,
-            ),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: isDark ? Colors.white : theme.colorScheme.onSurface,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  subtitle,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: isDark ? Colors.white70 : theme.colorScheme.onSurface.withValues(alpha: 0.7),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
     );
   }
 }
@@ -554,41 +415,34 @@ class _MetricTile extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.value,
-    required this.isDark,
   });
 
   final IconData icon;
   final String label;
   final String value;
-  final bool isDark;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+
     return GlassCard(
       padding: const EdgeInsets.all(20),
-      borderRadius: 20,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            icon,
-            color: isDark ? AppTheme.teal : AppTheme.electricViolet,
-            size: 32,
+          AppIconBadge(
+            icon: icon,
+            size: 44,
+            iconSize: 22,
+            borderRadius: 14,
           ),
-          const SizedBox(height: 12),
-          Text(
-            label,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: isDark ? Colors.white70 : theme.colorScheme.onSurface.withValues(alpha: 0.7),
-            ),
-          ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 16),
+          Text(label, style: theme.textTheme.bodySmall),
+          const SizedBox(height: 6),
           Text(
             value,
-            style: theme.textTheme.titleLarge?.copyWith(
+            style: theme.textTheme.headlineMedium?.copyWith(
               fontWeight: FontWeight.w700,
-              color: isDark ? Colors.white : theme.colorScheme.onSurface,
             ),
           ),
         ],

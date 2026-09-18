@@ -6,6 +6,8 @@ import 'package:life_app/features/timer/sleep_routine_selection_provider.dart';
 import 'package:life_app/l10n/app_localizations.dart';
 import 'package:life_app/models/settings.dart';
 import 'package:life_app/providers/stats_providers.dart';
+import 'package:life_app/widgets/glass_card.dart';
+import 'package:life_app/widgets/product_primitives.dart';
 
 Future<void> showSleepRoutineBuilderSheet(
   BuildContext context,
@@ -17,6 +19,7 @@ Future<void> showSleepRoutineBuilderSheet(
   await showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
+    backgroundColor: Colors.transparent,
     builder: (sheetContext) {
       return SleepRoutineBuilderSheet(
         initialSelection: selection,
@@ -97,111 +100,129 @@ class _SleepRoutineBuilderSheetState
 
     return Padding(
       padding: EdgeInsets.fromLTRB(20, 24, 20, 16 + bottomInset),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Text(
-                l10n.tr('sleep_builder_title'),
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const Spacer(),
-              if (widget.initialSelection != null)
-                TextButton(
-                  onPressed: () async {
-                    final navigator = Navigator.of(context);
-                    await ref
-                        .read(sleepRoutineSelectionProvider.notifier)
-                        .clearSelection();
-                    if (!mounted) return;
-                    navigator.pop();
-                  },
-                  child: Text(l10n.tr('sleep_builder_clear_button')),
+      child: GlassCard(
+        padding: const EdgeInsets.all(24),
+        borderRadius: 24,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 44,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.outline.withValues(
+                        alpha: 0.3,
+                      ),
+                  borderRadius: BorderRadius.circular(999),
                 ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Text(
-            l10n.tr('sleep_builder_goal_label'),
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            children: SleepGoal.values.map((goal) {
-              final selected = goal == _goal;
-              return ChoiceChip(
-                label: Text(_goalLabel(goal, l10n)),
-                selected: selected,
-                onSelected: (value) {
-                  if (!value) return;
-                  setState(() => _goal = goal);
-                },
-              );
-            }).toList(),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            l10n.tr('sleep_builder_intent_label'),
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            children: [
-              ChoiceChip(
-                label: Text(l10n.tr('sleep_builder_intent_duration')),
-                selected: _intentType == SleepIntentType.duration,
-                onSelected: (value) {
-                  if (!value) return;
-                  setState(() => _intentType = SleepIntentType.duration);
-                },
               ),
-              ChoiceChip(
-                label: Text(l10n.tr('sleep_builder_intent_wake_time')),
-                selected: _intentType == SleepIntentType.wakeTime,
-                onSelected: (value) {
-                  if (!value) return;
-                  setState(() => _intentType = SleepIntentType.wakeTime);
-                },
+            ),
+            const SizedBox(height: 20),
+            AppSectionHeader(
+              title: l10n.tr('sleep_builder_title'),
+              action: widget.initialSelection != null
+                  ? TextButton(
+                      onPressed: () async {
+                        final navigator = Navigator.of(context);
+                        await ref
+                            .read(sleepRoutineSelectionProvider.notifier)
+                            .clearSelection();
+                        if (!mounted) return;
+                        navigator.pop();
+                      },
+                      child: Text(l10n.tr('sleep_builder_clear_button')),
+                    )
+                  : const AppIconBadge(
+                      icon: Icons.bedtime_outlined,
+                      size: 44,
+                      iconSize: 20,
+                      borderRadius: 14,
+                    ),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              l10n.tr('sleep_builder_goal_label'),
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: SleepGoal.values.map((goal) {
+                final selected = goal == _goal;
+                return ChoiceChip(
+                  label: Text(_goalLabel(goal, l10n)),
+                  selected: selected,
+                  onSelected: (value) {
+                    if (!value) return;
+                    setState(() => _goal = goal);
+                  },
+                );
+              }).toList(),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              l10n.tr('sleep_builder_intent_label'),
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                ChoiceChip(
+                  label: Text(l10n.tr('sleep_builder_intent_duration')),
+                  selected: _intentType == SleepIntentType.duration,
+                  onSelected: (value) {
+                    if (!value) return;
+                    setState(() => _intentType = SleepIntentType.duration);
+                  },
+                ),
+                ChoiceChip(
+                  label: Text(l10n.tr('sleep_builder_intent_wake_time')),
+                  selected: _intentType == SleepIntentType.wakeTime,
+                  onSelected: (value) {
+                    if (!value) return;
+                    setState(() => _intentType = SleepIntentType.wakeTime);
+                  },
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            if (_intentType == SleepIntentType.duration)
+              _DurationSlider(
+                min: minDuration,
+                max: maxDuration,
+                value: _duration,
+                onChanged: (value) => setState(() => _duration = value),
+              )
+            else
+              _WakeTimePicker(
+                initial: _wakeTime,
+                onChanged: (value) => setState(() => _wakeTime = value),
               ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          if (_intentType == SleepIntentType.duration)
-            _DurationSlider(
-              min: minDuration,
-              max: maxDuration,
-              value: _duration,
-              onChanged: (value) => setState(() => _duration = value),
-            )
-          else
-            _WakeTimePicker(
-              initial: _wakeTime,
-              onChanged: (value) => setState(() => _wakeTime = value),
+            const SizedBox(height: 16),
+            _PlanSummary(plan: plan),
+            const SizedBox(height: 24),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: () async {
+                  final navigator = Navigator.of(context);
+                  final intent = _currentIntent();
+                  await ref
+                      .read(sleepRoutineSelectionProvider.notifier)
+                      .setSelection(_goal, intent);
+                  if (!mounted) return;
+                  navigator.pop();
+                },
+                child: Text(l10n.tr('sleep_builder_save_button')),
+              ),
             ),
-          const SizedBox(height: 16),
-          _PlanSummary(plan: plan),
-          const SizedBox(height: 24),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton(
-              onPressed: () async {
-                final navigator = Navigator.of(context);
-                final intent = _currentIntent();
-                await ref
-                    .read(sleepRoutineSelectionProvider.notifier)
-                    .setSelection(_goal, intent);
-                if (!mounted) return;
-                navigator.pop();
-              },
-              child: Text(l10n.tr('sleep_builder_save_button')),
-            ),
-          ),
-          const SizedBox(height: 12),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -249,15 +270,21 @@ class _DurationSlider extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          l10n.tr('sleep_builder_duration_value', {
+        AppInfoBanner(
+          icon: Icons.schedule_outlined,
+          message: l10n.tr('sleep_builder_duration_value', {
             'duration': _localizedDuration(
               context,
               Duration(minutes: currentMinutes),
             ),
           }),
-          style: Theme.of(context).textTheme.bodyMedium,
+          backgroundColor:
+              Theme.of(context).colorScheme.secondaryContainer.withValues(
+                    alpha: 0.35,
+                  ),
+          foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
         ),
+        const SizedBox(height: 12),
         Slider(
           min: minMinutes.toDouble(),
           max: maxMinutes.toDouble(),
@@ -284,11 +311,10 @@ class _WakeTimePicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final formatted = TimeOfDay.fromDateTime(initial).format(context);
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      title: Text(l10n.tr('sleep_builder_wake_time_label')),
-      subtitle: Text(formatted),
-      trailing: const Icon(Icons.schedule),
+    return _BuilderSelectionTile(
+      icon: Icons.schedule,
+      title: l10n.tr('sleep_builder_wake_time_label'),
+      subtitle: formatted,
       onTap: () async {
         final picked = await showTimePicker(
           context: context,
@@ -330,27 +356,80 @@ class _PlanSummary extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          l10n.tr('sleep_builder_summary_header', {
+        AppInfoBanner(
+          icon: Icons.auto_awesome_outlined,
+          message: l10n.tr('sleep_builder_summary_header', {
             'bed': bed,
             'wake': wake,
             'duration': _localizedDuration(context, plan.totalDuration),
           }),
-          style: Theme.of(context).textTheme.bodyMedium,
         ),
         const SizedBox(height: 8),
         ...plan.segments.map(
-          (segment) => ListTile(
-            dense: true,
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.nights_stay, size: 20),
-            title: Text(
-              l10n.tr(segment.localizationKey, segment.localizationArgs),
+          (segment) => Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: _BuilderSelectionTile(
+              icon: Icons.nights_stay,
+              title: l10n.tr(segment.localizationKey, segment.localizationArgs),
+              subtitle: _localizedDuration(context, segment.duration),
             ),
-            trailing: Text(_localizedDuration(context, segment.duration)),
           ),
         ),
       ],
+    );
+  }
+}
+
+class _BuilderSelectionTile extends StatelessWidget {
+  const _BuilderSelectionTile({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GlassCard(
+      onTap: onTap,
+      padding: const EdgeInsets.all(16),
+      borderRadius: 16,
+      child: Row(
+        children: [
+          AppIconBadge(
+            icon: icon,
+            size: 40,
+            iconSize: 18,
+            borderRadius: 12,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: Theme.of(context).textTheme.bodyMedium),
+                const SizedBox(height: 4),
+                Text(
+                  subtitle,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                ),
+              ],
+            ),
+          ),
+          if (onTap != null)
+            Icon(
+              Icons.chevron_right,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+        ],
+      ),
     );
   }
 }

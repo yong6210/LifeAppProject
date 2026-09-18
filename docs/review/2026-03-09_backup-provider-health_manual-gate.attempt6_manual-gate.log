@@ -1,0 +1,45 @@
+Using default branch ref: main
+Auto-discovery did not find a valid dataset/location; continuing without auto-populated values.
+Discovery exit code: 1
+No matching dataset/location found.
+Tip: pass explicit --datasets and --locations from your GA4 export settings.
+[1/4] Setting repository variables
+Skipping BACKUP_HEALTH_BQ_DATASET update (dataset unset).
+Warning: dataset is unset and BACKUP_HEALTH_BQ_DATASET is missing on repo.
+Workflow may fallback to default analytics_<project> and fail if GA4 export dataset differs.
+[2/4] Setting repository secrets (if provided)
+[3/4] Triggering workflow_dispatch run
+https://github.com/yong6210/LifeAppProject/actions/runs/22823610772
+[4/4] Fetching latest workflow run
+Run started: 22823541921
+
+X main Backup Provider Config Health yong6210/LifeAppProject#9 · 22823541921
+Triggered via workflow_dispatch about 3 minutes ago
+
+JOBS
+X health-check in 30s (ID 66200014640)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Resolve runtime inputs
+  ✓ Authenticate to GCP
+  ✓ Setup gcloud
+  ✓ Run health check
+  ✓ Upload health-check artifacts
+  X Fail workflow when thresholds are breached
+  ✓ Post Authenticate to GCP
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+X Process completed with exit code 1.
+health-check: .github#27
+
+! No files were found with the provided path: /home/runner/work/_temp/backup_provider_health.md
+/home/runner/work/_temp/backup_provider_health.json. No artifacts will be uploaded.
+health-check: .github#34
+
+
+To see what failed, try: gh run view 22823541921 --log-failed
+View this run on GitHub: https://github.com/yong6210/LifeAppProject/actions/runs/22823541921
+Run Backup Provider Config Health (22823541921) has already completed with 'failure'
+{"conclusion":"failure","status":"completed","url":"https://github.com/yong6210/LifeAppProject/actions/runs/22823541921"}

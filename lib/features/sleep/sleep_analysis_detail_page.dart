@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:life_app/design/app_theme.dart';
 import 'package:life_app/l10n/app_localizations.dart';
-import 'package:life_app/providers/sleep_analysis_providers.dart';
 import 'package:life_app/services/audio/sleep_sound_analyzer.dart';
+import 'package:life_app/widgets/glass_card.dart';
+import 'package:life_app/widgets/product_primitives.dart';
 
-class SleepAnalysisDetailPage extends ConsumerWidget {
+class SleepAnalysisDetailPage extends StatelessWidget {
   const SleepAnalysisDetailPage({super.key, required this.summary});
 
   final SleepSoundSummary summary;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final score = summary.score;
@@ -23,81 +24,42 @@ class SleepAnalysisDetailPage extends ConsumerWidget {
       case SleepSoundScore.restful:
         icon = Icons.check_circle_outline;
         title = l10n.tr('sleep_analysis_restful_title');
-        color = Colors.green;
+        color = AppTheme.brandPrimary;
         break;
       case SleepSoundScore.moderate:
         icon = Icons.warning_amber_rounded;
         title = l10n.tr('sleep_analysis_moderate_title');
-        color = Colors.orange;
+        color = AppTheme.brandSecondary;
         break;
       case SleepSoundScore.disrupted:
         icon = Icons.error_outline;
         title = l10n.tr('sleep_analysis_disrupted_title');
-        color = Colors.red;
+        color = theme.colorScheme.onSurfaceVariant;
         break;
     }
 
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.tr('sleep_analysis_detail_title')),
-        actions: [
-          IconButton(
-            tooltip: l10n.tr('sleep_analysis_delete_data_tooltip'),
-            icon: const Icon(Icons.delete_outline_rounded),
-            onPressed: () async {
-              final confirm = await showDialog<bool>(
-                context: context,
-                builder: (dialogContext) => AlertDialog(
-                  title: Text(l10n.tr('sleep_analysis_delete_data_title')),
-                  content: Text(l10n.tr('sleep_analysis_delete_data_message')),
-                  actions: [
-                    TextButton(
-                      onPressed: () => Navigator.pop(dialogContext, false),
-                      child: Text(l10n.tr('dialog_cancel')),
-                    ),
-                    FilledButton(
-                      onPressed: () => Navigator.pop(dialogContext, true),
-                      child:
-                          Text(l10n.tr('sleep_analysis_delete_data_confirm')),
-                    ),
-                  ],
-                ),
-              );
-              if (confirm != true) return;
-              await ref.read(clearSleepSoundSummaryProvider(summary).future);
-              if (!context.mounted) return;
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                    content: Text(l10n.tr('sleep_analysis_delete_data_done'))),
-              );
-              Navigator.of(context).maybePop();
-            },
-          ),
-        ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(16.0),
         children: [
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.privacy_tip_outlined),
-              title: Text(l10n.tr('sleep_analysis_privacy_title')),
-              subtitle: Text(l10n.tr('sleep_analysis_privacy_body')),
-            ),
-          ),
-          const SizedBox(height: 12),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Row(
-                children: [
-                  Icon(icon, color: color, size: 40),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Text(title, style: theme.textTheme.headlineSmall),
-                  ),
-                ],
-              ),
+          GlassCard(
+            child: Row(
+              children: [
+                AppIconBadge(
+                  icon: icon,
+                  size: 48,
+                  iconSize: 24,
+                  backgroundColor: color.withValues(alpha: 0.14),
+                  foregroundColor: color,
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Text(title, style: theme.textTheme.headlineSmall),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 16),
@@ -129,11 +91,12 @@ class SleepAnalysisDetailPage extends ConsumerWidget {
               children: summary.noiseEvents
                   .map((event) => ListTile(
                         leading: const Icon(Icons.volume_up),
-                        title: Text(l10n.tr('sleep_detail_noise_event_at',
-                            {'time': _formatDuration(event.offset)})),
-                        subtitle: Text(l10n.tr(
-                            'sleep_detail_noise_event_duration',
-                            {'duration': '${event.duration.inSeconds}s'})),
+                        title: Text(l10n.tr('sleep_detail_noise_event_at', {
+                          'time': _formatDuration(event.offset)
+                        })),
+                        subtitle: Text(l10n.tr('sleep_detail_noise_event_duration', {
+                          'duration': '${event.duration.inSeconds}s'
+                        })),
                       ))
                   .toList(),
             ),

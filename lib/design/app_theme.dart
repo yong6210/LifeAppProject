@@ -1,127 +1,117 @@
-import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:life_app/design/design_tokens.dart';
 
 /// Life Buddy design system - Inspired by Figma design
 /// Mindful Lab Palette with iOS aesthetics
 class AppTheme {
-  static const _appFontFamily = 'LifeSans';
-
-  // iOS Light/Dark backgrounds
-  static const _surfaceBackgroundLight = Color(0xFFF2F2F7); // iOS Light BG
-  static const _surfaceBackgroundDark = Color(0xFF0F1419); // Midnight Blue
+  // Surface backgrounds
+  static const _surfaceBackgroundLight = DesignNeutral.backgroundLight;
+  static const _surfaceBackgroundDark = DesignNeutral.backgroundDark;
 
   // Muted text colors
-  static const _neutralSubtitleLight = Color(0xFF8E8E93); // iOS Gray
-  static const _neutralSubtitleDark = Color(0xFFA1A8B5);
+  static const _neutralSubtitleLight = DesignNeutral.textSecondaryLight;
+  static const _neutralSubtitleDark = DesignNeutral.textSecondaryDark;
 
-  // Life Buddy Brand Colors - Mindful Lab Palette
+  // Locked brand palette (2 colors only).
+  static const brandPrimary = DesignPalette.primary;
+  static const brandSecondary = DesignPalette.secondary;
 
-  // Primary Colors
-  static const eucalyptus = Color(0xFF52C9A5); // Primary green
-  static const eucalyptusLight = Color(0xFF6FD4B3);
-  static const eucalyptusDark = Color(0xFF42A689);
+  // Backward-compatible aliases for existing feature code.
+  static const eucalyptus = brandPrimary;
+  static const eucalyptusLight = brandSecondary;
+  static const eucalyptusDark = brandPrimary;
 
-  static const teal = Color(0xFF4ECDC4); // Primary teal
-  static const tealLight = Color(0xFF6FD9D1);
-  static const tealDark = Color(0xFF3FB3AC);
+  static const teal = brandPrimary;
+  static const tealLight = brandSecondary;
+  static const tealDark = brandPrimary;
 
-  // Energetic Accents
-  static const coral = Color(0xFFFF6B6B); // Move/Energy
-  static const coralLight = Color(0xFFFF8585);
-  static const coralDark = Color(0xFFFF5252);
+  static const coral = brandPrimary;
+  static const coralLight = brandSecondary;
+  static const coralDark = brandPrimary;
 
-  static const electricViolet = Color(0xFFB06FF9); // Rest/Sleep
-  static const electricVioletLight = Color(0xFFC18CFA);
-  static const electricVioletDark = Color(0xFF9F5AE6);
+  static const electricViolet = brandPrimary;
+  static const electricVioletLight = brandSecondary;
+  static const electricVioletDark = brandPrimary;
 
-  static const lime = Color(0xFFA8E063); // Journal/Growth
-  static const limeLight = Color(0xFFB8E67F);
-  static const limeDark = Color(0xFF95CC54);
+  static const lime = brandSecondary;
+  static const limeLight = brandSecondary;
+  static const limeDark = brandSecondary;
 
   // Activity-specific colors (for backward compatibility)
-  static const accentBlue = teal; // Focus
-  static const accentGreen = coral; // Workout/Move
-  static const accentPurple = electricViolet; // Sleep/Rest
-  static const accentOrange = lime; // Journal
+  static const accentBlue = brandPrimary;
+  static const accentGreen = brandPrimary;
+  static const accentPurple = brandPrimary;
+  static const accentOrange = brandSecondary;
 
   static ColorScheme get _fallbackLightScheme => const ColorScheme(
         brightness: Brightness.light,
-        // Life Buddy primary - Eucalyptus/Teal blend
-        primary: eucalyptus, // #52C9A5
+        primary: brandPrimary,
         onPrimary: Colors.white,
-        primaryContainer: Color(0xFFD4F4E9), // Light eucalyptus tint
-        onPrimaryContainer: Color(0xFF064E3B),
-        // Secondary - Teal accent
-        secondary: teal, // #4ECDC4
-        onSecondary: Colors.white,
-        secondaryContainer: Color(0xFFD4F4F2), // Light teal tint
-        onSecondaryContainer: Color(0xFF0A3836),
-        // Tertiary - Coral for energy
-        tertiary: coral, // #FF6B6B
+        primaryContainer: brandSecondary,
+        onPrimaryContainer: Color(0xFF111827),
+        secondary: brandSecondary,
+        onSecondary: Color(0xFF111827),
+        secondaryContainer: Colors.white,
+        onSecondaryContainer: Color(0xFF111827),
+        tertiary: brandPrimary,
         onTertiary: Colors.white,
-        tertiaryContainer: Color(0xFFFFE5E5),
-        onTertiaryContainer: Color(0xFF7F1D1D),
-        // Error - Using coral
-        error: coral, // #FF6B6B
+        tertiaryContainer: brandSecondary,
+        onTertiaryContainer: Color(0xFF111827),
+        error: Color(0xFF4B5563),
         onError: Colors.white,
-        errorContainer: Color(0xFFFFE5E5),
-        onErrorContainer: Color(0xFF7F1D1D),
-        // iOS-style surface colors
-        surface: Colors.white, // #FFFFFF
-        onSurface: Colors.black, // #000000
+        errorContainer: Color(0xFFE5E7EB),
+        onErrorContainer: Color(0xFF111827),
+        surface: Colors.white,
+        onSurface: Color(0xFF111827),
         surfaceBright: Colors.white,
-        surfaceContainerLowest: _surfaceBackgroundLight, // #F2F2F7
-        surfaceContainerHighest: Color(0xFFE5E5EA), // iOS secondary bg
-        onSurfaceVariant: Color(0xFF8E8E93), // iOS gray
-        outline: Color(0xFFC6C6C8), // iOS separator
+        surfaceContainerLowest: _surfaceBackgroundLight,
+        surfaceContainerHighest: Color(0xFFE5E7EB),
+        onSurfaceVariant: Color(0xFF6B7280),
+        outline: Color(0xFFD1D5DB),
         shadow: Colors.black,
-        inverseSurface: Color(0xFF1C1C1E),
+        inverseSurface: Color(0xFF111827),
         onInverseSurface: Colors.white,
-        inversePrimary: eucalyptusLight,
+        inversePrimary: brandSecondary,
         surfaceTint: Colors.transparent,
-      ).harmonized();
+      );
 
   static ColorScheme get _fallbackDarkScheme => const ColorScheme(
         brightness: Brightness.dark,
-        // Life Buddy dark mode - Lighter eucalyptus
-        primary: eucalyptusLight, // #6FD4B3
-        onPrimary: Color(0xFF064E3B),
-        primaryContainer: Color(0xFF0A6B53), // Darker eucalyptus
-        onPrimaryContainer: eucalyptusLight,
-        // Dark mode secondary - Light teal
-        secondary: tealLight, // #6FD9D1
-        onSecondary: Color(0xFF0A3836),
-        secondaryContainer: Color(0xFF0F4D4A),
-        onSecondaryContainer: tealLight,
-        // Dark mode tertiary - Light coral
-        tertiary: coralLight, // #FF8585
-        onTertiary: Color(0xFF7F1D1D),
-        tertiaryContainer: Color(0xFF991B1B),
-        onTertiaryContainer: coralLight,
-        // Dark mode error
-        error: coralLight, // #FF8585
-        onError: Color(0xFF7F1D1D),
-        errorContainer: Color(0xFF991B1B),
-        onErrorContainer: coralLight,
-        // Dark gradient surfaces - matching Figma
-        surface: Color(0xFF111318), // Dark card bg
+        primary: brandSecondary,
+        onPrimary: Color(0xFF0F172A),
+        primaryContainer: Color(0xFF1E293B),
+        onPrimaryContainer: brandSecondary,
+        secondary: brandSecondary,
+        onSecondary: Color(0xFF0F172A),
+        secondaryContainer: Color(0xFF334155),
+        onSecondaryContainer: Colors.white,
+        tertiary: brandPrimary,
+        onTertiary: Colors.white,
+        tertiaryContainer: Color(0xFF1E293B),
+        onTertiaryContainer: brandSecondary,
+        error: Color(0xFF9CA3AF),
+        onError: Color(0xFF111827),
+        errorContainer: Color(0xFF1F2937),
+        onErrorContainer: Color(0xFFE5E7EB),
+        surface: Color(0xFF111827),
         onSurface: Colors.white,
-        surfaceDim: Color(0xFF0A0E14), // Darkest gradient
-        surfaceContainerLowest: _surfaceBackgroundDark, // #0F1419
-        surfaceContainerHighest: Color(0xFF1C1C1E), // Lighter dark surface
-        onSurfaceVariant: Color(0xFFA1A8B5),
-        outline: Color(0xFF4B5563),
+        surfaceDim: Color(0xFF0F172A),
+        surfaceContainerLowest: _surfaceBackgroundDark,
+        surfaceContainerHighest: Color(0xFF1F2937),
+        onSurfaceVariant: Color(0xFF9CA3AF),
+        outline: Color(0xFF374151),
         shadow: Colors.black,
-        inverseSurface: Color(0xFFF2F2F7),
-        onInverseSurface: Colors.black,
-        inversePrimary: eucalyptus,
+        inverseSurface: Color(0xFFF5F6F8),
+        onInverseSurface: Color(0xFF111827),
+        inversePrimary: brandPrimary,
         surfaceTint: Colors.transparent,
-      ).harmonized();
+      );
 
   static ThemeData lightTheme({ColorScheme? dynamicColor}) {
-    final scheme =
-        (dynamicColor?.harmonized() ?? _fallbackLightScheme).copyWith(
+    // Dynamic colors are intentionally ignored to preserve locked brand tokens.
+    dynamicColor;
+    final scheme = _fallbackLightScheme.copyWith(
       surface: Colors.white,
       surfaceContainerLowest: _surfaceBackgroundLight,
     );
@@ -135,7 +125,7 @@ class AppTheme {
     // iOS Typography system
     final textTheme = base.textTheme
         .apply(
-          fontFamily: _appFontFamily,
+          fontFamily: 'Pretendard',
           displayColor: scheme.onSurface,
           bodyColor: scheme.onSurface,
         )
@@ -264,7 +254,7 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         foregroundColor: scheme.onSurface,
         centerTitle: false,
-        titleTextStyle: textTheme.titleLarge,
+        titleTextStyle: textTheme.titleLarge?.copyWith(color: scheme.onSurface),
         systemOverlayStyle: SystemUiOverlayStyle.dark,
       ),
       // Modern button designs with refined spacing
@@ -272,7 +262,7 @@ class AppTheme {
         style: FilledButton.styleFrom(
           backgroundColor: scheme.primary,
           foregroundColor: scheme.onPrimary,
-          minimumSize: const Size(64, 56),
+          minimumSize: const Size.fromHeight(56),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
           textStyle: textTheme.titleMedium?.copyWith(
             fontWeight: FontWeight.w600,
@@ -386,16 +376,15 @@ class AppTheme {
         thickness: 1,
         space: 1,
       ),
-      // InkSparkle depends on a shader manifest that can fail on some
-      // Windows test runtimes. Use InkRipple to keep interaction feedback
-      // stable across CI/dev hosts.
-      splashFactory: InkRipple.splashFactory,
+      splashFactory: InkSparkle.splashFactory,
     );
   }
 
   static ThemeData darkTheme({ColorScheme? dynamicColor}) {
-    final scheme = (dynamicColor?.harmonized() ?? _fallbackDarkScheme).copyWith(
-      surface: const Color(0xFF111318),
+    // Dynamic colors are intentionally ignored to preserve locked brand tokens.
+    dynamicColor;
+    final scheme = _fallbackDarkScheme.copyWith(
+      surface: _surfaceBackgroundDark,
       surfaceContainerLowest: _surfaceBackgroundDark,
     );
 
@@ -408,7 +397,7 @@ class AppTheme {
     // iOS Typography system - Dark mode
     final textTheme = base.textTheme
         .apply(
-          fontFamily: _appFontFamily,
+          fontFamily: 'Pretendard',
           displayColor: scheme.onSurface,
           bodyColor: scheme.onSurface,
         )
@@ -548,14 +537,14 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         foregroundColor: scheme.onSurface,
         centerTitle: false,
-        titleTextStyle: textTheme.titleLarge,
+        titleTextStyle: textTheme.titleLarge?.copyWith(color: scheme.onSurface),
         systemOverlayStyle: SystemUiOverlayStyle.light,
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           backgroundColor: scheme.primary,
           foregroundColor: scheme.onPrimary,
-          minimumSize: const Size(64, 56),
+          minimumSize: const Size.fromHeight(56),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
           textStyle: textTheme.titleMedium?.copyWith(
             fontWeight: FontWeight.w600,
@@ -667,9 +656,7 @@ class AppTheme {
         thickness: 1,
         space: 1,
       ),
-      // Keep dark theme splash behavior aligned with light theme for
-      // cross-platform widget-test stability.
-      splashFactory: InkRipple.splashFactory,
+      splashFactory: InkSparkle.splashFactory,
     );
   }
 }
