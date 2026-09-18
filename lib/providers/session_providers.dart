@@ -1,4 +1,6 @@
 // lib/providers/session_providers.dart
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:isar/isar.dart';
@@ -8,6 +10,7 @@ import 'package:life_app/providers/db_provider.dart';
 import 'package:life_app/providers/settings_providers.dart';
 import 'package:life_app/repositories/session_repository.dart';
 import 'package:life_app/utils/date_range.dart';
+import 'package:life_app/utils/session_day_accounting.dart';
 import 'package:life_app/widgets/glass_card.dart';
 
 /// ───── 오늘 요약 모델 ─────
@@ -23,12 +26,10 @@ class TodaySummary {
 }
 
 /// 합계 계산
-TodaySummary _sum(List<Session> list) {
+TodaySummary _sum(List<Session> list, DateTime day) {
   int focus = 0, rest = 0, workout = 0, sleep = 0;
   for (final x in list) {
-    final minutes = (x.endedAt ?? x.startedAt)
-        .difference(x.startedAt)
-        .inMinutes;
+    final minutes = sessionMinutesByDay(x)[day] ?? 0;
     switch (x.type) {
       case 'focus':
         focus += minutes;
@@ -47,19 +48,34 @@ TodaySummary _sum(List<Session> list) {
   return TodaySummary(focus: focus, rest: rest, workout: workout, sleep: sleep);
 }
 
+/// Clock injection also makes the midnight refresh contract testable.
+final sessionSummaryClockProvider =
+    Provider<DateTime Function()>((ref) => DateTime.now);
+
 /// ───── 오늘 요약 Provider ─────
 final todaySummaryProvider = StreamProvider.autoDispose<TodaySummary>((ref) {
   final isarAsync = ref.watch(isarProvider);
+  final now = ref.watch(sessionSummaryClockProvider)();
+  final d0 = DateTime(now.year, now.month, now.day);
+  final nextDay = DateTime(now.year, now.month, now.day + 1);
+  final rollover = Timer(nextDay.difference(now), ref.invalidateSelf);
+  final lifecycle = AppLifecycleListener(onResume: ref.invalidateSelf);
+  ref.onDispose(() {
+    rollover.cancel();
+    lifecycle.dispose();
+  });
 
   Stream<TodaySummary> streamFor(Isar isar) {
-    final now = DateTime.now();
-    final d0 = DateTime(now.year, now.month, now.day);
-    final q = isar.sessions.where().localDateEqualTo(d0);
+    final q = isar.sessions.where().filter().group((q) => q
+        .localDateEqualTo(d0)
+        .or()
+        .startedAtLessThan(nextDay)
+        .endedAtGreaterThan(d0));
 
     return q
         .watch(fireImmediately: true)
         .asyncMap((_) => q.findAll())
-        .map(_sum)
+        .map((list) => _sum(list, d0))
         .distinct(
           (a, b) =>
               a.focus == b.focus &&
@@ -97,8 +113,8 @@ class SessionFilterNotifier extends Notifier<SessionFilter> {
 
 final sessionFilterProvider =
     NotifierProvider<SessionFilterNotifier, SessionFilter>(
-      SessionFilterNotifier.new,
-    );
+  SessionFilterNotifier.new,
+);
 
 /// ───── 세션 스트림 Provider ─────
 final sessionsStreamProvider = StreamProvider<List<Session>>((ref) {

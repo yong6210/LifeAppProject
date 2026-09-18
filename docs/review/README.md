@@ -3,6 +3,18 @@
 `docs/review/`는 날짜 기반 실행 문서를 저장하는 공간입니다.
 상시 기준 문서(SSOT)는 `docs/` 루트 문서를 우선합니다.
 
+## 현재 기획 작업 (2026-09-18)
+
+- [프로젝트 진단](2026-09-18_project_assessment_and_planning.md)
+- [기획 후 Flutter 기준선 재점검](2026-09-18_build_baseline_recheck.md) — 현재 환경의 분석/테스트·플랫폼 빌드 결과
+- [A01 첫 수정 묶음](2026-09-18_build_repair.md) — SDK/JDK 통일, Android 의존성·기존 검사 복구
+- [타이머 기록·캐릭터 저장소 복구](2026-09-18_timer_recording_and_buddy_storage.md) — 일시정지/복원 기록, DB 호환성, 저장 후 재개방 검증
+- [기록 재시도·자정 집계 복구](2026-09-18_session_dedup_and_midnight.md): 실행 ID 재처리, 날짜별 시간·삭제 정합성과 최신 검사 결과.
+- [제품 기획서](../product_features.md) — Draft v2, 아침부터 기상까지 생활 관리
+- [실행 백로그](../strategy/2026-09_lifebuddy_delivery_plan.md) — A01 기반 복구 진행, 신규 제품 기능 미구현
+
+아래 2026-03 트랙은 당시 작업 이력이며 현재 출시 준비 완료를 뜻하지 않습니다.
+
 ## 사용 목적
 
 - 특정 작업 트랙의 진단/계획/체크리스트/결과 보고 기록

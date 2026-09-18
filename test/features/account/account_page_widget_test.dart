@@ -109,7 +109,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('shows backup and diagnostics premium upsells for free users', (
+  testWidgets('free users can scroll to timer diagnostics', (
     tester,
   ) async {
     final settings = Settings()
@@ -123,21 +123,26 @@ void main() {
       settings: settings,
     );
 
+    await tester.scrollUntilVisible(
+      find.text('Timer accuracy samples'),
+      400,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
     expect(
-      find.text('Timer accuracy samples', skipOffstage: false),
+      find.text('Timer accuracy samples'),
       findsOneWidget,
     );
     expect(
       find.textContaining(
         'Recent measurements compare scheduled',
         findRichText: true,
-        skipOffstage: false,
       ),
       findsOneWidget,
     );
   });
 
-  testWidgets('hides premium upsells for paid users and shows insights', (
+  testWidgets('paid users can access timer diagnostics sharing', (
     tester,
   ) async {
     final settings = Settings()
@@ -151,12 +156,18 @@ void main() {
       settings: settings,
     );
 
+    await tester.scrollUntilVisible(
+      find.text('Timer accuracy samples'),
+      400,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
     expect(
-      find.text('Timer accuracy samples', skipOffstage: false),
+      find.text('Timer accuracy samples'),
       findsOneWidget,
     );
     expect(
-      find.byIcon(Icons.ios_share_outlined, skipOffstage: false),
+      find.byIcon(Icons.ios_share_outlined),
       findsOneWidget,
     );
   });

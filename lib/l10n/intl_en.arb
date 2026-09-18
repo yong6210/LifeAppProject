@@ -2831,5 +2831,11 @@
         "type": "String"
       }
     }
-  }
+  },
+  "timer_notification_notScheduled": "No timer notification scheduled.",
+  "timer_notification_checking": "Checking the timer notification…",
+  "timer_notification_scheduled": "Timer notification registered. Delivery and sound depend on device settings.",
+  "timer_notification_permissionRequired": "Timer notification unavailable. Check notification permissions and device settings.",
+  "timer_notification_failed": "Timer notification could not be confirmed. A previous notification may remain; check device settings.",
+  "timer_notification_sleep_limit": "This is a timer notification, not a system wake-up alarm. Set your wake-up alarm in the Clock app. Pausing or resetting this timer cancels its notifications."
 }

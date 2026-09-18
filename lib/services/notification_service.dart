@@ -1,6 +1,6 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+import 'package:life_app/services/notification_schedule_status.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_native_timezone/flutter_native_timezone.dart';
 import 'package:timezone/data/latest.dart' as tz;
@@ -12,15 +12,26 @@ import 'package:life_app/l10n/l10n_loader.dart';
 class NotificationService {
   static final _plugin = FlutterLocalNotificationsPlugin();
   static bool _initialized = false;
+  static Future<void>? _initializing;
   static bool _tzInitialized = false;
 
   static Future<void> init() async {
     if (_initialized) return;
+    final pending = _initializing;
+    if (pending != null) return pending;
+    _initializing = _initialize();
+    try {
+      await _initializing;
+    } finally {
+      _initializing = null;
+    }
+  }
 
+  static Future<void> _initialize() async {
     const darwin = DarwinInitializationSettings(
-      requestAlertPermission: true,
-      requestBadgePermission: true,
-      requestSoundPermission: true,
+      requestAlertPermission: false,
+      requestBadgePermission: false,
+      requestSoundPermission: false,
     );
 
     const android = AndroidInitializationSettings('@mipmap/ic_launcher');
@@ -31,16 +42,77 @@ class NotificationService {
       macOS: darwin,
     );
 
-    await _plugin.initialize(settings);
-    _initialized = true;
-
-    if (Platform.isAndroid) {
-      final androidPlugin = _plugin
-          .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin
-          >();
-      await androidPlugin?.requestNotificationsPermission();
+    if (await _plugin.initialize(settings) != true) {
+      throw const NotificationScheduleException('initialization_failed');
     }
+    _initialized = true;
+  }
+
+  @visibleForTesting
+  static void resetForTesting() {
+    _initialized = false;
+    _initializing = null;
+    _tzInitialized = false;
+  }
+
+  /// Read-only: initialization/background work must never prompt for access.
+  static Future<void> _requireSchedulePermission() async {
+    if (defaultTargetPlatform == TargetPlatform.android) {
+      final android = _plugin.resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>();
+      if (await android?.areNotificationsEnabled() != true) {
+        throw const NotificationScheduleException('notifications_disabled',
+            permissionRequired: true);
+      }
+      if (await android?.canScheduleExactNotifications() != true) {
+        throw const NotificationScheduleException('exact_alarm_denied',
+            permissionRequired: true);
+      }
+    } else {
+      final options = defaultTargetPlatform == TargetPlatform.iOS
+          ? await _plugin
+              .resolvePlatformSpecificImplementation<
+                  IOSFlutterLocalNotificationsPlugin>()
+              ?.checkPermissions()
+          : defaultTargetPlatform == TargetPlatform.macOS
+              ? await _plugin
+                  .resolvePlatformSpecificImplementation<
+                      MacOSFlutterLocalNotificationsPlugin>()
+                  ?.checkPermissions()
+              : null;
+      if (options == null || !options.isEnabled || !options.isSoundEnabled) {
+        throw const NotificationScheduleException(
+            'audible_notifications_unavailable',
+            permissionRequired: true);
+      }
+    }
+  }
+
+  static Future<void> _verifyScheduled(Iterable<int> ids) async {
+    final pending =
+        (await _plugin.pendingNotificationRequests()).map((n) => n.id).toSet();
+    if (!ids.every(pending.contains)) {
+      throw const NotificationScheduleException('reservation_unconfirmed');
+    }
+  }
+
+  static Future<void> verifyTimerNotification(int id) async {
+    await init();
+    await _requireSchedulePermission();
+    await _verifyScheduled([id]);
+  }
+
+  static Future<void> repairTimerNotification(
+      {required int id,
+      required String title,
+      required String body,
+      required DateTime scheduledAt}) async {
+    await init();
+    await _requireSchedulePermission();
+    final pending = await _plugin.pendingNotificationRequests();
+    if (pending.any((n) => n.id == id)) return;
+    await scheduleTimerEnd(
+        id: id, title: title, body: body, scheduledAt: scheduledAt);
   }
 
   static Future<void> _ensureTimeZoneInitialized() async {
@@ -111,7 +183,10 @@ class NotificationService {
     required DateTime scheduledAt,
   }) async {
     await init();
-    await _ensureTimeZoneInitialized();
+    if (!scheduledAt.isAfter(DateTime.now())) {
+      throw const NotificationScheduleException('deadline_passed');
+    }
+    await _requireSchedulePermission();
     final l10n = await loadAppLocalizations();
 
     final details = NotificationDetails(
@@ -128,7 +203,7 @@ class NotificationService {
       macOS: const DarwinNotificationDetails(),
     );
 
-    final tzDateTime = tz.TZDateTime.from(scheduledAt, tz.local);
+    final tzDateTime = tz.TZDateTime.from(scheduledAt, tz.UTC);
 
     await _plugin.zonedSchedule(
       id,
@@ -140,6 +215,7 @@ class NotificationService {
       uiLocalNotificationDateInterpretation:
           UILocalNotificationDateInterpretation.absoluteTime,
     );
+    await _verifyScheduled([id]);
   }
 
   static Future<void> scheduleSmartSleepAlarmWindow({
@@ -150,76 +226,75 @@ class NotificationService {
     required Duration interval,
     bool includeFallbackExact = true,
   }) async {
-    await init();
-    await _ensureTimeZoneInitialized();
-    final l10n = await loadAppLocalizations();
-
-    final now = DateTime.now();
-    if (targetTime.isBefore(now)) {
-      return;
+    // Validate before altering any existing reservation.
+    if (interval <= Duration.zero) {
+      throw ArgumentError.value(interval, 'interval', 'Must be positive');
     }
-
-    final normalizedStart = windowStart.isBefore(now)
-        ? now.add(const Duration(seconds: 5))
-        : windowStart;
-
+    final now = DateTime.now();
+    if (!targetTime.isAfter(now)) {
+      throw const NotificationScheduleException('deadline_passed');
+    }
+    await init();
+    await _requireSchedulePermission();
+    final l10n = await loadAppLocalizations();
     final prompts = <DateTime>[];
-    const maxGentlePrompts = 3;
-    var pointer = normalizedStart;
-    while (pointer.isBefore(targetTime) && prompts.length < maxGentlePrompts) {
-      if (pointer.isAfter(now)) {
-        prompts.add(pointer);
-      }
+    var pointer = windowStart.isAfter(now)
+        ? windowStart
+        : now.add(const Duration(seconds: 5));
+    while (pointer.isBefore(targetTime) && prompts.length < 3) {
+      prompts.add(pointer);
       pointer = pointer.add(interval);
     }
-
-    if (includeFallbackExact || prompts.isEmpty) {
-      prompts.add(targetTime);
-    } else {
-      final last = prompts.last;
-      if (!last.isAtSameMomentAs(targetTime)) {
-        prompts.add(targetTime);
+    // The final notification always owns slot 3, even after restoring midway
+    // through the window. Gentle prompt count must not change its identity.
+    final requests = <int, DateTime>{
+      if (includeFallbackExact || prompts.isEmpty) baseId + 3: targetTime,
+      for (var i = 0; i < prompts.length; i++) baseId + i: prompts[i],
+    };
+    try {
+      await cancelNotificationRange(baseId, 4);
+      for (final entry in requests.entries) {
+        final isFinal = entry.key == baseId + 3;
+        await _plugin.zonedSchedule(
+          entry.key,
+          l10n.tr(isFinal
+              ? 'notification_sleep_final_title'
+              : 'notification_sleep_gentle_title'),
+          l10n.tr(
+              isFinal
+                  ? 'notification_sleep_final_body'
+                  : 'notification_sleep_gentle_body',
+              {'routine': label}),
+          tz.TZDateTime.from(entry.value, tz.UTC),
+          NotificationDetails(
+            android: AndroidNotificationDetails(
+              isFinal ? 'sleep_timer_end_v2' : 'sleep_timer_gentle_v2',
+              l10n.tr('notification_sleep_channel_name'),
+              channelDescription:
+                  l10n.tr('notification_sleep_channel_description'),
+              importance:
+                  isFinal ? Importance.max : Importance.defaultImportance,
+              priority: isFinal ? Priority.high : Priority.defaultPriority,
+              playSound: isFinal,
+              enableVibration: isFinal,
+            ),
+            iOS: DarwinNotificationDetails(presentSound: isFinal),
+            macOS: DarwinNotificationDetails(presentSound: isFinal),
+          ),
+          androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+          uiLocalNotificationDateInterpretation:
+              UILocalNotificationDateInterpretation.absoluteTime,
+        );
       }
-    }
-
-    final seen = <int>{};
-    for (var i = 0; i < prompts.length; i++) {
-      final scheduledAt = prompts[i];
-      final tzDateTime = tz.TZDateTime.from(scheduledAt, tz.local);
-      final isFinal = scheduledAt.isAtSameMomentAs(targetTime);
-      final id = baseId + i;
-      if (!seen.add(id)) continue;
-
-      final details = NotificationDetails(
-        android: AndroidNotificationDetails(
-          'sleep_smart_alarm_channel',
-          l10n.tr('notification_sleep_channel_name'),
-          channelDescription: l10n.tr('notification_sleep_channel_description'),
-          importance: isFinal ? Importance.max : Importance.defaultImportance,
-          priority: isFinal ? Priority.high : Priority.defaultPriority,
-          fullScreenIntent: isFinal,
-        ),
-        iOS: DarwinNotificationDetails(presentSound: isFinal),
-        macOS: const DarwinNotificationDetails(),
-      );
-
-      final title = isFinal
-          ? l10n.tr('notification_sleep_final_title')
-          : l10n.tr('notification_sleep_gentle_title');
-      final body = isFinal
-          ? l10n.tr('notification_sleep_final_body', {'routine': label})
-          : l10n.tr('notification_sleep_gentle_body', {'routine': label});
-
-      await _plugin.zonedSchedule(
-        id,
-        title,
-        body,
-        tzDateTime,
-        details,
-        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-        uiLocalNotificationDateInterpretation:
-            UILocalNotificationDateInterpretation.absoluteTime,
-      );
+      await _verifyScheduled(requests.keys);
+    } catch (_) {
+      // Best effort rollback; a failed cancellation remains an unknown state.
+      for (var i = 0; i < 4; i++) {
+        try {
+          await _plugin.cancel(baseId + i);
+        } catch (_) {/* Report original failure. */}
+      }
+      rethrow;
     }
   }
 
@@ -237,6 +312,10 @@ class NotificationService {
     await init();
     for (var i = 0; i < count; i++) {
       await _plugin.cancel(baseId + i);
+    }
+    final pending = await _plugin.pendingNotificationRequests();
+    if (pending.any((n) => n.id >= baseId && n.id < baseId + count)) {
+      throw const NotificationScheduleException('cancellation_unconfirmed');
     }
   }
 
@@ -263,7 +342,7 @@ class NotificationService {
     }
 
     final tzDateTime = tz.TZDateTime.from(scheduled, tz.local);
-    final details = NotificationDetails(
+    const details = NotificationDetails(
       android: AndroidNotificationDetails(
         'journal_reminder_channel',
         'Journal Reminder',
@@ -272,8 +351,8 @@ class NotificationService {
         priority: Priority.defaultPriority,
         category: AndroidNotificationCategory.reminder,
       ),
-      iOS: const DarwinNotificationDetails(),
-      macOS: const DarwinNotificationDetails(),
+      iOS: DarwinNotificationDetails(),
+      macOS: DarwinNotificationDetails(),
     );
 
     await _plugin.zonedSchedule(

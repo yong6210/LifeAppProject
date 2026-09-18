@@ -1,4 +1,5 @@
 import 'package:life_app/features/timer/timer_plan.dart';
+import 'package:life_app/services/notification_schedule_status.dart';
 import 'package:life_app/features/workout/models/workout_navigator_models.dart';
 
 class TimerState {
@@ -20,8 +21,10 @@ class TimerState {
     this.navigatorLastCueAt,
     this.navigatorLastSummary,
     this.workoutPresetId,
+    this.notificationStatus = TimerNotificationStatus.notScheduled,
   });
 
+  final TimerNotificationStatus notificationStatus;
   final String mode;
   final List<TimerSegment> segments;
   final int currentSegmentIndex;
@@ -79,6 +82,7 @@ class TimerState {
   }
 
   TimerState copyWith({
+    TimerNotificationStatus? notificationStatus,
     String? mode,
     List<TimerSegment>? segments,
     int? currentSegmentIndex,
@@ -86,8 +90,8 @@ class TimerState {
     int? remainingSeconds,
     int? segmentRemainingSeconds,
     bool? isRunning,
-    DateTime? sessionStartedAt,
-    DateTime? segmentStartedAt,
+    Object? sessionStartedAt = _sentinel,
+    Object? segmentStartedAt = _sentinel,
     bool? isSoundEnabled,
     bool? navigatorVoiceEnabled,
     Object? navigatorRoute = _sentinel,
@@ -100,6 +104,7 @@ class TimerState {
     final effectiveSegments = segments ?? this.segments;
     final effectiveIndex = currentSegmentIndex ?? this.currentSegmentIndex;
     return TimerState(
+      notificationStatus: notificationStatus ?? this.notificationStatus,
       mode: mode ?? this.mode,
       segments: effectiveSegments,
       currentSegmentIndex: effectiveIndex,
@@ -108,8 +113,12 @@ class TimerState {
       segmentRemainingSeconds:
           segmentRemainingSeconds ?? this.segmentRemainingSeconds,
       isRunning: isRunning ?? this.isRunning,
-      sessionStartedAt: sessionStartedAt ?? this.sessionStartedAt,
-      segmentStartedAt: segmentStartedAt ?? this.segmentStartedAt,
+      sessionStartedAt: sessionStartedAt == _sentinel
+          ? this.sessionStartedAt
+          : sessionStartedAt as DateTime?,
+      segmentStartedAt: segmentStartedAt == _sentinel
+          ? this.segmentStartedAt
+          : segmentStartedAt as DateTime?,
       isSoundEnabled: isSoundEnabled ?? this.isSoundEnabled,
       navigatorRoute: navigatorRoute == _sentinel
           ? this.navigatorRoute

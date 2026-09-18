@@ -1,5 +1,8 @@
 # Sleep Sound Analysis Privacy Notes
 
+> Status: Legacy implementation notes, reviewed as planning context on 2026-09-18.
+> 아래 내용은 기존 녹음 분석 구현 기록이다. 새 기본 수면음 재생의 수집 정책이나 출시 완료 명세가 아니다. 현재 기획은 [수면·기상 기획](strategy/2026-09_lifebuddy_sleep_spec.md)을 따른다. 기본 취침 흐름은 녹음을 요구하지 않고, 진폭 기반 점수를 실제 수면의 질·시간으로 사용하지 않는다. 기존 코드·화면의 정리와 보관/삭제 검증은 남아 있다.
+
 This document describes how the app records and analyzes sleep sounds.
 
 ## What Data Is Collected

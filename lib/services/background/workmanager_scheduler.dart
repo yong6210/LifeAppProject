@@ -46,6 +46,31 @@ class TimerWorkmanagerGuard {
   }
 }
 
+// Legacy snapshots do not have a trustworthy deadline. The foreground restores
+// them paused; the background guard must not invent a notification time either.
+DateTime? timerGuardDeadline(Map<String, dynamic> state) {
+  if (state['isRunning'] != true) return null;
+  final value = state['segmentEndAt'];
+  return value is String ? DateTime.tryParse(value) : null;
+}
+
+// Only repair IDs explicitly persisted by the new scheduler. Old snapshots
+// cannot distinguish a gentle prompt from the final notification.
+int? timerGuardNotificationId(Map<String, dynamic> state) {
+  final id = state['notificationRepairId'];
+  final index = state['currentIndex'];
+  final segments = state['segments'];
+  if (id is! int ||
+      index is! int ||
+      segments is! List ||
+      index < 0 ||
+      index >= segments.length) {
+    return null;
+  }
+  final base = 4200 + index * 10;
+  return id == base || id == base + 3 ? id : null;
+}
+
 @pragma('vm:entry-point')
 void _callbackDispatcher() {
   Workmanager().executeTask((task, inputData) async {
@@ -85,29 +110,28 @@ void _callbackDispatcher() {
         }
       }
     }
-    final segmentRemaining = (state['segmentRemaining'] as num?)?.toInt();
-    final segmentStartedAtRaw = state['segmentStartedAt'] as String?;
-
     final now = DateTime.now();
-    DateTime? segmentEnd;
-    if (segmentStartedAtRaw != null && segmentRemaining != null) {
-      try {
-        final startedAt = DateTime.parse(segmentStartedAtRaw);
-        segmentEnd = startedAt.add(Duration(seconds: segmentRemaining));
-      } catch (_) {
-        segmentEnd = null;
-      }
-    }
+    final segmentEnd = timerGuardDeadline(state);
 
-    if (segmentEnd != null && segmentEnd.isAfter(now)) {
-      await NotificationService.scheduleTimerEnd(
-        id: 4200,
-        title: l10n.tr('notification_timer_generic_title'),
-        body: l10n.tr('notification_timer_segment_body', {
-          'segment': segmentLabel,
-        }),
-        scheduledAt: segmentEnd,
-      );
+    final notificationId = timerGuardNotificationId(state);
+    if (segmentEnd != null &&
+        segmentEnd.isAfter(now) &&
+        notificationId != null) {
+      try {
+        await NotificationService.repairTimerNotification(
+          id: notificationId,
+          title: l10n.tr('notification_timer_generic_title'),
+          body: l10n.tr('notification_timer_segment_body', {
+            'segment': segmentLabel,
+          }),
+          scheduledAt: segmentEnd,
+        );
+      } catch (_) {
+        // Permission can be revoked while away. Foreground rechecks and shows
+        // the failure; background work never requests permission or retries forever.
+        await Workmanager().cancelByUniqueName(_timerWorkUniqueName);
+        return true;
+      }
       // Re-schedule guard to check again after the minimum window.
       await Workmanager().cancelByUniqueName(_timerWorkUniqueName);
       await Workmanager().registerOneOffTask(

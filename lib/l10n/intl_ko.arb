@@ -2790,5 +2790,11 @@
         "type": "String"
       }
     }
-  }
+  },
+  "timer_notification_notScheduled": "예약된 타이머 알림이 없어요.",
+  "timer_notification_checking": "타이머 알림 예약을 확인하고 있어요.",
+  "timer_notification_scheduled": "타이머 알림이 등록됐어요. 실제 전달과 소리는 기기 설정의 영향을 받아요.",
+  "timer_notification_permissionRequired": "타이머 알림을 사용할 수 없어요. 알림 권한과 기기 설정을 확인해 주세요.",
+  "timer_notification_failed": "타이머 알림 상태를 확인하지 못했어요. 이전 알림이 남아 있을 수 있으니 기기 설정을 확인해 주세요.",
+  "timer_notification_sleep_limit": "현재 기능은 시스템 기상 알람이 아닌 타이머 알림이에요. 기상 알람은 시계 앱에 별도로 설정해 주세요. 이 타이머를 일시정지하거나 초기화하면 연결된 알림도 취소돼요."
 }

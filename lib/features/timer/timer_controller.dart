@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:life_app/features/timer/timer_dependencies.dart';
 import 'package:life_app/features/timer/timer_plan.dart';
@@ -28,6 +29,9 @@ import 'package:life_app/services/diagnostics/timer_diagnostics_service.dart';
 import 'package:life_app/features/workout/models/workout_navigator_models.dart';
 import 'package:life_app/features/workout/workout_light_presets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:uuid/uuid.dart';
+import 'package:life_app/services/notification_schedule_status.dart';
+import 'package:life_app/utils/session_day_accounting.dart';
 
 class _NavigatorCueTrigger {
   _NavigatorCueTrigger({required this.offsetSeconds, required this.message});
@@ -38,8 +42,44 @@ class _NavigatorCueTrigger {
 }
 
 class TimerController extends Notifier<TimerState> {
+  TimerController({DateTime Function()? now}) : _now = now ?? DateTime.now;
+
+  final DateTime Function() _now;
+  bool _completingSegment = false;
+  bool _disposed = false;
+  late Future<void> _initialization;
   Timer? _ticker;
   DateTime? _segmentEndAt;
+  String? _executionId;
+  Map<String, int>? _activeDaySeconds = {};
+  DateTime? _activeRunStartedAt;
+  int _activeRunRemaining = 0;
+
+  void _resetRecording() {
+    _executionId = null;
+    _activeDaySeconds = {};
+    _activeRunStartedAt = null;
+    _activeRunRemaining = 0;
+  }
+
+  void _beginActiveRun(DateTime now) {
+    _executionId ??= const Uuid().v4();
+    _activeRunStartedAt = now;
+    _activeRunRemaining = state.segmentRemainingSeconds;
+  }
+
+  void _closeActiveRun(int remaining) {
+    final start = _activeRunStartedAt;
+    final days = _activeDaySeconds;
+    if (start != null && days != null) {
+      // Match the timer's whole-second pause accounting, excluding paused time.
+      final elapsed =
+          (_activeRunRemaining - remaining).clamp(0, _activeRunRemaining);
+      addActiveSecondsByDay(days, start, elapsed);
+    }
+    _activeRunStartedAt = null;
+  }
+
   TimerPlan? _currentPlan;
   late TimerAudioEngine _audioService;
   late TimerNotificationBridge _notifications;
@@ -78,10 +118,11 @@ class TimerController extends Notifier<TimerState> {
       _allowHaptics = !next;
     });
     final defaultPlan = TimerPlanFactory.createPlan('focus', Settings());
+    _resetRecording();
     state = TimerState.idle(plan: defaultPlan, workoutPresetId: null);
 
     unawaited(_foreground.ensureInitialized());
-    Future.microtask(() async {
+    _initialization = Future.microtask(() async {
       await _foreground.ensureInitialized();
       try {
         final prefs = await SharedPreferences.getInstance();
@@ -92,13 +133,26 @@ class TimerController extends Notifier<TimerState> {
         _prefs = null;
       }
       await _audioService.init();
-      await _loadPlanAndRestore(mode: state.mode);
+      final savedMode = (await _readPersistedStateMap())?['mode'];
+      await _loadPlanAndRestore(
+        mode: savedMode is String &&
+                const ['focus', 'rest', 'workout', 'sleep', 'custom_routine']
+                    .contains(savedMode)
+            ? savedMode
+            : state.mode,
+      );
     });
 
+    final lifecycle = AppLifecycleListener(onResume: () {
+      unawaited(refreshNotificationStatus());
+    });
     ref.onDispose(() async {
+      _disposed = true;
+      lifecycle.dispose();
       await _stopTicker();
       await _audioService.dispose();
-      await _cancelScheduledNotifications();
+      // Persisted OS reservations survive provider/app teardown. Only an
+      // explicit pause/reset/segment transition cancels them.
       await _foreground.stop();
       await _disposeSleepSoundAnalyzer();
       await _workoutCues.dispose();
@@ -128,6 +182,7 @@ class TimerController extends Notifier<TimerState> {
   }
 
   Future<void> selectMode(String mode) async {
+    await _initialization;
     await _loadPlanAndRestore(mode: mode, forceReset: true);
   }
 
@@ -156,6 +211,7 @@ class TimerController extends Notifier<TimerState> {
   }
 
   Future<void> startWorkoutLightPreset(String presetId) async {
+    await _initialization;
     final preset = _findWorkoutPreset(presetId);
     if (preset == null) {
       await selectMode('workout');
@@ -173,6 +229,7 @@ class TimerController extends Notifier<TimerState> {
           .saveLastMode('workout'),
     );
 
+    _resetRecording();
     state = TimerState.idle(
       plan: plan,
       soundEnabled: soundEnabled,
@@ -188,6 +245,7 @@ class TimerController extends Notifier<TimerState> {
     required Routine routine,
     bool autoStart = false,
   }) async {
+    await _initialization;
     final plan = TimerPlanFactory.createRoutinePlan(routine);
     if (plan == null) {
       return false;
@@ -202,6 +260,7 @@ class TimerController extends Notifier<TimerState> {
     _currentPlan = plan;
     _clearNavigatorContext();
 
+    _resetRecording();
     state = TimerState.idle(plan: plan, soundEnabled: state.isSoundEnabled);
     await _persistState();
 
@@ -217,6 +276,7 @@ class TimerController extends Notifier<TimerState> {
     required bool voiceGuidanceEnabled,
     required int checklistCheckedCount,
   }) async {
+    await _initialization;
     final soundEnabled = state.isSoundEnabled;
     await _cancelScheduledNotifications();
     await _stopTicker();
@@ -245,6 +305,7 @@ class TimerController extends Notifier<TimerState> {
 
     final plan = _buildNavigatorPlan(route);
     _currentPlan = plan;
+    _resetRecording();
     state = TimerState.idle(
       plan: plan,
       soundEnabled: soundEnabled,
@@ -268,10 +329,12 @@ class TimerController extends Notifier<TimerState> {
   }
 
   Future<void> refreshCurrentPlan() async {
+    await _initialization;
     await _loadPlanAndRestore(mode: state.mode, forceReset: true);
   }
 
   Future<void> toggleSound() async {
+    await _initialization;
     final enabled = !state.isSoundEnabled;
     state = state.copyWith(isSoundEnabled: enabled);
     if (enabled) {
@@ -286,6 +349,7 @@ class TimerController extends Notifier<TimerState> {
   }
 
   Future<void> toggleStartStop() async {
+    await _initialization;
     if (state.isRunning) {
       await _pause();
     } else {
@@ -294,10 +358,16 @@ class TimerController extends Notifier<TimerState> {
   }
 
   Future<void> reset() async {
+    await _initialization;
+    await _reset();
+  }
+
+  Future<void> _reset() async {
     _clearNavigatorContext();
     final previousPresetId = state.workoutPresetId;
     final plan =
         _currentPlan ?? TimerPlanFactory.createPlan(state.mode, Settings());
+    _resetRecording();
     state = TimerState.idle(
       plan: plan,
       soundEnabled: state.isSoundEnabled,
@@ -314,6 +384,7 @@ class TimerController extends Notifier<TimerState> {
   }
 
   Future<void> skipSegment() async {
+    await _initialization;
     if (_currentPlan == null) return;
     if (state.isLastSegment) {
       await reset();
@@ -327,6 +398,7 @@ class TimerController extends Notifier<TimerState> {
   }
 
   Future<void> previousSegment() async {
+    await _initialization;
     if (_currentPlan == null) return;
     final idx = state.currentSegmentIndex;
     if (idx == 0) {
@@ -334,6 +406,7 @@ class TimerController extends Notifier<TimerState> {
       return;
     }
     await _stopTicker();
+    _resetRecording();
     final remainingAfter = _remainingSecondsAfter(idx - 1) +
         state.segments[idx - 1].duration.inSeconds;
     state = state.copyWith(
@@ -383,6 +456,7 @@ class TimerController extends Notifier<TimerState> {
     final restored =
         forceReset ? false : await _restoreState(plan, persistedState);
     if (!restored) {
+      _resetRecording();
       state = TimerState.idle(
         plan: plan,
         soundEnabled: state.isSoundEnabled,
@@ -478,8 +552,7 @@ class TimerController extends Notifier<TimerState> {
     }
 
     final currentIndex = (map['currentIndex'] as num?)?.toInt() ?? 0;
-    final savedRemainingSeconds =
-        (map['remainingSeconds'] as num?)?.toInt() ?? plan.totalSeconds;
+    if (currentIndex < 0 || currentIndex >= plan.segments.length) return false;
     final segmentRemaining = (map['segmentRemaining'] as num?)?.toInt() ??
         plan.segments[currentIndex].duration.inSeconds;
     final isRunning = map['isRunning'] as bool? ?? false;
@@ -491,18 +564,33 @@ class TimerController extends Notifier<TimerState> {
         ? DateTime.parse(map['segmentStartedAt'] as String)
         : null;
 
-    var computedSegmentRemaining = segmentRemaining;
-    if (isRunning && segmentStartedAt != null) {
-      final elapsed = DateTime.now().difference(segmentStartedAt).inSeconds;
-      computedSegmentRemaining = (segmentRemaining - elapsed).clamp(
-        0,
-        plan.segments[currentIndex].duration.inSeconds,
-      );
+    _executionId = map['executionId'] as String?;
+    if (_executionId == null && segmentStartedAt != null) {
+      // Deterministic fallback for pre-key snapshots; no random key on replay.
+      _executionId = 'legacy:${segmentStartedAt.toUtc().toIso8601String()}:'
+          '${plan.mode}:$currentIndex:${plan.segments[currentIndex].id}';
     }
-    final newRemaining = isRunning
-        ? computedSegmentRemaining +
-            _remainingSecondsAfter(currentIndex + 1, plan: plan)
-        : savedRemainingSeconds;
+    final savedDays = map['activeDaySeconds'];
+    _activeDaySeconds = savedDays is Map
+        ? savedDays.map(
+            (key, value) => MapEntry(key as String, (value as num).toInt()))
+        : null;
+    _activeRunStartedAt =
+        DateTime.tryParse(map['activeRunStartedAt'] as String? ?? '');
+    _activeRunRemaining = (map['activeRunRemaining'] as num?)?.toInt() ?? 0;
+
+    // Older snapshots lack a deadline. Preserve their remaining time paused:
+    // their start timestamp may describe a previous resume, not the saved tick.
+    final deadline = DateTime.tryParse(map['segmentEndAt'] as String? ?? '');
+    final canResume =
+        (isRunning || map['completionPending'] == true) && deadline != null;
+    final computedSegmentRemaining = canResume
+        ? _secondsUntil(
+            deadline, plan.segments[currentIndex].duration.inSeconds)
+        : segmentRemaining.clamp(
+            0, plan.segments[currentIndex].duration.inSeconds);
+    final newRemaining = computedSegmentRemaining +
+        _remainingSecondsAfter(currentIndex + 1, plan: plan);
 
     final navigatorVoiceEnabled = map['navigatorVoiceEnabled'] as bool? ?? true;
 
@@ -513,10 +601,9 @@ class TimerController extends Notifier<TimerState> {
       totalSeconds: plan.totalSeconds,
       remainingSeconds: newRemaining,
       segmentRemainingSeconds: computedSegmentRemaining,
-      isRunning: isRunning && computedSegmentRemaining > 0,
+      isRunning: canResume && computedSegmentRemaining > 0,
       sessionStartedAt: sessionStartedAt,
-      segmentStartedAt:
-          isRunning && computedSegmentRemaining > 0 ? segmentStartedAt : null,
+      segmentStartedAt: segmentStartedAt,
       isSoundEnabled: soundEnabled,
       navigatorRoute: null,
       navigatorTarget: null,
@@ -536,17 +623,19 @@ class TimerController extends Notifier<TimerState> {
     }
 
     final l10n = await _localizations();
+    if (canResume && computedSegmentRemaining == 0) {
+      _segmentEndAt = deadline;
+      await _completeCurrentSegment(autoAdvance: false);
+      return true;
+    }
     if (state.isRunning) {
+      _segmentEndAt = deadline;
       await _startTicker(resume: true);
       await _audioService.setEnabled(
         state.isSoundEnabled,
         profile: state.currentSegment.playSoundProfile,
       );
-      final segmentEnd = segmentStartedAt!.add(
-        Duration(seconds: segmentRemaining),
-      );
-      _segmentEndAt = segmentEnd;
-      await _scheduleNotification(segmentEnd, state.currentSegment);
+      await _scheduleNotification(deadline!, state.currentSegment);
       final smartConfig = state.currentSegment.smartAlarm;
       final segmentLabel = state.currentSegment.labelFor(l10n);
       final runningText = l10n.tr('foreground_notification_segment_remaining', {
@@ -566,6 +655,9 @@ class TimerController extends Notifier<TimerState> {
       );
       await _background.scheduleGuard();
     } else {
+      // A prior pause may have saved while cancellation failed. Reconcile with
+      // the pending request list instead of assuming the alarm disappeared.
+      await _cancelScheduledNotifications();
       await _audioService.setEnabled(false);
       await _foreground.stop();
       await _background.cancelGuard();
@@ -598,7 +690,7 @@ class TimerController extends Notifier<TimerState> {
       return;
     }
     final existingSessionStart = state.sessionStartedAt;
-    final now = DateTime.now();
+    final now = _now();
     final l10n = await _localizations();
     if (_allowHaptics) {
       HapticFeedback.mediumImpact();
@@ -606,10 +698,13 @@ class TimerController extends Notifier<TimerState> {
     state = state.copyWith(
       isRunning: true,
       sessionStartedAt: state.sessionStartedAt ?? now,
-      segmentStartedAt: now,
+      segmentStartedAt: state.segmentStartedAt ?? now,
     );
-    await _startTicker();
     _segmentEndAt = now.add(Duration(seconds: state.segmentRemainingSeconds));
+    _beginActiveRun(now);
+    // Write the identity before any tick can commit a completed record.
+    await _persistState();
+    await _startTicker();
     await _audioService.setEnabled(
       state.isSoundEnabled,
       profile: state.currentSegment.playSoundProfile,
@@ -661,7 +756,8 @@ class TimerController extends Notifier<TimerState> {
 
   Future<void> _pause() async {
     _recalculateRemaining();
-    state = state.copyWith(isRunning: false, segmentStartedAt: null);
+    _closeActiveRun(state.segmentRemainingSeconds);
+    state = state.copyWith(isRunning: false);
     await _stopTicker();
     await _cancelScheduledNotifications();
     await _audioService.setEnabled(false);
@@ -671,7 +767,7 @@ class TimerController extends Notifier<TimerState> {
     await _persistState();
     final startedAt = state.sessionStartedAt;
     final elapsed =
-        startedAt != null ? DateTime.now().difference(startedAt).inSeconds : 0;
+        startedAt != null ? _now().difference(startedAt).inSeconds : 0;
     await AnalyticsService.logEvent('session_pause', {
       'mode': state.mode,
       'segment_id': state.currentSegment.id,
@@ -684,7 +780,7 @@ class TimerController extends Notifier<TimerState> {
   }
 
   Future<void> _startTicker({bool resume = false}) async {
-    await _stopTicker();
+    _ticker?.cancel();
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
     if (!resume) {
       _tick();
@@ -698,11 +794,11 @@ class TimerController extends Notifier<TimerState> {
   }
 
   Future<void> _tick() async {
-    if (!state.isRunning) return;
+    if (!state.isRunning || _completingSegment) return;
     if (_segmentEndAt == null) return;
-    final now = DateTime.now();
-    var segmentRemaining = _segmentEndAt!.difference(now).inSeconds;
-    if (segmentRemaining < 0) segmentRemaining = 0;
+    final now = _now();
+    final segmentRemaining =
+        _secondsUntil(_segmentEndAt!, state.segmentTotalSeconds);
 
     final remaining = segmentRemaining +
         _remainingSecondsAfter(state.currentSegmentIndex + 1);
@@ -727,164 +823,182 @@ class TimerController extends Notifier<TimerState> {
     bool record = true,
     bool autoAdvance = true,
   }) async {
-    await _cancelScheduledNotifications();
+    if (_completingSegment) return;
+    _completingSegment = true;
+    _ticker?.cancel();
+    _ticker = null;
+    try {
+      await _cancelScheduledNotifications();
 
-    final segment = state.currentSegment;
-    if (_allowHaptics) {
-      HapticFeedback.lightImpact();
-    }
-    final now = DateTime.now();
-    final l10n = await _localizations();
-    final segmentLabel = segment.labelFor(l10n);
-    if (_segmentEndAt != null) {
-      final skewMs = now.difference(_segmentEndAt!).inMilliseconds;
-      await AnalyticsService.logEvent('timer_accuracy_sample', {
+      final segment = state.currentSegment;
+      if (_allowHaptics) {
+        HapticFeedback.lightImpact();
+      }
+      final now = _now();
+      final l10n = await _localizations();
+      final segmentLabel = segment.labelFor(l10n);
+      if (_segmentEndAt != null) {
+        final skewMs = now.difference(_segmentEndAt!).inMilliseconds;
+        await AnalyticsService.logEvent('timer_accuracy_sample', {
+          'mode': state.mode,
+          'segment_id': segment.id,
+          'segment_label': segmentLabel,
+          'skew_ms': skewMs,
+        });
+        final diagnostics = await ref.read(
+          timerDiagnosticsServiceProvider.future,
+        );
+        unawaited(
+          diagnostics.appendAccuracySample(
+            TimerAccuracySample(
+              recordedAt: now.toUtc(),
+              mode: state.mode,
+              segmentId: segment.id,
+              segmentLabel: segmentLabel,
+              skewMs: skewMs,
+            ),
+          ),
+        );
+      }
+      if (record && segment.recordSession) {
+        await _recordSession(segment, l10n: l10n);
+      }
+
+      final isSleepRecordingSegment =
+          segment.type == 'sleep' && segment.recordSession;
+      if (isSleepRecordingSegment) {
+        await _finalizeSleepSoundCapture(saveSummary: record);
+      }
+
+      await AnalyticsService.logEvent('segment_complete', {
         'mode': state.mode,
         'segment_id': segment.id,
         'segment_label': segmentLabel,
-        'skew_ms': skewMs,
+        'segment_type': segment.type,
+        'duration_sec': segment.duration.inSeconds,
+        'navigator_route_id': _navigatorRoute?.id,
+        'navigator_voice_enabled': _navigatorVoiceEnabled,
       });
-      final diagnostics = await ref.read(
-        timerDiagnosticsServiceProvider.future,
+
+      if (state.isLastSegment) {
+        if (state.mode == 'workout') {
+          await _workoutCues.speakComplete(l10n: l10n);
+        }
+        try {
+          await _notifications.showDone(mode: state.mode);
+        } catch (_) {
+          // A delivery failure must not leave an already-saved segment running.
+        }
+        await _audioService.setEnabled(false);
+        final startedAt = state.sessionStartedAt;
+        final elapsed = startedAt != null
+            ? now.difference(startedAt).inSeconds
+            : _currentPlan?.totalSeconds ?? 0;
+        await AnalyticsService.logEvent('session_end', {
+          'mode': state.mode,
+          'duration_sec': elapsed,
+          'segments': state.segments.length,
+          'navigator_route_id': _navigatorRoute?.id,
+          'navigator_target_type': _navigatorTarget?.type.name,
+          'navigator_target_value': _navigatorTarget?.value,
+          'navigator_voice_enabled': _navigatorVoiceEnabled,
+          'navigator_checklist_checked_count': _navigatorChecklistCheckedCount,
+        });
+        await AnalyticsService.logEvent('routine_complete', {
+          'mode': state.mode,
+          'duration_sec': elapsed,
+          'segments': state.segments.length,
+          'navigator_route_id': _navigatorRoute?.id,
+          'navigator_voice_enabled': _navigatorVoiceEnabled,
+          'navigator_checklist_checked_count': _navigatorChecklistCheckedCount,
+        });
+        NavigatorCompletionSummary? summary;
+        if (_navigatorRoute != null) {
+          summary = NavigatorCompletionSummary(
+            routeId: _navigatorRoute!.id,
+            completedAt: now,
+            elapsedSeconds: elapsed,
+            targetType: _navigatorTarget?.type,
+            targetValue: _navigatorTarget?.value,
+            voiceGuidanceEnabled: _navigatorVoiceEnabled,
+            checklistCheckedCount: _navigatorChecklistCheckedCount,
+          );
+        }
+        await _reset();
+        if (summary != null) {
+          state = state.copyWith(
+            navigatorLastSummary: summary,
+            navigatorLastCueMessage: null,
+            navigatorLastCueAt: null,
+          );
+        }
+        await _clearPersistedState();
+        return;
+      }
+
+      _resetRecording();
+      final nextIndex = state.currentSegmentIndex + 1;
+      final nextSegment = state.segments[nextIndex];
+      final remaining = nextSegment.duration.inSeconds +
+          _remainingSecondsAfter(nextIndex + 1);
+
+      state = state.copyWith(
+        currentSegmentIndex: nextIndex,
+        segmentRemainingSeconds: nextSegment.duration.inSeconds,
+        remainingSeconds: remaining,
+        isRunning: autoAdvance && state.isRunning,
+        segmentStartedAt: autoAdvance && state.isRunning ? _now() : null,
       );
-      unawaited(
-        diagnostics.appendAccuracySample(
-          TimerAccuracySample(
-            recordedAt: now.toUtc(),
-            mode: state.mode,
-            segmentId: segment.id,
-            segmentLabel: segmentLabel,
-            skewMs: skewMs,
-          ),
-        ),
-      );
-    }
-    if (record && segment.recordSession) {
-      await _recordSession(segment, l10n: l10n);
-    }
 
-    final isSleepRecordingSegment =
-        segment.type == 'sleep' && segment.recordSession;
-    if (isSleepRecordingSegment) {
-      await _finalizeSleepSoundCapture(saveSummary: record);
-    }
+      if (autoAdvance && state.isSoundEnabled) {
+        await _audioService.updateProfile(nextSegment.playSoundProfile);
+      } else if (!state.isRunning) {
+        await _audioService.setEnabled(false);
+      }
 
-    await AnalyticsService.logEvent('segment_complete', {
-      'mode': state.mode,
-      'segment_id': segment.id,
-      'segment_label': segmentLabel,
-      'segment_type': segment.type,
-      'duration_sec': segment.duration.inSeconds,
-      'navigator_route_id': _navigatorRoute?.id,
-      'navigator_voice_enabled': _navigatorVoiceEnabled,
-    });
-
-    if (state.isLastSegment) {
       if (state.mode == 'workout') {
-        await _workoutCues.speakComplete(l10n: l10n);
+        await _maybeSpeakWorkoutCue(nextSegment, l10n);
       }
-      await _notifications.showDone(mode: state.mode);
-      await _audioService.setEnabled(false);
-      final startedAt = state.sessionStartedAt;
-      final elapsed = startedAt != null
-          ? now.difference(startedAt).inSeconds
-          : _currentPlan?.totalSeconds ?? 0;
-      await AnalyticsService.logEvent('session_end', {
-        'mode': state.mode,
-        'duration_sec': elapsed,
-        'segments': state.segments.length,
-        'navigator_route_id': _navigatorRoute?.id,
-        'navigator_target_type': _navigatorTarget?.type.name,
-        'navigator_target_value': _navigatorTarget?.value,
-        'navigator_voice_enabled': _navigatorVoiceEnabled,
-        'navigator_checklist_checked_count': _navigatorChecklistCheckedCount,
-      });
-      await AnalyticsService.logEvent('routine_complete', {
-        'mode': state.mode,
-        'duration_sec': elapsed,
-        'segments': state.segments.length,
-        'navigator_route_id': _navigatorRoute?.id,
-        'navigator_voice_enabled': _navigatorVoiceEnabled,
-        'navigator_checklist_checked_count': _navigatorChecklistCheckedCount,
-      });
-      NavigatorCompletionSummary? summary;
-      if (_navigatorRoute != null) {
-        summary = NavigatorCompletionSummary(
-          routeId: _navigatorRoute!.id,
-          completedAt: now,
-          elapsedSeconds: elapsed,
-          targetType: _navigatorTarget?.type,
-          targetValue: _navigatorTarget?.value,
-          voiceGuidanceEnabled: _navigatorVoiceEnabled,
-          checklistCheckedCount: _navigatorChecklistCheckedCount,
+
+      if (state.isRunning) {
+        final runStart = _now();
+        _beginActiveRun(runStart);
+        _segmentEndAt = runStart.add(
+          Duration(seconds: state.segmentRemainingSeconds),
         );
-      }
-      await reset();
-      if (summary != null) {
-        state = state.copyWith(
-          navigatorLastSummary: summary,
-          navigatorLastCueMessage: null,
-          navigatorLastCueAt: null,
+        await _persistState();
+        await _scheduleNotification(_segmentEndAt!, nextSegment);
+        await _startTicker();
+        await _startSleepSoundCaptureIfNeeded(nextSegment);
+        final smartConfig = nextSegment.smartAlarm;
+        final nextLabel = nextSegment.labelFor(l10n);
+        final nextText = l10n.tr('foreground_notification_segment_remaining', {
+          'segment': nextLabel,
+          'time':
+              _formatForegroundDuration(l10n, state.segmentRemainingSeconds),
+        });
+        await _foreground.update(
+          title: l10n.tr('foreground_notification_running_title'),
+          text: nextText,
+          mode: state.mode,
+          segmentLabel: nextLabel,
+          segmentEndAt: _segmentEndAt!,
+          smartWindowStart: smartConfig != null
+              ? _segmentEndAt!.subtract(smartConfig.windowDuration)
+              : null,
+          smartInterval: smartConfig?.intervalDuration,
         );
+        await _background.scheduleGuard();
+      } else {
+        _segmentEndAt = null;
+        await _foreground.stop();
+        await _background.cancelGuard();
       }
-      await _clearPersistedState();
-      return;
+
+      await _persistState();
+    } finally {
+      _completingSegment = false;
     }
-
-    final nextIndex = state.currentSegmentIndex + 1;
-    final nextSegment = state.segments[nextIndex];
-    final remaining =
-        nextSegment.duration.inSeconds + _remainingSecondsAfter(nextIndex + 1);
-
-    state = state.copyWith(
-      currentSegmentIndex: nextIndex,
-      segmentRemainingSeconds: nextSegment.duration.inSeconds,
-      remainingSeconds: remaining,
-      isRunning: autoAdvance && state.isRunning,
-      segmentStartedAt: autoAdvance ? DateTime.now() : null,
-    );
-
-    if (autoAdvance && state.isSoundEnabled) {
-      await _audioService.updateProfile(nextSegment.playSoundProfile);
-    } else if (!state.isRunning) {
-      await _audioService.setEnabled(false);
-    }
-
-    if (state.mode == 'workout') {
-      await _maybeSpeakWorkoutCue(nextSegment, l10n);
-    }
-
-    if (state.isRunning) {
-      _segmentEndAt = DateTime.now().add(
-        Duration(seconds: state.segmentRemainingSeconds),
-      );
-      await _scheduleNotification(_segmentEndAt!, nextSegment);
-      await _startTicker();
-      await _startSleepSoundCaptureIfNeeded(nextSegment);
-      final smartConfig = nextSegment.smartAlarm;
-      final nextLabel = nextSegment.labelFor(l10n);
-      final nextText = l10n.tr('foreground_notification_segment_remaining', {
-        'segment': nextLabel,
-        'time': _formatForegroundDuration(l10n, state.segmentRemainingSeconds),
-      });
-      await _foreground.update(
-        title: l10n.tr('foreground_notification_running_title'),
-        text: nextText,
-        mode: state.mode,
-        segmentLabel: nextLabel,
-        segmentEndAt: _segmentEndAt!,
-        smartWindowStart: smartConfig != null
-            ? _segmentEndAt!.subtract(smartConfig.windowDuration)
-            : null,
-        smartInterval: smartConfig?.intervalDuration,
-      );
-      await _background.scheduleGuard();
-    } else {
-      await _foreground.stop();
-      await _background.cancelGuard();
-    }
-
-    await _persistState();
   }
 
   Future<void> _maybeSpeakWorkoutCue(
@@ -944,7 +1058,7 @@ class TimerController extends Notifier<TimerState> {
       if (Platform.isAndroid && ref.read(sleepSoundFeatureEnabledProvider)) {
         await _foreground.setSleepSoundActive(
           active: true,
-          startedAt: DateTime.now(),
+          startedAt: _now(),
         );
         _sleepForegroundActive = true;
       }
@@ -1024,12 +1138,23 @@ class TimerController extends Notifier<TimerState> {
     AppLocalizations? l10n,
   }) async {
     final settings = await ref.read(settingsFutureProvider.future);
-    final now = DateTime.now();
+    final now = _now();
     final localizations = l10n ?? await _localizations();
+    if (_prefs == null) {
+      throw StateError('Cannot save a session without its recovery snapshot');
+    }
+    _closeActiveRun(0);
+    _executionId ??= const Uuid().v4();
+    // A crash after DB commit can replay this exact identity and allocation.
+    await _persistState();
     final session = Session()
+      ..executionId = _executionId
+      ..activeDaySecondsJson =
+          _activeDaySeconds == null ? null : jsonEncode(_activeDaySeconds)
       ..type = segment.type
       ..startedAt = (state.segmentStartedAt ?? now)
-      ..endedAt = now
+      ..endedAt = _segmentEndAt ?? now
+      ..activeSeconds = segment.duration.inSeconds
       ..deviceId = settings.deviceId
       ..tags = []
       ..note = segment.labelFor(localizations);
@@ -1044,17 +1169,22 @@ class TimerController extends Notifier<TimerState> {
 
   void _recalculateRemaining() {
     if (_segmentEndAt == null) return;
-    final now = DateTime.now();
-    final segmentRemaining = (_segmentEndAt!.difference(now).inSeconds).clamp(
-      0,
-      state.segmentTotalSeconds,
-    );
+    final segmentRemaining =
+        _secondsUntil(_segmentEndAt!, state.segmentTotalSeconds);
     final totalRemaining = segmentRemaining +
         _remainingSecondsAfter(state.currentSegmentIndex + 1);
     state = state.copyWith(
       segmentRemainingSeconds: segmentRemaining,
       remainingSeconds: totalRemaining,
     );
+  }
+
+  int _secondsUntil(DateTime deadline, int maximum) {
+    // Ceil prevents completing a segment before its actual deadline.
+    return (deadline.difference(_now()).inMicroseconds /
+            Duration.microsecondsPerSecond)
+        .ceil()
+        .clamp(0, maximum);
   }
 
   int _remainingSecondsAfter(int startIndex, {TimerPlan? plan}) {
@@ -1087,35 +1217,77 @@ class TimerController extends Notifier<TimerState> {
     return l10n.tr('duration_seconds_only', {'seconds': '$secs'});
   }
 
+  int? get _notificationRepairId {
+    final smart = state.currentSegment.smartAlarm;
+    if (smart != null && !smart.fallbackExactAlarm) return null;
+    return _notificationIdBase +
+        state.currentSegmentIndex * 10 +
+        (smart == null ? 0 : 3);
+  }
+
+  Future<void> refreshNotificationStatus() async {
+    await _initialization;
+    if (_disposed || !state.isRunning) return;
+    final deadline = _segmentEndAt;
+    final id = _notificationRepairId;
+    if (deadline == null || !deadline.isAfter(_now()) || id == null) return;
+    state =
+        state.copyWith(notificationStatus: TimerNotificationStatus.checking);
+    var status = TimerNotificationStatus.scheduled;
+    try {
+      await _notifications.verifyTimerNotification(id);
+    } catch (error) {
+      status =
+          error is NotificationScheduleException && error.permissionRequired
+              ? TimerNotificationStatus.permissionRequired
+              : TimerNotificationStatus.failed;
+    }
+    if (!_disposed && state.isRunning && _segmentEndAt == deadline) {
+      state = state.copyWith(notificationStatus: status);
+    }
+  }
+
   Future<void> _scheduleNotification(
     DateTime endAt,
     TimerSegment segment,
   ) async {
-    final l10n = await _localizations();
-    final segmentLabel = segment.labelFor(l10n);
-    final index = state.currentSegmentIndex;
-    final baseId = _notificationIdBase + index * 10;
+    state =
+        state.copyWith(notificationStatus: TimerNotificationStatus.checking);
+    try {
+      final l10n = await _localizations();
+      final segmentLabel = segment.labelFor(l10n);
+      final index = state.currentSegmentIndex;
+      final baseId = _notificationIdBase + index * 10;
 
-    final smartAlarm = segment.smartAlarm;
-    if (smartAlarm != null) {
-      final windowStart = endAt.subtract(smartAlarm.windowDuration);
-      await _notifications.scheduleSmartSleepAlarmWindow(
-        baseId: baseId,
-        label: segmentLabel,
-        windowStart: windowStart,
-        targetTime: endAt,
-        interval: smartAlarm.intervalDuration,
-        includeFallbackExact: smartAlarm.fallbackExactAlarm,
-      );
-    } else {
-      await _notifications.scheduleTimerEnd(
-        id: baseId,
-        title: l10n.tr('notification_timer_generic_title'),
-        body: l10n.tr('notification_timer_segment_body', {
-          'segment': segmentLabel,
-        }),
-        scheduledAt: endAt,
-      );
+      final smartAlarm = segment.smartAlarm;
+      if (smartAlarm != null) {
+        final windowStart = endAt.subtract(smartAlarm.windowDuration);
+        await _notifications.scheduleSmartSleepAlarmWindow(
+          baseId: baseId,
+          label: segmentLabel,
+          windowStart: windowStart,
+          targetTime: endAt,
+          interval: smartAlarm.intervalDuration,
+          includeFallbackExact: smartAlarm.fallbackExactAlarm,
+        );
+      } else {
+        await _notifications.scheduleTimerEnd(
+          id: baseId,
+          title: l10n.tr('notification_timer_generic_title'),
+          body: l10n.tr('notification_timer_segment_body', {
+            'segment': segmentLabel,
+          }),
+          scheduledAt: endAt,
+        );
+      }
+      state =
+          state.copyWith(notificationStatus: TimerNotificationStatus.scheduled);
+    } catch (error) {
+      state = state.copyWith(
+          notificationStatus:
+              error is NotificationScheduleException && error.permissionRequired
+                  ? TimerNotificationStatus.permissionRequired
+                  : TimerNotificationStatus.failed);
     }
   }
 
@@ -1168,6 +1340,15 @@ class TimerController extends Notifier<TimerState> {
           .toList(),
       'sessionStartedAt': state.sessionStartedAt?.toIso8601String(),
       'segmentStartedAt': state.segmentStartedAt?.toIso8601String(),
+      'segmentEndAt': _segmentEndAt?.toIso8601String(),
+      'notificationRepairId': _notificationRepairId,
+      'completionPending': _completingSegment &&
+          state.segmentRemainingSeconds == 0 &&
+          _segmentEndAt != null,
+      'executionId': _executionId,
+      'activeDaySeconds': _activeDaySeconds,
+      'activeRunStartedAt': _activeRunStartedAt?.toIso8601String(),
+      'activeRunRemaining': _activeRunRemaining,
       'isSoundEnabled': state.isSoundEnabled,
       'navigatorRouteId': state.navigatorRoute?.id,
       'navigatorVoiceEnabled': state.navigatorVoiceEnabled,
@@ -1181,7 +1362,9 @@ class TimerController extends Notifier<TimerState> {
             state.segments.map(TimerPlanFactory.serializeSegment).toList(),
       };
     }
-    await prefs.setString(_prefsKey, jsonEncode(data));
+    if (!await prefs.setString(_prefsKey, jsonEncode(data))) {
+      throw StateError('Could not persist the timer recovery snapshot');
+    }
   }
 
   Future<void> _clearPersistedState() async {
@@ -1193,11 +1376,18 @@ class TimerController extends Notifier<TimerState> {
   Future<void> _cancelScheduledNotifications({int? segmentCount}) async {
     var count = segmentCount ?? _currentPlan?.segments.length;
     count ??= state.segments.length;
-    await _notifications.cancelNotificationRange(
-      _notificationIdBase,
-      count * 10 + 10,
-    );
-    await _notifications.cancelTimerNotifications();
+    try {
+      await _notifications.cancelNotificationRange(
+        _notificationIdBase,
+        count * 10 + 10,
+      );
+      await _notifications.cancelTimerNotifications();
+      state = state.copyWith(
+          notificationStatus: TimerNotificationStatus.notScheduled);
+    } catch (_) {
+      state =
+          state.copyWith(notificationStatus: TimerNotificationStatus.failed);
+    }
   }
 
   TimerPlan _buildNavigatorPlan(WorkoutNavigatorRoute route) {
@@ -1255,7 +1445,7 @@ class TimerController extends Notifier<TimerState> {
         );
         state = state.copyWith(
           navigatorLastCueMessage: cue.message,
-          navigatorLastCueAt: DateTime.now(),
+          navigatorLastCueAt: _now(),
         );
       }
     }

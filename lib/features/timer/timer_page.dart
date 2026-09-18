@@ -12,6 +12,7 @@ import 'package:life_app/features/timer/timer_controller.dart';
 import 'package:life_app/features/timer/timer_state.dart';
 import 'package:life_app/features/timer/timer_plan.dart';
 import 'package:life_app/features/timer/widgets/timer_coach_card.dart';
+import 'package:life_app/features/timer/widgets/timer_notification_status_card.dart';
 import 'package:life_app/features/timer/widgets/timer_permission_section.dart';
 import 'package:life_app/features/timer/widgets/sleep_analysis_result_card.dart';
 import 'package:life_app/models/routine.dart';
@@ -84,11 +85,15 @@ class _TimerPageState extends ConsumerState<TimerPage> {
   AppLocalizations? _cachedL10n;
   TextDirection _cachedTextDirection = TextDirection.ltr;
   TimerAnnouncer? _announcer;
+  AppLifecycleListener? _permissionLifecycle;
   ProviderSubscription<TimerState>? _timerStateSubscription;
 
   @override
   void initState() {
     super.initState();
+    _permissionLifecycle = AppLifecycleListener(onResume: () {
+      ref.invalidate(timerPermissionStatusProvider);
+    });
     _announcer = ref.read(timerAnnouncerProvider);
     _timerStateSubscription = ref.listenManual<TimerState>(
       timerControllerProvider,
@@ -125,6 +130,7 @@ class _TimerPageState extends ConsumerState<TimerPage> {
   @override
   void dispose() {
     _dismissFocusDndDialog();
+    _permissionLifecycle?.dispose();
     _timerStateSubscription?.close();
     _announcer?.reset();
     super.dispose();
@@ -623,6 +629,11 @@ class _TimerPageState extends ConsumerState<TimerPage> {
                     padding: DesignSpacing.screenPadding.copyWith(bottom: 16),
                     children: [
                       ...modeHeader,
+                      TimerNotificationStatusCard(
+                        status: state.notificationStatus,
+                        isSleep: state.mode == 'sleep' ||
+                            currentSegment.type == 'sleep',
+                      ),
                       if (permissionTiles != null) ...[
                         const SizedBox(height: 12),
                         permissionTiles,
@@ -690,6 +701,10 @@ class _TimerPageState extends ConsumerState<TimerPage> {
                   state: state,
                   onPrevious: controller.previousSegment,
                   onToggle: () async {
+                    if (state.isRunning) {
+                      await controller.toggleStartStop();
+                      return;
+                    }
                     final granted =
                         await TimerPermissionService.ensureTimerPermissions(
                       context,

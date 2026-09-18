@@ -17,56 +17,71 @@ const SessionSchema = CollectionSchema(
   name: r'Session',
   id: 4817823809690647594,
   properties: {
-    r'createdAt': PropertySchema(
+    r'activeDaySecondsJson': PropertySchema(
       id: 0,
+      name: r'activeDaySecondsJson',
+      type: IsarType.string,
+    ),
+    r'activeSeconds': PropertySchema(
+      id: 1,
+      name: r'activeSeconds',
+      type: IsarType.long,
+    ),
+    r'createdAt': PropertySchema(
+      id: 2,
       name: r'createdAt',
       type: IsarType.dateTime,
     ),
     r'deviceId': PropertySchema(
-      id: 1,
+      id: 3,
       name: r'deviceId',
       type: IsarType.string,
     ),
     r'endedAt': PropertySchema(
-      id: 2,
+      id: 4,
       name: r'endedAt',
       type: IsarType.dateTime,
     ),
+    r'executionId': PropertySchema(
+      id: 5,
+      name: r'executionId',
+      type: IsarType.string,
+    ),
     r'localDate': PropertySchema(
-      id: 3,
+      id: 6,
       name: r'localDate',
       type: IsarType.dateTime,
     ),
     r'navigatorRouteId': PropertySchema(
-      id: 4,
+      id: 7,
       name: r'navigatorRouteId',
       type: IsarType.string,
     ),
     r'navigatorTargetType': PropertySchema(
-      id: 5,
+      id: 8,
       name: r'navigatorTargetType',
       type: IsarType.string,
     ),
     r'navigatorTargetValue': PropertySchema(
-      id: 6,
+      id: 9,
       name: r'navigatorTargetValue',
       type: IsarType.double,
     ),
     r'navigatorVoiceEnabled': PropertySchema(
-      id: 7,
+      id: 10,
       name: r'navigatorVoiceEnabled',
       type: IsarType.bool,
     ),
-    r'note': PropertySchema(id: 8, name: r'note', type: IsarType.string),
+    r'note': PropertySchema(id: 11, name: r'note', type: IsarType.string),
     r'startedAt': PropertySchema(
-      id: 9,
+      id: 12,
       name: r'startedAt',
       type: IsarType.dateTime,
     ),
-    r'tags': PropertySchema(id: 10, name: r'tags', type: IsarType.stringList),
-    r'type': PropertySchema(id: 11, name: r'type', type: IsarType.string),
+    r'tags': PropertySchema(id: 13, name: r'tags', type: IsarType.stringList),
+    r'type': PropertySchema(id: 14, name: r'type', type: IsarType.string),
     r'updatedAt': PropertySchema(
-      id: 12,
+      id: 15,
       name: r'updatedAt',
       type: IsarType.dateTime,
     ),
@@ -101,6 +116,19 @@ const SessionSchema = CollectionSchema(
           name: r'startedAt',
           type: IndexType.value,
           caseSensitive: false,
+        ),
+      ],
+    ),
+    r'executionId': IndexSchema(
+      id: -4898329389316137742,
+      name: r'executionId',
+      unique: false,
+      replace: false,
+      properties: [
+        IndexPropertySchema(
+          name: r'executionId',
+          type: IndexType.hash,
+          caseSensitive: true,
         ),
       ],
     ),
@@ -159,7 +187,19 @@ int _sessionEstimateSize(
   Map<Type, List<int>> allOffsets,
 ) {
   var bytesCount = offsets.last;
+  {
+    final value = object.activeDaySecondsJson;
+    if (value != null) {
+      bytesCount += 3 + value.length * 3;
+    }
+  }
   bytesCount += 3 + object.deviceId.length * 3;
+  {
+    final value = object.executionId;
+    if (value != null) {
+      bytesCount += 3 + value.length * 3;
+    }
+  }
   {
     final value = object.navigatorRouteId;
     if (value != null) {
@@ -195,19 +235,22 @@ void _sessionSerialize(
   List<int> offsets,
   Map<Type, List<int>> allOffsets,
 ) {
-  writer.writeDateTime(offsets[0], object.createdAt);
-  writer.writeString(offsets[1], object.deviceId);
-  writer.writeDateTime(offsets[2], object.endedAt);
-  writer.writeDateTime(offsets[3], object.localDate);
-  writer.writeString(offsets[4], object.navigatorRouteId);
-  writer.writeString(offsets[5], object.navigatorTargetType);
-  writer.writeDouble(offsets[6], object.navigatorTargetValue);
-  writer.writeBool(offsets[7], object.navigatorVoiceEnabled);
-  writer.writeString(offsets[8], object.note);
-  writer.writeDateTime(offsets[9], object.startedAt);
-  writer.writeStringList(offsets[10], object.tags);
-  writer.writeString(offsets[11], object.type);
-  writer.writeDateTime(offsets[12], object.updatedAt);
+  writer.writeString(offsets[0], object.activeDaySecondsJson);
+  writer.writeLong(offsets[1], object.activeSeconds);
+  writer.writeDateTime(offsets[2], object.createdAt);
+  writer.writeString(offsets[3], object.deviceId);
+  writer.writeDateTime(offsets[4], object.endedAt);
+  writer.writeString(offsets[5], object.executionId);
+  writer.writeDateTime(offsets[6], object.localDate);
+  writer.writeString(offsets[7], object.navigatorRouteId);
+  writer.writeString(offsets[8], object.navigatorTargetType);
+  writer.writeDouble(offsets[9], object.navigatorTargetValue);
+  writer.writeBool(offsets[10], object.navigatorVoiceEnabled);
+  writer.writeString(offsets[11], object.note);
+  writer.writeDateTime(offsets[12], object.startedAt);
+  writer.writeStringList(offsets[13], object.tags);
+  writer.writeString(offsets[14], object.type);
+  writer.writeDateTime(offsets[15], object.updatedAt);
 }
 
 Session _sessionDeserialize(
@@ -217,20 +260,23 @@ Session _sessionDeserialize(
   Map<Type, List<int>> allOffsets,
 ) {
   final object = Session();
-  object.createdAt = reader.readDateTime(offsets[0]);
-  object.deviceId = reader.readString(offsets[1]);
-  object.endedAt = reader.readDateTimeOrNull(offsets[2]);
+  object.activeDaySecondsJson = reader.readStringOrNull(offsets[0]);
+  object.activeSeconds = reader.readLongOrNull(offsets[1]);
+  object.createdAt = reader.readDateTime(offsets[2]);
+  object.deviceId = reader.readString(offsets[3]);
+  object.endedAt = reader.readDateTimeOrNull(offsets[4]);
+  object.executionId = reader.readStringOrNull(offsets[5]);
   object.id = id;
-  object.localDate = reader.readDateTime(offsets[3]);
-  object.navigatorRouteId = reader.readStringOrNull(offsets[4]);
-  object.navigatorTargetType = reader.readStringOrNull(offsets[5]);
-  object.navigatorTargetValue = reader.readDoubleOrNull(offsets[6]);
-  object.navigatorVoiceEnabled = reader.readBoolOrNull(offsets[7]);
-  object.note = reader.readStringOrNull(offsets[8]);
-  object.startedAt = reader.readDateTime(offsets[9]);
-  object.tags = reader.readStringList(offsets[10]) ?? [];
-  object.type = reader.readString(offsets[11]);
-  object.updatedAt = reader.readDateTime(offsets[12]);
+  object.localDate = reader.readDateTime(offsets[6]);
+  object.navigatorRouteId = reader.readStringOrNull(offsets[7]);
+  object.navigatorTargetType = reader.readStringOrNull(offsets[8]);
+  object.navigatorTargetValue = reader.readDoubleOrNull(offsets[9]);
+  object.navigatorVoiceEnabled = reader.readBoolOrNull(offsets[10]);
+  object.note = reader.readStringOrNull(offsets[11]);
+  object.startedAt = reader.readDateTime(offsets[12]);
+  object.tags = reader.readStringList(offsets[13]) ?? [];
+  object.type = reader.readString(offsets[14]);
+  object.updatedAt = reader.readDateTime(offsets[15]);
   return object;
 }
 
@@ -242,30 +288,36 @@ P _sessionDeserializeProp<P>(
 ) {
   switch (propertyId) {
     case 0:
-      return (reader.readDateTime(offset)) as P;
-    case 1:
-      return (reader.readString(offset)) as P;
-    case 2:
-      return (reader.readDateTimeOrNull(offset)) as P;
-    case 3:
-      return (reader.readDateTime(offset)) as P;
-    case 4:
       return (reader.readStringOrNull(offset)) as P;
+    case 1:
+      return (reader.readLongOrNull(offset)) as P;
+    case 2:
+      return (reader.readDateTime(offset)) as P;
+    case 3:
+      return (reader.readString(offset)) as P;
+    case 4:
+      return (reader.readDateTimeOrNull(offset)) as P;
     case 5:
       return (reader.readStringOrNull(offset)) as P;
     case 6:
-      return (reader.readDoubleOrNull(offset)) as P;
+      return (reader.readDateTime(offset)) as P;
     case 7:
-      return (reader.readBoolOrNull(offset)) as P;
+      return (reader.readStringOrNull(offset)) as P;
     case 8:
       return (reader.readStringOrNull(offset)) as P;
     case 9:
-      return (reader.readDateTime(offset)) as P;
+      return (reader.readDoubleOrNull(offset)) as P;
     case 10:
-      return (reader.readStringList(offset) ?? []) as P;
+      return (reader.readBoolOrNull(offset)) as P;
     case 11:
-      return (reader.readString(offset)) as P;
+      return (reader.readStringOrNull(offset)) as P;
     case 12:
+      return (reader.readDateTime(offset)) as P;
+    case 13:
+      return (reader.readStringList(offset) ?? []) as P;
+    case 14:
+      return (reader.readString(offset)) as P;
+    case 15:
       return (reader.readDateTime(offset)) as P;
     default:
       throw IsarError('Unknown property with id $propertyId');
@@ -534,6 +586,84 @@ extension SessionQueryWhere on QueryBuilder<Session, Session, QWhereClause> {
     });
   }
 
+  QueryBuilder<Session, Session, QAfterWhereClause> executionIdIsNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(indexName: r'executionId', value: [null]),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterWhereClause> executionIdIsNotNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addWhereClause(
+        IndexWhereClause.between(
+          indexName: r'executionId',
+          lower: [null],
+          includeLower: false,
+          upper: [],
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterWhereClause> executionIdEqualTo(
+    String? executionId,
+  ) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(
+          indexName: r'executionId',
+          value: [executionId],
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterWhereClause> executionIdNotEqualTo(
+    String? executionId,
+  ) {
+    return QueryBuilder.apply(this, (query) {
+      if (query.whereSort == Sort.asc) {
+        return query
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'executionId',
+                lower: [],
+                upper: [executionId],
+                includeUpper: false,
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'executionId',
+                lower: [executionId],
+                includeLower: false,
+                upper: [],
+              ),
+            );
+      } else {
+        return query
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'executionId',
+                lower: [executionId],
+                includeLower: false,
+                upper: [],
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'executionId',
+                lower: [],
+                upper: [executionId],
+                includeUpper: false,
+              ),
+            );
+      }
+    });
+  }
+
   QueryBuilder<Session, Session, QAfterWhereClause> localDateEqualTo(
     DateTime localDate,
   ) {
@@ -775,6 +905,242 @@ extension SessionQueryWhere on QueryBuilder<Session, Session, QWhereClause> {
 
 extension SessionQueryFilter
     on QueryBuilder<Session, Session, QFilterCondition> {
+  QueryBuilder<Session, Session, QAfterFilterCondition>
+  activeDaySecondsJsonIsNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'activeDaySecondsJson'),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition>
+  activeDaySecondsJsonIsNotNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'activeDaySecondsJson'),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition>
+  activeDaySecondsJsonEqualTo(String? value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'activeDaySecondsJson',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition>
+  activeDaySecondsJsonGreaterThan(
+    String? value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'activeDaySecondsJson',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition>
+  activeDaySecondsJsonLessThan(
+    String? value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'activeDaySecondsJson',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition>
+  activeDaySecondsJsonBetween(
+    String? lower,
+    String? upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'activeDaySecondsJson',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition>
+  activeDaySecondsJsonStartsWith(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'activeDaySecondsJson',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition>
+  activeDaySecondsJsonEndsWith(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'activeDaySecondsJson',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition>
+  activeDaySecondsJsonContains(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'activeDaySecondsJson',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition>
+  activeDaySecondsJsonMatches(String pattern, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'activeDaySecondsJson',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition>
+  activeDaySecondsJsonIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'activeDaySecondsJson', value: ''),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition>
+  activeDaySecondsJsonIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          property: r'activeDaySecondsJson',
+          value: '',
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition> activeSecondsIsNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'activeSeconds'),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition>
+  activeSecondsIsNotNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'activeSeconds'),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition> activeSecondsEqualTo(
+    int? value,
+  ) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'activeSeconds', value: value),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition>
+  activeSecondsGreaterThan(int? value, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'activeSeconds',
+          value: value,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition> activeSecondsLessThan(
+    int? value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'activeSeconds',
+          value: value,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition> activeSecondsBetween(
+    int? lower,
+    int? upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'activeSeconds',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
+    });
+  }
+
   QueryBuilder<Session, Session, QAfterFilterCondition> createdAtEqualTo(
     DateTime value,
   ) {
@@ -1051,6 +1417,169 @@ extension SessionQueryFilter
           upper: upper,
           includeUpper: includeUpper,
         ),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition> executionIdIsNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'executionId'),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition> executionIdIsNotNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'executionId'),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition> executionIdEqualTo(
+    String? value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'executionId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition> executionIdGreaterThan(
+    String? value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'executionId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition> executionIdLessThan(
+    String? value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'executionId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition> executionIdBetween(
+    String? lower,
+    String? upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'executionId',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition> executionIdStartsWith(
+    String value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'executionId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition> executionIdEndsWith(
+    String value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'executionId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition> executionIdContains(
+    String value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'executionId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition> executionIdMatches(
+    String pattern, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'executionId',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition> executionIdIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'executionId', value: ''),
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterFilterCondition>
+  executionIdIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'executionId', value: ''),
       );
     });
   }
@@ -2254,6 +2783,31 @@ extension SessionQueryLinks
     on QueryBuilder<Session, Session, QFilterCondition> {}
 
 extension SessionQuerySortBy on QueryBuilder<Session, Session, QSortBy> {
+  QueryBuilder<Session, Session, QAfterSortBy> sortByActiveDaySecondsJson() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'activeDaySecondsJson', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterSortBy>
+  sortByActiveDaySecondsJsonDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'activeDaySecondsJson', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterSortBy> sortByActiveSeconds() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'activeSeconds', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterSortBy> sortByActiveSecondsDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'activeSeconds', Sort.desc);
+    });
+  }
+
   QueryBuilder<Session, Session, QAfterSortBy> sortByCreatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.asc);
@@ -2287,6 +2841,18 @@ extension SessionQuerySortBy on QueryBuilder<Session, Session, QSortBy> {
   QueryBuilder<Session, Session, QAfterSortBy> sortByEndedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'endedAt', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterSortBy> sortByExecutionId() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'executionId', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterSortBy> sortByExecutionIdDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'executionId', Sort.desc);
     });
   }
 
@@ -2403,6 +2969,31 @@ extension SessionQuerySortBy on QueryBuilder<Session, Session, QSortBy> {
 
 extension SessionQuerySortThenBy
     on QueryBuilder<Session, Session, QSortThenBy> {
+  QueryBuilder<Session, Session, QAfterSortBy> thenByActiveDaySecondsJson() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'activeDaySecondsJson', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterSortBy>
+  thenByActiveDaySecondsJsonDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'activeDaySecondsJson', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterSortBy> thenByActiveSeconds() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'activeSeconds', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterSortBy> thenByActiveSecondsDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'activeSeconds', Sort.desc);
+    });
+  }
+
   QueryBuilder<Session, Session, QAfterSortBy> thenByCreatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.asc);
@@ -2436,6 +3027,18 @@ extension SessionQuerySortThenBy
   QueryBuilder<Session, Session, QAfterSortBy> thenByEndedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'endedAt', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterSortBy> thenByExecutionId() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'executionId', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Session, Session, QAfterSortBy> thenByExecutionIdDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'executionId', Sort.desc);
     });
   }
 
@@ -2564,6 +3167,23 @@ extension SessionQuerySortThenBy
 
 extension SessionQueryWhereDistinct
     on QueryBuilder<Session, Session, QDistinct> {
+  QueryBuilder<Session, Session, QDistinct> distinctByActiveDaySecondsJson({
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(
+        r'activeDaySecondsJson',
+        caseSensitive: caseSensitive,
+      );
+    });
+  }
+
+  QueryBuilder<Session, Session, QDistinct> distinctByActiveSeconds() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'activeSeconds');
+    });
+  }
+
   QueryBuilder<Session, Session, QDistinct> distinctByCreatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'createdAt');
@@ -2581,6 +3201,14 @@ extension SessionQueryWhereDistinct
   QueryBuilder<Session, Session, QDistinct> distinctByEndedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'endedAt');
+    });
+  }
+
+  QueryBuilder<Session, Session, QDistinct> distinctByExecutionId({
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'executionId', caseSensitive: caseSensitive);
     });
   }
 
@@ -2667,6 +3295,19 @@ extension SessionQueryProperty
     });
   }
 
+  QueryBuilder<Session, String?, QQueryOperations>
+  activeDaySecondsJsonProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'activeDaySecondsJson');
+    });
+  }
+
+  QueryBuilder<Session, int?, QQueryOperations> activeSecondsProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'activeSeconds');
+    });
+  }
+
   QueryBuilder<Session, DateTime, QQueryOperations> createdAtProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'createdAt');
@@ -2682,6 +3323,12 @@ extension SessionQueryProperty
   QueryBuilder<Session, DateTime?, QQueryOperations> endedAtProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'endedAt');
+    });
+  }
+
+  QueryBuilder<Session, String?, QQueryOperations> executionIdProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'executionId');
     });
   }
 

@@ -97,7 +97,12 @@ void main() {
             .overrideWith((ref) => Future.value(null)),
       );
       await tester.pumpAndSettle(); // Settle the future
-      expect(find.text('No Sleep Analysis Data'), findsOneWidget);
+      expect(find.textContaining('No Sleep Analysis Data'), findsOneWidget);
+      expect(
+        find.textContaining(
+            _testLocalizations.tr('sleep_analysis_no_data_body')),
+        findsOneWidget,
+      );
     });
 
     testWidgets('shows restful state correctly', (tester) async {

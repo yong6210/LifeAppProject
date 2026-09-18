@@ -16,6 +16,17 @@ allprojects {
     }
 }
 
+// home_widget 0.9.0 requests Glance 1.+, which can select SDK-37 alpha releases.
+// Constrain every Android module so plugin and app compile against the same version.
+subprojects {
+    plugins.withId("com.android.base") {
+        dependencies.constraints.add("implementation", "androidx.glance:glance-appwidget") {
+            version { strictly("1.1.1") }
+            because("Keep home_widget compatible with compileSdk 36 and AGP 8.12")
+        }
+    }
+}
+
 // ---- 공통 JVM/코틀린/자바 설정 (Java 8 경고 제거) ----
 subprojects {
     // 모든 Java 컴파일러를 17로

@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Use the repository's Flutter version and Java 17 without changing global settings.
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+expected_version="$(cat "$repo_root/.flutter-version")"
+if [[ -n "${LIFEAPP_FLUTTER_ROOT:-}" ]]; then
+  flutter_bin="$LIFEAPP_FLUTTER_ROOT/bin/flutter"
+else
+  flutter_bin="$(command -v flutter || true)"
+fi
+if [[ -z "$flutter_bin" || ! -x "$flutter_bin" ]]; then
+  echo "Set LIFEAPP_FLUTTER_ROOT to a Flutter $expected_version SDK directory." >&2
+  exit 1
+fi
+actual_version="$("$flutter_bin" --version | awk '/^Flutter / {print $2; exit}')"
+if [[ "$actual_version" != "$expected_version" ]]; then
+  echo "Expected Flutter $expected_version, found $actual_version. Set LIFEAPP_FLUTTER_ROOT." >&2
+  exit 1
+fi
+
+if [[ -n "${LIFEAPP_JAVA_HOME:-}" ]]; then
+  export JAVA_HOME="$LIFEAPP_JAVA_HOME"
+elif [[ "$(uname -s)" == Darwin ]]; then
+  export JAVA_HOME="$(/usr/libexec/java_home -v 17)"
+fi
+if [[ -z "${JAVA_HOME:-}" || ! -x "$JAVA_HOME/bin/java" ]]; then
+  echo "Set LIFEAPP_JAVA_HOME (or JAVA_HOME on Linux) to a JDK 17 directory." >&2
+  exit 1
+fi
+java_version="$("$JAVA_HOME/bin/java" -version 2>&1)"
+if [[ ! "$java_version" =~ version\ \"17[.\"] ]]; then
+  echo "This project requires JDK 17; check LIFEAPP_JAVA_HOME/JAVA_HOME." >&2
+  exit 1
+fi
+export PATH="$JAVA_HOME/bin:$PATH"
+cd "$repo_root"
+exec "$flutter_bin" "$@"

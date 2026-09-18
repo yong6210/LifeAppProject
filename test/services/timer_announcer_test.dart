@@ -62,15 +62,22 @@ void main() {
         const FakeAccessibilityFeatures(accessibleNavigation: true);
   });
 
+  tearDown(() {
+    TestWidgetsFlutterBinding.instance.platformDispatcher
+        .clearAccessibilityFeaturesTestValue();
+  });
+
   testWidgets('announces once per interval and on segment change', (
     tester,
   ) async {
     final context = await pumpHost(tester);
     final events = <String>[];
+    final directions = <TextDirection>[];
     final announcer = TimerAnnouncer(
       minInterval: const Duration(seconds: 30),
       sendAnnouncement: (message, direction) {
         events.add(message);
+        directions.add(direction);
         return Future<void>.value();
       },
     );
@@ -98,8 +105,14 @@ void main() {
           segments[0].duration.inSeconds + segments[1].duration.inSeconds,
     );
 
-    announcer.maybeAnnounce(context: context, state: state1, l10n: _testL10n);
-    announcer.maybeAnnounce(context: context, state: state1, l10n: _testL10n);
+    announcer.maybeAnnounce(
+        textDirection: Directionality.of(context),
+        state: state1,
+        l10n: _testL10n);
+    announcer.maybeAnnounce(
+        textDirection: Directionality.of(context),
+        state: state1,
+        l10n: _testL10n);
 
     final state2 = state1.copyWith(
       currentSegmentIndex: 1,
@@ -107,11 +120,15 @@ void main() {
       remainingSeconds: 45,
     );
 
-    announcer.maybeAnnounce(context: context, state: state2, l10n: _testL10n);
+    announcer.maybeAnnounce(
+        textDirection: Directionality.of(context),
+        state: state2,
+        l10n: _testL10n);
 
     expect(events.length, 2);
     expect(events.first, contains('Deep focus'));
     expect(events.last, contains('Short rest'));
+    expect(directions, [TextDirection.ltr, TextDirection.ltr]);
   });
 
   testWidgets('does not announce when accessibility features are disabled', (
@@ -145,7 +162,10 @@ void main() {
       remaining: 30,
     );
 
-    announcer.maybeAnnounce(context: context, state: state, l10n: _testL10n);
+    announcer.maybeAnnounce(
+        textDirection: Directionality.of(context),
+        state: state,
+        l10n: _testL10n);
     expect(events, isEmpty);
   });
 }

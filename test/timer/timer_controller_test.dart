@@ -63,6 +63,8 @@ class FakeTimerAudio implements TimerAudioEngine {
 }
 
 class FakeNotificationBridge implements TimerNotificationBridge {
+  @override
+  Future<void> verifyTimerNotification(int id) async {}
   bool showDoneCalled = false;
   final List<Map<String, Object?>> timerEndCalls = [];
   final List<Map<String, Object?>> smartWindowCalls = [];
@@ -252,8 +254,7 @@ void main() {
         foreground: foreground,
         background: background,
       );
-      final baseSettings =
-          settings ??
+      final baseSettings = settings ??
           (Settings()
             ..focusMinutes = 1
             ..restMinutes = 1

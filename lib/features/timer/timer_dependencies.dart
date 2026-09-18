@@ -7,6 +7,7 @@ import 'package:life_app/services/background/workmanager_scheduler.dart';
 import 'package:life_app/services/notification_service.dart';
 
 abstract class TimerNotificationBridge {
+  Future<void> verifyTimerNotification(int id);
   Future<void> showDone({required String mode});
   Future<void> scheduleTimerEnd({
     required int id,
@@ -56,6 +57,9 @@ abstract class TimerBackgroundBridge {
 }
 
 class DefaultTimerNotificationBridge implements TimerNotificationBridge {
+  @override
+  Future<void> verifyTimerNotification(int id) =>
+      NotificationService.verifyTimerNotification(id);
   @override
   Future<void> cancelNotificationRange(int baseId, int count) {
     return NotificationService.cancelNotificationRange(baseId, count);
@@ -238,19 +242,17 @@ class TimerDependencies {
     TimerForegroundBridge? foreground,
     TimerBackgroundBridge? background,
     WorkoutCueService? workoutCues,
-  }) : audio = audio ?? TimerAudioService(),
-       notifications = notifications ?? DefaultTimerNotificationBridge(),
-       foreground =
-           foreground ??
-           (_isAndroid
-               ? DefaultTimerForegroundBridge()
-               : const NoopTimerForegroundBridge()),
-       background =
-           background ??
-           (_isAndroid
-               ? DefaultTimerBackgroundBridge()
-               : const NoopTimerBackgroundBridge()),
-       workoutCues = workoutCues ?? WorkoutCueService();
+  })  : audio = audio ?? TimerAudioService(),
+        notifications = notifications ?? DefaultTimerNotificationBridge(),
+        foreground = foreground ??
+            (_isAndroid
+                ? DefaultTimerForegroundBridge()
+                : const NoopTimerForegroundBridge()),
+        background = background ??
+            (_isAndroid
+                ? DefaultTimerBackgroundBridge()
+                : const NoopTimerBackgroundBridge()),
+        workoutCues = workoutCues ?? WorkoutCueService();
 
   final TimerAudioEngine audio;
   final TimerNotificationBridge notifications;

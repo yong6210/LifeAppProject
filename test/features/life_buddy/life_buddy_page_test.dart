@@ -84,7 +84,11 @@ class _TestAppLocalizationsDelegate
   @override
   Future<AppLocalizations> load(Locale locale) {
     return SynchronousFuture(
-      AppLocalizations.testing(locale: locale, translations: const {}),
+      AppLocalizations.testing(locale: locale, translations: const {
+        'lifebuddy_level_badge': 'Lv. {level}',
+        'lifebuddy_buff_focus_label': 'Focus XP +{percent}%',
+        'lifebuddy_buff_sleep_label': 'Sleep bonus +{percent}%',
+      }),
     );
   }
 
@@ -181,7 +185,9 @@ void main() {
     expect(find.text('🤩'), findsOneWidget);
     expect(find.byIcon(Icons.auto_awesome), findsOneWidget);
     expect(find.byType(QuestClaimButton), findsOneWidget);
-    expect(find.byType(Card), findsAtLeastNWidgets(4));
+    expect(find.text('Lv. 5'), findsOneWidget);
+    expect(find.text('Focus XP +10%'), findsOneWidget);
+    expect(find.text('Sleep bonus +5%'), findsOneWidget);
 
     final questButton = find.descendant(
       of: find.byType(QuestClaimButton),

@@ -4,6 +4,7 @@ import 'package:isar/isar.dart';
 import 'package:life_app/models/change_log.dart';
 import 'package:life_app/models/daily_summary_local.dart';
 import 'package:life_app/models/session.dart';
+import 'package:life_app/utils/session_day_accounting.dart';
 
 DateTime _dayStart(DateTime value) =>
     DateTime(value.year, value.month, value.day);
@@ -26,6 +27,22 @@ class SessionRepository {
     session.localDate = _dayStart(session.startedAt);
 
     await isar.writeTxn(() async {
+      // Isar serializes write transactions: concurrent/restarted retries cannot
+      // both pass this check and increment summaries. Null keys retain legacy
+      // compatibility without a unique-null constraint during migration.
+      final key = session.executionId;
+      if (key != null) {
+        final existing =
+            await isar.sessions.where().executionIdEqualTo(key).findFirst();
+        if (existing != null) {
+          session.id = existing.id;
+          return;
+        }
+      }
+      if (session.id != Isar.autoIncrement &&
+          await isar.sessions.get(session.id) != null) {
+        return;
+      }
       session.id = await isar.sessions.put(session);
       await _upsertDailySummary(session, increment: true);
       await isar.changeLogs.put(_changeLogFor(session, 'created'));
@@ -34,12 +51,17 @@ class SessionRepository {
 
   Stream<List<Session>> watchAll() {
     final query = isar.sessions.where().sortByStartedAtDesc();
-    return query.watch().asyncMap((_) => query.findAll());
+    return query.watch(fireImmediately: true).asyncMap((_) => query.findAll());
   }
 
   Stream<List<Session>> watchInRange(DateTime start, DateTime end) {
-    final query = isar.sessions.where().filter().startedAtBetween(start, end);
-    return query.watch().asyncMap((_) => query.findAll());
+    // History is grouped by start time; the end is exclusive to avoid showing
+    // an exact-midnight start in both adjacent date ranges.
+    final query = isar.sessions
+        .where()
+        .filter()
+        .startedAtBetween(start, end, includeUpper: false);
+    return query.watch(fireImmediately: true).asyncMap((_) => query.findAll());
   }
 
   Future<int> count() => isar.sessions.count();
@@ -66,21 +88,23 @@ class SessionRepository {
     Session session, {
     required bool increment,
   }) async {
+    for (final entry in sessionMinutesByDay(session).entries) {
+      await _updateDay(session, entry.key, entry.value, increment: increment);
+    }
+  }
+
+  Future<void> _updateDay(Session session, DateTime day, int minutes,
+      {required bool increment}) async {
     final summary = await isar.dailySummaryLocals.getByDateDeviceId(
-      session.localDate,
+      day,
       session.deviceId,
     );
 
-    final duration = (session.endedAt ?? session.startedAt)
-        .difference(session.startedAt)
-        .inMinutes;
-    final minutes = math.max(duration, 0);
     final delta = increment ? minutes : -minutes;
 
-    final target =
-        summary ??
+    final target = summary ??
         (DailySummaryLocal()
-          ..date = session.localDate
+          ..date = day
           ..deviceId = session.deviceId);
 
     switch (session.type) {

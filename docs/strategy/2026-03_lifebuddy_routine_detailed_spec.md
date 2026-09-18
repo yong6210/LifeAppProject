@@ -1,6 +1,8 @@
 # LifeBuddy Routine Detailed Product Spec (2026-03)
 
-Status: Active
+> 2026-09-18: 당시 기획 원문을 보존합니다. 현재 재기획 기준은 [제품 기획서](../product_features.md)와 [실행 계획](2026-09_lifebuddy_delivery_plan.md)입니다. 아래 범위·수치·화면 구성은 새 구현에 자동 적용하지 않습니다.
+
+Status: Archived — 2026-09 재기획 이전 참고
 Owner: Product / Design / Engineering
 Last Updated: 2026-03-04
 Related:

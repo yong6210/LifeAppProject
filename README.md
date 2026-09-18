@@ -2,8 +2,8 @@
 
 Life App is an offline-first wellness companion built with Flutter. It brings
 focus, rest, workout, and sleep experiences into a single timer-centric
-workspace while keeping data encrypted locally, synchronised lightly across
-devices, and ready for future subscription and wearable integrations.
+workspace with local storage, encrypted database backup flows, lightweight
+sync, and foundations for subscription and wearable integrations.
 
 ## Highlights
 - **Multi-mode timer engine** with Pomodoro, micro-break, HIIT, and smart sleep
@@ -46,6 +46,7 @@ devices, and ready for future subscription and wearable integrations.
 - `test/` – Unit and widget tests, including coverage for sleep analysis UI and timer functionalities.
 
 ## Key Documentation
+- **Current replanning (2026-09-18, Draft v2):** [All-day product plan](docs/product_features.md) and [delivery backlog](docs/strategy/2026-09_lifebuddy_delivery_plan.md). The user vision connects meals, calendars, exercise/routes, bedtime and wake-up. The previous focus-only proposal was not adopted. These documents describe planned work; the architecture and feature inventory above describe the existing codebase. March strategy documents below are historical references.
 - `docs/README.md` - Documentation hub and writing rules
 - `README.md` - Project overview, architecture, and testing
 - `TODO.md` - Active checklist for upcoming work
@@ -62,16 +63,51 @@ devices, and ready for future subscription and wearable integrations.
 - `docs/strategy/2026-03_lifebuddy_home_copy_ko_en.md` - Home/LifeBuddy copy deck (ko/en)
 - `docs/review/README.md` - Review workspace index (dated workstreams)
 
+## Development toolchain
+
+Use Flutter **3.35.3** (the version in `.flutter-version`) and **JDK 17**.
+CI reads the same version file. Install the SDK separately if your global Flutter
+is a different version; the project wrapper does not change global settings.
+
+```shell
+export LIFEAPP_FLUTTER_ROOT=/absolute/path/to/flutter-3.35.3
+# macOS automatically selects an installed JDK 17. To override, or on Linux:
+export LIFEAPP_JAVA_HOME=/absolute/path/to/jdk-17
+tool/flutterw pub get --enforce-lockfile
+tool/flutterw analyze --no-pub
+tool/flutterw test --no-pub
+tool/flutterw build apk --debug --flavor dev --dart-define=FLAVOR=dev --no-pub
+tool/flutterw build ios --simulator --debug --no-codesign --flavor dev --dart-define=FLAVOR=dev --no-pub
+```
+
+The wrapper also accepts Flutter from `PATH` if it matches `.flutter-version`.
+`android/gradle/gradle-daemon-jvm.properties` requires an installed JDK 17 for
+Gradle itself, including IDE builds. It does not automatically download a JDK.
+Android constrains `home_widget`'s dynamic Glance dependency to 1.1.1 in
+`android/build.gradle.kts`; reassess this constraint when upgrading the widget
+plugin or Android toolchain. Debug/simulator builds do not establish release
+signing readiness or device alarm reliability.
+
 ## Testing
+- After changing `Session` fields, regenerate its Isar adapter with:
+  ```shell
+  LIFEAPP_FLUTTER_ROOT=/absolute/path/to/flutter-3.35.3 python3 tool/generate_session_schema.py
+  ```
+  This uses a temporary Dart package because the vendored Isar generator needs
+  analyzer 8 while the pinned Flutter test toolchain needs analyzer below 8.
+  The app's dependency overrides and lockfile are preserved. The root
+  `build_runner` dependency conflict is still unresolved for other models.
 - Run all tests:
   ```shell
-  flutter test
+  tool/flutterw test
   ```
 - Focused suites cover timer controller behaviour (`test/timer/`), encrypted
   backup workflows (`test/backup_service_test.dart`), and the sleep analysis card UI (`test/features/timer/sleep_analysis_card_test.dart`).
 - When adding new UI components, especially those dependent on Riverpod providers, follow the pattern in `sleep_analysis_card_test.dart` for creating isolated, testable widgets.
 
 ## Roadmap & Open Work
+The list below is historical. Use the current product plan and delivery backlog linked above for implementation priorities. Previously checked items are not evidence that the current working tree passes verification.
+
 - **Completed:**
   - **DND prompt for focus mode:** Verified existing implementation in `timer_page.dart`.
   - **Text-to-speech cues for workout mode:** Verified existing implementation in `timer_controller.dart`.
@@ -89,5 +125,5 @@ devices, and ready for future subscription and wearable integrations.
 - Keep this `README.md` up to date when adding services or workflows.
 - Follow existing Riverpod patterns (AsyncNotifier) and ensure new
   features expose providers for testability.
-- Run `flutter analyze`, `flutter test`, and platform build checks in CI before
+- Run `tool/flutterw analyze`, `tool/flutterw test`, and platform build checks in CI before
   merging feature branches.

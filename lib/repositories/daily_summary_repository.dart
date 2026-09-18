@@ -10,7 +10,7 @@ class DailySummaryRepository {
     return isar.dailySummaryLocals
         .where()
         .filter()
-        .dateBetween(start, end)
+        .dateBetween(start, end, includeUpper: false)
         .watch(fireImmediately: true);
   }
 
@@ -18,7 +18,7 @@ class DailySummaryRepository {
     return isar.dailySummaryLocals
         .where()
         .filter()
-        .dateBetween(start, end)
+        .dateBetween(start, end, includeUpper: false)
         .findAll();
   }
 

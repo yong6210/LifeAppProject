@@ -1,7 +1,11 @@
 # Release Readiness
 
+> 2026-09-18 재기획: 첫 출시의 제품 범위와 출시 기준은 [제품 기획서](product_features.md), 실행 검증은 [개발 계획](strategy/2026-09_lifebuddy_delivery_plan.md)을 우선합니다. 아래 3월 체크리스트와 원격 운영 상태는 당시 기록입니다. 보류 기능의 게이트를 새 로컬 중심 제품에 자동 적용하지 않으며, 실제 원격 호출·의존성 제거 확인 전에는 해당 책임을 해소했다고 판단하지 않습니다.
+
 This document consolidates the release checklist, flavor configuration, and CI
 expectations for Life App.
+
+2026-09-18의 현재 로컬 검증 결과는 [최신 기록 신뢰성 복구](review/2026-09-18_session_dedup_and_midnight.md)를 참조한다. 아래 과거 체크 항목은 이번 변경의 서명·원격 CI·실기기 검증 완료를 뜻하지 않는다.
 
 ## Checklist
 - [x] Confirm bundle IDs and app names for dev/staging/prod across Android, iOS, and macOS

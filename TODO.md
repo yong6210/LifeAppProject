@@ -1,7 +1,12 @@
 # Project TODO
 
-This file captures upcoming work items and open tasks for the project.
-Source: README.md "Roadmap & Open Work" and current build/test context.
+Current work (2026-09-18) is tracked in the [all-day product plan](docs/product_features.md) and [A01–A14 delivery backlog](docs/strategy/2026-09_lifebuddy_delivery_plan.md).
+
+Completed repair bundles: [SDK/test/mobile-build baseline](docs/review/2026-09-18_build_repair.md), [timer recording/buddy storage](docs/review/2026-09-18_timer_recording_and_buddy_storage.md), and [session retry/midnight accounting](docs/review/2026-09-18_session_dedup_and_midnight.md). New product features have not been implemented in this replanning task. The previous focus-only proposal and its effort estimate were not adopted.
+
+Next inspect wake-up alarm implementation and failure paths (A02), then verify on physical devices. Nutrition/photo data and real route coverage follow (A03). Session recovery still needs device kill/storage-error/timezone checks; see the latest repair report. Character reward wiring remains unfinished. Completion of these repair bundles does not mean A01, A05 or A16 is fully complete.
+
+The checklist below is retained as historical context. Its checked boxes do not certify the current working tree; current observed failures are recorded in the [assessment](docs/review/2026-09-18_project_assessment_and_planning.md).
 
 ## Release Readiness
 - [x] Set up code signing for macOS and iOS builds
