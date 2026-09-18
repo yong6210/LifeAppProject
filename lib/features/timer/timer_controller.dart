@@ -85,6 +85,7 @@ class TimerController extends Notifier<TimerState> {
     }
     if (state.isRunning) await _pause();
     await _reset();
+    ref.read(studyExecutionFinishedProvider.notifier).state = true;
   }
 
   Future<void> retryFocusCompletion() async {
@@ -99,6 +100,9 @@ class TimerController extends Notifier<TimerState> {
   }
 
   void _publishFinish(FocusFinishPhase phase, [FocusFinishReceipt? receipt]) {
+    if (phase == FocusFinishPhase.idle) {
+      ref.read(studyExecutionFinishedProvider.notifier).state = false;
+    }
     ref.read(focusFinishStateProvider.notifier).state =
         FocusFinishState(phase: phase, receipt: receipt);
   }
@@ -175,6 +179,7 @@ class TimerController extends Notifier<TimerState> {
         rethrow;
       }
       _publishFinish(FocusFinishPhase.saved, receipt);
+      ref.read(studyExecutionFinishedProvider.notifier).state = _studyFlow;
       return receipt;
     } catch (_) {
       _publishFinish(
@@ -336,6 +341,17 @@ class TimerController extends Notifier<TimerState> {
       state.sessionStartedAt != null ||
       state.segmentStartedAt != null ||
       state.completedSeconds > 0;
+
+  /// Read-only navigation check; never report the placeholder idle state while
+  /// persisted execution or a pending save is still being restored.
+  Future<bool> hasUnfinishedExecution() async {
+    await _initialization;
+    return _hasUnfinishedExecution ||
+        _pendingFocusFinish != null ||
+        _finishingFocus ||
+        _completingSegment ||
+        ref.read(focusCompletionSaveProvider) != FocusCompletionSavePhase.idle;
+  }
 
   /// Navigation must wait for restoration and must not replace an execution.
   /// Explicit mode changes inside the timer continue to use [selectMode].
@@ -547,7 +563,13 @@ class TimerController extends Notifier<TimerState> {
   Future<void> toggleStartStop() async {
     await _initialization;
     _ensureNoPendingFinish();
-    if (state.isRunning) {
+    // A user action can arrive after the deadline but before the next tick.
+    // Commit that elapsed segment instead of pausing at zero (which could
+    // later reset without a record). Also recover older paused-zero snapshots.
+    if (state.isRunning) _recalculateRemaining();
+    if (state.segmentStartedAt != null && state.segmentRemainingSeconds == 0) {
+      await _completeCurrentSegment(autoAdvance: false);
+    } else if (state.isRunning) {
       await _pause();
     } else {
       await _start();
@@ -558,6 +580,33 @@ class TimerController extends Notifier<TimerState> {
     await _initialization;
     _ensureNoPendingFinish();
     await _reset();
+  }
+
+  /// Stops execution before the app is locked for deletion on its next launch.
+  /// Records are deliberately left intact until that fresh-process cleanup.
+  Future<void> stopForLocalDeletion() async {
+    await _initialization;
+    _disposed = true;
+    final errors = <Object>[];
+    for (final stop in <Future<void> Function()>[
+      _stopTicker,
+      () => _audioService.setEnabled(false),
+      _cancelScheduledNotifications,
+      _background.cancelGuard,
+      () async {
+        if (_sleepSoundAnalyzer != null) await _sleepSoundAnalyzer!.stop();
+        _sleepCaptureActive = false;
+      },
+      _foreground.stop,
+      _workoutCues.dispose,
+    ]) {
+      try {
+        await stop();
+      } catch (error) {
+        errors.add(error);
+      }
+    }
+    if (errors.isNotEmpty) throw StateError('Some timer services did not stop');
   }
 
   Future<void> _reset() async {
@@ -1196,6 +1245,7 @@ class TimerController extends Notifier<TimerState> {
           );
         }
         await _clearPersistedState();
+        ref.read(studyExecutionFinishedProvider.notifier).state = _studyFlow;
         return;
       }
 
@@ -1426,7 +1476,9 @@ class TimerController extends Notifier<TimerState> {
           _activeDaySeconds == null ? null : jsonEncode(_activeDaySeconds)
       ..type = segment.type
       ..startedAt = (state.segmentStartedAt ?? now)
-      ..endedAt = _segmentEndAt ?? now
+      // Paused-zero recovery has no live deadline. Its last active end was
+      // persisted before the pause; time spent away must not move that end.
+      ..endedAt = _segmentEndAt ?? _lastActiveEndedAt ?? now
       ..activeSeconds = segment.duration.inSeconds
       ..deviceId = settings.deviceId
       ..tags = segment.type == 'focus' ? ['timer_end:elapsed'] : []

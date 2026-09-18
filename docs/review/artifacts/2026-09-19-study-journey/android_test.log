@@ -1,0 +1,18 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/integration_test/app_boot_smoke_test.dart
+Running Gradle task 'assembleDevDebug'...                          29.4s
+✓ Built build/app/outputs/flutter-apk/app-dev-debug.apk
+Installing build/app/outputs/flutter-apk/app-dev-debug.apk...      1,045ms
+00:00 +0: fresh app onboarding to a real one-minute study result
+dynamic_color: Core palette detected.
+N3B_SCREENSHOT: /data/user/0/com.ymcompany.lifeapp.dev/files/full_app_qa_artifacts/full_app_onboarding.png
+N3B_SCREENSHOT: /data/user/0/com.ymcompany.lifeapp.dev/files/full_app_qa_artifacts/full_app_home.png
+N3B_SCREENSHOT: /data/user/0/com.ymcompany.lifeapp.dev/files/full_app_qa_artifacts/full_app_records.png
+N3B_NOTIFICATION: TimerNotificationStatus.permissionRequired
+N3B_SCREENSHOT: /data/user/0/com.ymcompany.lifeapp.dev/files/full_app_qa_artifacts/full_app_study_resume.png
+N3B_NATIVE_RESULT: activeSeconds=60; records=1; notification=TimerNotificationStatus.notScheduled
+N3B_SCREENSHOT: /data/user/0/com.ymcompany.lifeapp.dev/files/full_app_qa_artifacts/full_app_study_result.png
+N3B_SCREENSHOT: /data/user/0/com.ymcompany.lifeapp.dev/files/full_app_qa_artifacts/full_app_study_finished.png
+N3B_SCREENSHOT: /data/user/0/com.ymcompany.lifeapp.dev/files/full_app_qa_artifacts/full_app_study_second_result.png
+STUDY_JOURNEY_QA: first=60s; second=5s; records=2; distinct execution IDs; no unfinished execution
+01:45 +1: (tearDownAll)
+01:46 +1: All tests passed!

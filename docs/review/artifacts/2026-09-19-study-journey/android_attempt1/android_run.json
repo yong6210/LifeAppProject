@@ -1,0 +1,20 @@
+{
+  "platform": "android",
+  "device": "emulator-5582",
+  "command": [
+    "tool/flutterw",
+    "test",
+    "integration_test/app_boot_smoke_test.dart",
+    "-d",
+    "emulator-5582",
+    "--flavor",
+    "dev",
+    "--dart-define=FLAVOR=dev",
+    "--no-pub",
+    "--reporter",
+    "expanded"
+  ],
+  "exitCode": 1,
+  "physicalDevice": false,
+  "syntheticTask": true
+}

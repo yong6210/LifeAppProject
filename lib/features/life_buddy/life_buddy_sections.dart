@@ -157,6 +157,8 @@ class _BuffSummary extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final l10n = context.l10n;
+    final onlineRewards =
+        ref.watch(onlineServicesPolicyProvider).buddyRewardsEnabled;
     if (buffs.isEmpty) {
       return GlassCard(
         padding: const EdgeInsets.all(20),
@@ -165,7 +167,9 @@ class _BuffSummary extends ConsumerWidget {
           children: [
             AppSectionHeader(
               title: l10n.tr('lifebuddy_buffs_title'),
-              subtitle: l10n.tr('lifebuddy_buffs_subtitle'),
+              subtitle: l10n.tr(onlineRewards
+                  ? 'lifebuddy_buffs_subtitle'
+                  : 'lifebuddy_local_buffs_subtitle'),
             ),
             const SizedBox(height: 12),
             AppInfoBanner(
@@ -179,12 +183,16 @@ class _BuffSummary extends ConsumerWidget {
       );
     }
 
-    final inventoryAsync = ref.watch(lifeBuddyInventoryProvider);
     final service = ref.watch(lifeBuddyServiceProvider);
-    final ownedIds = inventoryAsync.maybeWhen(
-      data: (inventory) => inventory.ownedDecorIds,
-      orElse: () => const <String>{},
-    );
+    final ownedIds = onlineRewards
+        ? ref.watch(lifeBuddyInventoryProvider).maybeWhen(
+              data: (inventory) => inventory.ownedDecorIds,
+              orElse: () => const <String>{},
+            )
+        : ref.watch(lifeBuddyStateProvider).maybeWhen(
+              data: (state) => state.room.equipped.values.toSet(),
+              orElse: () => const <String>{},
+            );
     final contributions = <LifeBuffType, List<String>>{};
     for (final id in ownedIds) {
       final item = service.lookupDecor(id);
@@ -216,7 +224,9 @@ class _BuffSummary extends ConsumerWidget {
         children: [
           AppSectionHeader(
             title: l10n.tr('lifebuddy_buffs_title'),
-            subtitle: l10n.tr('lifebuddy_buffs_subtitle'),
+            subtitle: l10n.tr(onlineRewards
+                ? 'lifebuddy_buffs_subtitle'
+                : 'lifebuddy_local_buffs_subtitle'),
           ),
           const SizedBox(height: 12),
           Wrap(spacing: 12, runSpacing: 12, children: entries),
@@ -623,6 +633,8 @@ class _DecorSlotCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final controller = ref.read(lifeBuddyStateProvider.notifier);
+    final onlineRewards =
+        ref.watch(onlineServicesPolicyProvider).buddyRewardsEnabled;
     final equippedId = state.room.equipped[slot];
     final items = service.catalogForSlot(slot).toList()
       ..sort((a, b) => a.unlockLevel.compareTo(b.unlockLevel));
@@ -644,6 +656,10 @@ class _DecorSlotCard extends ConsumerWidget {
         for (final item in items) {
           if (item.id == equippedId) {
             equippedItem = item;
+          }
+          // Preserve the equipped preview without inventing cloud ownership.
+          if (!onlineRewards && (item.costCoins > 0 || item.requiresPremium)) {
+            continue;
           }
           final meetsLevel = state.level >= item.unlockLevel;
           final isPremiumLocked = item.requiresPremium && !effectivePremium;
@@ -739,10 +755,11 @@ class _DecorSlotCard extends ConsumerWidget {
                     runSpacing: 8,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      AppStatusBadge(
-                        label: '${ownedItemTiles.length}/${items.length}',
-                        tone: AppStatusBadgeTone.secondary,
-                      ),
+                      if (onlineRewards)
+                        AppStatusBadge(
+                          label: '${ownedItemTiles.length}/${items.length}',
+                          tone: AppStatusBadgeTone.secondary,
+                        ),
                       if (equippedId != null)
                         TextButton(
                           onPressed: () async {

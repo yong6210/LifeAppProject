@@ -2,6 +2,7 @@ part of 'home_dashboard.dart';
 
 Widget? _buildSyncBanner({
   required BuildContext context,
+  required bool syncEnabled,
   required AsyncValue<void> syncState,
   required AsyncValue<User?> authState,
   required AppLocalizations l10n,
@@ -22,6 +23,14 @@ Widget? _buildSyncBanner({
     );
   }
 
+  if (!syncEnabled) {
+    return buildBanner(
+      icon: Icons.phone_android_outlined,
+      text: l10n.tr('local_storage_home'),
+      backgroundColor: colorScheme.surfaceContainerHighest,
+      textColor: colorScheme.onSurfaceVariant,
+    );
+  }
   if (syncState.hasError) {
     return buildBanner(
       icon: Icons.warning_amber_rounded,

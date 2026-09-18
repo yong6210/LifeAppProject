@@ -4,8 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:life_app/core/firebase/firebase_initializer.dart';
 import 'package:life_app/features/account/profile_repository.dart';
 import 'package:life_app/services/analytics/analytics_service.dart';
+import 'package:life_app/providers/online_services_policy.dart';
 
 final firebaseAuthProvider = Provider<FirebaseAuth?>((ref) {
+  if (!ref.watch(onlineServicesPolicyProvider).accounts) return null;
   if (!FirebaseInitializer.isAvailable || Firebase.apps.isEmpty) {
     return null;
   }
@@ -13,6 +15,9 @@ final firebaseAuthProvider = Provider<FirebaseAuth?>((ref) {
 });
 
 final authStateProvider = StreamProvider<User?>((ref) {
+  if (!ref.watch(onlineServicesPolicyProvider).accounts) {
+    return Stream<User?>.value(null);
+  }
   final auth = ref.watch(firebaseAuthProvider);
   if (auth == null) {
     return Stream<User?>.value(null);
@@ -23,7 +28,10 @@ final authStateProvider = StreamProvider<User?>((ref) {
 class AuthController extends AsyncNotifier<User?> {
   @override
   Future<User?> build() async {
-    await FirebaseInitializer.ensureInitialized();
+    if (!ref.watch(onlineServicesPolicyProvider).accounts) return null;
+    await FirebaseInitializer.ensureInitialized(
+      policy: ref.read(onlineServicesPolicyProvider),
+    );
     final auth = ref.read(firebaseAuthProvider);
     if (auth == null) {
       return null;
@@ -37,6 +45,9 @@ class AuthController extends AsyncNotifier<User?> {
   }
 
   Future<UserCredential> signInAnonymously() async {
+    if (!ref.read(onlineServicesPolicyProvider).accounts) {
+      throw UnsupportedError('Online accounts are disabled in this build.');
+    }
     state = const AsyncLoading();
     final auth = ref.read(firebaseAuthProvider);
     if (auth == null) {
@@ -73,6 +84,8 @@ class AuthController extends AsyncNotifier<User?> {
   }
 
   Future<void> signOut() async {
+    // Local mode must not erase a previously authenticated SDK session.
+    if (!ref.read(onlineServicesPolicyProvider).accounts) return;
     final auth = ref.read(firebaseAuthProvider);
     if (auth == null) {
       state = const AsyncData(null);

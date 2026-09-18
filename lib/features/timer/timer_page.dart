@@ -12,6 +12,7 @@ import 'package:life_app/features/timer/timer_controller.dart';
 import 'package:life_app/features/timer/focus_finish.dart';
 import 'package:life_app/features/timer/widgets/natural_focus_result_panel.dart';
 import 'package:life_app/features/timer/widgets/focus_finish_panel.dart';
+import 'package:life_app/features/timer/widgets/focus_environment_help.dart';
 import 'package:life_app/features/timer/timer_state.dart';
 import 'package:life_app/features/timer/timer_plan.dart';
 import 'package:life_app/features/timer/widgets/timer_coach_card.dart';
@@ -85,9 +86,6 @@ class TimerPage extends ConsumerStatefulWidget {
 
 class _TimerPageState extends ConsumerState<TimerPage> {
   bool _initialModeApplied = false;
-  bool _showingFocusDndDialog = false;
-  bool _focusDndDialogDismissedByLifecycle = false;
-  Route<bool>? _focusDndDialogRoute;
   AppLocalizations? _cachedL10n;
   TextDirection _cachedTextDirection = TextDirection.ltr;
   TimerAnnouncer? _announcer;
@@ -117,40 +115,16 @@ class _TimerPageState extends ConsumerState<TimerPage> {
         } else {
           _announcer?.reset();
         }
-
-        final previousMode = previous?.mode ?? '';
-        if (next.mode == 'focus' && previousMode != 'focus') {
-          _handleFocusModeEntered();
-        }
       },
     );
-    Future.microtask(() {
-      if (!mounted) return;
-      final current = ref.read(timerControllerProvider);
-      if (current.mode == 'focus') {
-        _handleFocusModeEntered();
-      }
-    });
   }
 
   @override
   void dispose() {
-    _dismissFocusDndDialog();
     _permissionLifecycle?.dispose();
     _timerStateSubscription?.close();
     _announcer?.reset();
     super.dispose();
-  }
-
-  void _dismissFocusDndDialog() {
-    final route = _focusDndDialogRoute;
-    if (route == null || !route.isActive) {
-      _focusDndDialogRoute = null;
-      return;
-    }
-    _focusDndDialogDismissedByLifecycle = true;
-    route.navigator?.removeRoute(route);
-    _focusDndDialogRoute = null;
   }
 
   @override
@@ -215,115 +189,6 @@ class _TimerPageState extends ConsumerState<TimerPage> {
         context.l10n.tr(ref.read(focusFinishStateProvider).receipt != null
             ? 'focus_finish_failed'
             : 'focus_finish_unavailable'));
-  }
-
-  Future<void> _handleFocusModeEntered() async {
-    if (!mounted || _showingFocusDndDialog) {
-      return;
-    }
-    if (!Platform.isAndroid) {
-      return;
-    }
-    _showingFocusDndDialog = true;
-    var promptDisplayed = false;
-    try {
-      final shouldShow =
-          await TimerPermissionService.shouldShowFocusDndPrompt();
-      if (!shouldShow || !mounted) {
-        return;
-      }
-      promptDisplayed = true;
-      _focusDndDialogDismissedByLifecycle = false;
-      AnalyticsService.logEvent('focus_dnd_prompt', {'state': 'shown'});
-      final navigator = Navigator.of(context, rootNavigator: true);
-      final dialogRoute = DialogRoute<bool>(
-        context: context,
-        builder: (dialogContext) {
-          final l10n = dialogContext.l10n;
-          final theme = Theme.of(dialogContext);
-          return Dialog(
-            backgroundColor: Colors.transparent,
-            insetPadding: const EdgeInsets.symmetric(
-              horizontal: 24,
-              vertical: 24,
-            ),
-            child: GlassCard(
-              padding: const EdgeInsets.all(24),
-              borderRadius: 24,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AppSectionHeader(
-                    title: l10n.tr('timer_focus_dnd_prompt_title'),
-                    action: AppIconBadge(
-                      icon: Icons.do_not_disturb_on,
-                      size: 44,
-                      iconSize: 22,
-                      borderRadius: 14,
-                      backgroundColor:
-                          theme.colorScheme.secondaryContainer.withValues(
-                        alpha: 0.7,
-                      ),
-                      foregroundColor: AppTheme.brandPrimary,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  AppInfoBanner(
-                    icon: Icons.info_outline,
-                    message: l10n.tr('timer_focus_dnd_prompt_message'),
-                  ),
-                  const SizedBox(height: 16),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton(
-                          onPressed: () => Navigator.pop(dialogContext, false),
-                          child: Text(l10n.tr('timer_focus_dnd_prompt_later')),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: FilledButton(
-                          onPressed: () => Navigator.pop(dialogContext, true),
-                          child: Text(l10n.tr('timer_focus_dnd_prompt_action')),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          );
-        },
-      );
-      _focusDndDialogRoute = dialogRoute;
-      final openSettings = await navigator.push(dialogRoute);
-      if (identical(_focusDndDialogRoute, dialogRoute)) {
-        _focusDndDialogRoute = null;
-      }
-      if (!mounted) {
-        return;
-      }
-      if (openSettings == true) {
-        AnalyticsService.logEvent('focus_dnd_prompt', {
-          'state': 'open_settings',
-        });
-        await TimerPermissionService.openNotificationPolicySettings();
-      } else {
-        AnalyticsService.logEvent('focus_dnd_prompt', {'state': 'dismissed'});
-      }
-    } finally {
-      if (promptDisplayed &&
-          !_focusDndDialogDismissedByLifecycle &&
-          _focusDndDialogRoute == null) {
-        await TimerPermissionService.markFocusDndPromptAcknowledged();
-        if (mounted) {
-          ref.invalidate(timerPermissionStatusProvider);
-        }
-      }
-      _showingFocusDndDialog = false;
-    }
   }
 
   CoachNudge? _buildCoachNudge({
@@ -524,20 +389,6 @@ class _TimerPageState extends ConsumerState<TimerPage> {
               ),
             );
           }
-          if (!status.dndAccessGranted) {
-            tiles.add(
-              TimerPermissionActionItem(
-                icon: Icons.do_not_disturb_on,
-                title: l10n.tr('timer_permission_dnd_title'),
-                message: l10n.tr('timer_permission_dnd_message'),
-                onPressed: () async {
-                  await TimerPermissionService.openNotificationPolicySettings();
-                  ref.invalidate(timerPermissionStatusProvider);
-                },
-                actionLabel: l10n.tr('timer_permission_action_open_settings'),
-              ),
-            );
-          }
         }
         if (tiles.isEmpty) {
           return null;
@@ -687,6 +538,8 @@ class _TimerPageState extends ConsumerState<TimerPage> {
                     padding: DesignSpacing.screenPadding.copyWith(bottom: 16),
                     children: [
                       ...modeHeader,
+                      if (currentSegment.type == 'focus' && !state.isRunning)
+                        const FocusEnvironmentHelpButton(),
                       TimerNotificationStatusCard(
                         status: state.notificationStatus,
                         isSleep: state.mode == 'sleep' ||

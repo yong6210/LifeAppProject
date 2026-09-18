@@ -65,6 +65,7 @@ class _AccountNavigationCard extends StatelessWidget {
 
 class _AccountStatusCard extends StatelessWidget {
   const _AccountStatusCard({
+    required this.accountsEnabled,
     required this.l10n,
     required this.user,
     required this.isLoading,
@@ -72,6 +73,7 @@ class _AccountStatusCard extends StatelessWidget {
     required this.onSignOut,
   });
 
+  final bool accountsEnabled;
   final AppLocalizations l10n;
   final User? user;
   final bool isLoading;
@@ -80,6 +82,14 @@ class _AccountStatusCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (!accountsEnabled) {
+      return _AccountSurface(
+        child: AppSectionHeader(
+          title: l10n.tr('local_storage_title'),
+          subtitle: l10n.tr('local_storage_description'),
+        ),
+      );
+    }
     final isSignedIn = user != null;
     final isAnonymous = user?.isAnonymous ?? true;
     final displayUid = user?.uid ?? '-';

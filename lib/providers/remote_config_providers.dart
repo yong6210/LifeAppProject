@@ -41,6 +41,14 @@ class CommunityRewardRolloutFlags {
 
 final communityRewardRolloutFlagsProvider =
     Provider<CommunityRewardRolloutFlags>((ref) {
+  if (!ref.watch(onlineServicesPolicyProvider).communityEnabled) {
+    return const CommunityRewardRolloutFlags(
+      remoteEnabled: false,
+      localFallbackEnabled: false,
+      fallbackUntilUtc: null,
+      fallbackUntilParseFailed: false,
+    );
+  }
   final remoteConfig = ref.watch(remoteConfigProvider);
   return remoteConfig.maybeWhen(
     data: (snapshot) {

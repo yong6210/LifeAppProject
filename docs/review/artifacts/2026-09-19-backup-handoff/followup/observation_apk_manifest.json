@@ -1,0 +1,13 @@
+{
+  "artifact": "build/observation/lifeapp-observation-dev-20260919-backup-fix.apk",
+  "bytes": 215787258,
+  "sha256": "fb7b4914eb45c4f4596f98357291ad7365037cab02c3bb7d84154d30b1f343e3",
+  "badging": [
+    "package: name='com.ymcompany.lifeapp.dev' versionCode='360919' versionName='0.9.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+    "sdkVersion:'26'",
+    "targetSdkVersion:'36'",
+    "application-label:'life_app'"
+  ],
+  "kind": "ordinary dev debug app, lib/main.dart; no QA flag",
+  "physicalDeviceVerified": false
+}

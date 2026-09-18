@@ -14,6 +14,7 @@ import 'package:life_app/services/life_buddy/life_buddy_remote_service.dart';
 import 'package:life_app/services/life_buddy/life_buddy_quest_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:life_app/services/subscription/revenuecat_service.dart';
+import 'package:life_app/providers/online_services_policy.dart';
 
 class _FakeLifeBuddyController extends LifeBuddyStateController {
   _FakeLifeBuddyController(this._state);
@@ -147,6 +148,41 @@ void main() {
     isPremiumUser: true,
   );
 
+  testWidgets('local character keeps saved progress without remote rewards',
+      (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(2000, 3000);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    final controller = _FakeLifeBuddyController(sampleState);
+    var remoteReads = 0;
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        onlineServicesPolicyProvider
+            .overrideWithValue(const OnlineServicesPolicy()),
+        lifeBuddyStateProvider.overrideWith(() => controller),
+        premiumStatusProvider.overrideWithValue(premiumStatus),
+        lifeBuddyRemoteServiceProvider.overrideWith((ref) {
+          remoteReads++;
+          throw StateError('Remote service must not be constructed');
+        }),
+        lifeBuddyQuestStoreProvider.overrideWith((ref) {
+          remoteReads++;
+          throw StateError('Reward status must not be read');
+        }),
+      ],
+      child: _buildTestApp(const LifeBuddyPage()),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('Lv. 5'), findsOneWidget);
+    expect(find.text('lifebuddy_local_description'), findsOneWidget);
+    expect(find.byType(QuestClaimButton), findsNothing);
+    expect(find.text('lifebuddy_coins_title'), findsNothing);
+    expect(controller.state.requireValue, same(sampleState));
+    expect(remoteReads, 0);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('LifeBuddyPage renders mood, level, and buffs', (tester) async {
     tester.view.devicePixelRatio = 1.0;
     tester.view.physicalSize = const Size(2000, 3000);
@@ -158,6 +194,9 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          onlineServicesPolicyProvider.overrideWithValue(
+            const OnlineServicesPolicy(accounts: true, buddyRewards: true),
+          ),
           lifeBuddyStateProvider.overrideWith(
             () => _FakeLifeBuddyController(sampleState),
           ),
@@ -217,6 +256,9 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          onlineServicesPolicyProvider.overrideWithValue(
+            const OnlineServicesPolicy(accounts: true, buddyRewards: true),
+          ),
           lifeBuddyStateProvider.overrideWith(
             () => _FakeLifeBuddyController(sampleState),
           ),

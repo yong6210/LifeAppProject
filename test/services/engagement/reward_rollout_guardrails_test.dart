@@ -9,6 +9,7 @@ import 'package:life_app/services/engagement/engagement_store.dart';
 import 'package:life_app/services/engagement/reward_store.dart';
 import 'package:life_app/services/remote_config/remote_config_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:life_app/providers/online_services_policy.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -210,6 +211,9 @@ ProviderContainer _containerWithOverrides({
   SharedPreferences.setMockInitialValues(initialPrefs);
   return ProviderContainer(
     overrides: [
+      onlineServicesPolicyProvider.overrideWithValue(
+        const OnlineServicesPolicy(accounts: true, community: true),
+      ),
       firebaseAuthProvider.overrideWithValue(auth),
       remoteConfigProvider.overrideWith((ref) => snapshot),
       communityRewardRemoteServiceProvider.overrideWithValue(remoteService),

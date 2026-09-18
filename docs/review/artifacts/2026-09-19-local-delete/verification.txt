@@ -1,0 +1,24 @@
+Local deletion verification — 2026-09-19
+Synthetic QA data only. Emulator/simulator tests are not physical-device or OS process-kill verification.
+
+life-delete-full-final.log
+00:23 +342 ~1: All tests passed!
+
+life-delete-analyze-final.log
+No issues found! (ran in 33.1s)
+
+life-delete-android-final.log
+✓ Built build/app/outputs/flutter-apk/app-dev-debug.apk
+LOCAL_DELETE_OK: startup gate, DB file, preferences, backup key, owned files and fresh onboarding verified
+00:45 +1: All tests passed!
+
+life-delete-ios-final.log
+Xcode build done.                                           31.4s
+LOCAL_DELETE_OK: startup gate, DB file, preferences, backup key, owned files and fresh onboarding verified
+01:06 +1: All tests passed!
+
+life-delete-apk.log
+✓ Built build/app/outputs/flutter-apk/app-dev-debug.apk
+
+build/observation/lifeapp-local-delete-dev-20260919.apk
+SHA256 1bc3fa1c782134bbf92122821ce439abf964f979faa0025e7a9ee73b612e61f6

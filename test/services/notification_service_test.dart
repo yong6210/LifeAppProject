@@ -47,6 +47,9 @@ void main() {
             };
           }
           return null;
+        case 'cancelAll':
+          if (!keepCancelled) pending.clear();
+          return null;
         case 'cancel':
           if (!keepCancelled) pending.remove(args!['id']);
           return null;
@@ -172,5 +175,28 @@ void main() {
         NotificationService.cancelNotificationRange(4200, 4),
         throwsA(isA<NotificationScheduleException>()
             .having((e) => e.reason, 'reason', 'cancellation_unconfirmed')));
+  });
+  test('deletion cancels every reservation and blocks subsequent scheduling',
+      () async {
+    await schedule();
+    await smart();
+    await NotificationService.cancelAllForDeletion();
+    expect(pending, isEmpty);
+    final before = calls.where((c) => c.method == 'zonedSchedule').length;
+    await expectLater(
+        schedule(),
+        throwsA(isA<NotificationScheduleException>()
+            .having((e) => e.reason, 'reason', 'local_deletion_pending')));
+    expect(calls.where((c) => c.method == 'zonedSchedule').length, before);
+  });
+
+  test('failed bulk cancellation cannot report deletion readiness', () async {
+    await schedule();
+    keepCancelled = true;
+    await expectLater(
+        NotificationService.cancelAllForDeletion(),
+        throwsA(isA<NotificationScheduleException>()
+            .having((e) => e.reason, 'reason', 'cancellation_unconfirmed')));
+    expect(pending, isNotEmpty);
   });
 }

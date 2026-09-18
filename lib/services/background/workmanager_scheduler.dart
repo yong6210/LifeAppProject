@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:workmanager/workmanager.dart';
 
 import 'package:life_app/l10n/l10n_loader.dart';
+import 'package:life_app/services/account/local_deletion_marker.dart';
 import 'package:life_app/services/notification_service.dart';
 
 const _timerWorkUniqueName = 'life_app_timer_guard';
@@ -31,6 +32,7 @@ class TimerWorkmanagerGuard {
   static Future<void> scheduleGuard() async {
     if (!Platform.isAndroid || !_initialized) return;
     await Workmanager().cancelByUniqueName(_timerWorkUniqueName);
+    if (await LocalDeletionMarker().isPending()) return;
     await Workmanager().registerOneOffTask(
       _timerWorkUniqueName,
       _timerWorkTaskName,
@@ -75,6 +77,7 @@ int? timerGuardNotificationId(Map<String, dynamic> state) {
 void _callbackDispatcher() {
   Workmanager().executeTask((task, inputData) async {
     WidgetsFlutterBinding.ensureInitialized();
+    if (await LocalDeletionMarker().isPending()) return true;
     await NotificationService.init();
     final l10n = await loadAppLocalizations();
 
@@ -118,6 +121,7 @@ void _callbackDispatcher() {
         segmentEnd.isAfter(now) &&
         notificationId != null) {
       try {
+        if (await LocalDeletionMarker().isPending()) return true;
         await NotificationService.repairTimerNotification(
           id: notificationId,
           title: l10n.tr('notification_timer_generic_title'),
@@ -134,6 +138,7 @@ void _callbackDispatcher() {
       }
       // Re-schedule guard to check again after the minimum window.
       await Workmanager().cancelByUniqueName(_timerWorkUniqueName);
+      if (await LocalDeletionMarker().isPending()) return true;
       await Workmanager().registerOneOffTask(
         _timerWorkUniqueName,
         _timerWorkTaskName,

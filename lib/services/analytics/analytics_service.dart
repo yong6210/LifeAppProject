@@ -4,6 +4,7 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
+import 'package:life_app/providers/online_services_policy.dart';
 
 /// Lightweight consent container for analytics and diagnostics collection.
 class AnalyticsConsent {
@@ -14,9 +15,9 @@ class AnalyticsConsent {
   });
 
   const AnalyticsConsent.disabled()
-    : analytics = false,
-      crashlytics = false,
-      performance = false;
+      : analytics = false,
+        crashlytics = false,
+        performance = false;
 
   final bool analytics;
   final bool crashlytics;
@@ -39,17 +40,12 @@ class AnalyticsConsent {
 class AnalyticsService {
   AnalyticsService._();
 
-  static const bool _defaultTelemetry = bool.fromEnvironment(
-    'LIFEAPP_TELEMETRY_DEFAULT',
-    defaultValue: false,
-  );
+  static bool _enabled = const OnlineServicesPolicy.fromEnvironment().telemetry;
 
   static bool _initialized = false;
   static AnalyticsConsent _consent = const AnalyticsConsent.disabled();
   static FirebaseAnalytics? _analytics;
 
-  /// Queued events logged before Firebase initialises successfully.
-  static final List<_PendingEvent> _pendingEvents = <_PendingEvent>[];
   static void Function(String, Map<String, Object?> parameters)? _testObserver;
 
   /// Allows tests to observe analytics traffic without touching Firebase.
@@ -66,7 +62,12 @@ class AnalyticsService {
   }
 
   /// Initializes Firebase Analytics/Crashlytics hooks. Call once on app start.
-  static Future<void> init({AnalyticsConsent? initialConsent}) async {
+  static Future<void> init({
+    AnalyticsConsent? initialConsent,
+    OnlineServicesPolicy policy = const OnlineServicesPolicy.fromEnvironment(),
+  }) async {
+    _enabled = policy.telemetry;
+    if (!_enabled) return;
     if (_initialized) return;
 
     if (Firebase.apps.isEmpty) {
@@ -75,30 +76,18 @@ class AnalyticsService {
     }
 
     _analytics = FirebaseAnalytics.instance;
-    _consent =
-        initialConsent ??
-        const AnalyticsConsent(
-          analytics: _defaultTelemetry,
-          crashlytics: _defaultTelemetry,
-          performance: _defaultTelemetry,
-        );
+    // Build enablement and user consent are separate. No build flag grants consent.
+    _consent = initialConsent ?? const AnalyticsConsent.disabled();
 
     await _applyConsent();
 
+    final previousErrorHandler = FlutterError.onError;
     FlutterError.onError = (FlutterErrorDetails details) {
-      if (kDebugMode) {
-        FlutterError.presentError(details);
-      }
+      previousErrorHandler?.call(details);
       unawaited(recordFlutterError(details));
     };
 
     _initialized = true;
-
-    // Flush any events logged before initialisation completed.
-    while (_pendingEvents.isNotEmpty) {
-      final event = _pendingEvents.removeAt(0);
-      unawaited(logEvent(event.name, event.parameters));
-    }
   }
 
   static AnalyticsConsent get consent => _consent;
@@ -110,13 +99,14 @@ class AnalyticsService {
   }
 
   static Future<void> _applyConsent() async {
+    if (!_enabled || Firebase.apps.isEmpty) return;
     try {
       await _analytics?.setAnalyticsCollectionEnabled(_consent.analytics);
     } catch (error, stack) {
       debugPrint('Analytics consent update failed (analytics): $error');
       if (_consent.crashlytics) {
         unawaited(
-          FirebaseCrashlytics.instance.recordError(
+          recordError(
             error,
             stack,
             reason: 'setAnalyticsCollectionEnabled failed',
@@ -141,11 +131,11 @@ class AnalyticsService {
     Map<String, Object?> parameters = const <String, Object?>{},
   ]) async {
     _testObserver?.call(name, parameters);
-    if (!_consent.analytics || name.trim().isEmpty) {
+    if (!_enabled || !_consent.analytics || name.trim().isEmpty) {
       return;
     }
     if (!_initialized || _analytics == null) {
-      _pendingEvents.add(_PendingEvent(name, parameters));
+      // Drop events while unavailable; never replay them after later consent.
       return;
     }
     try {
@@ -156,7 +146,7 @@ class AnalyticsService {
         debugPrint('Failed to log event $name: $error');
       }
       if (_consent.crashlytics) {
-        await FirebaseCrashlytics.instance.recordError(
+        await recordError(
           error,
           stack,
           reason: 'Analytics logEvent failed for $name',
@@ -167,7 +157,7 @@ class AnalyticsService {
   }
 
   static Future<void> setUserProperty(String name, String value) async {
-    if (!_consent.analytics || name.trim().isEmpty) return;
+    if (!_enabled || !_consent.analytics || name.trim().isEmpty) return;
     if (!_initialized || _analytics == null) {
       return;
     }
@@ -178,7 +168,7 @@ class AnalyticsService {
         debugPrint('Failed to set user property $name: $error');
       }
       if (_consent.crashlytics) {
-        await FirebaseCrashlytics.instance.recordError(
+        await recordError(
           error,
           stack,
           reason: 'Analytics setUserProperty failed for $name',
@@ -190,8 +180,17 @@ class AnalyticsService {
 
   /// Records Flutter framework errors honoring crash reporting consent.
   static Future<void> recordFlutterError(FlutterErrorDetails details) async {
-    if (!_consent.crashlytics) return;
-    await FirebaseCrashlytics.instance.recordFlutterError(details);
+    if (!_enabled ||
+        !_initialized ||
+        !_consent.crashlytics ||
+        Firebase.apps.isEmpty) {
+      return;
+    }
+    try {
+      await FirebaseCrashlytics.instance.recordFlutterError(details);
+    } catch (reportError) {
+      debugPrint('Flutter crash reporting unavailable: $reportError');
+    }
   }
 
   /// Records arbitrary errors such as those caught in runZonedGuarded.
@@ -201,17 +200,27 @@ class AnalyticsService {
     bool fatal = false,
     String? reason,
   }) async {
-    if (!_consent.crashlytics) return;
-    await FirebaseCrashlytics.instance.recordError(
-      error,
-      stack,
-      fatal: fatal,
-      reason: reason,
-    );
+    if (!_enabled ||
+        !_initialized ||
+        !_consent.crashlytics ||
+        Firebase.apps.isEmpty) {
+      return;
+    }
+    try {
+      await FirebaseCrashlytics.instance.recordError(
+        error,
+        stack,
+        fatal: fatal,
+        reason: reason,
+      );
+    } catch (reportError) {
+      debugPrint('Crash reporting unavailable: $reportError');
+    }
   }
 
   /// Associates the current Firebase user identifier with analytics & crashlytics.
   static Future<void> setUserId(String? uid, {bool isAnonymous = false}) async {
+    if (!_enabled || !_initialized || Firebase.apps.isEmpty) return;
     if (_analytics != null && _consent.analytics) {
       if (uid == null) {
         await _analytics!.setUserId(id: null);
@@ -259,11 +268,4 @@ class AnalyticsService {
     });
     return sanitized;
   }
-}
-
-class _PendingEvent {
-  _PendingEvent(this.name, this.parameters);
-
-  final String name;
-  final Map<String, Object?> parameters;
 }

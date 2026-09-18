@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:life_app/providers/auth_providers.dart';
+import 'package:life_app/providers/online_services_policy.dart';
 
 class UserProfile {
   const UserProfile({
@@ -109,10 +110,14 @@ class ProfileRepository {
 }
 
 final profileRepositoryProvider = Provider<ProfileRepository>((ref) {
+  if (!ref.watch(onlineServicesPolicyProvider).accounts) {
+    throw UnsupportedError('Online accounts are disabled in this build.');
+  }
   return ProfileRepository(FirebaseFirestore.instance);
 });
 
 final userProfileProvider = FutureProvider<UserProfile?>((ref) {
+  if (!ref.watch(onlineServicesPolicyProvider).accounts) return null;
   final user = ref.watch(authControllerProvider).value;
   if (user == null) {
     return null;

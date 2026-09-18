@@ -6,6 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:life_app/features/subscription/paywall_page.dart';
+import 'package:life_app/features/account/local_data_lifecycle.dart';
+import 'package:life_app/features/account/local_deletion_card.dart';
+import 'package:life_app/features/timer/timer_controller.dart';
 import 'package:life_app/models/settings.dart';
 import 'package:life_app/features/backup/backup_page.dart';
 import 'package:life_app/providers/account_providers.dart';
@@ -28,6 +31,7 @@ import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
+import 'package:life_app/providers/online_services_policy.dart';
 
 part 'account_page_sections.dart';
 
@@ -175,6 +179,8 @@ class AccountPage extends ConsumerWidget {
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
                   children: [
                     _AccountStatusCard(
+                      accountsEnabled:
+                          ref.watch(onlineServicesPolicyProvider).accounts,
                       l10n: l10n,
                       user: user,
                       isLoading: isAuthLoading,
@@ -386,17 +392,40 @@ class AccountPage extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    _AccountDeletionSection(
-                      l10n: l10n,
-                      isProcessing: deletionState.isLoading,
-                      requiresReauth:
-                          deletionResult?.requiresReauthentication ?? false,
-                      errorMessage: deletionState.maybeWhen(
-                        error: (error, _) => error.toString(),
-                        orElse: () => null,
+                    LocalDeletionCard(onConfirm: () async {
+                      final policy = ref.read(onlineServicesPolicyProvider);
+                      if (policy.requiresFirebase || policy.purchases) {
+                        throw LocalDeletionUnavailable(
+                            l10n.tr('local_delete_online_blocked'));
+                      }
+                      final lifecycle = LocalDataLifecycle.maybeOf(context);
+                      if (lifecycle == null) {
+                        throw LocalDeletionUnavailable(
+                            l10n.tr('local_delete_restart_required'));
+                      }
+                      final container =
+                          ProviderScope.containerOf(context, listen: false);
+                      await lifecycle.requestDeletion(() async {
+                        if (container.exists(timerControllerProvider)) {
+                          await container
+                              .read(timerControllerProvider.notifier)
+                              .stopForLocalDeletion();
+                        }
+                      });
+                    }),
+                    const SizedBox(height: 16),
+                    if (ref.watch(onlineServicesPolicyProvider).accounts)
+                      _AccountDeletionSection(
+                        l10n: l10n,
+                        isProcessing: deletionState.isLoading,
+                        requiresReauth:
+                            deletionResult?.requiresReauthentication ?? false,
+                        errorMessage: deletionState.maybeWhen(
+                          error: (error, _) => error.toString(),
+                          orElse: () => null,
+                        ),
+                        onDelete: () => _confirmAccountDeletion(context, ref),
                       ),
-                      onDelete: () => _confirmAccountDeletion(context, ref),
-                    ),
                   ],
                 ),
               ),

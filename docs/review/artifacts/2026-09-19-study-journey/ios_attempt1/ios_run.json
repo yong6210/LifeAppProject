@@ -1,0 +1,20 @@
+{
+  "platform": "ios",
+  "device": "463CDBAB-3C0A-4922-9A5D-6E1E4C985A9D",
+  "command": [
+    "tool/flutterw",
+    "test",
+    "integration_test/app_boot_smoke_test.dart",
+    "-d",
+    "463CDBAB-3C0A-4922-9A5D-6E1E4C985A9D",
+    "--flavor",
+    "dev",
+    "--dart-define=FLAVOR=dev",
+    "--no-pub",
+    "--reporter",
+    "expanded"
+  ],
+  "exitCode": 1,
+  "physicalDevice": false,
+  "syntheticTask": true
+}

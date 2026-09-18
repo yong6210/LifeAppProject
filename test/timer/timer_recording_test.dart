@@ -150,7 +150,8 @@ void main() {
     return container.read(timerControllerProvider.notifier);
   }
 
-  Future<void> start(TimerController controller, {int segments = 1}) async {
+  Future<void> start(TimerController controller,
+      {int segments = 1, bool studyFlow = false}) async {
     await controller.startCustomRoutine(
         routine: Routine()
           ..name = 'Recording test'
@@ -159,8 +160,203 @@ void main() {
               (_) => RoutineStep()
                 ..mode = 'focus'
                 ..durationMinutes = 1),
-        autoStart: true);
+        autoStart: true,
+        studyFlow: studyFlow);
   }
+
+  for (final hasRest in [false, true]) {
+    timerTest('study finishes only after final segment (rest: $hasRest)',
+        (tester) async {
+      final controller = await create(tester);
+      final container = containers.last;
+      await controller.startCustomRoutine(
+          routine: Routine()
+            ..steps = [
+              RoutineStep()
+                ..mode = 'focus'
+                ..durationMinutes = 1,
+              if (hasRest)
+                RoutineStep()
+                  ..mode = 'rest'
+                  ..durationMinutes = 1,
+            ],
+          autoStart: true,
+          autoAdvance: false,
+          studyFlow: true);
+      saveFailures = 1;
+      await tester.pump(const Duration(minutes: 1));
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(Duration.zero);
+      }
+      expect(container.read(studyExecutionFinishedProvider), isFalse);
+      expect(container.read(focusCompletionSaveProvider),
+          FocusCompletionSavePhase.failed);
+      await controller.retryFocusCompletion();
+      if (hasRest) {
+        expect(container.read(studyExecutionFinishedProvider), isFalse);
+        expect(controller.state.currentSegment.type, 'rest');
+        await controller.toggleStartStop();
+        await tester.pump(const Duration(minutes: 1));
+        for (var i = 0; i < 20; i++) {
+          await tester.pump(Duration.zero);
+        }
+      }
+      expect(container.read(studyExecutionFinishedProvider), isTrue);
+      expect(await controller.hasUnfinishedExecution(), isFalse);
+      // The failed DB attempt and retry use one logical focus execution.
+      expect(records.map((r) => r.executionId).toSet(), hasLength(1));
+      await controller.reset();
+      expect(container.read(studyExecutionFinishedProvider), isFalse);
+    });
+  }
+
+  timerTest('study manual finish waits for DB retry and durable idle snapshot',
+      (tester) async {
+    final controller = await create(tester);
+    final container = containers.last;
+    await controller.startCustomRoutine(
+        routine: Routine()
+          ..steps = [
+            RoutineStep()
+              ..mode = 'focus'
+              ..durationMinutes = 1,
+          ],
+        autoStart: true,
+        studyFlow: true);
+    await tester.pump(const Duration(seconds: 15));
+    saveFailures = 1;
+    await expectLater(controller.finishFocusSession(), throwsStateError);
+    expect(container.read(studyExecutionFinishedProvider), isFalse);
+    saveGate = Completer<void>();
+    final saving = controller.finishFocusSession();
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(Duration.zero);
+    }
+    expect(container.read(studyExecutionFinishedProvider), isFalse);
+    saveGate!.complete();
+    await saving;
+    expect(container.read(studyExecutionFinishedProvider), isTrue);
+    expect(
+        container.read(focusFinishStateProvider).phase, FocusFinishPhase.saved);
+    await start(controller);
+    expect(container.read(studyExecutionFinishedProvider), isFalse);
+  });
+
+  for (final hasRest in [false, true]) {
+    timerTest(
+        'pause at deadline commits focus before the next tick (rest: $hasRest)',
+        (tester) async {
+      var clock = DateTime.utc(2026, 9, 19, 10);
+      final controller = await create(tester, now: () => clock);
+      await controller.startCustomRoutine(
+        routine: Routine()
+          ..steps = [
+            RoutineStep()
+              ..mode = 'focus'
+              ..durationMinutes = 1,
+            if (hasRest)
+              RoutineStep()
+                ..mode = 'rest'
+                ..durationMinutes = 1,
+          ],
+        autoStart: true,
+        autoAdvance: false,
+        studyFlow: true,
+      );
+      // Advance the wall clock without allowing the periodic callback to run.
+      clock = clock.add(const Duration(minutes: 1));
+      await controller.toggleStartStop();
+      expect(records, hasLength(1));
+      expect(records.single.durationSeconds, 60);
+      expect(records.single.endedAt, clock);
+      expect(controller.state.isRunning, isFalse);
+      if (hasRest) {
+        expect(controller.state.currentSegment.type, 'rest');
+        expect(controller.state.segmentStartedAt, isNull);
+      }
+      await tester.pump(const Duration(seconds: 2));
+      expect(records, hasLength(1));
+    });
+  }
+
+  for (final reopen in [false, true]) {
+    timerTest(
+        'cancelled finish at zero preserves the real end on resume (reopen: $reopen)',
+        (tester) async {
+      var clock = DateTime.utc(2026, 9, 19, 10);
+      var controller = await create(tester, now: () => clock);
+      await start(controller);
+      clock = clock.add(const Duration(minutes: 1));
+      final deadline = clock;
+      // Opening the finish sheet pauses; dismissing it saves no outcome.
+      await controller.pauseForFocusFinish();
+      expect(records, isEmpty);
+      expect(controller.state.segmentRemainingSeconds, 0);
+      clock = clock.add(const Duration(minutes: 5));
+      if (reopen) {
+        containers.removeLast().dispose();
+        controller = await create(tester, now: () => clock);
+      }
+      await controller.toggleStartStop();
+      expect(records, hasLength(1));
+      expect(records.single.durationSeconds, 60);
+      expect(records.single.endedAt, deadline);
+      expect(controller.state.isRunning, isFalse);
+      expect(records.single.tags, contains('timer_end:elapsed'));
+    });
+  }
+
+  timerTest('deadline pause with failed record keeps a same-ID retry',
+      (tester) async {
+    var clock = DateTime.utc(2026, 9, 19, 10);
+    final controller = await create(tester, now: () => clock);
+    await start(controller);
+    saveFailures = 1;
+    clock = clock.add(const Duration(minutes: 1));
+    await controller.toggleStartStop();
+    expect(containers.last.read(focusCompletionSaveProvider),
+        FocusCompletionSavePhase.failed);
+    expect(controller.state.isRunning, isFalse);
+    final failedId = records.single.executionId;
+    await controller.retryFocusCompletion();
+    expect(records, hasLength(2)); // attempted writes, not two stored rows
+    expect(records.last.executionId, failedId);
+    expect(records.last.durationSeconds, 60);
+    expect(containers.last.read(focusCompletionSaveProvider),
+        FocusCompletionSavePhase.idle);
+  });
+
+  timerTest(
+      'existing execution check waits for saved timer restoration without replacing it',
+      (tester) async {
+    final first = await create(tester);
+    expect(await first.hasUnfinishedExecution(), isFalse);
+    await start(first);
+    await tester.pump(const Duration(seconds: 5));
+    await first.toggleStartStop();
+    final remaining = first.state.segmentRemainingSeconds;
+    containers.removeLast().dispose();
+    final prefs = await SharedPreferences.getInstance();
+    final gate = Completer<SharedPreferences>();
+    final restored = await create(tester, preferences: () => gate.future);
+    var completed = false;
+    final checking = restored.hasUnfinishedExecution().then((value) {
+      completed = true;
+      return value;
+    });
+    await tester.pump();
+    expect(completed, isFalse);
+    gate.complete(prefs);
+    for (var i = 0; i < 20; i++) {
+      await tester.pump();
+    }
+    expect(await checking, isTrue);
+    expect(restored.state.isRunning, isFalse);
+    expect(restored.state.segmentRemainingSeconds, remaining);
+    expect(records, isEmpty);
+    await restored.reset();
+    expect(await restored.hasUnfinishedExecution(), isFalse);
+  });
 
   test('background guard uses the same deadline after ticks and pauses', () {
     final deadline = DateTime.utc(2026, 9, 18, 10, 6);
@@ -463,7 +659,9 @@ void main() {
     }
     expect(controller.state.currentSegment.type, 'rest');
     expect(records, hasLength(1));
+    expect(containers.last.read(studyExecutionFinishedProvider), isFalse);
     await controller.endStudyRest();
+    expect(containers.last.read(studyExecutionFinishedProvider), isTrue);
     expect(records.single.activeSeconds, 60);
     expect(controller.state.sessionStartedAt, isNull);
     expect(
@@ -477,6 +675,7 @@ void main() {
             onlyIfIdle: true,
             studyFlow: true),
         isTrue);
+    expect(containers.last.read(studyExecutionFinishedProvider), isFalse);
   });
 
   timerTest('study rest exit rejects foreign timers and pending natural writes',
@@ -616,17 +815,20 @@ void main() {
     final prefs =
         FailingTimerPreferences(await SharedPreferences.getInstance());
     var controller = await create(tester, preferences: () async => prefs);
-    await start(controller);
+    await start(controller, studyFlow: true);
     await tester.pump(const Duration(seconds: 14));
     await controller.pauseForFocusFinish();
     // Pending journal, idle+journal, then finalized receipt.
     prefs.failWrite = prefs.writes + 3;
     await expectLater(controller.finishFocusSession(), throwsStateError);
+    expect(containers.last.read(studyExecutionFinishedProvider), isFalse);
     final key = records.single.executionId;
     containers.last.dispose();
     await tester.pump(Duration.zero);
     controller = await create(tester, preferences: () async => prefs);
+    expect(containers.last.read(studyExecutionFinishedProvider), isFalse);
     await controller.finishFocusSession();
+    expect(containers.last.read(studyExecutionFinishedProvider), isTrue);
     expect(records, hasLength(2));
     expect(records.last.executionId, key);
     expect(records.last.activeSeconds, 14);

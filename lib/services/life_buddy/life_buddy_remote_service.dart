@@ -3,14 +3,23 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class LifeBuddyRemoteService {
-  LifeBuddyRemoteService({FirebaseFunctions? functions})
-    : _functions = functions;
+  LifeBuddyRemoteService({FirebaseFunctions? functions, this.enabled = false})
+      : _functions = functions;
 
   final FirebaseFunctions? _functions;
+  final bool enabled;
+
+  void _requireEnabled() {
+    if (!enabled) {
+      throw UnsupportedError(
+          'Online character rewards are disabled in this build.');
+    }
+  }
 
   FirebaseFunctions get _instance => _functions ?? FirebaseFunctions.instance;
 
   Future<ClaimQuestResult> claimDailyQuest(String questId) async {
+    _requireEnabled();
     try {
       final callable = _instance.httpsCallable('claimDailyQuest');
       final response = await callable.call<Map<String, dynamic>>({
@@ -35,6 +44,7 @@ class LifeBuddyRemoteService {
   }
 
   Future<UnlockDecorResult> unlockDecor(String decorId) async {
+    _requireEnabled();
     final callable = _instance.httpsCallable('unlockDecorItem');
     final response = await callable.call<Map<String, dynamic>>({
       'decorId': decorId,
@@ -96,11 +106,14 @@ class LifeBuddyRemoteService {
         final updatedCoins = currentCoins + _defaultQuestRewardCoins;
         final updatedClaimed = [...claimed, questId];
 
-        transaction.set(inventoryRef, {
-          'softCurrency': updatedCoins,
-          'claimedQuests': updatedClaimed,
-          'updatedAt': FieldValue.serverTimestamp(),
-        }, SetOptions(merge: true));
+        transaction.set(
+            inventoryRef,
+            {
+              'softCurrency': updatedCoins,
+              'claimedQuests': updatedClaimed,
+              'updatedAt': FieldValue.serverTimestamp(),
+            },
+            SetOptions(merge: true));
       });
 
       return ClaimQuestResult(

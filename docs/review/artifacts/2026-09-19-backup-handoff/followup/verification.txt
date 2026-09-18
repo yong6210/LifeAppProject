@@ -1,0 +1,7 @@
+tests: 00:04 +30: All tests passed!
+analyze: No issues found! (ran in 14.1s)
+android-build: ✓ Built build/app/outputs/flutter-apk/app-dev-debug.apk
+ios-build: ✓ Built build/ios/iphonesimulator/Runner.app
+iOS generated config: lib/main.dart; no QA flags
+iPhone/iPad native dialog interaction: NOT RUN, Computer Use permissions pending
+Full suite: not rerun in this follow-up; previous baseline 355 passed / 1 skipped

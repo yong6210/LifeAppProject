@@ -1,0 +1,12 @@
+{
+  "phase": "requested",
+  "requestPid": 5356,
+  "timerRemainingBeforeRequest": 298,
+  "alertsBeforeRequest": 0,
+  "foregroundBeforeRequest": true,
+  "ownedPaths": [
+    "/data/user/0/com.ymcompany.lifeapp.dev/app_flutter/schedule_entries.json",
+    "/data/user/0/com.ymcompany.lifeapp.dev/app_flutter/sleep_sound_process_qa.m4a",
+    "/data/user/0/com.ymcompany.lifeapp.dev/cache/share_plus/synthetic.pdf"
+  ]
+}

@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:life_app/models/community_challenge.dart';
+import 'package:life_app/providers/online_services_policy.dart';
 
 class CommunityRepository {
   CommunityRepository(this._firestore);
@@ -375,5 +376,8 @@ final firestoreProvider = Provider<FirebaseFirestore>((ref) {
 });
 
 final communityRepositoryProvider = Provider<CommunityRepository>((ref) {
+  if (!ref.watch(onlineServicesPolicyProvider).communityEnabled) {
+    throw UnsupportedError('Online community is disabled in this build.');
+  }
   return CommunityRepository(ref.watch(firestoreProvider));
 });

@@ -8,6 +8,7 @@ import 'package:life_app/features/community/community_repository.dart';
 import 'package:life_app/models/community_challenge.dart';
 import 'package:life_app/providers/auth_providers.dart';
 import 'package:life_app/providers/remote_config_providers.dart';
+import 'package:life_app/providers/online_services_policy.dart';
 
 final communityChallengesProvider = AsyncNotifierProvider<
     CommunityChallengesNotifier, List<CommunityChallenge>>(
@@ -107,8 +108,15 @@ final challengeTemplatesProvider =
 
 class CommunityChallengesNotifier
     extends AsyncNotifier<List<CommunityChallenge>> {
+  void _requireEnabled() {
+    if (!ref.read(onlineServicesPolicyProvider).communityEnabled) {
+      throw UnsupportedError('Online community is disabled in this build.');
+    }
+  }
+
   @override
   Future<List<CommunityChallenge>> build() async {
+    if (!ref.watch(onlineServicesPolicyProvider).communityEnabled) return [];
     final user = ref.watch(authControllerProvider).value;
     if (user == null) return [];
 
@@ -125,6 +133,7 @@ class CommunityChallengesNotifier
     required int goalMinutes,
     required ChallengePrivacy privacy,
   }) async {
+    _requireEnabled();
     final user = ref.read(authControllerProvider).value;
     if (user == null) throw Exception('User not authenticated');
 
@@ -170,12 +179,14 @@ class CommunityChallengesNotifier
   }
 
   Future<void> join(String challengeId, ChallengeMember member) async {
+    _requireEnabled();
     final repo = ref.read(communityRepositoryProvider);
     await repo.joinChallenge(challengeId, member);
     ref.invalidateSelf();
   }
 
   Future<void> leave(String challengeId) async {
+    _requireEnabled();
     final user = ref.read(authControllerProvider).value;
     if (user == null) throw Exception('User not authenticated');
 
@@ -188,6 +199,7 @@ class CommunityChallengesNotifier
     required String challengeId,
     required int focusMinutes,
   }) async {
+    _requireEnabled();
     final user = ref.read(authControllerProvider).value;
     if (user == null) throw Exception('User not authenticated');
 
@@ -201,6 +213,7 @@ class CommunityChallengesNotifier
   }
 
   Future<bool> joinByInviteCode(String code) async {
+    _requireEnabled();
     final user = ref.read(authControllerProvider).value;
     if (user == null) throw Exception('User not authenticated');
 

@@ -227,6 +227,9 @@ Future<void> _pumpDashboard(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
+        // This suite checks home navigation/layout; native recovery is covered
+        // by the timer controller tests, not by real plugins in fake time.
+        existingStudyTimerProvider.overrideWith((ref) async => false),
         settingsFutureProvider.overrideWith(
           (ref) async => settingsFuture ?? Future.value(settings),
         ),

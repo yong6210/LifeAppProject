@@ -1,0 +1,5 @@
+{
+  "phase": "failed",
+  "pid": 7199,
+  "error": "PlatformException(Unexpected security result code, Code: -34018, Message: A required entitlement isn't present., -34018, null)"
+}

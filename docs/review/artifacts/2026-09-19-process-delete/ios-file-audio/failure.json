@@ -1,0 +1,5 @@
+{
+  "phase": "failed",
+  "pid": 10883,
+  "error": "Bad state: Existing backup key"
+}

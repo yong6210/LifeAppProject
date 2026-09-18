@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 
 import 'package:life_app/l10n/app_localizations.dart';
+import 'package:life_app/services/account/local_deletion_marker.dart';
 import 'package:life_app/l10n/l10n_loader.dart';
 
 const _keyMode = 'foreground_timer_mode';
@@ -41,6 +42,7 @@ class _TimerTaskHandler extends TaskHandler {
   }
 
   Future<void> _refreshNotification() async {
+    if (await LocalDeletionMarker().isPending()) return;
     final l10n = await loadAppLocalizations();
     final endAtMillis = await FlutterForegroundTask.getData<int>(
       key: _keyEndAt,
@@ -64,7 +66,7 @@ class _TimerTaskHandler extends TaskHandler {
         await FlutterForegroundTask.getData<String>(key: _keyMode) ?? 'TIMER';
     final segmentLabel =
         await FlutterForegroundTask.getData<String>(key: _keySegment) ??
-        l10n.tr('foreground_notification_default_segment');
+            l10n.tr('foreground_notification_default_segment');
 
     final formatted = _formatCompact(l10n, remainingSeconds);
     final modeLabel = _modeLabel(l10n, modeRaw.toLowerCase());
@@ -76,7 +78,7 @@ class _TimerTaskHandler extends TaskHandler {
 
     final sleepSoundActive =
         await FlutterForegroundTask.getData<bool>(key: _keySleepSoundActive) ??
-        false;
+            false;
     if (sleepSoundActive) {
       final startedAtMillis = await FlutterForegroundTask.getData<int>(
         key: _keySleepSoundStartedAt,
@@ -84,9 +86,8 @@ class _TimerTaskHandler extends TaskHandler {
       final startedAt = startedAtMillis != null && startedAtMillis > 0
           ? DateTime.fromMillisecondsSinceEpoch(startedAtMillis)
           : null;
-      final elapsedSeconds = startedAt != null
-          ? now.difference(startedAt).inSeconds
-          : 0;
+      final elapsedSeconds =
+          startedAt != null ? now.difference(startedAt).inSeconds : 0;
       final overlay = elapsedSeconds > 0
           ? l10n.tr('foreground_sleep_sound_notification', {
               'elapsed': _formatCompact(l10n, elapsedSeconds),
@@ -152,6 +153,7 @@ class ForegroundTimerService {
       return;
     }
     await ensureInitialized();
+    if (await LocalDeletionMarker().isPending()) return;
     await _persistMetadata(
       mode: mode,
       segmentLabel: segmentLabel,
@@ -185,6 +187,7 @@ class ForegroundTimerService {
     if (!_isAndroid) {
       return;
     }
+    if (await LocalDeletionMarker().isPending()) return;
     await _persistMetadata(
       mode: mode,
       segmentLabel: segmentLabel,
@@ -207,6 +210,13 @@ class ForegroundTimerService {
     await FlutterForegroundTask.clearAllData();
     if (await FlutterForegroundTask.isRunningService) {
       await FlutterForegroundTask.stopService();
+    }
+  }
+
+  static Future<void> stopForDeletion() async {
+    await stop();
+    if (_isAndroid && await FlutterForegroundTask.isRunningService) {
+      throw StateError('Foreground service did not stop');
     }
   }
 

@@ -112,7 +112,7 @@ class SleepSoundSummary {
 /// rewiring recorder code.
 class SleepSoundAnalyzer {
   SleepSoundAnalyzer({SleepSoundRecorder? recorder})
-    : _recorder = recorder ?? sleepSoundRecorder;
+    : _recorder = recorder ?? SleepSoundRecorder();
 
   final SleepSoundRecorder _recorder;
 

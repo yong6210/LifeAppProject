@@ -1,0 +1,14 @@
+{
+  "platform": "Android API 34 emulator",
+  "device": "lifeapp_offline_20260919",
+  "savedPath": "/sdcard/Download/life_app_backup_2026-09-18T19-28-31.312528Z.lifeappbackup",
+  "bytes": 260,
+  "sha256": "1019cbf658b992e6e0b7c3d8f059a2dbc58b985883596e656bd8627f643c12f0",
+  "matchesAppEncryptedSource": true,
+  "restoredViaRealPicker": true,
+  "databaseBoundary": "in-memory synthetic bytes, not live Isar",
+  "recoveryCodeEntry": "public fixture supplied by harness, not user input",
+  "saveConfirmation": "harness callback true, not user confirmation UI",
+  "externalRecipientsContacted": false,
+  "network": "emulator airplane mode; no HTTP API added"
+}

@@ -14,12 +14,25 @@ import 'package:life_app/services/engagement/engagement_store.dart';
 import 'package:life_app/widgets/glass_card.dart';
 import 'package:life_app/widgets/page_frame.dart';
 import 'package:life_app/widgets/product_primitives.dart';
+import 'package:life_app/providers/online_services_policy.dart';
 
 class CommunityChallengesPage extends ConsumerWidget {
   const CommunityChallengesPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(onlineServicesPolicyProvider).communityEnabled) {
+      return Scaffold(
+        appBar: AppBar(title: Text(context.l10n.tr('community_title'))),
+        body: Padding(
+          padding: const EdgeInsets.all(24),
+          child: AppInfoBanner(
+            icon: Icons.info_outline,
+            message: context.l10n.tr('community_local_unavailable'),
+          ),
+        ),
+      );
+    }
     final challengesAsync = ref.watch(communityChallengesProvider);
     final engagementState = ref.watch(engagementStoreProvider);
     final isSignedIn = ref.watch(authControllerProvider).value != null;
@@ -92,7 +105,8 @@ class CommunityChallengesPage extends ConsumerWidget {
                 AppFeedbackCard(
                   icon: Icons.inbox_outlined,
                   message: context.l10n.tr('community_empty_state'),
-                  backgroundColor: AppTheme.brandSecondary.withValues(alpha: 0.16),
+                  backgroundColor:
+                      AppTheme.brandSecondary.withValues(alpha: 0.16),
                   foregroundColor: Theme.of(context).colorScheme.onSurface,
                 ),
             ],

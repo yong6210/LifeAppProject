@@ -1,22 +1,25 @@
-import 'dart:io';
 import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
 
-import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:life_app/providers/db_provider.dart';
-import 'package:life_app/features/timer/focus_finish.dart';
-import 'package:life_app/providers/session_providers.dart';
-import 'package:life_app/models/change_log.dart';
-import 'package:life_app/repositories/daily_summary_repository.dart';
-import 'package:life_app/utils/session_day_accounting.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:isar/isar.dart';
 import 'package:life_app/features/life_buddy/life_buddy_models.dart';
+import 'package:life_app/features/timer/focus_finish.dart';
+import 'package:life_app/models/change_log.dart';
 import 'package:life_app/models/daily_summary_local.dart';
 import 'package:life_app/models/life_buddy_state_local.dart';
 import 'package:life_app/models/session.dart';
+import 'package:life_app/models/settings.dart';
+import 'package:life_app/providers/db_provider.dart';
+import 'package:life_app/providers/session_providers.dart';
+import 'package:life_app/repositories/daily_summary_repository.dart';
 import 'package:life_app/repositories/life_buddy_repository.dart';
 import 'package:life_app/repositories/session_repository.dart';
+import 'package:life_app/repositories/settings_repository.dart';
 import 'package:life_app/services/db.dart';
+import 'package:life_app/utils/session_day_accounting.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 
 import '../fixtures/session_schema_before_active_seconds.dart';
@@ -43,6 +46,131 @@ void main() {
     await Isar.getInstance('life_app')?.close();
     PathProviderPlatform.instance = originalPaths;
     await directory.delete(recursive: true);
+  });
+
+  test('startup deletion removes damaged storage without opening it', () async {
+    final file = File('${directory.path}/life_app.isar');
+    await file.writeAsString('not-a-valid-database');
+    await DB.deleteAtStartup();
+    expect(await file.exists(), isFalse);
+    final fresh = await DB.instance();
+    expect(await fresh.sessions.count(), 0);
+  });
+
+  test('startup deletion removes the database file and reopens empty',
+      () async {
+    final db = await DB.instance();
+    await SettingsRepository(db).ensure();
+    await LifeBuddyRepository(db).save(const LifeBuddyState(
+        level: 5,
+        experience: 42,
+        mood: LifeBuddyMood.radiant,
+        room: RoomLoadout(equipped: {})));
+    await DB.deleteAtStartup();
+    expect(db.isOpen, isFalse);
+    expect(await File('${directory.path}/life_app.isar').exists(), isFalse);
+    final fresh = await DB.instance();
+    expect(await fresh.settings.count(), 0);
+    expect(await fresh.lifeBuddyStateLocals.count(), 0);
+    expect(await fresh.sessions.count(), 0);
+    await SettingsRepository(fresh).ensure();
+    expect((await SettingsRepository(fresh).ensure()).hasCompletedOnboarding,
+        isFalse);
+  });
+
+  test('restore preserves the live handle, watchers and local entitlement',
+      () async {
+    final db = await DB.instance();
+    final settingsRepo = SettingsRepository(db);
+    await settingsRepo.ensure();
+    await settingsRepo.update((s) {
+      s.theme = 'dark';
+      s.lastKnownPremium = true;
+    });
+    final began = DateTime(2026, 9, 19);
+    final original = Session()
+      ..id = 11
+      ..type = 'focus'
+      ..deviceId = 'device'
+      ..startedAt = began
+      ..endedAt = began.add(const Duration(minutes: 1));
+    await SessionRepository(db).add(original);
+    final snapshot = File('${directory.path}/saved.isar');
+    await db.copyToFile(snapshot.path);
+    await settingsRepo.update((s) {
+      s.theme = 'light';
+      s.lastKnownPremium = false;
+      s.deviceId = 'current-device';
+    });
+    await db.writeTxn(() async {
+      await db.sessions.clear();
+      await db.sessions.put(Session()
+        ..id = 22
+        ..localDate = began
+        ..type = 'focus'
+        ..deviceId = 'device'
+        ..startedAt = began
+        ..endedAt = began.add(const Duration(minutes: 2)));
+    });
+    final nextChange = db.sessions.watchLazy().first;
+    await DB.replaceWithBytes(await snapshot.readAsBytes());
+    await nextChange.timeout(const Duration(seconds: 2));
+    expect(await DB.instance(), same(db));
+    expect(db.isOpen, isTrue);
+    expect(await db.sessions.get(11), isNotNull);
+    expect(await db.sessions.get(22), isNull);
+    final restored = await settingsRepo.ensure();
+    expect(restored.theme, 'dark');
+    expect(restored.deviceId, 'current-device');
+    expect(restored.lastKnownPremium, isFalse);
+    expect(restored.backupHistory.first.action, 'restore');
+    expect(restored.backupHistory.first.status, 'success');
+    expect(await db.changeLogs.count(), 0);
+    await settingsRepo.update((s) => s.focusMinutes = 17);
+    expect((await settingsRepo.ensure()).focusMinutes, 17);
+  });
+
+  test('fresh installation never imports source entitlement or sync consent',
+      () async {
+    final db = await DB.instance();
+    final repo = SettingsRepository(db);
+    await repo.ensure();
+    await repo.update((s) {
+      s.deviceId = 'source';
+      s.lastKnownPremium = true;
+      s.routinePersonalizationSyncEnabled = true;
+      s.notificationPrefs.focusComplete = false;
+      s.theme = 'dark';
+    });
+    final snapshot = File('${directory.path}/source.isar');
+    await db.copyToFile(snapshot.path);
+    await db.writeTxn(() => db.settings.clear());
+    await DB.replaceWithBytes(await snapshot.readAsBytes());
+    final restored = await repo.ensure();
+    expect(restored.deviceId, isNot('source'));
+    expect(restored.deviceId, isNotEmpty);
+    expect(restored.lastKnownPremium, isFalse);
+    expect(restored.routinePersonalizationSyncEnabled, isFalse);
+    expect(restored.notificationPrefs.focusComplete, isTrue);
+    expect(restored.theme, 'dark');
+  });
+
+  test('invalid snapshot leaves records and the live database intact',
+      () async {
+    final db = await DB.instance();
+    final settingsRepo = SettingsRepository(db);
+    await settingsRepo.ensure();
+    await settingsRepo.update((s) => s.focusMinutes = 19);
+    await expectLater(DB.replaceWithBytes(Uint8List(64)), throwsA(anything));
+    expect(await DB.instance(), same(db));
+    expect(db.isOpen, isTrue);
+    expect((await settingsRepo.ensure()).focusMinutes, 19);
+    expect(
+        (await directory
+            .list()
+            .where((f) => f.path.contains('restore_'))
+            .toList()),
+        isEmpty);
   });
 
   test('old session data survives schema upgrade and buddy survives reopen',

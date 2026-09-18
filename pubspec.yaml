@@ -49,6 +49,7 @@ dependencies:
   home_widget: ^0.9.0
 
 dev_dependencies:
+  firebase_core_platform_interface: ^6.0.2
   flutter_test:
     sdk: flutter
   integration_test:

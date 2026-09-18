@@ -13,7 +13,7 @@ import 'package:record/record.dart';
 /// higher level widgets can use to build visual feedback while recording.
 class SleepSoundRecorder {
   SleepSoundRecorder({AudioRecorder? recorder})
-    : _recorder = recorder ?? AudioRecorder();
+      : _recorder = recorder ?? AudioRecorder();
 
   final AudioRecorder _recorder;
   final _amplitudeController = StreamController<double>.broadcast();
@@ -72,6 +72,7 @@ class SleepSoundRecorder {
 
   Future<void> dispose() async {
     _stopAmplitudeTimer();
+    await _recorder.dispose();
     await _amplitudeController.close();
   }
 
@@ -80,9 +81,14 @@ class SleepSoundRecorder {
     _amplitudeTimer = Timer.periodic(const Duration(milliseconds: 400), (
       timer,
     ) async {
-      final amplitude = await _recorder.getAmplitude();
-      final normalized = _normalizeDecibel(amplitude.current);
-      _amplitudeController.add(normalized);
+      try {
+        final amplitude = await _recorder.getAmplitude();
+        if (!timer.isActive || _amplitudeController.isClosed) return;
+        _amplitudeController.add(_normalizeDecibel(amplitude.current));
+      } catch (_) {
+        // A read already in flight can finish after native recorder disposal.
+        if (timer.isActive) rethrow;
+      }
     });
   }
 

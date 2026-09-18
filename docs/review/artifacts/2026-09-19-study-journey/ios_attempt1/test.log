@@ -1,0 +1,42 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/integration_test/app_boot_smoke_test.dart
+Running Xcode build...                                          
+Xcode build done.                                           56.1s
+00:00 +0: fresh app onboarding to a real one-minute study result
+dynamic_color: Dynamic color not detected on this device.
+N3B_SCREENSHOT: /Users/yumin/Library/Developer/CoreSimulator/Devices/463CDBAB-3C0A-4922-9A5D-6E1E4C985A9D/data/Containers/Data/Application/59B6E17B-D9EC-4576-BE98-7A02F9D36B3D/Library/Application Support/full_app_qa_artifacts/full_app_onboarding.png
+N3B_SCREENSHOT: /Users/yumin/Library/Developer/CoreSimulator/Devices/463CDBAB-3C0A-4922-9A5D-6E1E4C985A9D/data/Containers/Data/Application/59B6E17B-D9EC-4576-BE98-7A02F9D36B3D/Library/Application Support/full_app_qa_artifacts/full_app_home.png
+N3B_SCREENSHOT: /Users/yumin/Library/Developer/CoreSimulator/Devices/463CDBAB-3C0A-4922-9A5D-6E1E4C985A9D/data/Containers/Data/Application/59B6E17B-D9EC-4576-BE98-7A02F9D36B3D/Library/Application Support/full_app_qa_artifacts/full_app_records.png
+N3B_NOTIFICATION: TimerNotificationStatus.permissionRequired
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TypeWidgetFinder:<Found 0 widgets with type "CupertinoNavigationBarBackButton": []>
+   Which: means none were found but one was expected
+One back button expected on screen
+
+When the exception was thrown, this was the stack:
+#0      fail (package:matcher/src/expect/expect.dart:149:31)
+#1      _expect (package:matcher/src/expect/expect.dart:144:3)
+#2      expect (package:matcher/src/expect/expect.dart:56:3)
+#3      expectSync (package:flutter_test/src/widget_tester.dart:486:18)
+#4      WidgetTester.pageBack.<anonymous closure> (package:flutter_test/src/widget_tester.dart:1177:7)
+#7      TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#8      WidgetTester.pageBack (package:flutter_test/src/widget_tester.dart:1171:27)
+#9      main.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/integration_test/app_boot_smoke_test.dart:220:18)
+<asynchronous suspension>
+#10     testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#11     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 3 frames from dart:async and package:stack_trace)
+
+The test description was:
+  fresh app onboarding to a real one-minute study result
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:24 +0 -1: fresh app onboarding to a real one-minute study result [E]
+  Test failed. See exception logs above.
+  The test description was: fresh app onboarding to a real one-minute study result
+  
+00:24 +0 -1: (tearDownAll)
+00:24 +0 -1: Some tests failed.

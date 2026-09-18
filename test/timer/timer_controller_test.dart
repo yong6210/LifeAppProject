@@ -449,6 +449,37 @@ void main() {
       container.dispose();
     });
 
+    test('deletion preparation stops timer services without erasing records',
+        () async {
+      final audio = FakeTimerAudio();
+      final notifications = FakeNotificationBridge();
+      final foreground = FakeForegroundBridge();
+      final background = FakeBackgroundBridge();
+      final sessions = <Session>[];
+      final container = createContainer(
+          audio: audio,
+          notifications: notifications,
+          foreground: foreground,
+          background: background,
+          recordedSessions: sessions);
+      final controller = container.read(timerControllerProvider.notifier);
+      await controller.toggleStartStop();
+      await controller.stopForLocalDeletion();
+      final remaining = controller.state.segmentRemainingSeconds;
+      await Future<void>.delayed(const Duration(milliseconds: 1100));
+      expect(controller.state.segmentRemainingSeconds, remaining);
+      expect(audio.enabled, isFalse);
+      expect(foreground.stopCount, greaterThanOrEqualTo(1));
+      expect(background.cancelCount, greaterThanOrEqualTo(1));
+      expect(notifications.cancelTimersCount, greaterThanOrEqualTo(1));
+      expect(sessions, isEmpty);
+      // Stored recovery data is removed only by the fresh-start deletion.
+      expect(
+          (await SharedPreferences.getInstance()).getString('timer_state_v2'),
+          isNotNull);
+      container.dispose();
+    });
+
     test('reset clears running state and cancels scheduled work', () async {
       final audio = FakeTimerAudio();
       final notifications = FakeNotificationBridge();

@@ -7,6 +7,7 @@ import 'package:life_app/features/community/community_repository.dart';
 import 'package:life_app/models/community_challenge.dart';
 import 'package:life_app/providers/auth_providers.dart';
 import 'package:life_app/providers/community_challenges_provider.dart';
+import 'package:life_app/providers/online_services_policy.dart';
 
 class _FakeAuthController extends AuthController {
   _FakeAuthController(this._user);
@@ -93,6 +94,9 @@ void main() {
 
       container = ProviderContainer(
         overrides: [
+          onlineServicesPolicyProvider.overrideWithValue(
+            const OnlineServicesPolicy(accounts: true, community: true),
+          ),
           communityRepositoryProvider.overrideWithValue(fakeRepository),
           authControllerProvider.overrideWith(
             () => _FakeAuthController(mockUser),
@@ -118,6 +122,9 @@ void main() {
       container.dispose();
       container = ProviderContainer(
         overrides: [
+          onlineServicesPolicyProvider.overrideWithValue(
+            const OnlineServicesPolicy(accounts: true, community: true),
+          ),
           communityRepositoryProvider.overrideWithValue(fakeRepository),
           authControllerProvider.overrideWith(
             () => _FakeAuthController(null),

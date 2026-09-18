@@ -717,9 +717,7 @@ class _FakeJournalEntriesNotifier extends JournalEntriesNotifier {
 
 class _FakeBackupController extends BackupController {
   @override
-  Future<void> build() async {
-    state = const AsyncData(null);
-  }
+  Future<BackupOutcome?> build() async => null;
 }
 
 class _FakeRevenueCatController extends RevenueCatController {

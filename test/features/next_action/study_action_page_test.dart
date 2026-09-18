@@ -16,6 +16,7 @@ import 'package:life_app/models/routine.dart';
 class _MemoryStore extends RecentStudyActionStore {
   RecentStudyAction? value;
   bool failSave = false;
+  int saves = 0;
   bool failLoad = false;
   @override
   Future<RecentStudyAction?> load() async {
@@ -25,6 +26,7 @@ class _MemoryStore extends RecentStudyActionStore {
 
   @override
   Future<void> save(RecentStudyAction action) async {
+    saves++;
     if (failSave) throw StateError('storage failed');
     value = action;
   }
@@ -76,6 +78,7 @@ void main() {
     double width = 390,
     Future<bool> Function(Routine)? prepare,
     StudyRecommendationService? recommendationService,
+    Future<bool> Function()? existing,
   }) async {
     tester.view.physicalSize = Size(width, 900);
     tester.view.devicePixelRatio = 1;
@@ -83,6 +86,8 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(ProviderScope(
         overrides: [
+          existingStudyTimerProvider
+              .overrideWith((ref) => existing?.call() ?? Future.value(false)),
           if (recommendationService != null)
             studyRecommendationServiceProvider
                 .overrideWithValue(recommendationService),
@@ -113,6 +118,39 @@ void main() {
     await tester.tap(finder);
     await tester.pumpAndSettle();
   }
+
+  testWidgets('environment guide keeps inputs without saving or preparing',
+      (tester) async {
+    final store = _MemoryStore();
+    var prepares = 0;
+    await pump(tester, store, prepare: (_) async {
+      prepares++;
+      return true;
+    });
+    await tester.enterText(find.byKey(const Key('study-task')), 'Review notes');
+    await tester.enterText(find.byKey(const Key('study-minutes')), '12');
+    final help = find.byKey(const Key('focus-environment-help'));
+    await tester.ensureVisible(help);
+    await tester.pumpAndSettle();
+    await tester.tap(help);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('focus-environment-close')));
+    await tester.pumpAndSettle();
+    expect(
+        tester
+            .widget<TextField>(find.byKey(const Key('study-task')))
+            .controller!
+            .text,
+        'Review notes');
+    expect(
+        tester
+            .widget<TextField>(find.byKey(const Key('study-minutes')))
+            .controller!
+            .text,
+        '12');
+    expect(prepares, 0);
+    expect(store.saves, 0);
+  });
 
   testWidgets(
       'changing time invalidates old candidates and accepts only whole minutes',
@@ -261,6 +299,95 @@ void main() {
     expect(find.text('prepared-timer'), findsOneWidget);
   });
 
+  testWidgets(
+      'existing execution opens immediately without inputs or recent storage',
+      (tester) async {
+    final store = _MemoryStore()
+      ..failLoad = true
+      ..failSave = true;
+    var prepares = 0;
+    await pump(tester, store,
+        existing: () async => true,
+        prepare: (_) async {
+          prepares++;
+          return true;
+        });
+    expect(find.byKey(const Key('study-open-existing')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('study-open-existing')));
+    await tester.pumpAndSettle();
+    expect(find.text('prepared-timer'), findsOneWidget);
+    expect(store.saves, 0);
+    expect(prepares, 0);
+  });
+
+  testWidgets(
+      'restoring timer blocks replacement and then exposes the existing execution',
+      (tester) async {
+    final pending = Completer<bool>();
+    final store = _MemoryStore()
+      ..value = RecentStudyAction(
+          task: 'Original task',
+          availableMinutes: 25,
+          preference: StudyPreference.steady,
+          action: StudyActionPlanner.all(25).first);
+    final original = store.value;
+    await pump(tester, store, existing: () => pending.future);
+    expect(find.text('Checking the previous timer.'), findsOneWidget);
+    expect(
+        tester
+            .widget<OutlinedButton>(find.widgetWithText(
+                OutlinedButton, 'Open timer with these settings'))
+            .onPressed,
+        isNull);
+    pending.complete(true);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('study-open-existing')), findsOneWidget);
+    await tester.drag(find.byType(ListView), const Offset(0, -400));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Show options');
+    expect(
+        tester
+            .widget<OutlinedButton>(find
+                .widgetWithText(
+                    OutlinedButton, 'Open timer with this configuration')
+                .first)
+            .onPressed,
+        isNull);
+    expect(store.value, same(original));
+    expect(store.saves, 0);
+  });
+
+  testWidgets(
+      'failed timer check blocks preparation; fresh startup checks again',
+      (tester) async {
+    var checks = 0;
+    final store = _MemoryStore();
+    await pump(tester, store, existing: () async {
+      if (++checks == 1) throw StateError('restoration unavailable');
+      return false;
+    });
+    expect(find.textContaining('Could not check the previous timer'),
+        findsOneWidget);
+    await tapText(tester, 'Show options');
+    expect(
+        tester
+            .widget<OutlinedButton>(find
+                .widgetWithText(
+                    OutlinedButton, 'Open timer with this configuration')
+                .first)
+            .onPressed,
+        isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await pump(tester, store, existing: () async {
+      checks++;
+      return false;
+    });
+    await tapText(tester, 'Show options');
+    await tapText(tester, 'Open timer with this configuration');
+    expect(find.text('prepared-timer'), findsOneWidget);
+    expect(store.saves, 1);
+  });
+
   testWidgets('busy timer is kept and offers an explicit resume path',
       (tester) async {
     await pump(tester, _MemoryStore(), prepare: (_) async => false);
@@ -319,6 +446,19 @@ void main() {
     await tapText(tester, 'Open timer with these settings');
     expect(prepared!.steps.single.durationMinutes, 5);
     expect(store.value!.availableMinutes, 25);
+  });
+
+  testWidgets(
+      'Korean existing execution is visible immediately on a narrow screen',
+      (tester) async {
+    await pump(tester, _MemoryStore(),
+        lang: 'ko', width: 320, existing: () async => true);
+    expect(find.byKey(const Key('study-open-existing')).hitTestable(),
+        findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.byKey(const Key('study-open-existing')));
+    await tester.pumpAndSettle();
+    expect(find.text('prepared-timer'), findsOneWidget);
   });
 
   testWidgets('Korean candidates remain usable on a narrow screen',

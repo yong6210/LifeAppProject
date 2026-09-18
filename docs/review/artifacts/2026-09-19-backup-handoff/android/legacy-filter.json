@@ -1,0 +1,1 @@
+{"action":"legacy-filter","result":"PlatformException(FilePicker, Unsupported filter. Make sure that you are only using the extension without the dot, (ie., jpg instead of .jpg). This could also have happened because you are using an unsupported file extension.  If the problem persists, you may want to consider using FileType.any instead., null, null)","restored":false}

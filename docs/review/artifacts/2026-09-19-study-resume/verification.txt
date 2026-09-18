@@ -1,0 +1,7 @@
+full-tests: 00:37 +367 ~1: All tests passed!
+analyze: No issues found! (ran in 43.0s)
+android-build: ✓ Built build/app/outputs/flutter-apk/app-dev-debug.apk
+ios-build: ✓ Built build/ios/iphonesimulator/Runner.app
+iOS generated config: lib/main.dart, no QA flags
+Native device/simulator UI and user observation: not run
+Widget tests use the execution-check boundary fake; TimerController restoration checked separately with injected platform services

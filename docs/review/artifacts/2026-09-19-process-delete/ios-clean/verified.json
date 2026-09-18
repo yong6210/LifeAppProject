@@ -1,0 +1,23 @@
+{
+  "phase": "verified",
+  "requestPid": 11443,
+  "timerRemainingBeforeRequest": 298,
+  "alertsBeforeRequest": 0,
+  "foregroundBeforeRequest": false,
+  "ownedPaths": [
+    "/Users/yumin/Library/Developer/CoreSimulator/Devices/A49A1FB5-2176-49EB-96EA-40AD7B8AF2D6/data/Containers/Data/Application/6B431F58-416B-45CC-B0E2-D4D0043EA83B/Documents/schedule_entries.json",
+    "/Users/yumin/Library/Developer/CoreSimulator/Devices/A49A1FB5-2176-49EB-96EA-40AD7B8AF2D6/data/Containers/Data/Application/6B431F58-416B-45CC-B0E2-D4D0043EA83B/Documents/sleep_sound_process_qa.m4a",
+    "/Users/yumin/Library/Developer/CoreSimulator/Devices/A49A1FB5-2176-49EB-96EA-40AD7B8AF2D6/data/Containers/Data/Application/6B431F58-416B-45CC-B0E2-D4D0043EA83B/Library/Caches/share_plus/synthetic.pdf"
+  ],
+  "restartPid": 11475,
+  "deletionBeforeAppBoot": true,
+  "freshOnboarding": true,
+  "restoredSessions": 1,
+  "restoredBuddyExperience": 42,
+  "deviceKeyAbsentAfterRestore": true,
+  "journalAndActiveTimerNotRestored": true,
+  "filePickerAndShareSheetTested": false,
+  "physicalDeviceTested": false,
+  "hostStopMethod": "simctl terminate",
+  "platform": "ios"
+}

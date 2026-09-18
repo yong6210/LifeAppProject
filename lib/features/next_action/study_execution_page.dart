@@ -4,6 +4,7 @@ import 'package:life_app/features/timer/focus_finish.dart';
 import 'package:life_app/features/timer/timer_controller.dart';
 import 'package:life_app/features/timer/timer_page.dart';
 import 'package:life_app/features/timer/widgets/focus_finish_panel.dart';
+import 'package:life_app/features/timer/widgets/focus_environment_help.dart';
 import 'package:life_app/features/timer/widgets/natural_focus_result_panel.dart';
 import 'package:life_app/features/timer/widgets/timer_notification_status_card.dart';
 import 'package:life_app/l10n/app_localizations.dart';
@@ -54,6 +55,8 @@ class _StudyExecutionPageState extends ConsumerState<StudyExecutionPage> {
     final controller = ref.read(timerControllerProvider.notifier);
     final finish = ref.watch(focusFinishStateProvider);
     final completion = ref.watch(focusCompletionSaveProvider);
+    final finished = ref.watch(studyExecutionFinishedProvider) ||
+        (finish.phase == FocusFinishPhase.saved && finish.receipt != null);
     final locked = finish.phase == FocusFinishPhase.saving ||
         (finish.phase == FocusFinishPhase.failed && finish.receipt != null) ||
         completion != FocusCompletionSavePhase.idle;
@@ -92,6 +95,23 @@ class _StudyExecutionPageState extends ConsumerState<StudyExecutionPage> {
                           MaterialPageRoute<void>(
                               builder: (_) => const TimerPage())),
                   child: Text(l10n.tr('next_action_resume'))),
+            ] else if (finished) ...[
+              Text(l10n.tr('study_execution_finished'),
+                  key: const Key('study-execution-finished'),
+                  style: Theme.of(context).textTheme.headlineSmall),
+              if (controller.focusTaskLabel != null)
+                Text(controller.focusTaskLabel!,
+                    style: Theme.of(context).textTheme.titleLarge),
+              Text(l10n.tr('study_execution_finished_hint')),
+              const SizedBox(height: 12),
+              FilledButton(
+                  key: const Key('study-return-configuration'),
+                  onPressed: _busy ? null : _back,
+                  child: Text(l10n.tr('study_execution_back'))),
+              if (finish.phase == FocusFinishPhase.saved)
+                FocusFinishPanel(timer: state, task: controller.focusTaskLabel)
+              else
+                const NaturalFocusResultPanel(),
             ] else ...[
               if (controller.focusTaskLabel != null)
                 Text(controller.focusTaskLabel!,
@@ -116,6 +136,8 @@ class _StudyExecutionPageState extends ConsumerState<StudyExecutionPage> {
                           : isRest
                               ? 'study_execution_start_rest'
                               : 'study_execution_start'))),
+              if (!state.isRunning && !isRest)
+                FocusEnvironmentHelpButton(enabled: !_busy),
               if (isRest && state.isLastSegment)
                 OutlinedButton(
                     key: const Key('study-end-rest'),

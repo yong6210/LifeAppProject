@@ -10,6 +10,7 @@ import 'package:life_app/design/app_theme.dart';
 import 'package:life_app/features/home/home_dashboard.dart';
 import 'package:life_app/features/more/more_page.dart';
 import 'package:life_app/features/account/account_page.dart';
+import 'package:life_app/features/account/local_data_lifecycle.dart';
 import 'package:life_app/features/onboarding/onboarding_page.dart';
 import 'package:life_app/models/settings.dart';
 import 'package:life_app/providers/session_providers.dart';
@@ -27,16 +28,18 @@ Future<void> main() async {
   await runZonedGuarded(
     () async {
       WidgetsFlutterBinding.ensureInitialized();
-      try {
-        await FirebaseInitializer.ensureInitialized();
-      } catch (_) {
-        // Continue boot; Firebase operations will throw descriptive errors later.
-      }
-      await AnalyticsService.init();
-      await NotificationService.init();
-      await TimerWorkmanagerGuard.initialize();
-      await WidgetUpdateService.init();
-      runApp(const ProviderScope(child: MyApp()));
+      runApp(LocalDataLifecycle(boot: () async {
+        try {
+          await FirebaseInitializer.ensureInitialized();
+        } catch (_) {
+          // Keep the local app usable when optional online services fail.
+        }
+        await AnalyticsService.init();
+        await NotificationService.init();
+        await TimerWorkmanagerGuard.initialize();
+        await WidgetUpdateService.init();
+        return const ProviderScope(child: MyApp());
+      }));
     },
     (error, stack) {
       unawaited(

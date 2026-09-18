@@ -1,0 +1,13 @@
+{
+  "artifact": "build/observation/lifeapp-observation-dev-20260919.apk",
+  "bytes": 240475820,
+  "sha256": "de4051867f6921356118257dfc4345fe478142d49f23c4df3a9be53c0f833a07",
+  "badging": [
+    "package: name='com.ymcompany.lifeapp.dev' versionCode='360919' versionName='0.9.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+    "sdkVersion:'26'",
+    "targetSdkVersion:'36'",
+    "application-label:'life_app'"
+  ],
+  "kind": "ordinary dev debug app, lib/main.dart; no QA flag",
+  "physicalDeviceVerified": false
+}

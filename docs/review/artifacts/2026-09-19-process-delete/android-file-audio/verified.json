@@ -1,0 +1,23 @@
+{
+  "phase": "verified",
+  "requestPid": 5356,
+  "timerRemainingBeforeRequest": 298,
+  "alertsBeforeRequest": 0,
+  "foregroundBeforeRequest": true,
+  "ownedPaths": [
+    "/data/user/0/com.ymcompany.lifeapp.dev/app_flutter/schedule_entries.json",
+    "/data/user/0/com.ymcompany.lifeapp.dev/app_flutter/sleep_sound_process_qa.m4a",
+    "/data/user/0/com.ymcompany.lifeapp.dev/cache/share_plus/synthetic.pdf"
+  ],
+  "restartPid": 5610,
+  "deletionBeforeAppBoot": true,
+  "freshOnboarding": true,
+  "restoredSessions": 1,
+  "restoredBuddyExperience": 42,
+  "deviceKeyAbsentAfterRestore": true,
+  "journalAndActiveTimerNotRestored": true,
+  "filePickerAndShareSheetTested": false,
+  "physicalDeviceTested": false,
+  "hostStopMethod": "adb am force-stop",
+  "platform": "android"
+}

@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
@@ -5,6 +7,7 @@ import 'package:audio_session/audio_session.dart';
 import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:life_app/services/audio/sleep_sound_catalog.dart';
+import 'package:path_provider/path_provider.dart';
 
 /// Minimal contract the timer controller relies on so tests can inject fakes.
 abstract class TimerAudioEngine {
@@ -21,9 +24,17 @@ abstract class TimerAudioEngine {
 }
 
 class TimerAudioService implements TimerAudioEngine {
-  TimerAudioService() : _player = AudioPlayer();
+  TimerAudioService({
+    AudioPlayer Function()? playerFactory,
+    Future<Directory> Function()? temporaryDirectory,
+  })  : _playerFactory = playerFactory ?? AudioPlayer.new,
+        _temporaryDirectory = temporaryDirectory ?? getTemporaryDirectory {
+    _player = _playerFactory();
+  }
 
-  final AudioPlayer _player;
+  final AudioPlayer Function() _playerFactory;
+  final Future<Directory> Function() _temporaryDirectory;
+  late final AudioPlayer _player;
   final Map<String, AudioPlayer> _mixerPlayers = {};
   final Map<double, Uint8List> _toneCache = {};
   final Map<String, Uint8List> _noiseCache = {};
@@ -75,9 +86,8 @@ class TimerAudioService implements TimerAudioEngine {
     required String presetId,
   }) async {
     final catalog = await _catalogOnce();
-    _currentPresetId = presetId.isEmpty
-        ? SleepSoundCatalog.defaultPresetId
-        : presetId;
+    _currentPresetId =
+        presetId.isEmpty ? SleepSoundCatalog.defaultPresetId : presetId;
 
     if (_currentPresetId == SleepSoundCatalog.defaultPresetId) {
       _activeMixerLevels = {
@@ -157,20 +167,37 @@ class TimerAudioService implements TimerAudioEngine {
     await _stopMixer();
     final frequency = _profileFrequencies[profile] ?? 440;
     final toneBytes = await _toneBytes(frequency);
-    final source = AudioSource.uri(
-      Uri.dataFromBytes(toneBytes, mimeType: 'audio/wav'),
-    );
+    final source = await _generatedSource('tone_$frequency.wav', toneBytes);
     await _player.setLoopMode(LoopMode.one);
     await _player.setAudioSource(source);
     await _player.setVolume(0.35);
-    await _player.play();
+    _startPlayback(_player);
+  }
+
+  void _startPlayback(AudioPlayer player) {
+    // just_audio completes play() when playback ENDS. Looping ambience must
+    // not block timer notification scheduling or subsequent mixer layers.
+    unawaited(player.play().catchError((Object error, StackTrace stack) {
+      debugPrint('Timer ambience playback failed (${error.runtimeType}).');
+    }));
+  }
+
+  Future<AudioSource> _generatedSource(String name, Uint8List bytes) async {
+    // AVPlayer cannot open the data: WAV URLs used by the old generator.
+    // Keep generated audio in a bounded, app-owned cache without a HTTP proxy.
+    final root = await _temporaryDirectory();
+    final directory = Directory('${root.path}/timer_audio_cache');
+    await directory.create(recursive: true);
+    final file = File('${directory.path}/$name');
+    await file.writeAsBytes(bytes, flush: true);
+    return AudioSource.file(file.path);
   }
 
   Future<AudioPlayer> _ensureLayerPlayer(
     String layerId,
     SleepSoundLayer layer,
   ) async {
-    final player = _mixerPlayers.putIfAbsent(layerId, () => AudioPlayer());
+    final player = _mixerPlayers.putIfAbsent(layerId, _playerFactory);
     final expectedSource =
         layer.asset ?? 'generated:${layer.fallbackNoise ?? layerId}';
     if (_layerSources[layerId] == expectedSource &&
@@ -194,9 +221,8 @@ class TimerAudioService implements TimerAudioEngine {
 
     final fallbackType = layer.fallbackNoise ?? layerId;
     final data = await _noiseBytes(fallbackType);
-    await player.setAudioSource(
-      AudioSource.uri(Uri.dataFromBytes(data, mimeType: 'audio/wav')),
-    );
+    await player.setAudioSource(await _generatedSource(
+        'noise_${Uri.encodeComponent(fallbackType)}.wav', data));
     await player.setLoopMode(LoopMode.one);
     _layerSources[layerId] = 'generated:$fallbackType';
     return player;
@@ -220,7 +246,7 @@ class TimerAudioService implements TimerAudioEngine {
       final player = await _ensureLayerPlayer(entry.key, layer);
       await player.setVolume(level);
       if (!player.playing) {
-        await player.play();
+        _startPlayback(player);
       }
       retained.add(entry.key);
     }

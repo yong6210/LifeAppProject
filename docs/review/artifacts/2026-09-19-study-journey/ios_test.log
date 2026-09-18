@@ -1,0 +1,17 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/integration_test/app_boot_smoke_test.dart
+Running Xcode build...                                          
+Xcode build done.                                           47.2s
+00:00 +0: fresh app onboarding to a real one-minute study result
+dynamic_color: Dynamic color not detected on this device.
+N3B_SCREENSHOT: /Users/yumin/Library/Developer/CoreSimulator/Devices/463CDBAB-3C0A-4922-9A5D-6E1E4C985A9D/data/Containers/Data/Application/9D378878-346F-4D6F-871D-D73CA58F4176/Library/Application Support/full_app_qa_artifacts/full_app_onboarding.png
+N3B_SCREENSHOT: /Users/yumin/Library/Developer/CoreSimulator/Devices/463CDBAB-3C0A-4922-9A5D-6E1E4C985A9D/data/Containers/Data/Application/9D378878-346F-4D6F-871D-D73CA58F4176/Library/Application Support/full_app_qa_artifacts/full_app_home.png
+N3B_SCREENSHOT: /Users/yumin/Library/Developer/CoreSimulator/Devices/463CDBAB-3C0A-4922-9A5D-6E1E4C985A9D/data/Containers/Data/Application/9D378878-346F-4D6F-871D-D73CA58F4176/Library/Application Support/full_app_qa_artifacts/full_app_records.png
+N3B_NOTIFICATION: TimerNotificationStatus.permissionRequired
+N3B_SCREENSHOT: /Users/yumin/Library/Developer/CoreSimulator/Devices/463CDBAB-3C0A-4922-9A5D-6E1E4C985A9D/data/Containers/Data/Application/9D378878-346F-4D6F-871D-D73CA58F4176/Library/Application Support/full_app_qa_artifacts/full_app_study_resume.png
+N3B_NATIVE_RESULT: activeSeconds=60; records=1; notification=TimerNotificationStatus.notScheduled
+N3B_SCREENSHOT: /Users/yumin/Library/Developer/CoreSimulator/Devices/463CDBAB-3C0A-4922-9A5D-6E1E4C985A9D/data/Containers/Data/Application/9D378878-346F-4D6F-871D-D73CA58F4176/Library/Application Support/full_app_qa_artifacts/full_app_study_result.png
+N3B_SCREENSHOT: /Users/yumin/Library/Developer/CoreSimulator/Devices/463CDBAB-3C0A-4922-9A5D-6E1E4C985A9D/data/Containers/Data/Application/9D378878-346F-4D6F-871D-D73CA58F4176/Library/Application Support/full_app_qa_artifacts/full_app_study_finished.png
+N3B_SCREENSHOT: /Users/yumin/Library/Developer/CoreSimulator/Devices/463CDBAB-3C0A-4922-9A5D-6E1E4C985A9D/data/Containers/Data/Application/9D378878-346F-4D6F-871D-D73CA58F4176/Library/Application Support/full_app_qa_artifacts/full_app_study_second_result.png
+STUDY_JOURNEY_QA: first=60s; second=5s; records=2; distinct execution IDs; no unfinished execution
+01:41 +1: (tearDownAll)
+01:42 +1: All tests passed!

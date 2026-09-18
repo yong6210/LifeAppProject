@@ -1,0 +1,90 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart                                                                                               00:01 +0: loading /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart                                                                                               00:01 +0: pause at deadline commits focus before the next tick (rest: false)                                                                                                                           00:02 +0: pause at deadline commits focus before the next tick (rest: false)                                                                                                                           00:02 +0: pause at deadline commits focus before the next tick (rest: false)                                                                                                                           
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: an object with length of <1>
+  Actual: []
+   Which: has length of <0>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:189:7)
+<asynchronous suspension>
+#5      main.timerTest.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:106:9)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart line 189
+The test description was:
+  pause at deadline commits focus before the next tick (rest: false)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:02 +0 -1: pause at deadline commits focus before the next tick (rest: false) [E]                                                                                                                    
+  Test failed. See exception logs above.
+  The test description was: pause at deadline commits focus before the next tick (rest: false)
+  
+
+To run this test again: /Users/yumin/.cache/life-app-sdks/flutter-3.35.3/bin/cache/dart-sdk/bin/dart test /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart -p vm --plain-name 'pause at deadline commits focus before the next tick (rest: false)'
+00:02 +0 -1: pause at deadline commits focus before the next tick (rest: true)                                                                                                                         00:02 +0 -1: pause at deadline commits focus before the next tick (rest: true)                                                                                                                         
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: an object with length of <1>
+  Actual: []
+   Which: has length of <0>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:189:7)
+<asynchronous suspension>
+#5      main.timerTest.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:106:9)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart line 189
+The test description was:
+  pause at deadline commits focus before the next tick (rest: true)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:02 +0 -2: pause at deadline commits focus before the next tick (rest: true) [E]                                                                                                                     
+  Test failed. See exception logs above.
+  The test description was: pause at deadline commits focus before the next tick (rest: true)
+  
+
+To run this test again: /Users/yumin/.cache/life-app-sdks/flutter-3.35.3/bin/cache/dart-sdk/bin/dart test /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart -p vm --plain-name 'pause at deadline commits focus before the next tick (rest: true)'
+00:02 +0 -2: deadline pause with failed record keeps a same-ID retry                                                                                                                                   00:02 +0 -2: deadline pause with failed record keeps a same-ID retry                                                                                                                                   
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: FocusCompletionSavePhase:<FocusCompletionSavePhase.failed>
+  Actual: FocusCompletionSavePhase:<FocusCompletionSavePhase.idle>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:210:5)
+<asynchronous suspension>
+#5      main.timerTest.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:106:9)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart line 210
+The test description was:
+  deadline pause with failed record keeps a same-ID retry
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:02 +0 -3: deadline pause with failed record keeps a same-ID retry [E]                                                                                                                               
+  Test failed. See exception logs above.
+  The test description was: deadline pause with failed record keeps a same-ID retry
+  
+
+To run this test again: /Users/yumin/.cache/life-app-sdks/flutter-3.35.3/bin/cache/dart-sdk/bin/dart test /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart -p vm --plain-name 'deadline pause with failed record keeps a same-ID retry'
+00:02 +0 -3: background guard uses the same deadline after ticks and pauses                                                                                                                            00:02 +1 -3: background guard uses the same deadline after ticks and pauses                                                                                                                            00:02 +1 -3: running snapshot restores from deadline without counting elapsed twice                                                                                                                    00:02 +2 -3: running snapshot restores from deadline without counting elapsed twice                                                                                                                    00:02 +2 -3: next segment retains its deadline and completes                                                                                                                                           00:02 +3 -3: next segment retains its deadline and completes                                                                                                                                           00:02 +3 -3: late restore splits active time at midnight using the old deadline                                                                                                                        00:02 +4 -3: late restore splits active time at midnight using the old deadline                                                                                                                        00:02 +4 -3: Some tests failed.                                                                                                                                                                        

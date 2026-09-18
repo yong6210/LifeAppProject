@@ -19,6 +19,7 @@ import 'package:life_app/widgets/glass_card.dart';
 import 'package:life_app/widgets/modern_animations.dart';
 import 'package:life_app/widgets/page_frame.dart';
 import 'package:life_app/widgets/product_primitives.dart';
+import 'package:life_app/providers/online_services_policy.dart';
 
 part 'life_buddy_sections.dart';
 
@@ -28,6 +29,8 @@ class LifeBuddyPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final onlineRewards =
+        ref.watch(onlineServicesPolicyProvider).buddyRewardsEnabled;
     final stateAsync = ref.watch(lifeBuddyStateProvider);
     final buffs = ref.watch(lifeBuddyBuffsProvider);
     final service = ref.watch(lifeBuddyServiceProvider);
@@ -103,15 +106,23 @@ class LifeBuddyPage extends ConsumerWidget {
                   const SizedBox(height: 24),
                   _BuffSummary(buffs: buffs),
                   const SizedBox(height: 24),
-                  _QuestActionCard(level: state.level),
+                  if (onlineRewards)
+                    _QuestActionCard(level: state.level)
+                  else
+                    AppInfoBanner(
+                      icon: Icons.info_outline,
+                      message: l10n.tr('lifebuddy_local_description'),
+                    ),
                   const SizedBox(height: 24),
-                  const _CoinBalanceBanner(),
-                  const SizedBox(height: 24),
-                  _UpcomingDecorCard(
-                    items: upcomingDecor,
-                    currentLevel: state.level,
-                  ),
-                  const SizedBox(height: 24),
+                  if (onlineRewards) ...[
+                    const _CoinBalanceBanner(),
+                    const SizedBox(height: 24),
+                    _UpcomingDecorCard(
+                      items: upcomingDecor,
+                      currentLevel: state.level,
+                    ),
+                    const SizedBox(height: 24),
+                  ],
                   ...slotWidgets,
                 ],
               ),

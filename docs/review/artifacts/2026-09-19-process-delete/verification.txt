@@ -1,0 +1,24 @@
+Final process-deletion/audio verification — 2026-09-19
+Synthetic emulator/simulator data only. No physical-device or participant testing.
+
+life-process-full-tests-final.log
+00:31 +345 ~1: All tests passed!
+
+life-process-analyze-final.log
+No issues found! (ran in 17.4s)
+
+life-process-android-file-run.log
+REQUESTED: first OS pid 5356
+VERIFIED: restarted OS pid 5610; v2 restored
+
+life-process-ios-clean-run.log
+REQUESTED: first OS pid 11443
+VERIFIED: restarted OS pid 11475; v2 restored
+
+life-process-app-build.log
+✓ Built build/app/outputs/flutter-apk/app-dev-debug.apk
+
+life-process-ios-app-build.log
+Xcode build done.                                           38.1s
+✓ Built build/ios/iphonesimulator/Runner.app
+Ordinary lib/main.dart, QA flag absent in final generated iOS config.

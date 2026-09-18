@@ -1,0 +1,59 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart                                                                                               00:01 +0: loading /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart                                                                                               00:01 +0: cancelled finish at zero preserves the real end on resume (reopen: false)                                                                                                                    00:01 +0: cancelled finish at zero preserves the real end on resume (reopen: false)                                                                                                                    
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: DateTime:<2026-09-19 10:01:00.000Z>
+  Actual: DateTime:<2026-09-19 10:06:00.000Z>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:223:7)
+<asynchronous suspension>
+#5      main.timerTest.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:106:9)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart line 223
+The test description was:
+  cancelled finish at zero preserves the real end on resume (reopen: false)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -1: cancelled finish at zero preserves the real end on resume (reopen: false) [E]                                                                                                             
+  Test failed. See exception logs above.
+  The test description was: cancelled finish at zero preserves the real end on resume (reopen: false)
+  
+
+To run this test again: /Users/yumin/.cache/life-app-sdks/flutter-3.35.3/bin/cache/dart-sdk/bin/dart test /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart -p vm --plain-name 'cancelled finish at zero preserves the real end on resume (reopen: false)'
+00:01 +0 -1: cancelled finish at zero preserves the real end on resume (reopen: true)                                                                                                                  00:01 +0 -1: cancelled finish at zero preserves the real end on resume (reopen: true)                                                                                                                  
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: DateTime:<2026-09-19 10:01:00.000Z>
+  Actual: DateTime:<2026-09-19 10:06:00.000Z>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:223:7)
+<asynchronous suspension>
+#5      main.timerTest.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:106:9)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart line 223
+The test description was:
+  cancelled finish at zero preserves the real end on resume (reopen: true)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -2: cancelled finish at zero preserves the real end on resume (reopen: true) [E]                                                                                                              
+  Test failed. See exception logs above.
+  The test description was: cancelled finish at zero preserves the real end on resume (reopen: true)
+  
+
+To run this test again: /Users/yumin/.cache/life-app-sdks/flutter-3.35.3/bin/cache/dart-sdk/bin/dart test /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart -p vm --plain-name 'cancelled finish at zero preserves the real end on resume (reopen: true)'
+00:01 +0 -2: Some tests failed.                                                                                                                                                                        

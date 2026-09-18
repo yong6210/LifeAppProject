@@ -109,6 +109,17 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets('local account explains device storage without a login action',
+      (tester) async {
+    await pumpAccountPage(tester,
+        status: nonPremiumStatus, samples: [], settings: Settings());
+    expect(find.text('local_storage_title'), findsOneWidget);
+    expect(find.text('local_storage_description'), findsOneWidget);
+    expect(find.byIcon(Icons.login), findsNothing);
+    expect(find.byIcon(Icons.logout), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('free users can scroll to timer diagnostics', (
     tester,
   ) async {

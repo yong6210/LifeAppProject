@@ -12,6 +12,26 @@ import 'package:life_app/l10n/l10n_loader.dart';
 class NotificationService {
   static final _plugin = FlutterLocalNotificationsPlugin();
   static bool _initialized = false;
+  static bool _deletionBlocked = false;
+
+  static void blockForDeletion() => _deletionBlocked = true;
+
+  static void _checkDeletionBarrier() {
+    if (_deletionBlocked) {
+      throw const NotificationScheduleException('local_deletion_pending');
+    }
+  }
+
+  static Future<void> cancelAllForDeletion() async {
+    blockForDeletion();
+    await init();
+    await _plugin.cancelAll();
+    if ((await _plugin.pendingNotificationRequests()).isNotEmpty) {
+      throw const NotificationScheduleException('cancellation_unconfirmed');
+    }
+  }
+
+  static void resumeAfterDeletion() => _deletionBlocked = false;
   static Future<void>? _initializing;
   static bool _tzInitialized = false;
 
@@ -57,6 +77,7 @@ class NotificationService {
   @visibleForTesting
   static void resetForTesting() {
     _initialized = false;
+    _deletionBlocked = false;
     _initializing = null;
     _tzInitialized = false;
   }
@@ -151,6 +172,7 @@ class NotificationService {
       iOS: darwinDetails,
       macOS: darwinDetails,
     );
+    _checkDeletionBarrier();
     await _plugin.show(
       1001,
       l10n.tr('notification_timer_done_title'),
@@ -179,6 +201,7 @@ class NotificationService {
       macOS: darwinDetails,
     );
 
+    _checkDeletionBarrier();
     await _plugin.show(1201, title, body, details);
   }
 
@@ -211,6 +234,7 @@ class NotificationService {
 
     final tzDateTime = tz.TZDateTime.from(scheduledAt, tz.UTC);
 
+    _checkDeletionBarrier();
     await _plugin.zonedSchedule(
       id,
       title,
@@ -261,6 +285,7 @@ class NotificationService {
       await cancelNotificationRange(baseId, 4);
       for (final entry in requests.entries) {
         final isFinal = entry.key == baseId + 3;
+        _checkDeletionBarrier();
         await _plugin.zonedSchedule(
           entry.key,
           l10n.tr(isFinal
@@ -361,6 +386,7 @@ class NotificationService {
       macOS: DarwinNotificationDetails(),
     );
 
+    _checkDeletionBarrier();
     await _plugin.zonedSchedule(
       _journalReminderId,
       title,

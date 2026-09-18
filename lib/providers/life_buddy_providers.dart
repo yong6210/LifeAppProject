@@ -7,6 +7,7 @@ import 'package:life_app/repositories/life_buddy_repository.dart';
 import 'package:life_app/services/life_buddy/life_buddy_quest_store.dart';
 import 'package:life_app/services/life_buddy/life_buddy_remote_service.dart';
 import 'package:life_app/providers/auth_providers.dart';
+import 'package:life_app/providers/online_services_policy.dart';
 
 final lifeBuddyServiceProvider = Provider<LifeBuddyService>((ref) {
   return LifeBuddyService();
@@ -20,7 +21,9 @@ final lifeBuddyRepositoryProvider = FutureProvider<LifeBuddyRepository>((
 });
 
 final lifeBuddyRemoteServiceProvider = Provider<LifeBuddyRemoteService>((ref) {
-  return LifeBuddyRemoteService();
+  return LifeBuddyRemoteService(
+    enabled: ref.watch(onlineServicesPolicyProvider).buddyRewardsEnabled,
+  );
 });
 
 final lifeBuddyQuestClaimingProvider = Provider<ValueNotifier<bool>>((ref) {
@@ -50,10 +53,10 @@ class LifeBuddyInventory {
   });
 
   factory LifeBuddyInventory.initial() => const LifeBuddyInventory(
-    ownedDecorIds: {'bed_basic'},
-    coins: 0,
-    isPremiumUser: false,
-  );
+        ownedDecorIds: {'bed_basic'},
+        coins: 0,
+        isPremiumUser: false,
+      );
 
   factory LifeBuddyInventory.fromMap(Map<String, dynamic>? data) {
     final ownedRaw = data?['owned'];
@@ -94,10 +97,16 @@ class LifeBuddyInventory {
 class LifeBuddyInventoryController extends AsyncNotifier<LifeBuddyInventory> {
   @override
   Future<LifeBuddyInventory> build() async {
+    if (!ref.watch(onlineServicesPolicyProvider).buddyRewardsEnabled) {
+      return LifeBuddyInventory.initial();
+    }
     return _fetchInventory();
   }
 
   Future<LifeBuddyInventory> _fetchInventory() async {
+    if (!ref.read(onlineServicesPolicyProvider).buddyRewardsEnabled) {
+      return LifeBuddyInventory.initial();
+    }
     final auth = ref.read(firebaseAuthProvider);
     if (auth == null) {
       return LifeBuddyInventory.initial();
@@ -119,6 +128,7 @@ class LifeBuddyInventoryController extends AsyncNotifier<LifeBuddyInventory> {
   }
 
   Future<void> refresh() async {
+    if (!ref.read(onlineServicesPolicyProvider).buddyRewardsEnabled) return;
     state = const AsyncLoading();
     try {
       final inventory = await _fetchInventory();
@@ -132,6 +142,7 @@ class LifeBuddyInventoryController extends AsyncNotifier<LifeBuddyInventory> {
     required String decorId,
     int? remainingCoins,
   }) async {
+    if (!ref.read(onlineServicesPolicyProvider).buddyRewardsEnabled) return;
     final current = state.asData?.value ?? await future;
     final updatedOwned = {...current.ownedDecorIds, decorId};
     final updated = current.copyWith(
@@ -142,6 +153,7 @@ class LifeBuddyInventoryController extends AsyncNotifier<LifeBuddyInventory> {
   }
 
   Future<void> applyQuestReward(int coins) async {
+    if (!ref.read(onlineServicesPolicyProvider).buddyRewardsEnabled) return;
     if (coins == 0) return;
     final current = state.asData?.value ?? await future;
     final updatedCoins = current.coins + coins;
@@ -153,7 +165,7 @@ class LifeBuddyInventoryController extends AsyncNotifier<LifeBuddyInventory> {
 
 final lifeBuddyInventoryProvider =
     AsyncNotifierProvider<LifeBuddyInventoryController, LifeBuddyInventory>(
-      LifeBuddyInventoryController.new,
-    );
+  LifeBuddyInventoryController.new,
+);
 
 final lifeBuddyUnlockingDecorProvider = StateProvider<String?>((ref) => null);

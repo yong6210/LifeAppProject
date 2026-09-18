@@ -1,0 +1,28 @@
+{
+  "platform": "ios",
+  "device": "463CDBAB-3C0A-4922-9A5D-6E1E4C985A9D",
+  "command": [
+    "tool/flutterw",
+    "test",
+    "integration_test/app_boot_smoke_test.dart",
+    "-d",
+    "463CDBAB-3C0A-4922-9A5D-6E1E4C985A9D",
+    "--flavor",
+    "dev",
+    "--dart-define=FLAVOR=dev",
+    "--no-pub",
+    "--reporter",
+    "expanded"
+  ],
+  "exitCode": 0,
+  "physicalDevice": false,
+  "syntheticTask": true,
+  "deviceName": "LifeApp Study Journey QA 20260919 / iPhone 16 Pro iOS 18.6",
+  "language": "ko",
+  "firstFocusSeconds": 60,
+  "secondFocusSeconds": 5,
+  "recordCount": 2,
+  "distinctExecutionIds": true,
+  "unfinishedExecution": false,
+  "notificationPermission": "not granted; delivery not verified"
+}

@@ -71,6 +71,22 @@ class WidgetUpdateService {
     }
   }
 
+  /// Clearing uses the plugin directly: a failed refresh must not skip erasure.
+  static Future<void> clearForDeletion() async {
+    if (!Platform.isIOS && !Platform.isAndroid) return;
+    await HomeWidget.setAppGroupId(_appGroupId);
+    for (final key in ['today_focus', 'today_workout', 'today_sleep']) {
+      if (await HomeWidget.saveWidgetData<String>(key, null) == false) {
+        throw StateError('Widget data deletion failed');
+      }
+      if (await HomeWidget.getWidgetData<String>(key) != null) {
+        throw StateError('Widget data remains');
+      }
+    }
+    // Data verification is separate from whether a widget is installed.
+    await _dispatchUpdate();
+  }
+
   static Future<bool?> _dispatchUpdate() async {
     if (Platform.isIOS) {
       for (final kind in _iOSWidgetKinds) {

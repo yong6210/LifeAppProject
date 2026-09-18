@@ -24,6 +24,7 @@ import 'package:life_app/widgets/glass_card.dart';
 import 'package:life_app/widgets/modern_animations.dart';
 import 'package:life_app/widgets/page_frame.dart';
 import 'package:life_app/widgets/product_primitives.dart';
+import 'package:life_app/providers/online_services_policy.dart';
 
 part 'home_dashboard_sections.dart';
 
@@ -54,6 +55,7 @@ class HomeDashboardTab extends ConsumerWidget {
 
     final banner = _buildSyncBanner(
       context: context,
+      syncEnabled: ref.watch(onlineServicesPolicyProvider).syncEnabled,
       syncState: syncState,
       authState: authState,
       l10n: l10n,

@@ -30,17 +30,22 @@ class FlutterSecureStorageWrapper implements SecureStorage {
 
 class EncryptionKeyManager {
   EncryptionKeyManager({SecureStorage? storage})
-    : _storage = storage ?? const FlutterSecureStorageWrapper();
+      : _storage = storage ?? const FlutterSecureStorageWrapper();
 
   final SecureStorage _storage;
   static const _storageKey = 'life_app_backup_key_v1';
 
-  Future<SecretKey> obtainKey() async {
+  Future<SecretKey?> readExistingKey() async {
     final existing = await _storage.read(key: _storageKey);
-    if (existing != null) {
-      final bytes = base64Decode(existing);
-      return SecretKey(bytes);
-    }
+    if (existing == null) return null;
+    final bytes = base64Decode(existing);
+    if (bytes.length != 32) throw const FormatException('Invalid backup key.');
+    return SecretKey(bytes);
+  }
+
+  Future<SecretKey> obtainKey() async {
+    final existing = await readExistingKey();
+    if (existing != null) return existing;
 
     final random = Random.secure();
     final bytes = Uint8List(32);

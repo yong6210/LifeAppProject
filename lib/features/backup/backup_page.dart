@@ -4,11 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:life_app/design/app_theme.dart';
+import 'package:life_app/features/backup/backup_recovery_dialog.dart';
+import 'package:life_app/services/backup/backup_recovery_code.dart';
 import 'package:life_app/l10n/app_localizations.dart';
 import 'package:life_app/models/settings.dart';
 import 'package:life_app/providers/backup_providers.dart';
 import 'package:life_app/providers/settings_providers.dart';
 import 'package:life_app/services/backup/backup_provider_catalog.dart';
+import 'package:life_app/services/backup/backup_service.dart';
 import 'package:life_app/widgets/glass_card.dart';
 import 'package:life_app/widgets/page_frame.dart';
 import 'package:life_app/widgets/product_primitives.dart';
@@ -19,19 +22,30 @@ class BackupPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    ref.listen<AsyncValue<void>>(backupControllerProvider, (previous, next) {
+    ref.listen<AsyncValue<BackupOutcome?>>(backupControllerProvider,
+        (previous, next) {
       next.whenOrNull(
         error: (error, _) {
           showAppMessageSnackBar(
             context,
-            l10n.tr('backup_error_message', {'error': error.toString()}),
+            l10n.tr('backup_error_message', {
+              'error': error is BackupRestoreException
+                  ? l10n.tr(error.messageKey)
+                  : error.toString()
+            }),
             backgroundColor: Theme.of(context).colorScheme.errorContainer,
             foregroundColor: Theme.of(context).colorScheme.onErrorContainer,
           );
         },
-        data: (_) {
-          if (previous?.isLoading == true) {
-            showAppMessageSnackBar(context, l10n.tr('backup_success_toast'));
+        data: (outcome) {
+          if (previous?.isLoading == true && outcome != null) {
+            showAppMessageSnackBar(
+                context,
+                l10n.tr(switch (outcome) {
+                  BackupOutcome.restored => 'backup_restore_success',
+                  BackupOutcome.saved => 'backup_save_confirmed',
+                  BackupOutcome.exportUnconfirmed => 'backup_save_unconfirmed',
+                }));
           }
         },
       );
@@ -40,7 +54,9 @@ class BackupPage extends ConsumerWidget {
     final backupState = ref.watch(backupControllerProvider);
     final isLoading = backupState.isLoading;
     final errorMessage = backupState.whenOrNull(
-      error: (error, _) => error.toString(),
+      error: (error, _) => error is BackupRestoreException
+          ? l10n.tr(error.messageKey)
+          : error.toString(),
     );
 
     final settingsAsync = ref.watch(settingsFutureProvider);
@@ -105,6 +121,11 @@ class BackupPage extends ConsumerWidget {
                         ],
                       ),
                       const SizedBox(height: 24),
+                      AppInfoBanner(
+                        icon: Icons.info_outline,
+                        message: l10n.tr('backup_scope_notice'),
+                      ),
+                      const SizedBox(height: 16),
                       // Last backup info
                       GlassCard(
                         padding: const EdgeInsets.all(20),
@@ -178,15 +199,59 @@ class _BackupActions extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    Future<void> backup({bool share = false}) async {
+      await ref.read(backupControllerProvider.notifier).performBackup(
+            share: share,
+            sharePositionOrigin: () {
+              if (!context.mounted) return null;
+              final box = context.findRenderObject();
+              if (box is! RenderBox || !box.attached || !box.hasSize) {
+                return null;
+              }
+              final bounds = box.localToGlobal(Offset.zero) & box.size;
+              return bounds.intersect(Offset.zero & MediaQuery.sizeOf(context));
+            },
+            confirmSaved: (fileName) async {
+              if (!context.mounted) return false;
+              return await showDialog<bool>(
+                    context: context,
+                    builder: (dialogContext) => AlertDialog(
+                      title: Text(l10n.tr('backup_save_check_title')),
+                      content: SingleChildScrollView(
+                        child: Text(l10n.tr('backup_save_check_body', {
+                          'file': fileName,
+                        })),
+                      ),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(dialogContext, false),
+                          child: Text(l10n.tr('backup_save_check_later')),
+                        ),
+                        FilledButton(
+                          onPressed: () => Navigator.pop(dialogContext, true),
+                          child: Text(l10n.tr('backup_save_check_confirm')),
+                        ),
+                      ],
+                    ),
+                  ) ??
+                  false;
+            },
+            requestRecoveryCode: () async {
+              final code = BackupRecoveryCode.generate();
+              if (!context.mounted) return null;
+              return showDialog<String>(
+                context: context,
+                builder: (_) => BackupRecoveryDialog(generatedCode: code),
+              );
+            },
+          );
+    }
+
     final backupCard = _BackupActionCard(
-      icon: Icons.cloud_upload_outlined,
+      icon: Icons.save_alt,
       label: l10n.tr('backup_action_backup'),
       emphasized: true,
-      onTap: isLoading
-          ? null
-          : () async {
-              await ref.read(backupControllerProvider.notifier).performBackup();
-            },
+      onTap: isLoading ? null : () => backup(),
     );
     final restoreCard = _BackupActionCard(
       icon: Icons.cloud_download_outlined,
@@ -194,33 +259,69 @@ class _BackupActions extends ConsumerWidget {
       onTap: isLoading
           ? null
           : () async {
-              await ref
-                  .read(backupControllerProvider.notifier)
-                  .performRestore();
+              await ref.read(backupControllerProvider.notifier).performRestore(
+                  requestRecoveryCode: () async {
+                if (!context.mounted) return null;
+                return showDialog<String>(
+                  context: context,
+                  builder: (_) => const BackupRecoveryDialog(),
+                );
+              }, confirm: (metadata) async {
+                if (!context.mounted) return false;
+                return await showDialog<bool>(
+                      context: context,
+                      builder: (dialogContext) => AlertDialog(
+                        title: Text(l10n.tr('backup_restore_confirm_title')),
+                        content: Text(l10n.tr('backup_restore_confirm_body', {
+                          'date': DateFormat.yMd()
+                              .add_Hm()
+                              .format(metadata.createdAt.toLocal()),
+                        })),
+                        actions: [
+                          TextButton(
+                              onPressed: () =>
+                                  Navigator.pop(dialogContext, false),
+                              child: Text(l10n.tr('backup_restore_cancel'))),
+                          FilledButton(
+                              onPressed: () =>
+                                  Navigator.pop(dialogContext, true),
+                              child: Text(l10n.tr('backup_action_restore'))),
+                        ],
+                      ),
+                    ) ??
+                    false;
+              });
             },
     );
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final stackCards = constraints.maxWidth < 460;
-        if (stackCards) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+    return Column(children: [
+      LayoutBuilder(
+        builder: (context, constraints) {
+          final stackCards = constraints.maxWidth < 460;
+          if (stackCards) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                backupCard,
+                const SizedBox(height: 12),
+                restoreCard,
+              ],
+            );
+          }
+          return Row(
             children: [
-              backupCard,
-              const SizedBox(height: 12),
-              restoreCard,
+              Expanded(child: backupCard),
+              const SizedBox(width: 12),
+              Expanded(child: restoreCard),
             ],
           );
-        }
-        return Row(
-          children: [
-            Expanded(child: backupCard),
-            const SizedBox(width: 12),
-            Expanded(child: restoreCard),
-          ],
-        );
-      },
-    );
+        },
+      ),
+      TextButton.icon(
+        onPressed: isLoading ? null : () => backup(share: true),
+        icon: const Icon(Icons.share_outlined),
+        label: Text(l10n.tr('backup_action_share')),
+      ),
+    ]);
   }
 }
 

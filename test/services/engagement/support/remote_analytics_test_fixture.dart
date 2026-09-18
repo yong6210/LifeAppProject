@@ -7,6 +7,7 @@ import 'package:life_app/services/analytics/analytics_service.dart';
 import 'package:life_app/services/engagement/community_reward_remote_service.dart';
 import 'package:life_app/services/remote_config/remote_config_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:life_app/providers/online_services_policy.dart';
 
 class CapturedAnalyticsEvent {
   const CapturedAnalyticsEvent({
@@ -65,6 +66,9 @@ ProviderContainer buildRemoteAnalyticsProviderContainer({
 
   return ProviderContainer(
     overrides: [
+      onlineServicesPolicyProvider.overrideWithValue(
+        const OnlineServicesPolicy(accounts: true, community: true),
+      ),
       firebaseAuthProvider.overrideWithValue(auth),
       remoteConfigProvider.overrideWith((ref) => remoteSnapshot),
       communityRewardRemoteServiceProvider.overrideWithValue(remoteService),

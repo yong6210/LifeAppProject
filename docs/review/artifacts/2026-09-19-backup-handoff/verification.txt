@@ -1,0 +1,7 @@
+tests: 00:03 +28: All tests passed!
+full-tests: 00:39 +355 ~1: All tests passed!
+analyze: No issues found! (ran in 47.9s)
+app-build: ✓ Built build/app/outputs/flutter-apk/app-dev-debug.apk
+ios-build: ✓ Built build/ios/iphonesimulator/Runner.app
+iOS generated config: lib/main.dart, no QA defines
+QA APK SHA256: 553fc7445176c0821b01cd4e52755f604ba31d14bf49117f2611e251ad48040f

@@ -1,0 +1,28 @@
+{
+  "platform": "android",
+  "device": "emulator-5582",
+  "command": [
+    "tool/flutterw",
+    "test",
+    "integration_test/app_boot_smoke_test.dart",
+    "-d",
+    "emulator-5582",
+    "--flavor",
+    "dev",
+    "--dart-define=FLAVOR=dev",
+    "--no-pub",
+    "--reporter",
+    "expanded"
+  ],
+  "exitCode": 0,
+  "physicalDevice": false,
+  "syntheticTask": true,
+  "deviceName": "lifeapp_study_journey_20260919 / Pixel 7 API 34",
+  "language": "en",
+  "firstFocusSeconds": 60,
+  "secondFocusSeconds": 5,
+  "recordCount": 2,
+  "distinctExecutionIds": true,
+  "unfinishedExecution": false,
+  "notificationPermission": "not granted; delivery not verified"
+}

@@ -1,0 +1,15 @@
+Running Gradle task 'assembleDevDebug'...                          22.8s
+✓ Built build/app/outputs/flutter-apk/app-dev-debug.apk
+
+Building com.ymcompany.lifeapp.dev for simulator (ios)...
+Running Xcode build...                                          
+Xcode build done.                                           75.6s
+✓ Built build/ios/iphonesimulator/Runner.app
+
+FLUTTER_TARGET=lib/main.dart; QA/VERIFY defines absent
+
+Pinned observation APK unchanged: 4566e267e4363ae45a7ccc1e86825a9c80a6ca946d2ddd479409d1c4d14bbe64
+
+No physical devices tested. Dedicated emulator and simulator shut down.
+
+Current source changes: integration test and documentation only. Unit/widget suite not rerun this turn.

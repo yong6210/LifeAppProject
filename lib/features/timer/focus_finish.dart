@@ -13,6 +13,10 @@ final focusCompletionSaveProvider = StateProvider<FocusCompletionSavePhase>(
   (ref) => FocusCompletionSavePhase.idle,
 );
 
+/// Presentation state for a successfully closed study configuration. This is
+/// not evidence of task completion and is not persisted as a study result.
+final studyExecutionFinishedProvider = StateProvider<bool>((ref) => false);
+
 /// Frozen payload used for both DB retries and the on-device receipt.
 class FocusFinishReceipt {
   const FocusFinishReceipt(

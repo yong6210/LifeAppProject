@@ -11,10 +11,14 @@ import 'package:life_app/models/change_log.dart';
 import 'package:life_app/repositories/change_log_repository.dart';
 import 'package:life_app/repositories/daily_summary_repository.dart';
 import 'package:life_app/repositories/settings_repository.dart';
+import 'package:life_app/providers/online_services_policy.dart';
 
 final firestoreSyncServiceProvider = FutureProvider<FirestoreSyncService>((
   ref,
 ) async {
+  if (!ref.watch(onlineServicesPolicyProvider).syncEnabled) {
+    throw UnsupportedError('Cloud sync is disabled in this build.');
+  }
   final auth = ref.watch(firebaseAuthProvider);
   if (auth == null) {
     throw StateError('Firebase Auth is unavailable.');
@@ -39,7 +43,10 @@ class SyncController extends AsyncNotifier<void> {
 
   @override
   Future<void> build() async {
-    await FirebaseInitializer.ensureInitialized();
+    if (!ref.watch(onlineServicesPolicyProvider).syncEnabled) return;
+    await FirebaseInitializer.ensureInitialized(
+      policy: ref.read(onlineServicesPolicyProvider),
+    );
     final auth = ref.read(firebaseAuthProvider);
     if (auth == null) {
       state = const AsyncData(null);
@@ -48,11 +55,10 @@ class SyncController extends AsyncNotifier<void> {
     final service = await ref.watch(firestoreSyncServiceProvider.future);
     final isar = await ref.watch(isarProvider.future);
 
-    _logSubscription ??= isar.changeLogs
-        .watchLazy(fireImmediately: true)
-        .listen((_) {
-          _scheduleSync(service);
-        });
+    _logSubscription ??=
+        isar.changeLogs.watchLazy(fireImmediately: true).listen((_) {
+      _scheduleSync(service);
+    });
 
     ref.listen<AsyncValue<User?>>(authStateProvider, (previous, next) {
       next.whenData((user) async {

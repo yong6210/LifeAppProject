@@ -5,6 +5,7 @@ import 'package:life_app/features/life_buddy/life_buddy_models.dart';
 import 'package:life_app/features/life_buddy/life_buddy_service.dart';
 import 'package:life_app/providers/life_buddy_providers.dart';
 import 'package:life_app/repositories/life_buddy_repository.dart';
+import 'package:life_app/providers/online_services_policy.dart';
 
 final lifeBuddyStateProvider =
     AsyncNotifierProvider<LifeBuddyStateController, LifeBuddyState>(
@@ -87,7 +88,6 @@ class LifeBuddyStateController extends AsyncNotifier<LifeBuddyState> {
 final lifeBuddyBuffsProvider = Provider<Map<LifeBuffType, double>>((ref) {
   final service = ref.watch(lifeBuddyServiceProvider);
   final stateAsync = ref.watch(lifeBuddyStateProvider);
-  final inventoryAsync = ref.watch(lifeBuddyInventoryProvider);
 
   Map<LifeBuffType, double> fallback() {
     return stateAsync.maybeWhen(
@@ -96,6 +96,10 @@ final lifeBuddyBuffsProvider = Provider<Map<LifeBuffType, double>>((ref) {
     );
   }
 
+  if (!ref.watch(onlineServicesPolicyProvider).buddyRewardsEnabled) {
+    return fallback();
+  }
+  final inventoryAsync = ref.watch(lifeBuddyInventoryProvider);
   return inventoryAsync.maybeWhen(
     data: (inventory) {
       final totals = service.aggregateCollectionBuffs(inventory.ownedDecorIds);
