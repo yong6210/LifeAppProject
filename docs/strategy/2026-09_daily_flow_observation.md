@@ -6,13 +6,15 @@
 
 - Android: [고정 확인용 APK](../../build/observation/lifeapp-observation-dev-20260919-schedule-dates.apk), `0.9.0 (360930)`, dev 릴리스 모드(개발용 서명), Android 8 이상. [파일 식별·검사 근거](../review/2026-09-19_schedule_dates.md).
 - 이전 day-sleep APK에는 이후 식사·직접 운동·홈 실행 복귀가 없다. 이번 파일을 기준으로 기록한다.
-- iPhone: 이 버전의 서명된 실기기 설치본은 아직 없다. 개발 인증서는 있지만, 서명 빌드에서 Xcode 계정 미등록(`No Accounts`)과 앱의 개발 프로비저닝 프로파일 누락을 확인했다. 가상기기 검사와 구분한다.
+- iPhone: iPhone 17에 개발 서명된 0.9.0(360930)을 설치했다. 개발자 모드와 개발자 신뢰 설정 후 실제 앱 실행과 프로세스 유지를 확인했다. 화면·잠금·알림 검증은 아직 미실시다.
 
 ### iPhone 설치를 이어갈 조건
 
-1. 개발팀 권한이 있는 Apple 계정을 Xcode의 계정 설정에 직접 등록한다. 비밀번호나 인증 코드를 대화에 남기지 않는다.
-2. 시험용 iPhone을 연결하고 기기에서 컴퓨터 신뢰를 허용한다.
-3. `ios/Runner.xcworkspace`의 dev 설정에서 `com.ymcompany.lifeapp.dev`의 개발 서명·프로파일을 준비한 뒤 서명 빌드를 다시 실행한다. 기존 설치와 기록 유무를 먼저 확인한다.
+현재 Mac의 Xcode 16.4 GUI 호환 문제는 Xcode 26.6 설치로 해결했다. 기본 명령행 도구도 전환했고 실제 프로젝트 화면과 계정 로그인을 확인했다. [환경·빌드 확인](../review/2026-09-19_ios_device_preparation.md#xcode-업데이트-최종-검증).
+
+1. 시험용 iPhone을 연결하고 기기에서 컴퓨터 신뢰를 허용한다.
+2. 기존 설치와 기록 유무를 먼저 확인한다.
+3. 등록된 Apple 계정으로 `ios/Runner.xcworkspace`의 dev 설정에서 `com.ymcompany.lifeapp.dev`의 개발 서명·프로파일을 준비한 뒤 서명 빌드와 설치를 실행한다. 비밀번호나 인증 코드는 대화에 남기지 않는다.
 
 인증서가 있다는 것만으로 설치 준비 완료로 세지 않는다. 계정·프로파일이 준비되면 설치와 잠금·알림·오디오 검증으로 이어간다. 개발용 Firebase 빌드 설정을 보완한 뒤 ARM64 서명 전 컴파일은 통과했으며, 실기기 실행 결과와 구분한다. [설치 준비 결과](../review/2026-09-19_ios_device_preparation.md).
 

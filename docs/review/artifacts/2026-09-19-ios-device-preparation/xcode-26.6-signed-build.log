@@ -1,0 +1,19 @@
+Building com.ymcompany.lifeapp.dev for device (ios-release)...
+Automatically signing iOS for device deployment using specified development team in Xcode project: 8TPQ69CJD4
+Running Xcode build...                                          
+Xcode build done.                                            7.9s
+Failed to build iOS app
+Error (Xcode): Communication with Apple failed: Your team has no devices from which to generate a provisioning profile. Connect a device to use or manually add device IDs in Certificates, Identifiers & Profiles. https://developer.apple.com/account/
+/Users/yumin/development/Flutter_Project/life_app/ios/Runner.xcodeproj
+
+Error (Xcode): No profiles for 'com.ymcompany.lifeapp.dev' were found: Xcode couldn't find any iOS App Development provisioning profiles matching 'com.ymcompany.lifeapp.dev'.
+/Users/yumin/development/Flutter_Project/life_app/ios/Runner.xcodeproj
+
+
+It appears that there was a problem signing your application prior to installation on the device.
+
+Verify that the Bundle Identifier in your project is your signing id in Xcode
+  open ios/Runner.xcworkspace
+
+Also try selecting 'Product > Build' to fix the problem.
+Encountered error while building for device.

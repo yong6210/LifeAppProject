@@ -1,0 +1,24 @@
+{
+  "xcode_version": "Xcode 26.6\nBuild version 17F113",
+  "selected_developer_dir": "/Applications/Xcode-26.6.app/Contents/Developer",
+  "git_head": "52d655f21ed1a8dc00cd45826ff6f08f7fea7c35",
+  "bundle_info": {
+    "CFBundleIdentifier": "com.ymcompany.lifeapp.dev",
+    "CFBundleShortVersionString": "0.9.0",
+    "CFBundleVersion": "360930",
+    "DTXcode": "2660",
+    "DTXcodeBuild": "17F113",
+    "DTSDKName": "iphoneos26.5",
+    "DTSDKBuild": "23F81a"
+  },
+  "arch": "arm64",
+  "signed": false,
+  "embedded_profile": false,
+  "unsigned_release_build_passed": true,
+  "ios_runtime_available": true,
+  "device_install_tested": false,
+  "runner_sha256": "1323c5292779724f6fe56dfcd46b09be9b178a3515e562fb92c54dbbeb700659",
+  "app_framework_sha256": "5e4d8ae7e98686b1f011b2f48f98d17a388e136b5137ff6cb60071b4a92f4b00",
+  "unchanged_android_apk_sha256": "83a31d7c283c3fc38e910267f707d9c3fd16742e77f84054038214a816c436fa",
+  "free_gib": 2.21
+}

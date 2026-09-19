@@ -1,0 +1,12 @@
+Warning: Building for device with codesigning disabled. You will have to manually codesign before deploying to device.
+Building com.ymcompany.lifeapp.dev for device (ios-release)...
+Running Xcode build...                                          
+Xcode build done.                                            7.8s
+Failed to build iOS app
+Error (Xcode): No simulator runtime version from ["22G86"] available to use with iphonesimulator SDK version 23F81a
+/Users/yumin/development/Flutter_Project/life_app/ios/Pods/DKPhotoGallery/DKPhotoGallery/Resource/Resources/Images.xcassets
+
+Error (Xcode): No simulator runtime version from ["22G86"] available to use with iphonesimulator SDK version 23F81a
+/Users/yumin/development/Flutter_Project/life_app/ios/Pods/DKImagePickerController/Sources/DKImagePickerController/Resource/Resources/Images.xcassets
+
+Encountered error while building for device.

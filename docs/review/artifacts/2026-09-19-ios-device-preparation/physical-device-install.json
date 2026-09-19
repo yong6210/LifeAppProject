@@ -1,0 +1,18 @@
+{
+  "bundle_id": "com.ymcompany.lifeapp.dev",
+  "version": "0.9.0",
+  "build": "360930",
+  "signature_verified": true,
+  "profile_app_id": "8TPQ69CJD4.com.ymcompany.lifeapp.dev",
+  "profile_expires": "2026-09-26 03:37:53",
+  "target_device_in_profile": true,
+  "installed": true,
+  "launch_succeeded": true,
+  "launch_error": null,
+  "developer_mode": "enabled",
+  "preexisting_lifeapp_apps": 0,
+  "process_confirmed_after_launch": true,
+  "launch_verified_at": "2026-09-19T12:53:34+09:00",
+  "screen_and_lock_notification_checks": "screen display confirmed by user; lock/resume/notification pending",
+  "screen_display_user_confirmed": true
+}
