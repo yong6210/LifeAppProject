@@ -1,0 +1,13 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/integration_test/personal_workout_test.dart
+Running Gradle task 'assembleDevDebug'...                          51.9s
+✓ Built build/app/outputs/flutter-apk/app-dev-debug.apk
+Installing build/app/outputs/flutter-apk/app-dev-debug.apk...      1,593ms
+00:00 +0: personal workout timer and voluntary records through actual main
+dynamic_color: Core palette detected.
+WORKOUT_SCREENSHOT: /data/user/0/com.ymcompany.lifeapp.dev/files/workout_qa/workout_blocked.png
+WORKOUT_SCREENSHOT: /data/user/0/com.ymcompany.lifeapp.dev/files/workout_qa/workout_timer.png
+WORKOUT_SCREENSHOT: /data/user/0/com.ymcompany.lifeapp.dev/files/workout_qa/personal_workout_timer.png
+WORKOUT_SCREENSHOT: /data/user/0/com.ymcompany.lifeapp.dev/files/workout_qa/personal_workout_report.png
+WORKOUT_NATIVE: personal configuration, preserved existing timers, pause, explicit some/unknown reports, native reload/edit/delete passed; study record preserved
+02:00 +1: (tearDownAll)
+02:01 +1: All tests passed!

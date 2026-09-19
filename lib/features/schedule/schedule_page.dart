@@ -43,71 +43,92 @@ class _SchedulePageState extends ConsumerState<SchedulePage> {
         heroTag: null,
         icon: const Icon(Icons.add),
         label: Text(l10n.tr('schedule_add_block')),
-        onPressed: () async {
-          await _showEntryEditor(context, l10n);
-        },
+        onPressed: scheduleState.isLoading || scheduleState.error != null
+            ? null
+            : () async {
+                await _showEntryEditor(context, l10n);
+              },
       ),
       body: AppPageFrame(
         maxWidth: 920,
         safeArea: false,
-        child: scheduleState.isLoading && entries.isEmpty
-            ? const Center(child: CircularProgressIndicator())
-            : RefreshIndicator(
-                onRefresh: () =>
-                    ref.read(scheduleControllerProvider.notifier).refresh(),
-                child: grouped.isEmpty
-                    ? ListView(
-                        physics: const AlwaysScrollableScrollPhysics(),
-                        padding: DesignSpacing.screenPadding,
-                        children: [
-                          GlassCard(
-                            padding: const EdgeInsets.all(24),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  l10n.tr('schedule_page_title'),
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headlineMedium
-                                      ?.copyWith(
-                                        color: Theme.of(
-                                          context,
-                                        ).colorScheme.onSurface,
-                                        fontWeight: FontWeight.w700,
-                                      ),
+        child: scheduleState.error != null
+            ? Center(
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                Text(l10n.tr('day_load_error')),
+                TextButton(
+                    onPressed: () =>
+                        ref.read(scheduleControllerProvider.notifier).refresh(),
+                    child: Text(l10n.tr('bedtime_retry'))),
+              ]))
+            : scheduleState.isLoading && entries.isEmpty
+                ? const Center(child: CircularProgressIndicator())
+                : RefreshIndicator(
+                    onRefresh: () =>
+                        ref.read(scheduleControllerProvider.notifier).refresh(),
+                    child: grouped.isEmpty
+                        ? ListView(
+                            physics: const AlwaysScrollableScrollPhysics(),
+                            padding: DesignSpacing.screenPadding,
+                            children: [
+                              GlassCard(
+                                padding: const EdgeInsets.all(24),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      l10n.tr('schedule_page_title'),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .headlineMedium
+                                          ?.copyWith(
+                                            color: Theme.of(
+                                              context,
+                                            ).colorScheme.onSurface,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Text(l10n.tr('schedule_empty_state')),
+                                  ],
                                 ),
-                                const SizedBox(height: 8),
-                                Text(l10n.tr('schedule_empty_state')),
-                              ],
+                              ),
+                            ],
+                          )
+                        : ListView.separated(
+                            padding: DesignSpacing.screenPadding.copyWith(
+                              bottom: 88,
                             ),
+                            itemCount: grouped.length,
+                            separatorBuilder: (context, index) =>
+                                const SizedBox(height: 24),
+                            itemBuilder: (context, index) {
+                              final group = grouped[index];
+                              return _ScheduleDaySection(
+                                date: group.date,
+                                entries: group.entries,
+                                onEdit: (entry) => _showEntryEditor(
+                                  context,
+                                  l10n,
+                                  existing: entry,
+                                ),
+                                onDelete: (entry) async {
+                                  try {
+                                    await ref
+                                        .read(
+                                            scheduleControllerProvider.notifier)
+                                        .deleteEntry(entry.id);
+                                  } catch (_) {
+                                    if (context.mounted) {
+                                      showAppMessageSnackBar(
+                                          context, l10n.tr('day_save_error'));
+                                    }
+                                  }
+                                },
+                              );
+                            },
                           ),
-                        ],
-                      )
-                    : ListView.separated(
-                        padding: DesignSpacing.screenPadding.copyWith(
-                          bottom: 88,
-                        ),
-                        itemCount: grouped.length,
-                        separatorBuilder: (context, index) =>
-                            const SizedBox(height: 24),
-                        itemBuilder: (context, index) {
-                          final group = grouped[index];
-                          return _ScheduleDaySection(
-                            date: group.date,
-                            entries: group.entries,
-                            onEdit: (entry) => _showEntryEditor(
-                              context,
-                              l10n,
-                              existing: entry,
-                            ),
-                            onDelete: (entry) => ref
-                                .read(scheduleControllerProvider.notifier)
-                                .deleteEntry(entry.id),
-                          );
-                        },
-                      ),
-              ),
+                  ),
       ),
     );
   }
@@ -120,8 +141,12 @@ class _SchedulePageState extends ConsumerState<SchedulePage> {
     final notifier = ref.read(scheduleControllerProvider.notifier);
     final routines = ref.read(scheduleControllerProvider).routines;
     final now = DateTime.now();
-    final initialStart = existing?.startTime ?? now;
-    final initialEnd = existing?.endTime ?? now.add(const Duration(hours: 1));
+    final entryId = existing?.id ?? _uuid.v4();
+    final createdAt = existing?.createdAt ?? now.toUtc();
+    var saving = false;
+    final initialStart = existing?.startTime.toLocal() ?? now;
+    final initialEnd =
+        existing?.endTime.toLocal() ?? now.add(const Duration(hours: 1));
     final titleController = TextEditingController(text: existing?.title ?? '');
     final notesController = TextEditingController(text: existing?.notes ?? '');
     var startTime = initialStart;
@@ -140,6 +165,10 @@ class _SchedulePageState extends ConsumerState<SchedulePage> {
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      // Barrier taps and drag dismissal bypass the editor's save action.
+      // Use explicit cancel/system back while idle; keep writes on screen.
+      isDismissible: false,
+      enableDrag: false,
       builder: (context) {
         return Padding(
           padding: EdgeInsets.only(
@@ -150,236 +179,280 @@ class _SchedulePageState extends ConsumerState<SchedulePage> {
           ),
           child: StatefulBuilder(
             builder: (context, setState) {
-              Future<void> pickStart() async {
-                final picked = await showTimePicker(
+              Future<void> pickDateTime({required bool start}) async {
+                final initial = start ? startTime : endTime;
+                final earliest = DateTime(now.year - 10);
+                final latest = DateTime(now.year + 10, 12, 31);
+                final date = await showDatePicker(
                   context: context,
-                  initialTime: TimeOfDay.fromDateTime(startTime),
+                  initialDate: initial,
+                  firstDate: initial.isBefore(earliest) ? initial : earliest,
+                  lastDate: initial.isAfter(latest) ? initial : latest,
                 );
-                if (picked != null) {
-                  setState(() {
-                    startTime = DateTime(
-                      startTime.year,
-                      startTime.month,
-                      startTime.day,
-                      picked.hour,
-                      picked.minute,
-                    );
-                    if (!startTime.isBefore(endTime)) {
-                      endTime = startTime.add(const Duration(minutes: 30));
-                    }
-                  });
-                }
+                if (date == null || !context.mounted) return;
+                final time = await showTimePicker(
+                  context: context,
+                  initialTime: TimeOfDay.fromDateTime(initial),
+                );
+                if (time == null || !context.mounted) return;
+                // Commit both parts together. Cancellation never changes the
+                // original value, and editing one endpoint never moves the other.
+                setState(() {
+                  final value = DateTime(
+                      date.year, date.month, date.day, time.hour, time.minute);
+                  if (start) {
+                    startTime = value;
+                  } else {
+                    endTime = value;
+                  }
+                });
               }
 
-              Future<void> pickEnd() async {
-                final picked = await showTimePicker(
-                  context: context,
-                  initialTime: TimeOfDay.fromDateTime(endTime),
-                );
-                if (picked != null) {
-                  setState(() {
-                    endTime = DateTime(
-                      endTime.year,
-                      endTime.month,
-                      endTime.day,
-                      picked.hour,
-                      picked.minute,
-                    );
-                    if (!endTime.isAfter(startTime)) {
-                      endTime = startTime.add(const Duration(minutes: 30));
-                    }
-                  });
-                }
-              }
-
-              return SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      existing == null
-                          ? l10n.tr('schedule_add_block')
-                          : l10n.tr('schedule_edit_block'),
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                    const SizedBox(height: 20),
-                    TextField(
-                      controller: titleController,
-                      decoration: InputDecoration(
-                        labelText: l10n.tr('schedule_field_title'),
-                        hintText: l10n.tr('schedule_field_title_hint'),
-                        errorText: titleController.text.trim().isEmpty &&
-                                titleController.text.isNotEmpty
-                            ? l10n.tr('schedule_field_title_error_empty')
-                            : null,
-                      ),
-                      maxLength: 100,
-                      textCapitalization: TextCapitalization.sentences,
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _TimeField(
-                            label: l10n.tr('schedule_field_start'),
-                            value: startTime,
-                            onTap: pickStart,
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: _TimeField(
-                            label: l10n.tr('schedule_field_end'),
-                            value: endTime,
-                            onTap: pickEnd,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    DropdownMenu<ScheduleRepeatRule>(
-                      initialSelection: repeatRule,
-                      label: Text(l10n.tr('schedule_field_repeat')),
-                      dropdownMenuEntries: [
-                        for (final rule in ScheduleRepeatRule.values)
-                          DropdownMenuEntry(
-                            value: rule,
-                            label: l10n.tr('schedule_repeat_${rule.name}'),
-                          ),
-                      ],
-                      onSelected: (value) {
-                        if (value != null) {
-                          setState(() => repeatRule = value);
-                        }
-                      },
-                    ),
-                    const SizedBox(height: 12),
-                    DropdownMenu<ScheduleRoutineType>(
-                      initialSelection: routineType,
-                      label: Text(l10n.tr('schedule_field_routine_type')),
-                      dropdownMenuEntries: [
-                        for (final type in ScheduleRoutineType.values)
-                          DropdownMenuEntry(
-                            value: type,
-                            label: l10n.tr(
-                              'schedule_routine_type_${type.name}',
-                            ),
-                          ),
-                      ],
-                      onSelected: (value) {
-                        if (value != null) {
-                          setState(() => routineType = value);
-                        }
-                      },
-                    ),
-                    const SizedBox(height: 12),
-                    if (routineType == ScheduleRoutineType.custom)
-                      DropdownMenu<String>(
-                        initialSelection: routines.isEmpty
-                            ? null
-                            : routines
-                                .firstWhere(
-                                  (routine) => routine.id == routineId,
-                                  orElse: () => routines.first,
-                                )
-                                .id,
-                        label: Text(l10n.tr('schedule_field_select_custom')),
-                        dropdownMenuEntries: [
-                          for (final routine in routines)
-                            DropdownMenuEntry(
-                              value: routine.id,
-                              label: routine.title,
-                            ),
-                        ],
-                        onSelected: (value) {
-                          if (value != null) {
-                            setState(() {
-                              routineId = value;
-                              routineLabel = routines
-                                  .firstWhere((routine) => routine.id == value)
-                                  .title;
-                            });
-                          }
-                        },
-                      )
-                    else
-                      TextField(
-                        controller: TextEditingController(text: routineLabel),
-                        readOnly: true,
-                        decoration: InputDecoration(
-                          labelText: l10n.tr('schedule_field_built_in_label'),
-                          helperText: l10n.tr('schedule_field_built_in_helper'),
-                        ),
-                      ),
-                    const SizedBox(height: 12),
-                    TextField(
-                      controller: notesController,
-                      maxLines: 3,
-                      maxLength: 500,
-                      decoration: InputDecoration(
-                        labelText: l10n.tr('schedule_field_notes'),
-                        hintText: l10n.tr('schedule_field_notes_hint'),
-                        helperText: l10n.tr('schedule_field_notes_helper'),
-                      ),
-                      textCapitalization: TextCapitalization.sentences,
-                    ),
-                    const SizedBox(height: 24),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        TextButton(
-                          onPressed: () => Navigator.pop(context),
-                          child: Text(l10n.tr('common_cancel')),
-                        ),
-                        const SizedBox(width: 8),
-                        FilledButton(
-                          onPressed: () async {
-                            final title = titleController.text.trim();
-                            if (title.isEmpty) {
-                              showAppMessageSnackBar(
-                                context,
-                                l10n.tr('schedule_field_title_required'),
-                                backgroundColor: Theme.of(context)
-                                    .colorScheme
-                                    .errorContainer,
-                                foregroundColor: Theme.of(
-                                  context,
-                                ).colorScheme.onErrorContainer,
-                              );
-                              return;
-                            }
-                            await notifier.addOrUpdateEntry(
-                              ScheduleEntry(
-                                id: existing?.id ?? _uuid.v4(),
-                                startTime: startTime,
-                                endTime: endTime,
-                                title: title,
-                                routineId: routineId,
-                                routineType: routineType,
-                                repeatRule: repeatRule,
-                                notes: notesController.text.trim().isEmpty
-                                    ? null
-                                    : notesController.text.trim(),
-                                createdAt: existing?.createdAt ??
-                                    DateTime.now().toUtc(),
-                                updatedAt: DateTime.now().toUtc(),
-                              ),
-                            );
-                            if (!context.mounted) {
-                              return;
-                            }
-                            Navigator.pop(context);
-                          },
-                          child: Text(
+              final validRange = endTime.isAfter(startTime);
+              return PopScope(
+                canPop: !saving,
+                child: ExcludeFocus(
+                  excluding: saving,
+                  child: AbsorbPointer(
+                    absorbing: saving,
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
                             existing == null
-                                ? l10n.tr('common_add')
-                                : l10n.tr('common_save'),
+                                ? l10n.tr('schedule_add_block')
+                                : l10n.tr('schedule_edit_block'),
+                            style: Theme.of(context).textTheme.titleLarge,
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: 20),
+                          TextField(
+                            controller: titleController,
+                            decoration: InputDecoration(
+                              labelText: l10n.tr('schedule_field_title'),
+                              hintText: l10n.tr('schedule_field_title_hint'),
+                              errorText: titleController.text.trim().isEmpty &&
+                                      titleController.text.isNotEmpty
+                                  ? l10n.tr('schedule_field_title_error_empty')
+                                  : null,
+                            ),
+                            maxLength: 100,
+                            textCapitalization: TextCapitalization.sentences,
+                          ),
+                          const SizedBox(height: 12),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: _TimeField(
+                                  key: const Key('schedule-start'),
+                                  label: l10n.tr('schedule_field_start'),
+                                  value: startTime,
+                                  onTap: () => pickDateTime(start: true),
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: _TimeField(
+                                  key: const Key('schedule-end'),
+                                  label: l10n.tr('schedule_field_end'),
+                                  value: endTime,
+                                  onTap: () => pickDateTime(start: false),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          if (!validRange)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 12),
+                              child: Text(l10n.tr('schedule_invalid_range'),
+                                  key: const Key('schedule-invalid-range'),
+                                  style: TextStyle(
+                                      color:
+                                          Theme.of(context).colorScheme.error)),
+                            ),
+                          DropdownMenu<ScheduleRepeatRule>(
+                            initialSelection: repeatRule,
+                            label: Text(l10n.tr('schedule_field_repeat')),
+                            dropdownMenuEntries: [
+                              for (final rule in ScheduleRepeatRule.values)
+                                DropdownMenuEntry(
+                                  value: rule,
+                                  label:
+                                      l10n.tr('schedule_repeat_${rule.name}'),
+                                ),
+                            ],
+                            onSelected: (value) {
+                              if (value != null) {
+                                setState(() => repeatRule = value);
+                              }
+                            },
+                          ),
+                          const SizedBox(height: 12),
+                          DropdownMenu<ScheduleRoutineType>(
+                            initialSelection: routineType,
+                            label: Text(l10n.tr('schedule_field_routine_type')),
+                            dropdownMenuEntries: [
+                              for (final type in ScheduleRoutineType.values)
+                                DropdownMenuEntry(
+                                  value: type,
+                                  label: l10n.tr(
+                                    'schedule_routine_type_${type.name}',
+                                  ),
+                                ),
+                            ],
+                            onSelected: (value) {
+                              if (value != null) {
+                                setState(() => routineType = value);
+                              }
+                            },
+                          ),
+                          const SizedBox(height: 12),
+                          if (routineType == ScheduleRoutineType.custom)
+                            DropdownMenu<String>(
+                              initialSelection: routines.isEmpty
+                                  ? null
+                                  : routines
+                                      .firstWhere(
+                                        (routine) => routine.id == routineId,
+                                        orElse: () => routines.first,
+                                      )
+                                      .id,
+                              label:
+                                  Text(l10n.tr('schedule_field_select_custom')),
+                              dropdownMenuEntries: [
+                                for (final routine in routines)
+                                  DropdownMenuEntry(
+                                    value: routine.id,
+                                    label: routine.title,
+                                  ),
+                              ],
+                              onSelected: (value) {
+                                if (value != null) {
+                                  setState(() {
+                                    routineId = value;
+                                    routineLabel = routines
+                                        .firstWhere(
+                                            (routine) => routine.id == value)
+                                        .title;
+                                  });
+                                }
+                              },
+                            )
+                          else
+                            TextField(
+                              controller:
+                                  TextEditingController(text: routineLabel),
+                              readOnly: true,
+                              decoration: InputDecoration(
+                                labelText:
+                                    l10n.tr('schedule_field_built_in_label'),
+                                helperText:
+                                    l10n.tr('schedule_field_built_in_helper'),
+                              ),
+                            ),
+                          const SizedBox(height: 12),
+                          TextField(
+                            controller: notesController,
+                            maxLines: 3,
+                            maxLength: 500,
+                            decoration: InputDecoration(
+                              labelText: l10n.tr('schedule_field_notes'),
+                              hintText: l10n.tr('schedule_field_notes_hint'),
+                              helperText:
+                                  l10n.tr('schedule_field_notes_helper'),
+                            ),
+                            textCapitalization: TextCapitalization.sentences,
+                          ),
+                          const SizedBox(height: 24),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              TextButton(
+                                onPressed: saving
+                                    ? null
+                                    : () => Navigator.pop(context),
+                                child: Text(l10n.tr('common_cancel')),
+                              ),
+                              const SizedBox(width: 8),
+                              FilledButton(
+                                style: FilledButton.styleFrom(
+                                    minimumSize: const Size(0, 56)),
+                                onPressed: saving || !validRange
+                                    ? null
+                                    : () async {
+                                        if (saving ||
+                                            !endTime.isAfter(startTime)) {
+                                          return;
+                                        }
+                                        final title =
+                                            titleController.text.trim();
+                                        if (title.isEmpty) {
+                                          showAppMessageSnackBar(
+                                            context,
+                                            l10n.tr(
+                                                'schedule_field_title_required'),
+                                            backgroundColor: Theme.of(context)
+                                                .colorScheme
+                                                .errorContainer,
+                                            foregroundColor: Theme.of(
+                                              context,
+                                            ).colorScheme.onErrorContainer,
+                                          );
+                                          return;
+                                        }
+                                        FocusManager.instance.primaryFocus
+                                            ?.unfocus();
+                                        setState(() => saving = true);
+                                        try {
+                                          await notifier.addOrUpdateEntry(
+                                            ScheduleEntry(
+                                              id: entryId,
+                                              startTime: startTime,
+                                              endTime: endTime,
+                                              title: title,
+                                              routineId: routineId,
+                                              routineType: routineType,
+                                              repeatRule: repeatRule,
+                                              notes: notesController.text
+                                                      .trim()
+                                                      .isEmpty
+                                                  ? null
+                                                  : notesController.text.trim(),
+                                              createdAt: createdAt,
+                                              updatedAt: DateTime.now().toUtc(),
+                                            ),
+                                          );
+                                          if (!context.mounted) {
+                                            return;
+                                          }
+                                          Navigator.pop(context);
+                                        } catch (_) {
+                                          if (context.mounted) {
+                                            showAppMessageSnackBar(context,
+                                                l10n.tr('day_save_error'));
+                                          }
+                                        } finally {
+                                          if (context.mounted) {
+                                            setState(() => saving = false);
+                                          }
+                                        }
+                                      },
+                                child: Text(
+                                  saving
+                                      ? l10n.tr('bedtime_saving')
+                                      : existing == null
+                                          ? l10n.tr('common_add')
+                                          : l10n.tr('common_save'),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
-                  ],
+                  ),
                 ),
               );
             },
@@ -392,11 +465,9 @@ class _SchedulePageState extends ConsumerState<SchedulePage> {
   List<_ScheduleEntryGroup> _groupEntriesByDay(List<ScheduleEntry> entries) {
     final Map<DateTime, List<ScheduleEntry>> grouped = {};
     for (final entry in entries) {
-      final dateKey = DateTime(
-        entry.startTime.year,
-        entry.startTime.month,
-        entry.startTime.day,
-      );
+      final localStart = entry.startTime.toLocal();
+      final dateKey =
+          DateTime(localStart.year, localStart.month, localStart.day);
       grouped.putIfAbsent(dateKey, () => []).add(entry);
     }
     final groups = grouped.entries
@@ -437,7 +508,9 @@ class _ScheduleDaySection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final dateLabel = DateFormat.yMMMMEEEEd().format(date);
+    final dateLabel =
+        DateFormat.yMMMMEEEEd(Localizations.localeOf(context).toLanguageTag())
+            .format(date);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -450,8 +523,13 @@ class _ScheduleDaySection extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         ...entries.map((entry) {
-          final timeLabel = '${DateFormat.Hm().format(entry.startTime)} – '
-              '${DateFormat.Hm().format(entry.endTime)}';
+          final localStart = entry.startTime.toLocal();
+          final localEnd = entry.endTime.toLocal();
+          final locale = Localizations.localeOf(context).toLanguageTag();
+          final endLabel = DateUtils.isSameDay(localStart, localEnd)
+              ? DateFormat.Hm().format(localEnd)
+              : DateFormat.yMd(locale).add_Hm().format(localEnd);
+          final timeLabel = '${DateFormat.Hm().format(localStart)} – $endLabel';
           return GlassCard(
             margin: const EdgeInsets.only(bottom: 12),
             padding: EdgeInsets.zero,
@@ -482,6 +560,7 @@ class _ScheduleDaySection extends StatelessWidget {
 
 class _TimeField extends StatelessWidget {
   const _TimeField({
+    super.key,
     required this.label,
     required this.value,
     required this.onTap,
@@ -512,7 +591,9 @@ class _TimeField extends StatelessWidget {
             Text(label, style: theme.textTheme.labelMedium),
             const SizedBox(height: 6),
             Text(
-              DateFormat.Hm().format(value),
+              DateFormat.yMd(Localizations.localeOf(context).toLanguageTag())
+                  .add_Hm()
+                  .format(value),
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w600,
               ),

@@ -1,0 +1,13 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/integration_test/day_sleep_journey_test.dart
+Running Gradle task 'assembleDevDebug'...                          31.7s
+✓ Built build/app/outputs/flutter-apk/app-dev-debug.apk
+Installing build/app/outputs/flutter-apk/app-dev-debug.apk...      1,114ms
+00:00 +0: day, preserved study, bedtime sound and morning report
+dynamic_color: Core palette detected.
+DAY_JOURNEY_SCREENSHOT: /data/user/0/com.ymcompany.lifeapp.dev/files/day_sleep_qa/bedtime_plan.png
+DAY_JOURNEY: schedule saved; plan kept paused study; sound blocked without replacing it
+DAY_JOURNEY_SCREENSHOT: /data/user/0/com.ymcompany.lifeapp.dev/files/day_sleep_qa/bedtime_sound.png
+DAY_JOURNEY_SCREENSHOT: /data/user/0/com.ymcompany.lifeapp.dev/files/day_sleep_qa/morning_report.png
+DAY_JOURNEY: en; schedule=1 unchanged; plan unchanged; study=4s unchanged; sound closed/no auto-play; report=1 explicit/partial unknown
+01:19 +1: (tearDownAll)
+01:21 +1: All tests passed!

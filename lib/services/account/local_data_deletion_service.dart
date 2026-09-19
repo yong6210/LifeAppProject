@@ -138,6 +138,7 @@ Future<void> deleteOwnedLocalFiles({
       final owned = pluginCopy ||
           const {
             'schedule_entries.json',
+            'schedule_entries.json.tmp',
             'custom_routines.json',
             'wearable_summary.json',
             'sleep_summaries',

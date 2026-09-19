@@ -1,0 +1,57 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart
+00:00 +0: completion notification survives cleanup (workout: false)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: true
+  Actual: <false>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:373:7)
+<asynchronous suspension>
+#5      main.timerTest.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:127:9)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart line 373
+The test description was:
+  completion notification survives cleanup (workout: false)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:00 +0 -1: completion notification survives cleanup (workout: false) [E]
+  Test failed. See exception logs above.
+  The test description was: completion notification survives cleanup (workout: false)
+  
+00:00 +0 -1: completion notification survives cleanup (workout: true)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: true
+  Actual: <false>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:373:7)
+<asynchronous suspension>
+#5      main.timerTest.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:127:9)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart line 373
+The test description was:
+  completion notification survives cleanup (workout: true)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:00 +0 -2: completion notification survives cleanup (workout: true) [E]
+  Test failed. See exception logs above.
+  The test description was: completion notification survives cleanup (workout: true)
+  
+00:00 +0 -2: completion notification failure leaves saved execution finished
+00:00 +1 -2: Some tests failed.

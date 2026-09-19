@@ -1,0 +1,9 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/integration_test/meal_entry_test.dart
+Running Gradle task 'assembleDevDebug'...                          27.7s
+✓ Built build/app/outputs/flutter-apk/app-dev-debug.apk
+Installing build/app/outputs/flutter-apk/app-dev-debug.apk...        888ms
+00:00 +0: native meal create, reuse draft/cancel/save, edit, delete and reload
+MEAL_SCREENSHOT: /data/user/0/com.ymcompany.lifeapp.dev/files/meal_qa/meal_history.png
+MEAL_NATIVE: en create, reuse, edit, delete, native reload passed
+00:17 +1: (tearDownAll)
+00:23 +1: All tests passed!

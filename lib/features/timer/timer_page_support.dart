@@ -148,7 +148,14 @@ class _WorkoutLightPresetChips extends ConsumerWidget {
                           'workout_light_preset_start',
                           {'preset_id': preset.id},
                         );
-                        await controller.startWorkoutLightPreset(preset.id);
+                        if (!await controller
+                            .startWorkoutLightPreset(preset.id)) {
+                          if (context.mounted) {
+                            showAppMessageSnackBar(context,
+                                context.l10n.tr('workout_existing_execution'));
+                          }
+                          return;
+                        }
                       },
                       child: Padding(
                         padding: const EdgeInsets.all(16),

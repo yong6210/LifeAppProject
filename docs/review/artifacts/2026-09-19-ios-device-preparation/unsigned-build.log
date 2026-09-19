@@ -1,0 +1,831 @@
+Warning: Building for device with codesigning disabled. You will have to manually codesign before deploying to device.
+Building com.ymcompany.lifeapp.dev for device (ios-release)...
+Running Xcode build...                                          
+Xcode build done.                                           216.0s
+Failed to build iOS app
+Error output from Xcode build:
+↳
+    ** BUILD FAILED **
+
+
+Xcode's output:
+↳
+    Writing result bundle at path:
+    	/var/folders/5h/1f0yff150ld49pp7ntdbl6l40000gn/T/flutter_tools.vqzdAv/flutter_ios_build_temp_dir3xGaKi/temporary_xcresult_bundle
+
+    /Users/yumin/.pub-cache/hosted/pub.dev/workmanager_apple-0.9.1+2/ios/Sources/workmanager_apple/BackgroundWorker.swift:86:13: warning: initialization of immutable value 'taskSessionIdentifier' was never used; consider replacing with assignment to '_' or removing it
+            let taskSessionIdentifier = UUID()
+            ~~~~^~~~~~~~~~~~~~~~~~~~~
+            _
+    /Users/yumin/.pub-cache/hosted/pub.dev/workmanager_apple-0.9.1+2/ios/Sources/workmanager_apple/Extensions.swift:10:1: warning: extension declares a conformance of imported type 'UIBackgroundFetchResult' to imported protocol 'CustomDebugStringConvertible'; this will not behave correctly if the owners of 'UIKit' introduce this conformance in the future
+    extension UIBackgroundFetchResult: CustomDebugStringConvertible {
+    ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/workmanager_apple-0.9.1+2/ios/Sources/workmanager_apple/Extensions.swift:10:1: note: add '@retroactive' to silence this warning
+    extension UIBackgroundFetchResult: CustomDebugStringConvertible {
+    ^                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                                       @retroactive CustomDebugStringConvertible
+    /Users/yumin/.pub-cache/hosted/pub.dev/workmanager_apple-0.9.1+2/ios/Sources/workmanager_apple/WorkmanagerPlugin.swift:165:28: warning: 'taskIdentifier' mutated after capture by sendable closure
+                taskIdentifier = UIApplication.shared.beginBackgroundTask(withName: request.uniqueName, expirationHandler: {
+                               ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/workmanager_apple-0.9.1+2/ios/Sources/workmanager_apple/WorkmanagerPlugin.swift:162:17: note: variable defined here
+                var taskIdentifier: UIBackgroundTaskIdentifier = .invalid
+                    ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/workmanager_apple-0.9.1+2/ios/Sources/workmanager_apple/WorkmanagerPlugin.swift:165:120: note: variable captured by sendable closure
+                taskIdentifier = UIApplication.shared.beginBackgroundTask(withName: request.uniqueName, expirationHandler: {
+                                                                                          ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/workmanager_apple-0.9.1+2/ios/Sources/workmanager_apple/WorkmanagerPlugin.swift:166:56: note: capturing use
+                    UIApplication.shared.endBackgroundTask(taskIdentifier)
+                                                           ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/workmanager_apple-0.9.1+2/ios/Sources/workmanager_apple/WorkmanagerPlugin.swift:162:17: note: variable defined here
+                var taskIdentifier: UIBackgroundTaskIdentifier = .invalid
+                    ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/workmanager_apple-0.9.1+2/ios/Sources/workmanager_apple/WorkmanagerPlugin.swift:165:120: note: variable captured by sendable closure
+                taskIdentifier = UIApplication.shared.beginBackgroundTask(withName: request.uniqueName, expirationHandler: {
+                                                                                          ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/workmanager_apple-0.9.1+2/ios/Sources/workmanager_apple/WorkmanagerPlugin.swift:166:56: note: capturing use
+                    UIApplication.shared.endBackgroundTask(taskIdentifier)
+                                                           ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/home_widget-0.9.0/ios/home_widget/Sources/home_widget/HomeWidgetBackgroundWorker.swift:56:9: warning: initialization of immutable value 'callbackName' was never used; consider replacing with assignment to '_' or removing it
+        let callbackName = flutterCallbackInfo?.callbackName
+        ~~~~^~~~~~~~~~~~
+        _
+    /Users/yumin/.pub-cache/hosted/pub.dev/home_widget-0.9.0/ios/home_widget/Sources/home_widget/HomeWidgetBackgroundWorker.swift:57:9: warning: initialization of immutable value 'callbackLibrary' was never used; consider replacing with assignment to '_' or removing it
+        let callbackLibrary = flutterCallbackInfo?.callbackLibraryPath
+        ~~~~^~~~~~~~~~~~~~~
+        _
+    /Users/yumin/.pub-cache/hosted/pub.dev/home_widget-0.9.0/ios/home_widget/Sources/home_widget/HomeWidgetBackgroundWorker.swift:59:9: warning: initialization of immutable value 'started' was never used; consider replacing with assignment to '_' or removing it
+        let started = engine?.run(
+        ~~~~^~~~~~~
+        _
+    /Users/yumin/.pub-cache/hosted/pub.dev/home_widget-0.9.0/ios/home_widget/Sources/home_widget/HomeWidgetBackgroundWorker.swift:95:58: warning: expression implicitly coerced from 'String?' to 'Any'
+            _channel.invokeMethod("", arguments: [_callback, url?.absoluteString]) { _ in
+                                                             ^~~~~~~~~~~~~~~~~~~
+    /Users/yumin/.pub-cache/hosted/pub.dev/home_widget-0.9.0/ios/home_widget/Sources/home_widget/HomeWidgetBackgroundWorker.swift:95:63: note: provide a default value to avoid this warning
+            _channel.invokeMethod("", arguments: [_callback, url?.absoluteString]) { _ in
+                                                             ~~~~~^~~~~~~~~~~~~~
+                                                                                 ?? <#default value#>
+    /Users/yumin/.pub-cache/hosted/pub.dev/home_widget-0.9.0/ios/home_widget/Sources/home_widget/HomeWidgetBackgroundWorker.swift:95:63: note: force-unwrap the value to avoid this warning
+            _channel.invokeMethod("", arguments: [_callback, url?.absoluteString]) { _ in
+                                                             ~~~~~^~~~~~~~~~~~~~
+                                                                                !
+    /Users/yumin/.pub-cache/hosted/pub.dev/home_widget-0.9.0/ios/home_widget/Sources/home_widget/HomeWidgetBackgroundWorker.swift:95:63: note: explicitly cast to 'Any' with 'as Any' to silence this warning
+            _channel.invokeMethod("", arguments: [_callback, url?.absoluteString]) { _ in
+                                                             ~~~~~^~~~~~~~~~~~~~
+                                                                                 as Any
+    /Users/yumin/.pub-cache/hosted/pub.dev/home_widget-0.9.0/ios/home_widget/Sources/home_widget/HomeWidgetBackgroundWorker.swift:95:9: warning: capture of '_channel' with non-sendable type 'FlutterMethodChannel' in a '@Sendable' closure
+            _channel.invokeMethod("", arguments: [_callback, url?.absoluteString]) { _ in
+            ^
+    /Users/yumin/.cache/life-app-sdks/flutter-3.35.3/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64/Flutter.framework/Headers/FlutterChannels.h:220:12: note: class 'FlutterMethodChannel' does not conform to the 'Sendable' protocol
+    @interface FlutterMethodChannel : NSObject
+               ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/home_widget-0.9.0/ios/home_widget/Sources/home_widget/HomeWidgetBackgroundWorker.swift:8:1: warning: add '@preconcurrency' to suppress 'Sendable'-related warnings from module 'Flutter'
+    import Flutter
+    ^
+    @preconcurrency 
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:69:30: warning: expression implicitly coerced from 'TimeInterval?' (aka 'Optional<Double>') to 'Any'
+                        "value": dateOfBirth?.timeIntervalSince1970,
+                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:69:43: note: provide a default value to avoid this warning
+                        "value": dateOfBirth?.timeIntervalSince1970,
+                                 ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+                                                                    ?? <#default value#>
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:69:43: note: force-unwrap the value to avoid this warning
+                        "value": dateOfBirth?.timeIntervalSince1970,
+                                 ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+                                                                   !
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:69:43: note: explicitly cast to 'Any' with 'as Any' to silence this warning
+                        "value": dateOfBirth?.timeIntervalSince1970,
+                                 ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+                                                                    as Any
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:82:30: warning: expression implicitly coerced from 'Int?' to 'Any'
+                        "value": gender?.rawValue,
+                                 ^~~~~~~~~~~~~~~~
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:82:38: note: provide a default value to avoid this warning
+                        "value": gender?.rawValue,
+                                 ~~~~~~~~^~~~~~~~
+                                                  ?? <#default value#>
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:82:38: note: force-unwrap the value to avoid this warning
+                        "value": gender?.rawValue,
+                                 ~~~~~~~~^~~~~~~~
+                                                 !
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:82:38: note: explicitly cast to 'Any' with 'as Any' to silence this warning
+                        "value": gender?.rawValue,
+                                 ~~~~~~~~^~~~~~~~
+                                                  as Any
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:95:30: warning: expression implicitly coerced from 'Int?' to 'Any'
+                        "value": bloodType?.rawValue,
+                                 ^~~~~~~~~~~~~~~~~~~
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:95:41: note: provide a default value to avoid this warning
+                        "value": bloodType?.rawValue,
+                                 ~~~~~~~~~~~^~~~~~~~
+                                                     ?? <#default value#>
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:95:41: note: force-unwrap the value to avoid this warning
+                        "value": bloodType?.rawValue,
+                                 ~~~~~~~~~~~^~~~~~~~
+                                                    !
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:95:41: note: explicitly cast to 'Any' with 'as Any' to silence this warning
+                        "value": bloodType?.rawValue,
+                                 ~~~~~~~~~~~^~~~~~~~
+                                                     as Any
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:297:49: warning: forced cast of '[String : Any?]' to same type has no effect
+                            foods.append(sampleDict as! [String : Any?])
+                                                    ^~~~~~~~~~~~~~~~~~~
+
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:162:40: warning: expression implicitly coerced from 'String?' to 'Any'
+                            "dataUnitKey": unit?.unitString,
+                                           ^~~~~~~~~~~~~~~~
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:162:46: note: provide a default value to avoid this warning
+                            "dataUnitKey": unit?.unitString,
+                                           ~~~~~~^~~~~~~~~~
+                                                            ?? <#default value#>
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:162:46: note: force-unwrap the value to avoid this warning
+                            "dataUnitKey": unit?.unitString,
+                                           ~~~~~~^~~~~~~~~~
+                                                           !
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:162:46: note: explicitly cast to 'Any' with 'as Any' to silence this warning
+                            "dataUnitKey": unit?.unitString,
+                                           ~~~~~~^~~~~~~~~~
+                                                            as Any
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:219:48: warning: expression implicitly coerced from 'String?' to 'Any'
+                            "workoutActivityType": self.workoutActivityTypeMap.first(where: {
+                                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:221:29: note: provide a default value to avoid this warning
+                            })?.key,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+                                    ?? <#default value#>
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:221:29: note: force-unwrap the value to avoid this warning
+                            })?.key,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+                                   !
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:221:29: note: explicitly cast to 'Any' with 'as Any' to silence this warning
+                            })?.key,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+                                    as Any
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:222:46: warning: expression implicitly coerced from 'Double?' to 'Any'
+                            "totalEnergyBurned": sample.totalEnergyBurned?.doubleValue(for: HKUnit.kilocalorie()),
+                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:222:72: note: provide a default value to avoid this warning
+                            "totalEnergyBurned": sample.totalEnergyBurned?.doubleValue(for: HKUnit.kilocalorie()),
+                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                                                                                          ?? <#default value#>
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:222:72: note: force-unwrap the value to avoid this warning
+                            "totalEnergyBurned": sample.totalEnergyBurned?.doubleValue(for: HKUnit.kilocalorie()),
+                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                                                                                          !
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:222:72: note: explicitly cast to 'Any' with 'as Any' to silence this warning
+                            "totalEnergyBurned": sample.totalEnergyBurned?.doubleValue(for: HKUnit.kilocalorie()),
+                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                                                                                          as Any
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:224:42: warning: expression implicitly coerced from 'Double?' to 'Any'
+                            "totalDistance": sample.totalDistance?.doubleValue(for: HKUnit.meter()),
+                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:224:64: note: provide a default value to avoid this warning
+                            "totalDistance": sample.totalDistance?.doubleValue(for: HKUnit.meter()),
+                                             ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                                                                                          ?? <#default value#>
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:224:64: note: force-unwrap the value to avoid this warning
+                            "totalDistance": sample.totalDistance?.doubleValue(for: HKUnit.meter()),
+                                             ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                                                                                          !
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:224:64: note: explicitly cast to 'Any' with 'as Any' to silence this warning
+                            "totalDistance": sample.totalDistance?.doubleValue(for: HKUnit.meter()),
+                                             ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                                                                                          as Any
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:434:9: warning: switch must be exhaustive
+            switch quantityType.aggregationStyle {
+            ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:434:9: note: add missing case: '.discreteTemporallyWeighted'
+            switch quantityType.aggregationStyle {
+            ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:434:9: note: add missing case: '.discreteEquivalentContinuousLevel'
+            switch quantityType.aggregationStyle {
+            ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:434:9: note: add missing cases
+            switch quantityType.aggregationStyle {
+            ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:575:45: warning: expression implicitly coerced from 'Double?' to 'Any'
+                            "averageHeartRate": ecg.averageHeartRate?
+                                                ^~~~~~~~~~~~~~~~~~~~~
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:576:30: note: provide a default value to avoid this warning
+                                .doubleValue(for: HKUnit.count()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:576:30: note: force-unwrap the value to avoid this warning
+                                .doubleValue(for: HKUnit.count()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:576:30: note: explicitly cast to 'Any' with 'as Any' to silence this warning
+                                .doubleValue(for: HKUnit.count()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:578:46: warning: expression implicitly coerced from 'Double?' to 'Any'
+                            "samplingFrequency": ecg.samplingFrequency?
+                                                 ^~~~~~~~~~~~~~~~~~~~~~
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:579:30: note: provide a default value to avoid this warning
+                                .doubleValue(for: HKUnit.hertz()),
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                                                                  ?? <#default value#>
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:579:30: note: force-unwrap the value to avoid this warning
+                                .doubleValue(for: HKUnit.hertz()),
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                                                                 !
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/HealthDataReader.swift:579:30: note: explicitly cast to 'Any' with 'as Any' to silence this warning
+                                .doubleValue(for: HKUnit.hertz()),
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                                                                  as Any
+    /Users/yumin/.pub-cache/hosted/pub.dev/health-13.1.4/ios/Classes/SwiftHealthPlugin.swift:161:15: warning: 'catch' block is unreachable because no errors are thrown in 'do' block
+                } catch {
+                  ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/flutter_tts-4.2.5/ios/Classes/SwiftFlutterTtsPlugin.swift:10:7: warning: stored property 'synthesizer' of 'Sendable'-conforming class 'SwiftFlutterTtsPlugin' has non-sendable type 'AVSpeechSynthesizer'; this is an error in the Swift 6 language mode
+      let synthesizer = AVSpeechSynthesizer()
+          ^
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVSpeechSynthesis.h:227:12: note: class 'AVSpeechSynthesizer' does not conform to the 'Sendable' protocol
+    @interface AVSpeechSynthesizer : NSObject
+               ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/flutter_tts-4.2.5/ios/Classes/SwiftFlutterTtsPlugin.swift:483:9: warning: switch covers known cases, but 'AVSpeechSynthesisVoiceQuality' may have additional unknown values, possibly added in future versions; this is an error in the Swift 6 language mode
+            switch self {
+            ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/flutter_tts-4.2.5/ios/Classes/SwiftFlutterTtsPlugin.swift:483:9: note: handle unknown values using "@unknown default"
+            switch self {
+            ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/flutter_tts-4.2.5/ios/Classes/SwiftFlutterTtsPlugin.swift:497:9: warning: switch covers known cases, but 'AVSpeechSynthesisVoiceGender' may have additional unknown values, possibly added in future versions; this is an error in the Swift 6 language mode
+            switch self {
+            ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/flutter_tts-4.2.5/ios/Classes/SwiftFlutterTtsPlugin.swift:497:9: note: handle unknown values using "@unknown default"
+            switch self {
+            ^
+    /Users/yumin/development/Flutter_Project/life_app/packages/flutter_foreground_task/ios/Classes/service/BackgroundService.swift:207:27: warning: 'alert' was deprecated in iOS 14.0
+          completionHandler([.alert, .sound])
+                              ^
+    /Users/yumin/development/Flutter_Project/life_app/packages/flutter_foreground_task/ios/Classes/service/BackgroundService.swift:209:27: warning: 'alert' was deprecated in iOS 14.0
+          completionHandler([.alert])
+                              ^
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/RevenueCat/Sources/Networking/Operations/Handling/CustomerInfoResponseHandler.swift:29:17: warning: variable 'debug' was never mutated; consider changing to 'let' constant
+                var debug = false
+                ~~~ ^
+                let
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/RevenueCat/Sources/Error Handling/PurchasesError.swift:136:13: warning: switch must be exhaustive
+                switch storeKitError {
+                ^
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/RevenueCat/Sources/Error Handling/PurchasesError.swift:136:13: note: add missing case: '.unsupported'
+                switch storeKitError {
+                ^
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/RevenueCat/Sources/Error Handling/StoreKitError+Extensions.swift:21:9: warning: switch must be exhaustive
+            switch self {
+            ^
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/RevenueCat/Sources/Error Handling/StoreKitError+Extensions.swift:21:9: note: add missing case: '.unsupported'
+            switch self {
+            ^
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/RevenueCat/Sources/Error Handling/StoreKitError+Extensions.swift:51:9: warning: switch must be exhaustive
+            switch self {
+            ^
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/RevenueCat/Sources/Error Handling/StoreKitError+Extensions.swift:51:9: note: add missing case: '.unsupported'
+            switch self {
+            ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/permission_handler_apple-9.4.7/ios/Classes/strategies/PhonePermissionStrategy.m:49:35: warning: 'subscriberCellularProvider' is deprecated: first deprecated in iOS 12.0 [-Wdeprecated-declarations]
+       49 |     CTCarrier *carrier = [netInfo subscriberCellularProvider];
+          |                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~
+          |                                   serviceSubscriberCellularProviders
+    In module 'CoreTelephony' imported from /Users/yumin/.pub-cache/hosted/pub.dev/permission_handler_apple-9.4.7/ios/Classes/strategies/PhonePermissionStrategy.m:8:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/CoreTelephony.framework/Headers/CTTelephonyNetworkInfo.h:114:50: note: property 'subscriberCellularProvider' is declared deprecated here
+      114 | @property(readonly, retain, nullable) CTCarrier *subscriberCellularProvider API_DEPRECATED_WITH_REPLACEMENT("serviceSubscriberCellularProviders", ios(4.0, 12.0)) API_UNAVAILABLE(macos);
+          |                                                  ^
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/CoreTelephony.framework/Headers/CTTelephonyNetworkInfo.h:114:50: note: 'subscriberCellularProvider' has been explicitly marked deprecated here
+    1 warning generated.
+    /Users/yumin/.pub-cache/hosted/pub.dev/permission_handler_apple-9.4.7/ios/Classes/strategies/NotificationPermissionStrategy.m:57:9: warning: @available does not guard availability here; use if (@available) instead [-Wunsupported-availability-guard]
+       57 |     if (@available(iOS 12 , *) && settings.authorizationStatus == UNAuthorizationStatusProvisional) {
+          |         ^
+    1 warning generated.
+    /Users/yumin/.pub-cache/hosted/pub.dev/share_plus-12.0.1/ios/share_plus/Sources/share_plus/FPPSharePlusPlugin.m:25:46: warning: 'keyWindow' is deprecated: first deprecated in iOS 13.0 - Should not be used for applications that support multiple scenes as it returns a key window across all connected scenes [-Wdeprecated-declarations]
+       25 |     return [UIApplication sharedApplication].keyWindow.rootViewController;
+          |                                              ^
+    In module 'UIKit' imported from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Target Support Files/share_plus/share_plus-prefix.pch:2:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIApplication.h:108:51: note: 'keyWindow' has been explicitly marked deprecated here
+      108 | @property(nullable, nonatomic,readonly) UIWindow *keyWindow API_DEPRECATED("Should not be used for applications that support multiple scenes as it returns a key window across all connected scenes", ios(2.0, 13.0)) API_UNAVAILABLE(visionos, watchos);
+          |                                                   ^
+    1 warning generated.
+    In file included from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/zutil.c:8:
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/zutil.h:170:11: warning: 'OS_CODE' macro redefined [-Wmacro-redefined]
+      170 | #  define OS_CODE 19
+          |           ^
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/zutil.h:141:11: note: previous definition is here
+      141 | #  define OS_CODE  7
+          |           ^
+    1 warning generated.
+    In file included from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/trees.c:37:
+    In file included from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/deflate.h:16:
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/zutil.h:170:11: warning: 'OS_CODE' macro redefined [-Wmacro-redefined]
+      170 | #  define OS_CODE 19
+          |           ^
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/zutil.h:141:11: note: previous definition is here
+      141 | #  define OS_CODE  7
+          |           ^
+    1 warning generated.
+    In file included from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/inftrees.c:6:
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/zutil.h:170:11: warning: 'OS_CODE' macro redefined [-Wmacro-redefined]
+      170 | #  define OS_CODE 19
+          |           ^
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/zutil.h:141:11: note: previous definition is here
+      141 | #  define OS_CODE  7
+          |           ^
+    1 warning generated.
+    In file included from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/inflate.c:83:
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/zutil.h:170:11: warning: 'OS_CODE' macro redefined [-Wmacro-redefined]
+      170 | #  define OS_CODE 19
+          |           ^
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/zutil.h:141:11: note: previous definition is here
+      141 | #  define OS_CODE  7
+          |           ^
+    1 warning generated.
+    In file included from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/inffast.c:6:
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/zutil.h:170:11: warning: 'OS_CODE' macro redefined [-Wmacro-redefined]
+      170 | #  define OS_CODE 19
+          |           ^
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/zutil.h:141:11: note: previous definition is here
+      141 | #  define OS_CODE  7
+          |           ^
+    1 warning generated.
+    In file included from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/infback.c:13:
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/zutil.h:170:11: warning: 'OS_CODE' macro redefined [-Wmacro-redefined]
+      170 | #  define OS_CODE 19
+          |           ^
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/zutil.h:141:11: note: previous definition is here
+      141 | #  define OS_CODE  7
+          |           ^
+    1 warning generated.
+    In file included from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/deflate.c:52:
+    In file included from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/deflate.h:16:
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/zutil.h:170:11: warning: 'OS_CODE' macro redefined [-Wmacro-redefined]
+      170 | #  define OS_CODE 19
+          |           ^
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/zutil.h:141:11: note: previous definition is here
+      141 | #  define OS_CODE  7
+          |           ^
+    1 warning generated.
+    In file included from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/crc32.c:30:
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/zutil.h:170:11: warning: 'OS_CODE' macro redefined [-Wmacro-redefined]
+      170 | #  define OS_CODE 19
+          |           ^
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/zutil.h:141:11: note: previous definition is here
+      141 | #  define OS_CODE  7
+          |           ^
+    1 warning generated.
+    In file included from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/adler32.c:8:
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/zutil.h:170:11: warning: 'OS_CODE' macro redefined [-Wmacro-redefined]
+      170 | #  define OS_CODE 19
+          |           ^
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/gRPC-Core/third_party/zlib/zutil.h:141:11: note: previous definition is here
+      141 | #  define OS_CODE  7
+          |           ^
+    1 warning generated.
+    /Users/yumin/.pub-cache/hosted/pub.dev/flutter_local_notifications-17.2.4/ios/Classes/FlutterLocalNotificationsPlugin.m:1238:30: warning: 'UNNotificationPresentationOptionAlert' is deprecated: first deprecated in iOS 14.0 [-Wdeprecated-declarations]
+     1238 |       presentationOptions |= UNNotificationPresentationOptionAlert;
+          |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+          |                              UNNotificationPresentationOptionList | UNNotificationPresentationOptionBanner
+    In module 'UserNotifications' imported from /Users/yumin/.pub-cache/hosted/pub.dev/flutter_local_notifications-17.2.4/ios/Classes/FlutterLocalNotificationsPlugin.h:2:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/UserNotifications.framework/Headers/UNUserNotificationCenter.h:84:5: note: 'UNNotificationPresentationOptionAlert' has been explicitly marked deprecated here
+       84 |     UNNotificationPresentationOptionAlert API_DEPRECATED_WITH_REPLACEMENT("UNNotificationPresentationOptionList | UNNotificationPresentationOptionBanner", macos(10.14, 11.0), ios(10.0, 14.0), watchos(3.0, 7.0), tvos(10.0, 14.0)) = (1 << 2),
+          |     ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/flutter_local_notifications-17.2.4/ios/Classes/FlutterLocalNotificationsPlugin.m:6:17: warning: method definition for 'setRegisterPlugins:' not found [-Wincomplete-implementation]
+        6 | @implementation FlutterLocalNotificationsPlugin {
+          |                 ^
+    In file included from /Users/yumin/.pub-cache/hosted/pub.dev/flutter_local_notifications-17.2.4/ios/Classes/FlutterLocalNotificationsPlugin.m:1:
+    /Users/yumin/.pub-cache/hosted/pub.dev/flutter_local_notifications-17.2.4/ios/Classes/FlutterLocalNotificationsPlugin.h:5:1: note: method 'setRegisterPlugins:' declared here
+        5 | + (void)setRegisterPlugins:(FlutterPluginRegistrantCallback *)callback;
+          | ^
+    2 warnings generated.
+    /Users/yumin/.pub-cache/hosted/pub.dev/audio_session-0.1.25/ios/audio_session/Sources/audio_session/DarwinAudioSession.m:678:59: warning: 'AVAudioSessionInterruptionWasSuspendedKey' is deprecated: first deprecated in iOS 14.5 - No longer supported - see AVAudioSessionInterruptionReasonKey [-Wdeprecated-declarations]
+      678 |         wasSuspended = [notification.userInfo valueForKey:AVAudioSessionInterruptionWasSuspendedKey];
+          |                                                           ^
+    In module 'AVFoundation' imported from /Users/yumin/.pub-cache/hosted/pub.dev/audio_session-0.1.25/ios/audio_session/Sources/audio_session/DarwinAudioSession.m:2:
+    In module 'AVFAudio' imported from /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/AVFoundation.framework/Headers/AVFAudio.h:8:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSession.h:705:27: note: 'AVAudioSessionInterruptionWasSuspendedKey' has been explicitly marked deprecated here
+      705 | OS_EXPORT NSString *const AVAudioSessionInterruptionWasSuspendedKey API_DEPRECATED("No longer supported - see AVAudioSessionInterruptionReasonKey", ios(10.3, 14.5), watchos(3.2, 7.3), tvos(10.3, 14.5));
+          |                           ^
+    1 warning generated.
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/DKPhotoGallery/DKPhotoGallery/DKPhotoGalleryContentVC.swift:39:52: warning: using 'class' keyword to define a class-constrained protocol is deprecated; use 'AnyObject' instead
+    internal protocol DKPhotoGalleryContentDataSource: class {
+                                                       ^~~~~
+                                                       AnyObject
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/DKPhotoGallery/DKPhotoGallery/DKPhotoGalleryContentVC.swift:55:50: warning: using 'class' keyword to define a class-constrained protocol is deprecated; use 'AnyObject' instead
+    internal protocol DKPhotoGalleryContentDelegate: class {
+                                                     ^~~~~
+                                                     AnyObject
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/DKPhotoGallery/DKPhotoGallery/DKPhotoIncrementalIndicator.swift:161:124: warning: forming 'UnsafeMutableRawPointer' to an inout variable of type String exposes the internal representation rather than the string contents.
+            scrollView.addObserver(self, forKeyPath: DKPhotoIncrementalIndicator.contentSizeKeyPath, options: [.new], context: &DKPhotoIncrementalIndicator.context)
+                                                                                          ^
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/DKPhotoGallery/DKPhotoGallery/DKPhotoIncrementalIndicator.swift:162:126: warning: forming 'UnsafeMutableRawPointer' to an inout variable of type String exposes the internal representation rather than the string contents.
+            scrollView.addObserver(self, forKeyPath: DKPhotoIncrementalIndicator.contentOffsetKeyPath, options: [.new], context: &DKPhotoIncrementalIndicator.context)
+                                                                                          ^
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/DKPhotoGallery/DKPhotoGallery/DKPhotoIncrementalIndicator.swift:171:23: warning: forming 'UnsafeMutableRawPointer' to an inout variable of type String exposes the internal representation rather than the string contents.
+            if context == &DKPhotoIncrementalIndicator.context {
+                          ^
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/DKImagePickerController/Sources/DKImagePickerController/DKImageAssetExporter.swift:557:38: warning: capture of 'fileManager' with non-sendable type 'FileManager' in an isolated local function; this is an error in the Swift 6 language mode
+                                    try? fileManager.removeItem(at: auxiliaryDirectory)
+                                         ^
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSFileManager.h:96:12: note: class 'FileManager' does not conform to the 'Sendable' protocol
+    @interface NSFileManager : NSObject
+               ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/purchases_flutter-8.11.0/ios/Classes/PurchasesFlutterPlugin.m:267:43: warning: 'configureWithAPIKey:appUserID:purchasesAreCompletedBy:userDefaultsSuiteName:platformFlavor:platformFlavorVersion:storeKitVersion:dangerousSettings:shouldShowInAppMessagesAutomatically:verificationMode:' is deprecated: Use the full configure method instead [-Wdeprecated-declarations]
+      267 |     RCPurchases *purchases = [RCPurchases configureWithAPIKey:apiKey
+          |                                           ^
+    In module 'PurchasesHybridCommon' imported from /Users/yumin/.pub-cache/hosted/pub.dev/purchases_flutter-8.11.0/ios/Classes/PurchasesFlutterPlugin.m:5:
+    /Users/yumin/development/Flutter_Project/life_app/build/ios/Release-dev-iphoneos/PurchasesHybridCommon/Swift Compatibility Header/PurchasesHybridCommon-Swift.h:502:654: note: 'configureWithAPIKey:appUserID:purchasesAreCompletedBy:userDefaultsSuiteName:platformFlavor:platformFlavorVersion:storeKitVersion:dangerousSettings:shouldShowInAppMessagesAutomatically:verificationMode:' has been explicitly marked deprecated here
+      502 | + (RCPurchases * _Nonnull)configureWithAPIKey:(NSString * _Nonnull)apiKey appUserID:(NSString * _Nullable)appUserID purchasesAreCompletedBy:(NSString * _Nullable)purchasesAreCompletedBy userDefaultsSuiteName:(NSString * _Nullable)userDefaultsSuiteName platformFlavor:(NSString * _Nullable)platformFlavor platformFlavorVersion:(NSString * _Nullable)platformFlavorVersion storeKitVersion:(NSString * _Nonnull)storeKitVersion dangerousSettings:(RCDangerousSettings * _Nullable)dangerousSettings shouldShowInAppMessagesAutomatically:(BOOL)shouldShowInAppMessagesAutomatically verificationMode:(NSString * _Nullable)verificationMode SWIFT_WARN_UNUSED_RESULT SWIFT_DEPRECATED_MSG("Use the full configure method instead");
+          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ^
+    In module 'RevenueCat' imported from /Users/yumin/.pub-cache/hosted/pub.dev/purchases_flutter-8.11.0/ios/Classes/PurchasesFlutterPlugin.h:6:
+    /Users/yumin/development/Flutter_Project/life_app/build/ios/Release-dev-iphoneos/RevenueCat/Swift Compatibility Header/RevenueCat-Swift.h:221:51: note: expanded from macro 'SWIFT_DEPRECATED_MSG'
+      221 | # define SWIFT_DEPRECATED_MSG(...) __attribute__((deprecated(__VA_ARGS__)))
+          |                                                   ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/purchases_flutter-8.11.0/ios/Classes/PurchasesFlutterPlugin.m:377:28: warning: 'setDebugLogsEnabled:' is deprecated: Use setLogLevel instead [-Wdeprecated-declarations]
+      377 |     [RCCommonFunctionality setDebugLogsEnabled:enabled];
+          |                            ^
+    In module 'PurchasesHybridCommon' imported from /Users/yumin/.pub-cache/hosted/pub.dev/purchases_flutter-8.11.0/ios/Classes/PurchasesFlutterPlugin.m:5:
+    /Users/yumin/development/Flutter_Project/life_app/build/ios/Release-dev-iphoneos/PurchasesHybridCommon/Swift Compatibility Header/PurchasesHybridCommon-Swift.h:330:43: note: 'setDebugLogsEnabled:' has been explicitly marked deprecated here
+      330 | + (void)setDebugLogsEnabled:(BOOL)enabled SWIFT_DEPRECATED_MSG("Use setLogLevel instead");
+          |                                           ^
+    In module 'RevenueCat' imported from /Users/yumin/.pub-cache/hosted/pub.dev/purchases_flutter-8.11.0/ios/Classes/PurchasesFlutterPlugin.h:6:
+    /Users/yumin/development/Flutter_Project/life_app/build/ios/Release-dev-iphoneos/RevenueCat/Swift Compatibility Header/RevenueCat-Swift.h:221:51: note: expanded from macro 'SWIFT_DEPRECATED_MSG'
+      221 | # define SWIFT_DEPRECATED_MSG(...) __attribute__((deprecated(__VA_ARGS__)))
+          |                                                   ^
+    2 warnings generated.
+    /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/FileUtils.m:52:31: warning: 'UTTypeCreatePreferredIdentifierForTag' is deprecated: first deprecated in iOS 15.0 - Use the UTType class instead. [-Wdeprecated-declarations]
+       52 |             CFStringRef UTI = UTTypeCreatePreferredIdentifierForTag(kUTTagClassFilenameExtension, (__bridge CFStringRef)[format pathExtension], NULL);
+          |                               ^
+    In module 'MobileCoreServices' imported from /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/include/file_picker/FileUtils.h:7:
+    In module 'CoreServices' imported from /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/MobileCoreServices.framework/Headers/MobileCoreServices.h:9:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/CoreServices.framework/Headers/UTType.h:317:1: note: 'UTTypeCreatePreferredIdentifierForTag' has been explicitly marked deprecated here
+      317 | UTTypeCreatePreferredIdentifierForTag(
+          | ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/FileUtils.m:52:69: warning: 'kUTTagClassFilenameExtension' is deprecated: first deprecated in iOS 15.0 - Use UTTagClassFilenameExtension instead. [-Wdeprecated-declarations]
+       52 |             CFStringRef UTI = UTTypeCreatePreferredIdentifierForTag(kUTTagClassFilenameExtension, (__bridge CFStringRef)[format pathExtension], NULL);
+          |                                                                     ^
+    In module 'MobileCoreServices' imported from /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/include/file_picker/FileUtils.h:7:
+    In module 'CoreServices' imported from /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/MobileCoreServices.framework/Headers/MobileCoreServices.h:9:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/CoreServices.framework/Headers/UTType.h:258:26: note: 'kUTTagClassFilenameExtension' has been explicitly marked deprecated here
+      258 | extern const CFStringRef kUTTagClassFilenameExtension                API_DEPRECATED("Use UTTagClassFilenameExtension instead.", ios(3.0, 15.0), macos(10.3, 12.0), tvos(9.0, 15.0), watchos(1.0, 8.0));
+          |                          ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/FileUtils.m:133:30: warning: unused variable 'exportError' [-Wunused-variable]
+      133 |                     NSError *exportError = exporter.error;
+          |                              ^~~~~~~~~~~
+    3 warnings generated.
+    /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/FilePickerPlugin.m:57:68: warning: 'windows' is deprecated: first deprecated in iOS 15.0 - Use UIWindowScene.windows on a relevant window scene instead [-Wdeprecated-declarations]
+       57 |         for (UIWindow *window in [UIApplication sharedApplication].windows) {
+          |                                                                    ^
+    In module 'UIKit' imported from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Target Support Files/file_picker/file_picker-prefix.pch:2:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIApplication.h:109:62: note: 'windows' has been explicitly marked deprecated here
+      109 | @property(nonatomic,readonly) NSArray<__kindof UIWindow *>  *windows API_DEPRECATED("Use UIWindowScene.windows on a relevant window scene instead", ios(2.0, 15.0), visionos(1.0, 1.0)) API_UNAVAILABLE(watchos);
+          |                                                              ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/FilePickerPlugin.m:199:112: warning: 'UIDocumentPickerModeExportToService' is deprecated: first deprecated in iOS 14.0 - Use appropriate initializers instead [-Wdeprecated-declarations]
+      199 |     self.documentPickerController = [[UIDocumentPickerViewController alloc] initWithURL:destinationPath inMode:UIDocumentPickerModeExportToService];
+          |                                                                                                                ^
+    In module 'UIKit' imported from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Target Support Files/file_picker/file_picker-prefix.pch:2:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIDocumentPickerViewController.h:30:29: note: 'UIDocumentPickerMode' has been explicitly marked deprecated here
+       30 | typedef NS_ENUM(NSUInteger, UIDocumentPickerMode) {
+          |                             ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/FilePickerPlugin.m:199:77: warning: 'initWithURL:inMode:' is deprecated: first deprecated in iOS 14.0 [-Wdeprecated-declarations]
+      199 |     self.documentPickerController = [[UIDocumentPickerViewController alloc] initWithURL:destinationPath inMode:UIDocumentPickerModeExportToService];
+          |                                                                             ^~~~~~~~~~~
+          |                                                                             use initForExportingURLs:asCopy: or initForExportingURLs: instead
+    In module 'UIKit' imported from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Target Support Files/file_picker/file_picker-prefix.pch:2:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIDocumentPickerViewController.h:53:1: note: 'initWithURL:inMode:' has been explicitly marked deprecated here
+       53 | - (instancetype)initWithURL:(NSURL *)url inMode:(UIDocumentPickerMode)mode NS_DESIGNATED_INITIALIZER API_DEPRECATED_WITH_REPLACEMENT("use initForExportingURLs:asCopy: or initForExportingURLs: instead", ios(8.0, 14.0), visionos(1.0, 1.0)) API_UNAVAILABLE(tvos, watchos);
+          | ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/FilePickerPlugin.m:217:64: warning: 'UIDocumentPickerModeOpen' is deprecated: first deprecated in iOS 14.0 - Use appropriate initializers instead [-Wdeprecated-declarations]
+      217 |                                          inMode: isDirectory ? UIDocumentPickerModeOpen : UIDocumentPickerModeImport];
+          |                                                                ^
+    In module 'UIKit' imported from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Target Support Files/file_picker/file_picker-prefix.pch:2:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIDocumentPickerViewController.h:30:29: note: 'UIDocumentPickerMode' has been explicitly marked deprecated here
+       30 | typedef NS_ENUM(NSUInteger, UIDocumentPickerMode) {
+          |                             ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/FilePickerPlugin.m:217:91: warning: 'UIDocumentPickerModeImport' is deprecated: first deprecated in iOS 14.0 - Use appropriate initializers instead [-Wdeprecated-declarations]
+      217 |                                          inMode: isDirectory ? UIDocumentPickerModeOpen : UIDocumentPickerModeImport];
+          |                                                                                           ^
+    In module 'UIKit' imported from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Target Support Files/file_picker/file_picker-prefix.pch:2:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIDocumentPickerViewController.h:30:29: note: 'UIDocumentPickerMode' has been explicitly marked deprecated here
+       30 | typedef NS_ENUM(NSUInteger, UIDocumentPickerMode) {
+          |                             ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/FilePickerPlugin.m:216:42: warning: 'initWithDocumentTypes:inMode:' is deprecated: first deprecated in iOS 14.0 [-Wdeprecated-declarations]
+      216 |                                          initWithDocumentTypes: isDirectory ? @[@"public.folder"] : self.allowedExtensions
+          |                                          ^~~~~~~~~~~~~~~~~~~~~
+          |                                          use initForOpeningContentTypes:asCopy: or initForOpeningContentTypes: instead
+    In module 'UIKit' imported from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Target Support Files/file_picker/file_picker-prefix.pch:2:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIDocumentPickerViewController.h:41:1: note: 'initWithDocumentTypes:inMode:' has been explicitly marked deprecated here
+       41 | - (instancetype)initWithDocumentTypes:(NSArray <NSString *>*)allowedUTIs inMode:(UIDocumentPickerMode)mode NS_DESIGNATED_INITIALIZER API_DEPRECATED_WITH_REPLACEMENT("use initForOpeningContentTypes:asCopy: or initForOpeningContentTypes: instead", ios(8.0, 14.0), visionos(1.0, 1.0)) API_UNAVAILABLE(tvos, watchos);
+          | ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/FilePickerPlugin.m:260:52: warning: 'kUTTypeMovie' is deprecated: first deprecated in iOS 15.0 - Use UTTypeMovie or UTType.movie (swift) instead. [-Wdeprecated-declarations]
+      260 |     NSArray<NSString*> * videoTypes = @[(NSString*)kUTTypeMovie, (NSString*)kUTTypeAVIMovie, (NSString*)kUTTypeVideo, (NSString*)kUTTypeMPEG4];
+          |                                                    ^
+    In module 'MobileCoreServices' imported from /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/include/file_picker/FilePickerPlugin.h:5:
+    In module 'CoreServices' imported from /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/MobileCoreServices.framework/Headers/MobileCoreServices.h:9:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/CoreServices.framework/Headers/UTCoreTypes.h:880:26: note: 'kUTTypeMovie' has been explicitly marked deprecated here
+      880 | extern const CFStringRef kUTTypeMovie                                API_DEPRECATED("Use UTTypeMovie or UTType.movie (swift) instead.", ios(3.0, 15.0), macos(10.4, 12.0), tvos(9.0, 15.0), watchos(1.0, 8.0));
+          |                          ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/FilePickerPlugin.m:260:77: warning: 'kUTTypeAVIMovie' is deprecated: first deprecated in iOS 15.0 - Use UTTypeAVI or UTType.avi (swift) instead. [-Wdeprecated-declarations]
+      260 |     NSArray<NSString*> * videoTypes = @[(NSString*)kUTTypeMovie, (NSString*)kUTTypeAVIMovie, (NSString*)kUTTypeVideo, (NSString*)kUTTypeMPEG4];
+          |                                                                             ^
+    In module 'MobileCoreServices' imported from /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/include/file_picker/FilePickerPlugin.h:5:
+    In module 'CoreServices' imported from /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/MobileCoreServices.framework/Headers/MobileCoreServices.h:9:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/CoreServices.framework/Headers/UTCoreTypes.h:892:26: note: 'kUTTypeAVIMovie' has been explicitly marked deprecated here
+      892 | extern const CFStringRef kUTTypeAVIMovie                             API_DEPRECATED("Use UTTypeAVI or UTType.avi (swift) instead.", ios(8.0, 15.0), macos(10.10, 12.0), tvos(9.0, 15.0), watchos(1.0, 8.0));
+          |                          ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/FilePickerPlugin.m:260:105: warning: 'kUTTypeVideo' is deprecated: first deprecated in iOS 15.0 - Use UTTypeVideo or UTType.video (swift) instead. [-Wdeprecated-declarations]
+      260 |     NSArray<NSString*> * videoTypes = @[(NSString*)kUTTypeMovie, (NSString*)kUTTypeAVIMovie, (NSString*)kUTTypeVideo, (NSString*)kUTTypeMPEG4];
+          |                                                                                                         ^
+    In module 'MobileCoreServices' imported from /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/include/file_picker/FilePickerPlugin.h:5:
+    In module 'CoreServices' imported from /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/MobileCoreServices.framework/Headers/MobileCoreServices.h:9:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/CoreServices.framework/Headers/UTCoreTypes.h:881:26: note: 'kUTTypeVideo' has been explicitly marked deprecated here
+      881 | extern const CFStringRef kUTTypeVideo                                API_DEPRECATED("Use UTTypeVideo or UTType.video (swift) instead.", ios(3.0, 15.0), macos(10.4, 12.0), tvos(9.0, 15.0), watchos(1.0, 8.0));
+          |                          ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/FilePickerPlugin.m:260:130: warning: 'kUTTypeMPEG4' is deprecated: first deprecated in iOS 15.0 - Use UTTypeMPEG4Movie or UTType.mpeg4 (swift) instead. [-Wdeprecated-declarations]
+      260 |     NSArray<NSString*> * videoTypes = @[(NSString*)kUTTypeMovie, (NSString*)kUTTypeAVIMovie, (NSString*)kUTTypeVideo, (NSString*)kUTTypeMPEG4];
+          |                                                                                                                                  ^
+    In module 'MobileCoreServices' imported from /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/include/file_picker/FilePickerPlugin.h:5:
+    In module 'CoreServices' imported from /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/MobileCoreServices.framework/Headers/MobileCoreServices.h:9:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/CoreServices.framework/Headers/UTCoreTypes.h:888:26: note: 'kUTTypeMPEG4' has been explicitly marked deprecated here
+      888 | extern const CFStringRef kUTTypeMPEG4                                API_DEPRECATED("Use UTTypeMPEG4Movie or UTType.mpeg4 (swift) instead.", ios(3.0, 15.0), macos(10.4, 12.0), tvos(9.0, 15.0), watchos(1.0, 8.0));
+          |                          ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/FilePickerPlugin.m:261:53: warning: 'kUTTypeImage' is deprecated: first deprecated in iOS 15.0 - Use UTTypeImage or UTType.image (swift) instead. [-Wdeprecated-declarations]
+      261 |     NSArray<NSString*> * imageTypes = @[(NSString *)kUTTypeImage];
+          |                                                     ^
+    In module 'MobileCoreServices' imported from /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/include/file_picker/FilePickerPlugin.h:5:
+    In module 'CoreServices' imported from /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/MobileCoreServices.framework/Headers/MobileCoreServices.h:9:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/CoreServices.framework/Headers/UTCoreTypes.h:725:26: note: 'kUTTypeImage' has been explicitly marked deprecated here
+      725 | extern const CFStringRef kUTTypeImage                                API_DEPRECATED("Use UTTypeImage or UTType.image (swift) instead.", ios(3.0, 15.0), macos(10.4, 12.0), tvos(9.0, 15.0), watchos(1.0, 8.0));
+          |                          ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/FilePickerPlugin.m:293:106: warning: 'UIActivityIndicatorViewStyleWhite' is deprecated: first deprecated in iOS 13.0 [-Wdeprecated-declarations]
+      293 |     UIActivityIndicatorView* indicator = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleWhite];
+          |                                                                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+          |                                                                                                          UIActivityIndicatorViewStyleMedium
+    In module 'UIKit' imported from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Target Support Files/file_picker/file_picker-prefix.pch:2:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIActivityIndicatorView.h:19:5: note: 'UIActivityIndicatorViewStyleWhite' has been explicitly marked deprecated here
+       19 |     UIActivityIndicatorViewStyleWhite API_DEPRECATED_WITH_REPLACEMENT("UIActivityIndicatorViewStyleMedium", ios(2.0, 13.0), tvos(9.0, 13.0)) API_UNAVAILABLE(visionos, watchos) = 1,
+          |     ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/FilePickerPlugin.m:408:19: warning: 'documentPickerMode' is deprecated: first deprecated in iOS 14.0 - Use appropriate initializers instead [-Wdeprecated-declarations]
+      408 |     if(controller.documentPickerMode == UIDocumentPickerModeOpen) {
+          |                   ^
+    In module 'UIKit' imported from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Target Support Files/file_picker/file_picker-prefix.pch:2:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIDocumentPickerViewController.h:66:62: note: 'documentPickerMode' has been explicitly marked deprecated here
+       66 | @property (nonatomic, assign, readonly) UIDocumentPickerMode documentPickerMode API_DEPRECATED("Use appropriate initializers instead", ios(8.0, 14.0), visionos(1.0, 1.0)) API_UNAVAILABLE(watchos);
+          |                                                              ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/FilePickerPlugin.m:408:41: warning: 'UIDocumentPickerModeOpen' is deprecated: first deprecated in iOS 14.0 - Use appropriate initializers instead [-Wdeprecated-declarations]
+      408 |     if(controller.documentPickerMode == UIDocumentPickerModeOpen) {
+          |                                         ^
+    In module 'UIKit' imported from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Target Support Files/file_picker/file_picker-prefix.pch:2:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIDocumentPickerViewController.h:30:29: note: 'UIDocumentPickerMode' has been explicitly marked deprecated here
+       30 | typedef NS_ENUM(NSUInteger, UIDocumentPickerMode) {
+          |                             ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/FilePickerPlugin.m:409:17: warning: incompatible pointer types assigning to 'NSMutableArray<NSURL *> *' from 'NSArray<NSURL *> *' [-Wincompatible-pointer-types]
+      409 |         newUrls = urls;
+          |                 ^ ~~~~
+    /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/FilePickerPlugin.m:411:19: warning: 'documentPickerMode' is deprecated: first deprecated in iOS 14.0 - Use appropriate initializers instead [-Wdeprecated-declarations]
+      411 |     if(controller.documentPickerMode == UIDocumentPickerModeImport) {
+          |                   ^
+    In module 'UIKit' imported from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Target Support Files/file_picker/file_picker-prefix.pch:2:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIDocumentPickerViewController.h:66:62: note: 'documentPickerMode' has been explicitly marked deprecated here
+       66 | @property (nonatomic, assign, readonly) UIDocumentPickerMode documentPickerMode API_DEPRECATED("Use appropriate initializers instead", ios(8.0, 14.0), visionos(1.0, 1.0)) API_UNAVAILABLE(watchos);
+          |                                                              ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/FilePickerPlugin.m:411:41: warning: 'UIDocumentPickerModeImport' is deprecated: first deprecated in iOS 14.0 - Use appropriate initializers instead [-Wdeprecated-declarations]
+      411 |     if(controller.documentPickerMode == UIDocumentPickerModeImport) {
+          |                                         ^
+    In module 'UIKit' imported from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Target Support Files/file_picker/file_picker-prefix.pch:2:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIDocumentPickerViewController.h:30:29: note: 'UIDocumentPickerMode' has been explicitly marked deprecated here
+       30 | typedef NS_ENUM(NSUInteger, UIDocumentPickerMode) {
+          |                             ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/FilePickerPlugin.m:438:19: warning: 'documentPickerMode' is deprecated: first deprecated in iOS 14.0 - Use appropriate initializers instead [-Wdeprecated-declarations]
+      438 |     if(controller.documentPickerMode == UIDocumentPickerModeOpen) {
+          |                   ^
+    In module 'UIKit' imported from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Target Support Files/file_picker/file_picker-prefix.pch:2:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIDocumentPickerViewController.h:66:62: note: 'documentPickerMode' has been explicitly marked deprecated here
+       66 | @property (nonatomic, assign, readonly) UIDocumentPickerMode documentPickerMode API_DEPRECATED("Use appropriate initializers instead", ios(8.0, 14.0), visionos(1.0, 1.0)) API_UNAVAILABLE(watchos);
+          |                                                              ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/ios/file_picker/Sources/file_picker/FilePickerPlugin.m:438:41: warning: 'UIDocumentPickerModeOpen' is deprecated: first deprecated in iOS 14.0 - Use appropriate initializers instead [-Wdeprecated-declarations]
+      438 |     if(controller.documentPickerMode == UIDocumentPickerModeOpen) {
+          |                                         ^
+    In module 'UIKit' imported from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Target Support Files/file_picker/file_picker-prefix.pch:2:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIDocumentPickerViewController.h:30:29: note: 'UIDocumentPickerMode' has been explicitly marked deprecated here
+       30 | typedef NS_ENUM(NSUInteger, UIDocumentPickerMode) {
+          |                             ^
+    19 warnings generated.
+    /Users/yumin/.pub-cache/hosted/pub.dev/firebase_analytics-12.1.0/ios/firebase_analytics/Sources/firebase_analytics/FirebaseAnalyticsPlugin.swift:106:41: warning: expression implicitly coerced from '[String : Any?]' to '[String : Any]'
+        Analytics.setDefaultEventParameters(parameters)
+                                            ^~~~~~~~~~
+    /Users/yumin/.pub-cache/hosted/pub.dev/firebase_analytics-12.1.0/ios/firebase_analytics/Sources/firebase_analytics/FirebaseAnalyticsPlugin.swift:106:41: note: explicitly cast to '[String : Any]' with 'as [String : Any]' to silence this warning
+        Analytics.setDefaultEventParameters(parameters)
+                                            ^~~~~~~~~~
+                                                       as [String : Any]
+    /Users/yumin/.pub-cache/hosted/pub.dev/cloud_functions-6.0.5/ios/cloud_functions/Sources/cloud_functions/FirebaseFunctionsPlugin.swift:18:1: warning: extension declares a conformance of imported type 'FlutterError' to imported protocols 'Error', 'Sendable'; this will not behave correctly if the owners of 'Flutter' introduce this conformance in the future
+    extension FlutterError: Error {}
+    ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/cloud_functions-6.0.5/ios/cloud_functions/Sources/cloud_functions/FirebaseFunctionsPlugin.swift:18:1: note: add '@retroactive' to silence this warning
+    extension FlutterError: Error {}
+    ^                       ~~~~~
+                            @retroactive Error
+    /Users/yumin/.pub-cache/hosted/pub.dev/cloud_functions-6.0.5/ios/cloud_functions/Sources/cloud_functions/FirebaseFunctionsPlugin.swift:25:34: warning: expression implicitly coerced from '[String : Any?]' to '[String : Any]'
+        httpsFunctionCall(arguments: arguments) { result, error in
+                                     ^~~~~~~~~
+    /Users/yumin/.pub-cache/hosted/pub.dev/cloud_functions-6.0.5/ios/cloud_functions/Sources/cloud_functions/FirebaseFunctionsPlugin.swift:25:34: note: explicitly cast to '[String : Any]' with 'as [String : Any]' to silence this warning
+        httpsFunctionCall(arguments: arguments) { result, error in
+                                     ^~~~~~~~~
+                                               as [String : Any]
+    /Users/yumin/.pub-cache/hosted/pub.dev/firebase_core-4.3.0/ios/firebase_core/Sources/firebase_core/FLTFirebaseCorePlugin.m:92:35: warning: incompatible pointer types assigning to 'NSString * _Nullable' from 'NSNull * _Nonnull' [-Wincompatible-pointer-types]
+       92 |   pigeonOptions.deepLinkURLScheme = [NSNull null];
+          |                                   ^ ~~~~~~~~~~~~~
+    1 warning generated.
+    /Users/yumin/.pub-cache/hosted/pub.dev/firebase_auth-6.1.3/ios/firebase_auth/Sources/firebase_auth/FLTFirebaseAuthPlugin.m:127:72: warning: sending 'FLTFirebaseAuthPlugin *__strong' to parameter of incompatible type 'id<FLTFirebasePlugin> _Nonnull'
+      127 |     [[FLTFirebasePluginRegistry sharedInstance] registerFirebasePlugin:self];
+          |                                                                        ^~~~
+    In file included from /Users/yumin/.pub-cache/hosted/pub.dev/firebase_auth-6.1.3/ios/firebase_auth/Sources/firebase_auth/FLTFirebaseAuthPlugin.m:9:
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Headers/Private/firebase_core/FLTFirebasePluginRegistry.h:23:64: note: passing argument to parameter 'firebasePlugin' here
+       23 | - (void)registerFirebasePlugin:(id<FLTFirebasePlugin> _Nonnull)firebasePlugin;
+          |                                                                ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/firebase_auth-6.1.3/ios/firebase_auth/Sources/firebase_auth/FLTFirebaseAuthPlugin.m:322:11: warning: unused variable 'errorCode' [-Wunused-variable]
+      322 |       int errorCode = SecRandomCopyBytes(kSecRandomDefault, 1, &random);
+          |           ^~~~~~~~~
+    /Users/yumin/.pub-cache/hosted/pub.dev/firebase_auth-6.1.3/ios/firebase_auth/Sources/firebase_auth/FLTFirebaseAuthPlugin.m:408:14: warning: unused variable 'capturedCompletion' [-Wunused-variable]
+      408 |       void (^capturedCompletion)(PigeonUserCredential *_Nullable, FlutterError *_Nullable) =
+          |              ^~~~~~~~~~~~~~~~~~
+    /Users/yumin/.pub-cache/hosted/pub.dev/firebase_auth-6.1.3/ios/firebase_auth/Sources/firebase_auth/FLTFirebaseAuthPlugin.m:419:14: warning: unused variable 'capturedCompletion' [-Wunused-variable]
+      419 |       void (^capturedCompletion)(PigeonUserCredential *_Nullable, FlutterError *_Nullable) =
+          |              ^~~~~~~~~~~~~~~~~~
+    /Users/yumin/.pub-cache/hosted/pub.dev/firebase_auth-6.1.3/ios/firebase_auth/Sources/firebase_auth/FLTFirebaseAuthPlugin.m:430:14: warning: unused variable 'capturedCompletion' [-Wunused-variable]
+      430 |       void (^capturedCompletion)(PigeonUserCredential *_Nullable, FlutterError *_Nullable) =
+          |              ^~~~~~~~~~~~~~~~~~
+    /Users/yumin/.pub-cache/hosted/pub.dev/firebase_auth-6.1.3/ios/firebase_auth/Sources/firebase_auth/FLTFirebaseAuthPlugin.m:834:45: warning: 'keyWindow' is deprecated: first deprecated in iOS 13.0 - Should not be used for applications that support multiple scenes as it returns a key window across all connected scenes [-Wdeprecated-declarations]
+      834 |   return [[UIApplication sharedApplication] keyWindow];
+          |                                             ^
+    In module 'UIKit' imported from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Target Support Files/firebase_auth/firebase_auth-prefix.pch:2:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIApplication.h:108:51: note: property 'keyWindow' is declared deprecated here
+      108 | @property(nullable, nonatomic,readonly) UIWindow *keyWindow API_DEPRECATED("Should not be used for applications that support multiple scenes as it returns a key window across all connected scenes", ios(2.0, 13.0)) API_UNAVAILABLE(visionos, watchos);
+          |                                                   ^
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIApplication.h:108:51: note: 'keyWindow' has been explicitly marked deprecated here
+    /Users/yumin/.pub-cache/hosted/pub.dev/firebase_auth-6.1.3/ios/firebase_auth/Sources/firebase_auth/FLTFirebaseAuthPlugin.m:1166:9: warning: 'fetchSignInMethodsForEmail:completion:' is deprecated: `fetchSignInMethods` is deprecated and will be removed in a future release. This method returns an empty list when Email Enumeration Protection is enabled. [-Wdeprecated-declarations]
+     1166 |   [auth fetchSignInMethodsForEmail:email
+          |         ^
+    In module 'FirebaseAuth' imported from /Users/yumin/.pub-cache/hosted/pub.dev/firebase_auth-6.1.3/ios/firebase_auth/Sources/firebase_auth/FLTFirebaseAuthPlugin.m:5:
+    /Users/yumin/development/Flutter_Project/life_app/build/ios/Release-dev-iphoneos/FirebaseAuth/Swift Compatibility Header/FirebaseAuth-Swift.h:501:159: note: 'fetchSignInMethodsForEmail:completion:' has been explicitly marked deprecated here
+      501 | - (void)fetchSignInMethodsForEmail:(NSString * _Nonnull)email completion:(void (^ _Nullable)(NSArray<NSString *> * _Nullable, NSError * _Nullable))completion SWIFT_DEPRECATED_MSG("`fetchSignInMethods` is deprecated and will be removed in a future release. This method returns an empty list when Email Enumeration Protection is enabled.");
+          |                                                                                                                                                               ^
+    /Users/yumin/development/Flutter_Project/life_app/build/ios/Release-dev-iphoneos/FirebaseAuth/Swift Compatibility Header/FirebaseAuth-Swift.h:221:51: note: expanded from macro 'SWIFT_DEPRECATED_MSG'
+      221 | # define SWIFT_DEPRECATED_MSG(...) __attribute__((deprecated(__VA_ARGS__)))
+          |                                                   ^
+    /Users/yumin/.pub-cache/hosted/pub.dev/firebase_auth-6.1.3/ios/firebase_auth/Sources/firebase_auth/FLTFirebaseAuthPlugin.m:1973:16: warning: 'updateEmail:completion:' is deprecated: `updateEmail` is deprecated and will be removed in a future release. Use sendEmailVerification(beforeUpdatingEmail:) instead. [-Wdeprecated-declarations]
+     1973 |   [currentUser updateEmail:newEmail
+          |                ^
+    In module 'FirebaseAuth' imported from /Users/yumin/.pub-cache/hosted/pub.dev/firebase_auth-6.1.3/ios/firebase_auth/Sources/firebase_auth/FLTFirebaseAuthPlugin.m:5:
+    /Users/yumin/development/Flutter_Project/life_app/build/ios/Release-dev-iphoneos/FirebaseAuth/Swift Compatibility Header/FirebaseAuth-Swift.h:2075:111: note: 'updateEmail:completion:' has been explicitly marked deprecated here
+     2075 | - (void)updateEmail:(NSString * _Nonnull)email completion:(void (^ _Nullable)(NSError * _Nullable))completion SWIFT_DEPRECATED_MSG("`updateEmail` is deprecated and will be removed in a future release. Use sendEmailVerification(beforeUpdatingEmail:) instead.");
+          |                                                                                                               ^
+    /Users/yumin/development/Flutter_Project/life_app/build/ios/Release-dev-iphoneos/FirebaseAuth/Swift Compatibility Header/FirebaseAuth-Swift.h:221:51: note: expanded from macro 'SWIFT_DEPRECATED_MSG'
+      221 | # define SWIFT_DEPRECATED_MSG(...) __attribute__((deprecated(__VA_ARGS__)))
+          |                                                   ^
+    8 warnings generated.
+    /Users/yumin/.pub-cache/hosted/pub.dev/cloud_firestore-6.1.1/ios/cloud_firestore/Sources/cloud_firestore/FLTFirebaseFirestorePlugin.m:571:14: warning: 'setIndexConfigurationFromJSON:completion:' is deprecated: Instead of creating cache indexes manually, consider using `PersistentCacheIndexManager.enableIndexAutoCreation()` to let the SDK decide whether to create cache indexes for queries running locally. [-Wdeprecated-declarations]
+      571 |   [firestore setIndexConfigurationFromJSON:indexConfiguration
+          |              ^
+    In module 'FirebaseFirestore' imported from /Users/yumin/.pub-cache/hosted/pub.dev/cloud_firestore-6.1.1/ios/cloud_firestore/Sources/cloud_firestore/FLTFirebaseFirestorePlugin.m:5:
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Headers/Private/FirebaseFirestoreInternal/FIRFirestore.h:134:57: note: 'setIndexConfigurationFromJSON:completion:' has been explicitly marked deprecated here
+      134 |     NS_SWIFT_NAME(setIndexConfiguration(_:completion:)) DEPRECATED_MSG_ATTRIBUTE(
+          |                                                         ^
+    In module 'Foundation' imported from /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Headers/Private/firebase_core/FLTFirebasePluginRegistry.h:5:
+    In module 'CoreFoundation' imported from /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/Foundation.framework/Headers/Foundation.h:6:
+    In module 'AvailabilityMacros' imported from /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/CoreFoundation.framework/Headers/CFAvailability.h:23:
+    /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/usr/include/AvailabilityMacros.h:152:64: note: expanded from macro 'DEPRECATED_MSG_ATTRIBUTE'
+      152 |             #define DEPRECATED_MSG_ATTRIBUTE(s) __attribute__((deprecated(s)))
+          |                                                                ^
+    1 warning generated.
+    ld: warning: ignoring duplicate libraries: '-lBoringSSL-GRPC', '-lDKImagePickerController', '-lDKPhotoGallery', '-lFirebaseAppCheckInterop', '-lFirebaseAuth', '-lFirebaseAuthInterop', '-lFirebaseCore', '-lFirebaseCoreExtension', '-lFirebaseCoreInternal', '-lFirebaseCrashlytics', '-lFirebaseFirestore', '-lFirebaseFirestoreInternal', '-lFirebaseFunctions', '-lFirebaseInstallations', '-lFirebaseMessagingInterop', '-lFirebaseRemoteConfigInterop', '-lFirebaseSessions', '-lFirebaseSharedSwift', '-lGTMSessionFetcher', '-lGoogleDataTransport', '-lGoogleUtilities', '-lPromisesObjC', '-lPromisesSwift', '-lPurchasesHybridCommon', '-lRecaptchaInterop', '-lRevenueCat', '-lSDWebImage', '-lSwiftyGif', '-labseil', '-laudio_session', '-lc++', '-lcloud_firestore', '-lcloud_functions', '-ldevice_info_plus', '-lfile_picker', '-lfirebase_analytics', '-lfirebase_auth', '-lfirebase_core', '-lfirebase_crashlytics', '-lflutter_foreground_task', '-lflutter_local_notifications', '-lflutter_native_timezone', '-lflutter_secure_storage', '-lflutter_tts', '-lgRPC-C++', '-lgRPC-Core', '-lhealth', '-lhome_widget', '-lintegration_test', '-lisar', '-lisar_flutter_libs', '-ljust_audio', '-lleveldb-library', '-lnanopb', '-lpath_provider_foundation', '-lpermission_handler_apple', '-lpurchases_flutter', '-lrecord_ios', '-lshare_plus', '-lshared_preferences_foundation', '-lsqlite3', '-lworkmanager_apple', '-lz'
+    FirebaseJsonException: Please run "flutterfire configure" to update the `firebase.json` at the root of your Flutter project with correct values. type 'Null' is not a subtype of type 'Map<String, dynamic>' in type cast
+    Command PhaseScriptExecution failed with a nonzero exit code
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'GoogleAppMeasurement' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'Runner' from project 'Runner')
+    note: Run script build phase 'Run Script' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'Runner' from project 'Runner')
+    warning: Run script build phase 'FlutterFire: "flutterfire upload-crashlytics-symbols"' will be run during every build because it does not specify any outputs. To address this issue, either add output dependencies to the script phase, or configure it to run in every build by unchecking "Based on dependency analysis" in the script phase. (in target 'Runner' from project 'Runner')
+    note: Run script build phase 'Thin Binary' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'Runner' from project 'Runner')
+    warning: Run script build phase 'FlutterFire: "flutterfire bundle-service-file"' will be run during every build because it does not specify any outputs. To address this issue, either add output dependencies to the script phase, or configure it to run in every build by unchecking "Based on dependency analysis" in the script phase. (in target 'Runner' from project 'Runner')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'Pods-Runner' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'GoogleAdsOnDeviceConversion' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'FirebaseAnalytics' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'workmanager_apple-flutter_workmanager_privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'workmanager_apple' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'shared_preferences_foundation-shared_preferences_foundation_privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'shared_preferences_foundation' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'share_plus-share_plus_privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'share_plus' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'record_ios-record_ios_privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'record_ios' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'purchases_flutter' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 9.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'permission_handler_apple-permission_handler_apple_privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'permission_handler_apple-permission_handler_apple_privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'permission_handler_apple' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'path_provider_foundation-path_provider_foundation_privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'path_provider_foundation' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'nanopb-nanopb_Privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'nanopb' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 11.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'leveldb-library-leveldb_Privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'leveldb-library-leveldb_Privacy' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 11.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'leveldb-library' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'leveldb-library' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'just_audio' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'isar_flutter_libs' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'integration_test' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'home_widget' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'health' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 11.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'gRPC-Core-grpc' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'gRPC-Core-grpc' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 11.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'gRPC-Core' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'gRPC-Core' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 11.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'gRPC-C++-grpcpp' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'gRPC-C++-grpcpp' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 11.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'gRPC-C++-gRPCCertificates-Cpp' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'gRPC-C++-gRPCCertificates-Cpp' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 11.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'gRPC-C++' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'gRPC-C++' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'flutter_tts' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 9.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'flutter_secure_storage-flutter_secure_storage' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'flutter_secure_storage-flutter_secure_storage' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'flutter_secure_storage' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'flutter_native_timezone' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 9.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'flutter_local_notifications-flutter_local_notifications_privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'flutter_local_notifications-flutter_local_notifications_privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'flutter_local_notifications' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'flutter_foreground_task' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'firebase_crashlytics' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'firebase_core' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'firebase_auth' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'firebase_analytics' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'file_picker-file_picker_ios_privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'file_picker' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'device_info_plus-device_info_plus_privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'device_info_plus' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'cloud_functions' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'cloud_firestore' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'audio_session' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 9.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'abseil-xcprivacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'abseil-xcprivacy' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 9.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'abseil' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'abseil' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 9.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'SwiftyGif-SwiftyGif' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'SwiftyGif-SwiftyGif' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 9.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'SwiftyGif' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'SwiftyGif' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 9.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'SDWebImage-SDWebImage' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'SDWebImage-SDWebImage' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 9.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'SDWebImage' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'SDWebImage' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'RevenueCat-RevenueCat' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'RevenueCat' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 11.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'RecaptchaInterop' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'RecaptchaInterop' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'PurchasesHybridCommon-PurchasesHybridCommon' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'PurchasesHybridCommon' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 9.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'PromisesSwift-Promises_Privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'PromisesSwift-Promises_Privacy' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 9.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'PromisesSwift' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'PromisesSwift' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 9.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'PromisesObjC-FBLPromises_Privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'PromisesObjC-FBLPromises_Privacy' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 9.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'PromisesObjC' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'PromisesObjC' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'GoogleUtilities-GoogleUtilities_Privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'GoogleUtilities' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'GoogleDataTransport-GoogleDataTransport_Privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'GoogleDataTransport' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'GTMSessionFetcher-GTMSessionFetcher_Core_Privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'GTMSessionFetcher' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'FirebaseSharedSwift' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'FirebaseSessions' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'FirebaseRemoteConfigInterop' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'FirebaseMessagingInterop' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'FirebaseInstallations-FirebaseInstallations_Privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'FirebaseInstallations' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'FirebaseFunctions' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'FirebaseFirestoreInternal-FirebaseFirestoreInternal_Privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'FirebaseFirestoreInternal' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'FirebaseFirestore-FirebaseFirestore_Privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'FirebaseFirestore' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'FirebaseCrashlytics-FirebaseCrashlytics_Privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'FirebaseCrashlytics' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'FirebaseCoreInternal-FirebaseCoreInternal_Privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'FirebaseCoreInternal' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'FirebaseCoreExtension-FirebaseCoreExtension_Privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'FirebaseCoreExtension' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'FirebaseCore-FirebaseCore_Privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'FirebaseCore' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'FirebaseAuthInterop' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'FirebaseAuth-FirebaseAuth_Privacy' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'FirebaseAuth' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'FirebaseAppCheckInterop' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 9.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'DKPhotoGallery-DKPhotoGallery' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'DKPhotoGallery-DKPhotoGallery' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 9.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'DKPhotoGallery' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'DKPhotoGallery' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 9.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'DKImagePickerController-DKImagePickerController' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'DKImagePickerController-DKImagePickerController' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 9.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'DKImagePickerController' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'DKImagePickerController' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 10.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'BoringSSL-GRPC-openssl_grpc' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'BoringSSL-GRPC-openssl_grpc' from project 'Pods')
+    /Users/yumin/development/Flutter_Project/life_app/ios/Pods/Pods.xcodeproj: warning: The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 10.0, but the range of supported deployment target versions is 12.0 to 18.5.99. (in target 'BoringSSL-GRPC' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'BoringSSL-GRPC' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'Firebase' from project 'Pods')
+    note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'Flutter' from project 'Pods')
+
+Encountered error while building for device.

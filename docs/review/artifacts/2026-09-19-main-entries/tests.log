@@ -1,0 +1,40 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart
+00:00 +0: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab shows progress section while settings are loading
+00:00 +1: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: save and reopen at 320px with large text in ko
+00:01 +2: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: save and reopen at 320px with large text in ko
+00:01 +3: /Users/yumin/development/Flutter_Project/life_app/test/features/next_action/study_action_page_test.dart: environment guide keeps inputs without saving or preparing
+00:01 +4: /Users/yumin/development/Flutter_Project/life_app/test/features/next_action/study_action_page_test.dart: environment guide keeps inputs without saving or preparing
+00:01 +5: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/personal_workout_page_test.dart: personal workout validates, prevents duplicate preparation and preserves blocked draft in ko
+00:01 +6: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/personal_workout_page_test.dart: personal workout validates, prevents duplicate preparation and preserves blocked draft in ko
+00:01 +7: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/personal_workout_page_test.dart: personal workout validates, prevents duplicate preparation and preserves blocked draft in ko
+00:01 +8: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/personal_workout_page_test.dart: personal workout validates, prevents duplicate preparation and preserves blocked draft in ko
+00:02 +9: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/personal_workout_page_test.dart: personal workout validates, prevents duplicate preparation and preserves blocked draft in ko
+00:02 +10: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:02 +11: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:02 +12: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:02 +13: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:02 +14: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:02 +15: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:02 +16: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:02 +17: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:02 +18: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:02 +19: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:02 +20: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:03 +21: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:03 +22: /Users/yumin/development/Flutter_Project/life_app/test/features/next_action/study_action_page_test.dart: save failure preserves inputs and does not prepare a timer
+00:03 +23: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab home fits narrow screens and larger text in en
+00:03 +24: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab home fits narrow screens and larger text in en
+00:03 +25: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in en
+00:03 +26: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in en
+00:03 +27: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in en
+00:03 +28: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in en
+00:03 +29: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in en
+00:03 +30: /Users/yumin/development/Flutter_Project/life_app/test/features/next_action/study_action_page_test.dart: pending save offers a path back to the existing recovery screen
+00:03 +31: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: failed save keeps draft; pending retry blocks double taps and navigation
+00:03 +32: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: failed save keeps draft; pending retry blocks double taps and navigation
+00:04 +33: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: failed save keeps draft; pending retry blocks double taps and navigation
+00:04 +34: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: failed save keeps draft; pending retry blocks double taps and navigation
+00:04 +35: /Users/yumin/development/Flutter_Project/life_app/test/features/next_action/study_action_page_test.dart: Korean candidates remain usable on a narrow screen
+00:04 +36: /Users/yumin/development/Flutter_Project/life_app/test/features/next_action/study_action_page_test.dart: Korean candidates remain usable on a narrow screen
+00:04 +37: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: canceling time picker keeps the original activity time
+00:04 +38: All tests passed!

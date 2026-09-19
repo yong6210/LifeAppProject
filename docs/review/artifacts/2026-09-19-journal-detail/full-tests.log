@@ -1,0 +1,536 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/test/design/app_theme_contrast_test.dart
+00:00 +0: /Users/yumin/development/Flutter_Project/life_app/test/design/app_theme_contrast_test.dart: light theme timer, headings and labels have readable surface contrast
+00:00 +1: /Users/yumin/development/Flutter_Project/life_app/test/l10n/app_localizations_test.dart: AppLocalizations loads English fallback
+00:00 +2: /Users/yumin/development/Flutter_Project/life_app/test/l10n/app_localizations_test.dart: AppLocalizations loads Korean overlay and formats placeholders
+00:00 +3: /Users/yumin/development/Flutter_Project/life_app/test/l10n/app_localizations_test.dart: AppLocalizations returns key when translation missing in all locales
+00:00 +4: /Users/yumin/development/Flutter_Project/life_app/test/core/firebase/models/settings_remote_test.dart: SettingsRemoteDto fromSettings captures sleep mixer and smart alarm fields
+00:00 +5: /Users/yumin/development/Flutter_Project/life_app/test/core/firebase/models/settings_remote_test.dart: SettingsRemoteDto fromMap falls back to existing values when fields missing
+00:00 +6: /Users/yumin/development/Flutter_Project/life_app/test/core/firebase/models/settings_remote_test.dart: SettingsRemoteDto applyTo writes sleep mixer fields to target settings
+00:01 +7: /Users/yumin/development/Flutter_Project/life_app/test/core/firebase/firestore_sync_service_test.dart: (setUpAll)
+00:01 +7: /Users/yumin/development/Flutter_Project/life_app/test/core/firebase/firestore_sync_service_test.dart: FirestoreSyncService sleep mixer sync syncPendingChanges pushes mixer fields
+00:01 +8: /Users/yumin/development/Flutter_Project/life_app/test/core/firebase/firestore_sync_service_test.dart: FirestoreSyncService sleep mixer sync pullInitialData applies mixer fields from remote
+00:01 +9: /Users/yumin/development/Flutter_Project/life_app/test/core/firebase/firestore_sync_service_test.dart: (tearDownAll)
+00:01 +9: /Users/yumin/development/Flutter_Project/life_app/test/providers/settings_mutation_lifetime_test.dart: unobserved settings write survives auto-dispose until persistence ends
+00:01 +10: /Users/yumin/development/Flutter_Project/life_app/test/providers/settings_mutation_lifetime_test.dart: failed settings write is reported to the caller without marking complete
+00:01 +11: /Users/yumin/development/Flutter_Project/life_app/test/providers/backup_providers_test.dart: backupProviderOptionsProvider analytics logs parsed status when remote config payload is valid
+00:01 +12: /Users/yumin/development/Flutter_Project/life_app/test/providers/backup_providers_test.dart: backupProviderOptionsProvider analytics logs invalid_json fallback status when payload is malformed
+00:02 +13: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: portable backup opens without original device key and never stores code
+00:02 +14: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: wrong or missing recovery code never changes records or leaks input
+00:02 +15: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: portable metadata is authenticated and open archive is immutable
+00:02 +16: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: unsupported portable fields and oversized files are rejected
+00:02 +17: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: creates encrypted backup and restores successfully
+00:02 +18: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: backup accepts a fixed-length history read from storage
+00:02 +19: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: failure logs preserve newest history and trim a fixed-length list
+00:02 +20: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: missing key never creates a new key or overwrites records
+00:02 +21: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: damaged ciphertext and unknown versions preserve current records
+00:03 +22: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: prepared restore uses the selected bytes even if the file later changes
+00:03 +23: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: picker cancellation and declined replacement never report success
+00:03 +24: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: confirmation blocks duplicate restore and uses only the selected snapshot
+00:03 +25: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: portable restore cancellation preserves records, correct code restores selected archive
+00:03 +26: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: cancelled recovery-code setup creates no backup and reports no success
+00:03 +27: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: local file save / destination selected false
+00:03 +28: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: local file save / destination selected true
+00:03 +29: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: native save error preserves previous backup and allows a fresh retry
+00:03 +30: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: picker failure and unrelated file leave records intact; retry can restore
+00:03 +31: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: share ShareResultStatus.success / saved false records only verified storage
+00:03 +32: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: share ShareResultStatus.success / saved true records only verified storage
+00:03 +33: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: share ShareResultStatus.dismissed / saved false records only verified storage
+00:03 +34: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: share ShareResultStatus.dismissed / saved true records only verified storage
+00:03 +35: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: share ShareResultStatus.unavailable / saved false records only verified storage
+00:03 +36: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: share ShareResultStatus.unavailable / saved true records only verified storage
+00:03 +37: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: share failure does not advance backup date or success history
+00:03 +38: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: departed backup screen never opens share sheet or marks success
+00:03 +39: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: paused timer and cloud sync block restore before picking a file
+00:04 +40: /Users/yumin/development/Flutter_Project/life_app/test/providers/onboarding_providers_test.dart: LifestyleSelectionController starts empty
+00:04 +41: /Users/yumin/development/Flutter_Project/life_app/test/providers/onboarding_providers_test.dart: LifestyleSelectionController adds selection up to max and rejects extra
+00:04 +42: /Users/yumin/development/Flutter_Project/life_app/test/providers/onboarding_providers_test.dart: LifestyleSelectionController reselecting manual clears others
+00:04 +43: /Users/yumin/development/Flutter_Project/life_app/test/providers/onboarding_providers_test.dart: LifestyleSelectionController clear removes all selections
+00:12 +44: /Users/yumin/development/Flutter_Project/life_app/test/providers/community_challenges_provider_test.dart: CommunityChallengesNotifier build returns empty list when user is not logged in
+00:12 +45: /Users/yumin/development/Flutter_Project/life_app/test/providers/community_challenges_provider_test.dart: CommunityChallengesNotifier build calls repository and returns challenges when user is logged in
+00:12 +46: /Users/yumin/development/Flutter_Project/life_app/test/providers/community_challenges_provider_test.dart: CommunityChallengesNotifier createChallenge calls repository with correct data
+00:12 +47: /Users/yumin/development/Flutter_Project/life_app/test/providers/community_challenges_provider_test.dart: CommunityChallengesNotifier leave calls repository with correct challengeId
+00:12 +48: /Users/yumin/development/Flutter_Project/life_app/test/providers/community_challenges_provider_test.dart: CommunityChallengesNotifier updateProgress calls repository with correct data
+00:19 +49: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: workout entries preserve a paused study and its persisted execution
+00:20 +50: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: two concurrent navigator starts accept one; workout pauses and resumes
+00:20 +51: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: invalid workout preset preserves the idle plan and concurrent preset selection is serialized
+00:20 +52: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: personal workout validates, serializes preparation, restores and records only elapsed time
+00:20 +53: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: study finishes only after final segment (rest: false)
+00:20 +54: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: study finishes only after final segment (rest: true)
+00:20 +55: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: one scheduled completion: workout=false OS first=false
+00:20 +56: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: one scheduled completion: workout=false OS first=true
+00:20 +57: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: one scheduled completion: workout=true OS first=false
+00:20 +58: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: one scheduled completion: workout=true OS first=true
+00:20 +59: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: failed reservation finishes without a second delivery path
+00:20 +60: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: expired restore does not repost a delivered alert (dismissed=false)
+00:20 +61: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: expired restore does not repost a delivered alert (dismissed=true)
+00:20 +62: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: last segment keeps its own ID while stale neighboring IDs are cleared
+00:20 +63: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: pause cancels delivery and resume keeps only the new deadline
+00:20 +64: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: manual reset cancels the pending completion before its deadline
+00:20 +65: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: study manual finish waits for DB retry and durable idle snapshot
+00:20 +66: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: pause at deadline commits focus before the next tick (rest: false)
+00:20 +67: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: pause at deadline commits focus before the next tick (rest: true)
+00:20 +68: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: cancelled finish at zero preserves the real end on resume (reopen: false)
+00:20 +69: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: cancelled finish at zero preserves the real end on resume (reopen: true)
+00:20 +70: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: deadline pause with failed record keeps a same-ID retry
+00:20 +71: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: existing execution check waits for saved timer restoration without replacing it
+00:20 +72: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: background guard uses the same deadline after ticks and pauses
+00:20 +73: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: sleep timer does not access the microphone without opt-in
+00:20 +74: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: new study preparation cannot replace running or paused execution
+00:20 +75: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: navigation prepares a mode only while idle
+00:20 +76: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: navigation waits for restoration before checking idle
+00:20 +77: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: prepared study routine waits for the user before starting a break
+00:20 +78: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: finish saves only active seconds and keeps progress self-report separate
+00:20 +79: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: natural completion retains task across restart without inventing an outcome
+00:20 +80: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: natural DB failure holds the completed block for a same-ID retry
+00:20 +81: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: failed natural save replays on restart and does not start the next block
+00:20 +82: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: study flow marker survives pause and restart; only final rest can be ended
+00:20 +83: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: study rest exit rejects foreign timers and pending natural writes
+00:20 +84: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: partial finish retains civil-day seconds across midnight
+00:20 +85: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: DB failure freezes the same payload across retry and app restart
+00:20 +86: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: failed recovery write prevents DB commit and can retry
+00:20 +87: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: pending finish survives a changed plan and blocks workout presets
+00:20 +88: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: crash after DB commit but before final receipt replays the same key
+00:20 +89: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: concurrent finish and reset cannot replace a pending DB write
+00:20 +90: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: zero elapsed finish creates no execution record
+00:20 +91: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: pause time is excluded while real start/end timestamps survive
+00:20 +92: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: running snapshot restores from deadline without counting elapsed twice
+00:20 +93: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: paused snapshot survives restart without counting time away
+00:20 +94: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: next segment retains its deadline and completes
+00:20 +95: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: late restore records only the elapsed segment and pauses the next
+00:20 +96: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: slow persistence cannot complete the same segment twice
+00:20 +97: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: legacy running snapshot preserves remaining time paused
+00:20 +98: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: stale completion snapshot replays the same durable execution key
+00:20 +99: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: repeating the same routine creates a different execution key
+00:20 +100: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: midnight pause and restart retain only each days active seconds
+00:20 +101: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: late restore splits active time at midnight using the old deadline
+00:20 +102: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: interrupted late completion replays closed allocation without adding it twice
+00:20 +103: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: notification denial does not abort timer execution or saving
+00:20 +104: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: cancel failure still persists pause and reports unknown notification state
+00:20 +105: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: foreground recheck reports revoked permission without rescheduling
+00:20 +106: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: background repair uses the current segment identity and rejects legacy/invalid IDs
+00:20 +107: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: paused restore retries previously failed notification cancellation
+00:21 +108: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController start then pause timer touches audio, notifications, and foreground bridges
+00:22 +109: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController configures sleep ambience from settings on init
+00:22 +110: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController defaults to custom mix when preset id missing (migration)
+00:22 +111: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController refreshCurrentPlan keeps configured sleep preset
+00:22 +112: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:22 +113: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:23 +114: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_performance_test.dart: Journal calendar maintains smooth scrolling performance
+00:23 +115: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_performance_test.dart: Journal calendar maintains smooth scrolling performance
+00:23 +116: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_performance_test.dart: Journal calendar maintains smooth scrolling performance
+00:23 +117: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_performance_test.dart: Journal calendar maintains smooth scrolling performance
+journal_calendar_perf: build=0.00ms raster=0.00ms
+00:23 +118: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Journal page shows calendar and toggles detail card state
+00:23 +119: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab shows progress section while settings are loading
+00:24 +120: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:24 +121: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab shows unavailable records rather than zero when the summary fails
+00:24 +122: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab renders progress and premium sections when data is ready
+00:24 +123: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_execution_card_test.dart: waits for restoration; idle result hides the card without mutating timer
+00:24 +124: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_execution_card_test.dart: waits for restoration; idle result hides the card without mutating timer
+00:24 +125: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_execution_card_test.dart: waits for restoration; idle result hides the card without mutating timer
+00:24 +126: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_execution_card_test.dart: waits for restoration; idle result hides the card without mutating timer
+00:24 +127: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_execution_card_test.dart: waits for restoration; idle result hides the card without mutating timer
+00:24 +128: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_execution_card_test.dart: waits for restoration; idle result hides the card without mutating timer
+00:24 +129: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_execution_card_test.dart: waits for restoration; idle result hides the card without mutating timer
+00:24 +130: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_execution_card_test.dart: waits for restoration; idle result hides the card without mutating timer
+00:24 +131: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_execution_card_test.dart: waits for restoration; idle result hides the card without mutating timer
+00:24 +132: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_execution_card_test.dart: waits for restoration; idle result hides the card without mutating timer
+00:24 +133: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_execution_card_test.dart: waits for restoration; idle result hides the card without mutating timer
+00:24 +134: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_execution_card_test.dart: waits for restoration; idle result hides the card without mutating timer
+00:24 +135: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_execution_card_test.dart: waits for restoration; idle result hides the card without mutating timer
+00:24 +136: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_execution_card_test.dart: waits for restoration; idle result hides the card without mutating timer
+00:24 +137: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_execution_card_test.dart: waits for restoration; idle result hides the card without mutating timer
+00:24 +138: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_execution_card_test.dart: waits for restoration; idle result hides the card without mutating timer
+00:24 +139: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab home study entries open the same preparation without starting
+00:24 +140: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab home study entries open the same preparation without starting
+00:24 +141: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab home study entries open the same preparation without starting
+00:24 +142: /Users/yumin/development/Flutter_Project/life_app/test/features/next_action/study_action_page_test.dart: (setUpAll)
+00:24 +142: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_execution_card_test.dart: running/paused true timer remains stable across ticks in ko at 320px
+00:24 +143: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab pending records are not shown as zero
+00:24 +144: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab pending records are not shown as zero
+00:24 +145: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab pending records are not shown as zero
+00:25 +146: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab pending records are not shown as zero
+00:25 +147: /Users/yumin/development/Flutter_Project/life_app/test/features/next_action/study_action_page_test.dart: environment guide keeps inputs without saving or preparing
+00:25 +148: /Users/yumin/development/Flutter_Project/life_app/test/features/next_action/study_action_page_test.dart: environment guide keeps inputs without saving or preparing
+00:25 +149: /Users/yumin/development/Flutter_Project/life_app/test/features/next_action/study_action_page_test.dart: environment guide keeps inputs without saving or preparing
+00:25 +150: /Users/yumin/development/Flutter_Project/life_app/test/features/next_action/study_action_page_test.dart: environment guide keeps inputs without saving or preparing
+00:25 +151: /Users/yumin/development/Flutter_Project/life_app/test/features/next_action/study_action_page_test.dart: environment guide keeps inputs without saving or preparing
+00:25 +152: /Users/yumin/development/Flutter_Project/life_app/test/features/next_action/study_action_page_test.dart: environment guide keeps inputs without saving or preparing
+00:25 +153: /Users/yumin/development/Flutter_Project/life_app/test/features/next_action/study_action_page_test.dart: environment guide keeps inputs without saving or preparing
+00:25 +154: /Users/yumin/development/Flutter_Project/life_app/test/features/next_action/study_action_page_test.dart: environment guide keeps inputs without saving or preparing
+00:25 +155: /Users/yumin/development/Flutter_Project/life_app/test/features/next_action/study_action_page_test.dart: environment guide keeps inputs without saving or preparing
+00:25 +156: /Users/yumin/development/Flutter_Project/life_app/test/features/next_action/study_action_page_test.dart: environment guide keeps inputs without saving or preparing
+00:25 +157: /Users/yumin/development/Flutter_Project/life_app/test/features/next_action/study_action_page_test.dart: environment guide keeps inputs without saving or preparing
+00:25 +158: /Users/yumin/development/Flutter_Project/life_app/test/features/next_action/study_action_page_test.dart: environment guide keeps inputs without saving or preparing
+00:25 +159: /Users/yumin/development/Flutter_Project/life_app/test/features/next_action/study_action_page_test.dart: environment guide keeps inputs without saving or preparing
+00:25 +160: /Users/yumin/development/Flutter_Project/life_app/test/features/next_action/study_action_page_test.dart: environment guide keeps inputs without saving or preparing
+00:25 +161: /Users/yumin/development/Flutter_Project/life_app/test/features/next_action/study_action_page_test.dart: environment guide keeps inputs without saving or preparing
+00:25 +162: /Users/yumin/development/Flutter_Project/life_app/test/features/next_action/study_action_page_test.dart: environment guide keeps inputs without saving or preparing
+00:25 +163: /Users/yumin/development/Flutter_Project/life_app/test/features/next_action/study_execution_page_test.dart: environment guide preserves timer and stays hidden while running
+00:25 +164: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:26 +165: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:26 +166: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:26 +167: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:26 +168: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:26 +169: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:26 +170: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:26 +171: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:26 +172: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:26 +173: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:26 +174: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:26 +175: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:26 +176: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:26 +177: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:26 +178: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:26 +179: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:26 +180: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:26 +181: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:26 +182: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:26 +183: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:26 +184: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:27 +185: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:27 +186: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:27 +187: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:27 +188: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:27 +189: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:27 +190: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:27 +191: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:27 +192: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:27 +193: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:27 +194: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:27 +195: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:27 +196: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:27 +197: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:27 +198: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:27 +199: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:27 +200: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:27 +201: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:27 +202: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:27 +203: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:27 +204: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:27 +205: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:27 +206: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:27 +207: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:27 +208: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: save and reopen at 320px with large text in ko
+00:27 +209: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: save and reopen at 320px with large text in ko
+00:28 +210: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: save and reopen at 320px with large text in ko
+00:28 +211: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: save and reopen at 320px with large text in ko
+00:28 +212: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: save and reopen at 320px with large text in ko
+00:28 +213: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: save and reopen at 320px with large text in ko
+00:28 +214: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: save and reopen at 320px with large text in ko
+00:28 +215: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: save and reopen at 320px with large text in ko
+00:28 +216: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: save and reopen at 320px with large text in ko
+00:28 +217: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: save and reopen at 320px with large text in ko
+00:28 +218: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: save and reopen at 320px with large text in ko
+00:28 +219: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: save and reopen at 320px with large text in ko
+00:28 +220: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: save and reopen at 320px with large text in ko
+00:28 +221: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/sleep_analysis_card_test.dart: SleepAnalysisResultCard shows restful state correctly
+00:28 +222: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/sleep_analysis_card_test.dart: SleepAnalysisResultCard shows restful state correctly
+00:28 +223: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/sleep_analysis_card_test.dart: SleepAnalysisResultCard shows restful state correctly
+00:29 +224: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/sleep_analysis_card_test.dart: SleepAnalysisResultCard shows restful state correctly
+00:29 +225: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/sleep_analysis_card_test.dart: SleepAnalysisResultCard shows restful state correctly
+00:29 +226: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: cancelled picker leaves unknown; stale edit does not overwrite
+00:29 +227: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: cancelled picker leaves unknown; stale edit does not overwrite
+00:29 +228: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: cancelled picker leaves unknown; stale edit does not overwrite
+00:29 +229: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: cancelled picker leaves unknown; stale edit does not overwrite
+00:29 +230: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:29 +231: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:29 +232: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:29 +233: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:29 +234: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:29 +235: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:29 +236: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:29 +237: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/focus_finish_panel_test.dart: Korean question scrolls on short screen with enlarged text
+00:29 +238: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: workout quick card opens navigator and logs analytics
+00:30 +239: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: workout quick card opens navigator and logs analytics
+00:30 +240: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: workout quick card opens navigator and logs analytics
+00:30 +241: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: workout quick card opens navigator and logs analytics
+00:30 +242: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: workout quick card opens navigator and logs analytics
+00:30 +243: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: (tearDownAll)
+00:30 +243: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/focus_environment_help_test.dart: (setUpAll)
+00:30 +243: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/natural_focus_result_panel_test.dart: (setUpAll)
+00:30 +243: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/focus_environment_help_test.dart: TargetPlatform.android en guide is optional, scrollable and read-only
+00:30 +244: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/focus_environment_help_test.dart: TargetPlatform.android en guide is optional, scrollable and read-only
+00:31 +245: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/focus_environment_help_test.dart: TargetPlatform.android en guide is optional, scrollable and read-only
+00:31 +246: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/natural_focus_result_panel_test.dart: natural end is not a task completion and skip is an optional report
+00:31 +247: /Users/yumin/development/Flutter_Project/life_app/test/features/subscription/paywall_page_widget_test.dart: Paywall reflects purchase rollout: false
+00:31 +248: /Users/yumin/development/Flutter_Project/life_app/test/features/subscription/paywall_page_widget_test.dart: Paywall reflects purchase rollout: false
+00:31 +249: /Users/yumin/development/Flutter_Project/life_app/test/features/subscription/paywall_page_widget_test.dart: Paywall reflects purchase rollout: false
+00:31 +250: /Users/yumin/development/Flutter_Project/life_app/test/features/subscription/paywall_page_widget_test.dart: Paywall reflects purchase rollout: false
+00:31 +251: /Users/yumin/development/Flutter_Project/life_app/test/features/subscription/paywall_page_widget_test.dart: Paywall reflects purchase rollout: false
+00:31 +252: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in ko
+00:31 +253: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in ko
+00:31 +254: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in ko
+00:31 +255: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in ko
+00:31 +256: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in ko
+00:31 +257: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in ko
+00:31 +258: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in ko
+00:31 +259: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in ko
+00:31 +260: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in ko
+00:31 +261: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in ko
+00:31 +262: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in ko
+00:31 +263: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in ko
+00:31 +264: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in ko
+00:31 +265: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in ko
+00:32 +266: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in ko
+00:32 +267: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in ko
+00:32 +268: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in ko
+00:32 +269: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in ko
+00:32 +270: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in ko
+00:32 +271: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in ko
+00:32 +272: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in ko
+00:32 +273: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in ko
+00:32 +274: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in ko
+00:32 +275: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in ko
+00:32 +276: /Users/yumin/development/Flutter_Project/life_app/test/features/life_buddy/life_buddy_page_test.dart: local character keeps saved progress without remote rewards
+00:32 +277: /Users/yumin/development/Flutter_Project/life_app/test/features/life_buddy/life_buddy_page_test.dart: local character keeps saved progress without remote rewards
+00:32 +278: /Users/yumin/development/Flutter_Project/life_app/test/features/life_buddy/life_buddy_page_test.dart: local character keeps saved progress without remote rewards
+00:32 +279: /Users/yumin/development/Flutter_Project/life_app/test/features/life_buddy/life_buddy_page_test.dart: local character keeps saved progress without remote rewards
+00:32 +280: /Users/yumin/development/Flutter_Project/life_app/test/features/life_buddy/life_buddy_page_test.dart: local character keeps saved progress without remote rewards
+00:32 +281: /Users/yumin/development/Flutter_Project/life_app/test/features/life_buddy/life_buddy_page_test.dart: local character keeps saved progress without remote rewards
+00:32 +282: /Users/yumin/development/Flutter_Project/life_app/test/features/life_buddy/life_buddy_page_test.dart: local character keeps saved progress without remote rewards
+00:32 +283: /Users/yumin/development/Flutter_Project/life_app/test/features/life_buddy/life_buddy_page_test.dart: local character keeps saved progress without remote rewards
+00:32 +284: /Users/yumin/development/Flutter_Project/life_app/test/features/account/local_deletion_card_test.dart: cancel and unchecked confirmation never request deletion
+00:33 +285: /Users/yumin/development/Flutter_Project/life_app/test/features/account/local_deletion_card_test.dart: cancel and unchecked confirmation never request deletion
+00:33 +286: /Users/yumin/development/Flutter_Project/life_app/test/features/account/local_deletion_card_test.dart: cancel and unchecked confirmation never request deletion
+00:33 +287: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in en
+00:33 +288: /Users/yumin/development/Flutter_Project/life_app/test/features/meal/meal_entries_page_test.dart: record, reuse draft/cancel/save, edit and delete at 320px in en
+00:33 +289: /Users/yumin/development/Flutter_Project/life_app/test/features/account/account_page_widget_test.dart: local account explains device storage without a login action
+00:33 +290: /Users/yumin/development/Flutter_Project/life_app/test/features/account/account_page_widget_test.dart: local account explains device storage without a login action
+00:33 +291: /Users/yumin/development/Flutter_Project/life_app/test/features/account/account_page_widget_test.dart: local account explains device storage without a login action
+00:33 +292: /Users/yumin/development/Flutter_Project/life_app/test/features/account/account_page_widget_test.dart: local account explains device storage without a login action
+00:33 +293: /Users/yumin/development/Flutter_Project/life_app/test/features/account/account_page_widget_test.dart: local account explains device storage without a login action
+00:34 +294: /Users/yumin/development/Flutter_Project/life_app/test/features/account/account_page_widget_test.dart: local account explains device storage without a login action
+00:34 +295: /Users/yumin/development/Flutter_Project/life_app/test/features/account/account_page_widget_test.dart: local account explains device storage without a login action
+00:34 +296: /Users/yumin/development/Flutter_Project/life_app/test/features/account/account_page_widget_test.dart: local account explains device storage without a login action
+00:34 +297: /Users/yumin/development/Flutter_Project/life_app/test/features/account/local_data_lifecycle_test.dart: ordinary startup failure does not claim deletion failed
+00:34 +298: /Users/yumin/development/Flutter_Project/life_app/test/features/account/local_data_lifecycle_test.dart: ordinary startup failure does not claim deletion failed
+00:34 +299: /Users/yumin/development/Flutter_Project/life_app/test/features/account/local_data_lifecycle_test.dart: ordinary startup failure does not claim deletion failed
+00:34 +300: /Users/yumin/development/Flutter_Project/life_app/test/features/account/local_data_lifecycle_test.dart: ordinary startup failure does not claim deletion failed
+00:34 +301: /Users/yumin/development/Flutter_Project/life_app/test/features/account/local_data_lifecycle_test.dart: ordinary startup failure does not claim deletion failed
+00:34 +302: /Users/yumin/development/Flutter_Project/life_app/test/features/account/local_data_lifecycle_test.dart: ordinary startup failure does not claim deletion failed
+00:34 +303: /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_overview_card_test.dart: failed reads remain unknown rather than no schedules or no plan
+00:34 +304: /Users/yumin/development/Flutter_Project/life_app/test/features/account/local_data_lifecycle_test.dart: startup blocks app boot until deletion succeeds and user continues
+00:34 +305: /Users/yumin/development/Flutter_Project/life_app/test/features/account/local_data_lifecycle_test.dart: startup blocks app boot until deletion succeeds and user continues
+00:34 +306: /Users/yumin/development/Flutter_Project/life_app/test/features/account/local_data_lifecycle_test.dart: startup blocks app boot until deletion succeeds and user continues
+00:34 +307: /Users/yumin/development/Flutter_Project/life_app/test/features/account/local_data_lifecycle_test.dart: startup blocks app boot until deletion succeeds and user continues
+00:34 +308: /Users/yumin/development/Flutter_Project/life_app/test/features/account/local_data_lifecycle_test.dart: startup blocks app boot until deletion succeeds and user continues
+00:34 +309: /Users/yumin/development/Flutter_Project/life_app/test/features/account/local_data_lifecycle_test.dart: startup blocks app boot until deletion succeeds and user continues
+00:35 +310: /Users/yumin/development/Flutter_Project/life_app/test/features/account/local_data_lifecycle_test.dart: startup blocks app boot until deletion succeeds and user continues
+00:35 +311: /Users/yumin/development/Flutter_Project/life_app/test/features/account/local_data_lifecycle_test.dart: startup blocks app boot until deletion succeeds and user continues
+00:35 +312: /Users/yumin/development/Flutter_Project/life_app/test/features/account/local_data_lifecycle_test.dart: startup blocks app boot until deletion succeeds and user continues
+00:35 +313: /Users/yumin/development/Flutter_Project/life_app/test/features/account/local_data_lifecycle_test.dart: startup blocks app boot until deletion succeeds and user continues
+00:35 +314: /Users/yumin/development/Flutter_Project/life_app/test/features/account/local_data_lifecycle_test.dart: startup blocks app boot until deletion succeeds and user continues
+00:35 +315: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:35 +316: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:35 +317: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:35 +318: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:35 +319: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:35 +320: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:35 +321: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:35 +322: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:35 +323: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:35 +324: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:35 +325: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:35 +326: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:35 +327: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:35 +328: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:35 +329: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:35 +330: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:35 +331: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:35 +332: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:35 +333: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:35 +334: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:35 +335: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: failed schedule save keeps draft and allows explicit retry
+00:36 +336: /Users/yumin/development/Flutter_Project/life_app/test/features/backup/backup_recovery_dialog_test.dart: creation requires saved acknowledgement and entire matching code
+00:36 +337: /Users/yumin/development/Flutter_Project/life_app/test/features/backup/backup_recovery_dialog_test.dart: creation requires saved acknowledgement and entire matching code
+00:36 +338: /Users/yumin/development/Flutter_Project/life_app/test/features/backup/backup_recovery_dialog_test.dart: creation requires saved acknowledgement and entire matching code
+00:36 +339: /Users/yumin/development/Flutter_Project/life_app/test/features/backup/backup_recovery_dialog_test.dart: creation requires saved acknowledgement and entire matching code
+00:36 +340: /Users/yumin/development/Flutter_Project/life_app/test/features/backup/backup_recovery_dialog_test.dart: creation requires saved acknowledgement and entire matching code
+00:36 +341: /Users/yumin/development/Flutter_Project/life_app/test/features/backup/backup_recovery_dialog_test.dart: creation requires saved acknowledgement and entire matching code
+00:36 +342: /Users/yumin/development/Flutter_Project/life_app/test/features/backup/backup_recovery_dialog_test.dart: creation requires saved acknowledgement and entire matching code
+00:36 +343: /Users/yumin/development/Flutter_Project/life_app/test/features/backup/backup_recovery_dialog_test.dart: creation requires saved acknowledgement and entire matching code
+00:36 +344: /Users/yumin/development/Flutter_Project/life_app/test/features/backup/backup_recovery_dialog_test.dart: creation requires saved acknowledgement and entire matching code
+00:36 +345: /Users/yumin/development/Flutter_Project/life_app/test/features/backup/backup_recovery_dialog_test.dart: creation requires saved acknowledgement and entire matching code
+00:36 +346: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: explicit dates keep an overnight schedule on reopening in ko
+00:36 +347: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_navigator_page_test.dart: paused execution is preserved and offers resume at 320px in ko
+00:36 +348: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_navigator_page_test.dart: paused execution is preserved and offers resume at 320px in ko
+00:36 +349: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_navigator_page_test.dart: paused execution is preserved and offers resume at 320px in ko
+00:37 +350: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_navigator_page_test.dart: paused execution is preserved and offers resume at 320px in ko
+00:37 +351: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_navigator_page_test.dart: paused execution is preserved and offers resume at 320px in ko
+00:37 +352: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:37 +353: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:37 +354: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:37 +355: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:37 +356: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:37 +357: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:37 +358: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:37 +359: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:37 +360: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:38 +361: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:38 +362: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:38 +363: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:38 +364: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:38 +365: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:38 +366: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:38 +367: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:38 +368: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:38 +369: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:38 +370: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:38 +371: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/personal_workout_page_test.dart: personal workout validates, prevents duplicate preparation and preserves blocked draft in en
+00:39 +372: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in en
+00:39 +373: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in en
+00:39 +374: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in en
+00:39 +375: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in en
+00:39 +376: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in en
+00:39 +377: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in en
+00:39 +378: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in en
+00:39 +379: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in en
+00:39 +380: /Users/yumin/development/Flutter_Project/life_app/test/features/stats/stats_page_test.dart: loaded trends survive rebuilds and tab changes in ko
+00:39 +381: /Users/yumin/development/Flutter_Project/life_app/test/features/stats/stats_page_test.dart: loaded trends survive rebuilds and tab changes in ko
+00:39 +382: /Users/yumin/development/Flutter_Project/life_app/test/features/stats/stats_page_test.dart: loaded trends survive rebuilds and tab changes in ko
+00:39 +383: /Users/yumin/development/Flutter_Project/life_app/test/features/stats/stats_page_test.dart: loaded trends survive rebuilds and tab changes in ko
+00:39 +384: /Users/yumin/development/Flutter_Project/life_app/test/features/stats/stats_page_test.dart: loaded trends survive rebuilds and tab changes in ko
+00:39 +385: /Users/yumin/development/Flutter_Project/life_app/test/features/stats/stats_page_test.dart: loaded trends survive rebuilds and tab changes in ko
+00:39 +386: /Users/yumin/development/Flutter_Project/life_app/test/features/stats/stats_page_test.dart: loaded trends survive rebuilds and tab changes in ko
+00:39 +387: /Users/yumin/development/Flutter_Project/life_app/test/features/stats/stats_page_test.dart: loaded trends survive rebuilds and tab changes in ko
+00:39 +388: /Users/yumin/development/Flutter_Project/life_app/test/features/stats/stats_page_test.dart: loaded trends survive rebuilds and tab changes in ko
+00:39 +389: /Users/yumin/development/Flutter_Project/life_app/test/features/stats/stats_page_test.dart: loaded trends survive rebuilds and tab changes in ko
+00:39 +390: /Users/yumin/development/Flutter_Project/life_app/test/features/stats/stats_page_test.dart: loaded trends survive rebuilds and tab changes in ko
+00:39 +391: /Users/yumin/development/Flutter_Project/life_app/test/features/stats/stats_page_test.dart: loaded trends survive rebuilds and tab changes in ko
+00:39 +392: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: failed save keeps draft; pending retry blocks double taps and navigation
+00:39 +393: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: failed save keeps draft; pending retry blocks double taps and navigation
+00:39 +394: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: failed save keeps draft; pending retry blocks double taps and navigation
+00:40 +395: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: failed save keeps draft; pending retry blocks double taps and navigation
+00:40 +396: /Users/yumin/development/Flutter_Project/life_app/test/features/onboarding/onboarding_page_widget_test.dart: OnboardingPage variants lifestyle selection applies presets when confirmed
+00:40 +397: /Users/yumin/development/Flutter_Project/life_app/test/features/stats/stats_page_test.dart: completed failed query in ko
+00:40 +398: /Users/yumin/development/Flutter_Project/life_app/test/features/stats/stats_page_test.dart: completed failed query in ko
+00:40 +399: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: canceling time picker keeps the original activity time
+00:40 +400: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: canceling time picker keeps the original activity time
+00:40 +401: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: canceling time picker keeps the original activity time
+00:40 +402: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: canceling time picker keeps the original activity time
+00:40 +403: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: canceling time picker keeps the original activity time
+00:40 +404: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: canceling time picker keeps the original activity time
+00:40 +405: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: canceling time picker keeps the original activity time
+00:40 +406: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: canceling time picker keeps the original activity time
+00:40 +407: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: canceling time picker keeps the original activity time
+00:40 +408: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: canceling time picker keeps the original activity time
+00:40 +409: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: canceling time picker keeps the original activity time
+00:40 +410: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: canceling time picker keeps the original activity time
+00:40 +411: /Users/yumin/development/Flutter_Project/life_app/test/services/local_account_boundaries_test.dart: local reads and actions never construct remote or sync dependencies
+00:40 +412: /Users/yumin/development/Flutter_Project/life_app/test/services/local_account_boundaries_test.dart: local mode leaves a previously signed-in session intact
+00:40 +413: /Users/yumin/development/Flutter_Project/life_app/test/services/local_account_boundaries_test.dart: each user-scoped feature needs account and feature opt-in
+00:40 +414: /Users/yumin/development/Flutter_Project/life_app/test/services/local_account_boundaries_test.dart: remote config cannot activate rewards without community opt-in
+00:41 +415: /Users/yumin/development/Flutter_Project/life_app/test/services/journal_life_buddy_comment_service_test.dart: returns first entry encouragement
+00:41 +416: /Users/yumin/development/Flutter_Project/life_app/test/services/journal_life_buddy_comment_service_test.dart: detects overtime keyword
+00:41 +417: /Users/yumin/development/Flutter_Project/life_app/test/services/journal_life_buddy_comment_service_test.dart: detects consecutive positive moods
+00:41 +418: /Users/yumin/development/Flutter_Project/life_app/test/services/journal_life_buddy_comment_service_test.dart: falls back to generic message when no rule matches
+00:41 +419: /Users/yumin/development/Flutter_Project/life_app/test/services/journal_life_buddy_comment_service_test.dart: supports canonical mood codes for rule matching
+00:41 +420: /Users/yumin/development/Flutter_Project/life_app/test/services/journal_life_buddy_comment_service_test.dart: uses translator when provided
+00:41 +421: /Users/yumin/development/Flutter_Project/life_app/test/services/journal_life_buddy_comment_service_test.dart: returns localization key when translator is absent
+00:41 +422: /Users/yumin/development/Flutter_Project/life_app/test/services/firebase_bootstrap_policy_test.dart: local startup skips Firebase, remains available for an explicit feature
+00:41 +423: /Users/yumin/development/Flutter_Project/life_app/test/services/firebase_bootstrap_policy_test.dart: disabled telemetry never reads Firebase even with existing consent
+00:41 +424: /Users/yumin/development/Flutter_Project/life_app/test/services/firebase_bootstrap_policy_test.dart: telemetry availability is distinct from account and purchase switches
+00:41 +425: /Users/yumin/development/Flutter_Project/life_app/test/services/backup_reminder_service_test.dart: BackupReminderService shouldNotify returns false when recent backup exists
+00:41 +426: /Users/yumin/development/Flutter_Project/life_app/test/services/backup_reminder_service_test.dart: BackupReminderService shouldNotify returns true when backup stale
+00:41 +427: /Users/yumin/development/Flutter_Project/life_app/test/services/backup_reminder_service_test.dart: BackupReminderService shouldNotify respects cooldown after markNotified
+00:41 +428: /Users/yumin/development/Flutter_Project/life_app/test/services/backup_reminder_service_test.dart: BackupReminderService allows injecting clock for deterministic cooldown checks
+00:41 +429: /Users/yumin/development/Flutter_Project/life_app/test/services/local_data_deletion_test.dart: incomplete or failed staged request never authorizes deletion
+00:41 +430: /Users/yumin/development/Flutter_Project/life_app/test/services/local_data_deletion_test.dart: plugin copies and renamed imports are removed only from app cache
+00:41 +431: /Users/yumin/development/Flutter_Project/life_app/test/services/local_data_deletion_test.dart: no destructive step runs without a persisted request
+00:41 +432: /Users/yumin/development/Flutter_Project/life_app/test/services/local_data_deletion_test.dart: stop failure blocks storage deletion and survives service recreation
+00:41 +433: /Users/yumin/development/Flutter_Project/life_app/test/services/local_data_deletion_test.dart: partial erasure never reports success; retry is idempotent
+00:41 +434: /Users/yumin/development/Flutter_Project/life_app/test/services/local_data_deletion_test.dart: duplicate retry shares one operation and marker remains until completion
+00:41 +435: /Users/yumin/development/Flutter_Project/life_app/test/services/local_data_deletion_test.dart: request removal failure cannot become a success
+00:41 +436: /Users/yumin/development/Flutter_Project/life_app/test/services/local_data_deletion_test.dart: owned file cleanup includes schedules and backups but preserves unrelated files
+00:41 +437: /Users/yumin/development/Flutter_Project/life_app/test/services/local_data_deletion_test.dart: cleanup unlinks owned links without touching their external targets
+00:41 +438: /Users/yumin/development/Flutter_Project/life_app/test/services/backup_banner_service_test.dart: BackupBannerService returns true when backup is stale
+00:41 +439: /Users/yumin/development/Flutter_Project/life_app/test/services/backup_banner_service_test.dart: BackupBannerService returns false when backup recent
+00:41 +440: /Users/yumin/development/Flutter_Project/life_app/test/services/backup_banner_service_test.dart: BackupBannerService snooze prevents banner temporarily
+00:41 +441: /Users/yumin/development/Flutter_Project/life_app/test/services/engagement/reward_store_test.dart: migrates legacy premium key to routine boost key
+00:41 +442: /Users/yumin/development/Flutter_Project/life_app/test/services/engagement/reward_store_test.dart: activateRoutineBoostForDays stores boost window
+00:42 +443: /Users/yumin/development/Flutter_Project/life_app/test/services/engagement/reward_rollout_guardrails_test.dart: Reward rollout guardrails signed-in + remote disabled + fallback disabled blocks claim
+00:42 +444: /Users/yumin/development/Flutter_Project/life_app/test/services/engagement/reward_rollout_guardrails_test.dart: Reward rollout guardrails signed-in + remote disabled + fallback future uses local quest path
+00:42 +445: /Users/yumin/development/Flutter_Project/life_app/test/services/engagement/reward_rollout_guardrails_test.dart: Reward rollout guardrails signed-in + invalid fallback_until blocks local fallback
+00:42 +446: /Users/yumin/development/Flutter_Project/life_app/test/services/engagement/reward_rollout_guardrails_test.dart: Reward rollout guardrails rewardStore syncs from remote when remote path is enabled
+00:42 +447: /Users/yumin/development/Flutter_Project/life_app/test/services/engagement/reward_rollout_guardrails_test.dart: Reward rollout guardrails rewardStore keeps local state when fallback window is expired
+00:42 +448: /Users/yumin/development/Flutter_Project/life_app/test/services/engagement/reward_rollout_guardrails_test.dart: Reward rollout guardrails signed-out users remain on local path regardless of flags
+00:42 +449: /Users/yumin/development/Flutter_Project/life_app/test/services/engagement/engagement_store_remote_analytics_test.dart: EngagementStore remote analytics - daily claim RC_DAILY_SUCCESS logs remote success event
+00:42 +450: /Users/yumin/development/Flutter_Project/life_app/test/services/engagement/engagement_store_remote_analytics_test.dart: EngagementStore remote analytics - daily claim RC_DAILY_PRECONDITION logs failed event and does not throw
+00:42 +451: /Users/yumin/development/Flutter_Project/life_app/test/services/engagement/engagement_store_remote_analytics_test.dart: EngagementStore remote analytics - daily claim RC_DAILY_EXCEPTION logs failed event and rethrows
+00:42 +452: /Users/yumin/development/Flutter_Project/life_app/test/services/engagement/engagement_store_remote_analytics_test.dart: EngagementStore remote analytics - redeem RC_REDEEM_MUSIC_SUCCESS logs remote redeem success event
+00:42 +453: /Users/yumin/development/Flutter_Project/life_app/test/services/engagement/engagement_store_remote_analytics_test.dart: EngagementStore remote analytics - redeem RC_REDEEM_MUSIC_PRECONDITION logs failed event and returns false
+00:42 +454: /Users/yumin/development/Flutter_Project/life_app/test/services/engagement/engagement_store_remote_analytics_test.dart: EngagementStore remote analytics - redeem RC_REDEEM_BOOST_SUCCESS logs remote redeem success event
+00:42 +455: /Users/yumin/development/Flutter_Project/life_app/test/services/engagement/engagement_store_remote_analytics_test.dart: EngagementStore remote analytics - redeem RC_REDEEM_BOOST_PRECONDITION logs failed event and returns false
+00:42 +456: /Users/yumin/development/Flutter_Project/life_app/test/services/engagement/engagement_store_test.dart: daily quest grants +15 coins and marks completion
+00:42 +457: /Users/yumin/development/Flutter_Project/life_app/test/services/engagement/engagement_store_test.dart: awards a routine boost pass every 45 completed days
+00:42 +458: /Users/yumin/development/Flutter_Project/life_app/test/services/engagement/engagement_store_test.dart: consumeRoutineBoostPass decrements pass count
+00:42 +459: /Users/yumin/development/Flutter_Project/life_app/test/services/engagement/engagement_store_test.dart: completeDailyQuest logs local success analytics event
+00:42 +460: /Users/yumin/development/Flutter_Project/life_app/test/services/engagement/engagement_store_test.dart: redeemMusicPack logs local failed analytics when coins are insufficient
+00:42 +461: /Users/yumin/development/Flutter_Project/life_app/test/services/journal_reminder_service_test.dart: load returns defaults
+00:42 +462: /Users/yumin/development/Flutter_Project/life_app/test/services/journal_reminder_service_test.dart: setTime persists selection
+00:42 +463: /Users/yumin/development/Flutter_Project/life_app/test/services/journal_reminder_service_test.dart: setEnabled schedules and cancels reminders
+00:42 +464: /Users/yumin/development/Flutter_Project/life_app/test/services/timer_announcer_test.dart: (setUpAll)
+00:42 +464: /Users/yumin/development/Flutter_Project/life_app/test/services/timer_announcer_test.dart: announces once per interval and on segment change
+00:43 +465: /Users/yumin/development/Flutter_Project/life_app/test/services/timer_announcer_test.dart: does not announce when accessibility features are disabled
+00:43 +466: /Users/yumin/development/Flutter_Project/life_app/test/services/notification_service_ios_test.dart: Darwin initializes once without requesting notification authorization
+00:43 +467: /Users/yumin/development/Flutter_Project/life_app/test/services/notification_service_ios_test.dart: iOS silent permission fails; audible permission registers without requesting access
+00:43 +468: /Users/yumin/development/Flutter_Project/life_app/test/services/online_services_policy_test.dart: local policy skips loader construction, auth and entitlement writes
+00:43 +469: /Users/yumin/development/Flutter_Project/life_app/test/services/online_services_policy_test.dart: local mode preserves existing premium cache without granting access
+00:43 +470: /Users/yumin/development/Flutter_Project/life_app/test/services/online_services_policy_test.dart: explicit config enablement uses the injected integration once
+00:43 +471: /Users/yumin/development/Flutter_Project/life_app/test/services/life_buddy/life_buddy_quest_store_test.dart: tracks claims per quest id independently
+00:43 +472: /Users/yumin/development/Flutter_Project/life_app/test/services/life_buddy/life_buddy_quest_store_test.dart: honors legacy single-key storage for default quest
+00:43 +473: /Users/yumin/development/Flutter_Project/life_app/test/services/life_buddy/life_buddy_quest_store_test.dart: clear clears specific quest or all quests
+00:43 +474: /Users/yumin/development/Flutter_Project/life_app/test/services/notification_service_test.dart: initialization is shared and never requests permission
+00:43 +475: /Users/yumin/development/Flutter_Project/life_app/test/services/notification_service_test.dart: notification and exact alarm denials never schedule or cancel
+00:43 +476: /Users/yumin/development/Flutter_Project/life_app/test/services/notification_service_test.dart: unconfirmed reservations fail instead of reporting success
+00:43 +477: /Users/yumin/development/Flutter_Project/life_app/test/services/notification_service_test.dart: smart final uses fixed ID and separate audible channel, rerun leaves no extra IDs
+00:43 +478: /Users/yumin/development/Flutter_Project/life_app/test/services/notification_service_test.dart: partial smart schedule failure rolls back its notification group
+00:43 +479: /Users/yumin/development/Flutter_Project/life_app/test/services/notification_service_test.dart: invalid smart interval fails before touching reservations
+00:43 +480: /Users/yumin/development/Flutter_Project/life_app/test/services/notification_service_test.dart: background repair preserves an existing notification and uses exact supplied ID
+00:43 +481: /Users/yumin/development/Flutter_Project/life_app/test/services/notification_service_test.dart: permission recheck detects revocation after successful registration
+00:43 +482: /Users/yumin/development/Flutter_Project/life_app/test/services/notification_service_test.dart: cancellation must be confirmed by the pending request list
+00:43 +483: /Users/yumin/development/Flutter_Project/life_app/test/services/notification_service_test.dart: deletion cancels every reservation and blocks subsequent scheduling
+00:43 +484: /Users/yumin/development/Flutter_Project/life_app/test/services/notification_service_test.dart: failed bulk cancellation cannot report deletion readiness
+00:43 +485: /Users/yumin/development/Flutter_Project/life_app/test/services/journal_store_test.dart: JournalStore persists and restores latest entry
+00:43 +486: /Users/yumin/development/Flutter_Project/life_app/test/services/journal_store_test.dart: JournalStore returns null when store empty
+00:43 +487: /Users/yumin/development/Flutter_Project/life_app/test/services/journal_store_test.dart: JournalStore maintains newest-first ordering and truncates storage
+00:43 +488: /Users/yumin/development/Flutter_Project/life_app/test/services/journal_store_test.dart: JournalStore maintains newest-first ordering and truncates storage
+00:43 +489: /Users/yumin/development/Flutter_Project/life_app/test/services/sync/offline_sync_service_test.dart: OfflineSyncService flushPendingActions executes handlers and clears queue
+00:43 +490: /Users/yumin/development/Flutter_Project/life_app/test/services/sync/offline_sync_service_test.dart: OfflineSyncService flushPendingActions executes handlers and clears queue
+00:43 +491: /Users/yumin/development/Flutter_Project/life_app/test/services/sync/offline_sync_service_test.dart: OfflineSyncService flushPendingActions keeps items when handler throws
+Failed to process offline sync action: Exception: Simulated failure
+#0      main.<anonymous closure>.<anonymous closure>.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/services/sync/offline_sync_service_test.dart:81:9)
+#1      OfflineSyncService.flushPendingActions (package:life_app/services/sync/offline_sync_service.dart:48:22)
+<asynchronous suspension>
+#2      main.<anonymous closure>.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/services/sync/offline_sync_service_test.dart:90:7)
+<asynchronous suspension>
+#3      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:242:9)
+<asynchronous suspension>
+#4      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:240:7)
+<asynchronous suspension>
+#5      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:282:9)
+<asynchronous suspension>
+
+00:44 +492: /Users/yumin/development/Flutter_Project/life_app/test/services/timer_audio_service_test.dart: looping tone does not hold timer start until audio stops
+00:44 +493: /Users/yumin/development/Flutter_Project/life_app/test/services/timer_audio_service_test.dart: every mixer layer starts without waiting for the first loop to finish
+00:44 +494: /Users/yumin/development/Flutter_Project/life_app/test/services/timer_audio_service_test.dart: late playback errors are handled and audio can still be stopped
+Timer ambience playback failed (StateError).
+00:44 +495: /Users/yumin/development/Flutter_Project/life_app/test/services/bedtime_sound_engine_test.dart: finite playlist matches 15, 30, 60 minute limits without infinite looping
+00:44 +496: /Users/yumin/development/Flutter_Project/life_app/test/services/onboarding/lifestyle_store_test.dart: returns empty snapshot when nothing saved
+00:44 +497: /Users/yumin/development/Flutter_Project/life_app/test/services/bedtime_sound_engine_test.dart: resume seeks to remaining native audio and play future does not block controls
+00:44 +498: /Users/yumin/development/Flutter_Project/life_app/test/services/onboarding/lifestyle_store_test.dart: saves and loads lifestyle selections
+00:44 +499: /Users/yumin/development/Flutter_Project/life_app/test/services/onboarding/lifestyle_store_test.dart: saves and loads lifestyle selections
+00:44 +500: /Users/yumin/development/Flutter_Project/life_app/test/services/onboarding/lifestyle_store_test.dart: saves and loads lifestyle selections
+00:44 +501: /Users/yumin/development/Flutter_Project/life_app/test/services/bedtime_sound_engine_test.dart: headphone removal stops immediately and interruption end cannot restart
+00:44 +502: /Users/yumin/development/Flutter_Project/life_app/test/services/bedtime_sound_engine_test.dart: asynchronous play future errors reach the controller
+00:44 +503: /Users/yumin/development/Flutter_Project/life_app/test/services/timer_diagnostics_service_test.dart: TimerDiagnosticsService stores and truncates to max samples
+00:44 +504: /Users/yumin/development/Flutter_Project/life_app/test/services/timer_diagnostics_service_test.dart: TimerDiagnosticsService exports CSV with header and rows
+00:44 +505: /Users/yumin/development/Flutter_Project/life_app/test/services/timer_diagnostics_service_test.dart: TimerDiagnosticsService clear removes stored samples
+00:44 +506: /Users/yumin/development/Flutter_Project/life_app/test/services/analytics/cross_domain_analytics_service_test.dart: CrossDomainAnalyticsBuilder computes correlations and averages
+00:44 +507: /Users/yumin/development/Flutter_Project/life_app/test/services/analytics/cross_domain_analytics_service_test.dart: CrossDomainAnalyticsBuilder handles missing data gracefully
+00:44 +508: /Users/yumin/development/Flutter_Project/life_app/test/services/analytics/community_reward_analytics_test.dart: CommunityRewardAnalytics logDailyClaimSuccess emits expected schema
+00:44 +509: /Users/yumin/development/Flutter_Project/life_app/test/services/analytics/community_reward_analytics_test.dart: CommunityRewardAnalytics normalizeErrorCode keeps whitelist and maps unknown
+00:44 +510: /Users/yumin/development/Flutter_Project/life_app/test/services/analytics/community_reward_analytics_test.dart: CommunityRewardAnalytics logRedeemFailed emits normalized error code
+00:45 +511: /Users/yumin/development/Flutter_Project/life_app/test/widgets/ios_tab_bar_test.dart: bottom tabs leave the scaffold body visible and tappable
+00:45 +512: All tests passed!

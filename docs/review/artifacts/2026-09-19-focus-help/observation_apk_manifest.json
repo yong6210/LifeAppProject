@@ -1,0 +1,13 @@
+{
+  "artifact": "build/observation/lifeapp-observation-dev-20260919-focus-help.apk",
+  "bytes": 215787258,
+  "sha256": "20bce308749fdeadc74075bbed6ff5b7961fcad504f637783ffea55b62b1037e",
+  "badging": [
+    "package: name='com.ymcompany.lifeapp.dev' versionCode='360919' versionName='0.9.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+    "sdkVersion:'26'",
+    "targetSdkVersion:'36'",
+    "application-label:'life_app'"
+  ],
+  "kind": "ordinary dev debug app, lib/main.dart; no QA flag",
+  "physicalDeviceVerified": false
+}

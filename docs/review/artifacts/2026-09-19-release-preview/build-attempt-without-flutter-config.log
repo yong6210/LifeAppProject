@@ -1,0 +1,1011 @@
+> Task :gradle:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :gradle:compileKotlin UP-TO-DATE
+> Task :gradle:compileJava NO-SOURCE
+> Task :gradle:compileGroovy NO-SOURCE
+> Task :gradle:pluginDescriptors UP-TO-DATE
+> Task :gradle:processResources UP-TO-DATE
+> Task :gradle:classes UP-TO-DATE
+> Task :gradle:jar UP-TO-DATE
+> Task :app:DevReleaseMinSdkCheck
+
+> Task :app:compileFlutterBuildProdRelease
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 22328 bytes (98.6% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+
+> Task :app:packJniLibsflutterBuildProdRelease
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preProdReleaseBuild UP-TO-DATE
+> Task :app:configureCMakeRelease[arm64-v8a]
+> Task :app:buildCMakeRelease[arm64-v8a]
+> Task :app:configureCMakeRelease[armeabi-v7a]
+> Task :app:buildCMakeRelease[armeabi-v7a]
+> Task :app:configureCMakeRelease[x86_64]
+> Task :app:buildCMakeRelease[x86_64]
+> Task :app:preDevReleaseBuild UP-TO-DATE
+> Task :app:mergeDevReleaseJniLibFolders
+
+> Task :app:compileFlutterBuildDevRelease
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 22328 bytes (98.6% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+
+> Task :app:packJniLibsflutterBuildDevRelease
+> Task :audio_session:preBuild UP-TO-DATE
+> Task :audio_session:preReleaseBuild UP-TO-DATE
+> Task :audio_session:mergeReleaseJniLibFolders
+> Task :audio_session:mergeReleaseNativeLibs NO-SOURCE
+> Task :cloud_firestore:preBuild UP-TO-DATE
+> Task :cloud_firestore:preReleaseBuild UP-TO-DATE
+> Task :audio_session:copyReleaseJniLibsProjectOnly
+> Task :cloud_firestore:mergeReleaseJniLibFolders
+> Task :cloud_firestore:mergeReleaseNativeLibs NO-SOURCE
+> Task :cloud_functions:preBuild UP-TO-DATE
+> Task :cloud_firestore:copyReleaseJniLibsProjectOnly
+> Task :cloud_functions:preReleaseBuild UP-TO-DATE
+> Task :cloud_functions:mergeReleaseJniLibFolders
+> Task :cloud_functions:mergeReleaseNativeLibs NO-SOURCE
+> Task :cloud_functions:copyReleaseJniLibsProjectOnly
+> Task :device_info_plus:preBuild UP-TO-DATE
+> Task :device_info_plus:preReleaseBuild UP-TO-DATE
+> Task :device_info_plus:mergeReleaseJniLibFolders
+> Task :device_info_plus:mergeReleaseNativeLibs NO-SOURCE
+> Task :device_info_plus:copyReleaseJniLibsProjectOnly
+> Task :dynamic_color:preBuild UP-TO-DATE
+> Task :dynamic_color:preReleaseBuild UP-TO-DATE
+> Task :dynamic_color:mergeReleaseJniLibFolders
+> Task :dynamic_color:mergeReleaseNativeLibs NO-SOURCE
+> Task :file_picker:preBuild UP-TO-DATE
+> Task :dynamic_color:copyReleaseJniLibsProjectOnly
+> Task :file_picker:preReleaseBuild UP-TO-DATE
+> Task :file_picker:mergeReleaseJniLibFolders
+> Task :file_picker:mergeReleaseNativeLibs NO-SOURCE
+> Task :firebase_analytics:preBuild UP-TO-DATE
+> Task :file_picker:copyReleaseJniLibsProjectOnly
+> Task :firebase_analytics:preReleaseBuild UP-TO-DATE
+> Task :firebase_analytics:mergeReleaseJniLibFolders
+> Task :firebase_analytics:mergeReleaseNativeLibs NO-SOURCE
+> Task :firebase_auth:preBuild UP-TO-DATE
+> Task :firebase_analytics:copyReleaseJniLibsProjectOnly
+> Task :firebase_auth:preReleaseBuild UP-TO-DATE
+> Task :firebase_auth:mergeReleaseJniLibFolders
+> Task :firebase_auth:mergeReleaseNativeLibs NO-SOURCE
+> Task :firebase_auth:copyReleaseJniLibsProjectOnly
+> Task :firebase_core:preBuild UP-TO-DATE
+> Task :firebase_core:preReleaseBuild UP-TO-DATE
+> Task :firebase_core:mergeReleaseJniLibFolders
+> Task :firebase_core:mergeReleaseNativeLibs NO-SOURCE
+> Task :firebase_crashlytics:preBuild UP-TO-DATE
+> Task :firebase_crashlytics:preReleaseBuild UP-TO-DATE
+> Task :firebase_core:copyReleaseJniLibsProjectOnly
+> Task :firebase_crashlytics:mergeReleaseJniLibFolders
+> Task :firebase_crashlytics:mergeReleaseNativeLibs NO-SOURCE
+> Task :flutter_foreground_task:preBuild UP-TO-DATE
+> Task :firebase_crashlytics:copyReleaseJniLibsProjectOnly
+> Task :flutter_foreground_task:preReleaseBuild UP-TO-DATE
+> Task :flutter_foreground_task:mergeReleaseJniLibFolders
+> Task :flutter_foreground_task:mergeReleaseNativeLibs NO-SOURCE
+> Task :flutter_local_notifications:preBuild UP-TO-DATE
+> Task :flutter_foreground_task:copyReleaseJniLibsProjectOnly
+> Task :flutter_local_notifications:preReleaseBuild UP-TO-DATE
+> Task :flutter_local_notifications:mergeReleaseJniLibFolders
+> Task :flutter_local_notifications:mergeReleaseNativeLibs NO-SOURCE
+> Task :flutter_local_notifications:copyReleaseJniLibsProjectOnly
+> Task :flutter_native_timezone:preBuild UP-TO-DATE
+> Task :flutter_native_timezone:preReleaseBuild UP-TO-DATE
+> Task :flutter_native_timezone:mergeReleaseJniLibFolders
+> Task :flutter_native_timezone:mergeReleaseNativeLibs NO-SOURCE
+> Task :flutter_native_timezone:copyReleaseJniLibsProjectOnly
+> Task :flutter_plugin_android_lifecycle:preBuild UP-TO-DATE
+> Task :flutter_plugin_android_lifecycle:preReleaseBuild UP-TO-DATE
+> Task :flutter_plugin_android_lifecycle:mergeReleaseJniLibFolders
+> Task :flutter_plugin_android_lifecycle:mergeReleaseNativeLibs NO-SOURCE
+> Task :flutter_secure_storage:preBuild UP-TO-DATE
+> Task :flutter_plugin_android_lifecycle:copyReleaseJniLibsProjectOnly
+> Task :flutter_secure_storage:preReleaseBuild UP-TO-DATE
+> Task :flutter_secure_storage:mergeReleaseJniLibFolders
+> Task :flutter_secure_storage:mergeReleaseNativeLibs NO-SOURCE
+> Task :flutter_secure_storage:copyReleaseJniLibsProjectOnly
+> Task :flutter_tts:preBuild UP-TO-DATE
+> Task :flutter_tts:preReleaseBuild UP-TO-DATE
+> Task :flutter_tts:mergeReleaseJniLibFolders
+> Task :flutter_tts:mergeReleaseNativeLibs NO-SOURCE
+> Task :health:preBuild UP-TO-DATE
+> Task :health:preReleaseBuild UP-TO-DATE
+> Task :flutter_tts:copyReleaseJniLibsProjectOnly
+> Task :health:mergeReleaseJniLibFolders
+> Task :health:mergeReleaseNativeLibs NO-SOURCE
+> Task :health:copyReleaseJniLibsProjectOnly
+> Task :home_widget:preBuild UP-TO-DATE
+> Task :home_widget:preReleaseBuild UP-TO-DATE
+> Task :home_widget:mergeReleaseJniLibFolders
+> Task :home_widget:mergeReleaseNativeLibs NO-SOURCE
+> Task :isar_flutter_libs:preBuild UP-TO-DATE
+> Task :isar_flutter_libs:preReleaseBuild UP-TO-DATE
+> Task :home_widget:copyReleaseJniLibsProjectOnly
+> Task :isar_flutter_libs:mergeReleaseJniLibFolders
+> Task :just_audio:preBuild UP-TO-DATE
+> Task :just_audio:preReleaseBuild UP-TO-DATE
+> Task :just_audio:mergeReleaseJniLibFolders
+> Task :just_audio:mergeReleaseNativeLibs NO-SOURCE
+> Task :path_provider_android:preBuild UP-TO-DATE
+> Task :just_audio:copyReleaseJniLibsProjectOnly
+> Task :path_provider_android:preReleaseBuild UP-TO-DATE
+> Task :path_provider_android:mergeReleaseJniLibFolders
+> Task :path_provider_android:mergeReleaseNativeLibs NO-SOURCE
+> Task :permission_handler_android:preBuild UP-TO-DATE
+> Task :permission_handler_android:preReleaseBuild UP-TO-DATE
+> Task :path_provider_android:copyReleaseJniLibsProjectOnly
+> Task :permission_handler_android:mergeReleaseJniLibFolders
+> Task :permission_handler_android:mergeReleaseNativeLibs NO-SOURCE
+> Task :permission_handler_android:copyReleaseJniLibsProjectOnly
+> Task :purchases_flutter:preBuild UP-TO-DATE
+> Task :purchases_flutter:preReleaseBuild UP-TO-DATE
+> Task :purchases_flutter:mergeReleaseJniLibFolders
+> Task :purchases_flutter:mergeReleaseNativeLibs NO-SOURCE
+> Task :record_android:preBuild UP-TO-DATE
+> Task :record_android:preReleaseBuild UP-TO-DATE
+> Task :purchases_flutter:copyReleaseJniLibsProjectOnly
+> Task :record_android:mergeReleaseJniLibFolders
+> Task :isar_flutter_libs:mergeReleaseNativeLibs
+> Task :record_android:mergeReleaseNativeLibs NO-SOURCE
+> Task :share_plus:preBuild UP-TO-DATE
+> Task :record_android:copyReleaseJniLibsProjectOnly
+> Task :share_plus:preReleaseBuild UP-TO-DATE
+> Task :share_plus:mergeReleaseJniLibFolders
+> Task :share_plus:mergeReleaseNativeLibs NO-SOURCE
+> Task :shared_preferences_android:preBuild UP-TO-DATE
+> Task :share_plus:copyReleaseJniLibsProjectOnly
+> Task :shared_preferences_android:preReleaseBuild UP-TO-DATE
+> Task :shared_preferences_android:mergeReleaseJniLibFolders
+> Task :shared_preferences_android:mergeReleaseNativeLibs NO-SOURCE
+> Task :workmanager_android:preBuild UP-TO-DATE
+> Task :shared_preferences_android:copyReleaseJniLibsProjectOnly
+> Task :workmanager_android:preReleaseBuild UP-TO-DATE
+> Task :workmanager_android:mergeReleaseJniLibFolders
+> Task :workmanager_android:mergeReleaseNativeLibs NO-SOURCE
+> Task :workmanager_android:copyReleaseJniLibsProjectOnly
+> Task :isar_flutter_libs:copyReleaseJniLibsProjectOnly
+> Task :audio_session:prepareReleaseArtProfile
+> Task :cloud_firestore:prepareReleaseArtProfile
+> Task :cloud_functions:prepareReleaseArtProfile
+> Task :device_info_plus:prepareReleaseArtProfile
+> Task :dynamic_color:prepareReleaseArtProfile
+> Task :file_picker:prepareReleaseArtProfile
+> Task :firebase_analytics:prepareReleaseArtProfile
+> Task :firebase_auth:prepareReleaseArtProfile
+> Task :firebase_core:prepareReleaseArtProfile
+> Task :firebase_crashlytics:prepareReleaseArtProfile
+> Task :flutter_foreground_task:prepareReleaseArtProfile
+> Task :flutter_local_notifications:prepareReleaseArtProfile
+> Task :flutter_native_timezone:prepareReleaseArtProfile
+> Task :flutter_plugin_android_lifecycle:prepareReleaseArtProfile
+> Task :flutter_secure_storage:prepareReleaseArtProfile
+> Task :flutter_tts:prepareReleaseArtProfile
+> Task :health:prepareReleaseArtProfile
+> Task :home_widget:prepareReleaseArtProfile
+> Task :isar_flutter_libs:prepareReleaseArtProfile
+> Task :just_audio:prepareReleaseArtProfile
+> Task :path_provider_android:prepareReleaseArtProfile
+> Task :permission_handler_android:prepareReleaseArtProfile
+> Task :purchases_flutter:prepareReleaseArtProfile
+> Task :record_android:prepareReleaseArtProfile
+> Task :share_plus:prepareReleaseArtProfile
+> Task :shared_preferences_android:prepareReleaseArtProfile
+> Task :workmanager_android:prepareReleaseArtProfile
+> Task :audio_session:generateReleaseResValues
+> Task :audio_session:generateReleaseResources
+> Task :audio_session:packageReleaseResources
+> Task :just_audio:generateReleaseResValues
+> Task :audio_session:javaPreCompileRelease
+> Task :just_audio:generateReleaseResources
+> Task :app:mergeDevReleaseArtProfile
+> Task :audio_session:parseReleaseLocalResources
+> Task :just_audio:packageReleaseResources
+> Task :audio_session:generateReleaseRFile
+> Task :just_audio:parseReleaseLocalResources
+> Task :app:expandDevReleaseL8ArtProfileWildcards
+> Task :audio_session:compileReleaseJavaWithJavac
+> Task :just_audio:javaPreCompileRelease
+> Task :just_audio:generateReleaseRFile
+> Task :audio_session:mergeReleaseGeneratedProguardFiles
+> Task :audio_session:bundleLibCompileToJarRelease
+> Task :audio_session:exportReleaseConsumerProguardFiles
+> Task :just_audio:compileReleaseJavaWithJavac
+> Task :just_audio:mergeReleaseGeneratedProguardFiles
+> Task :just_audio:exportReleaseConsumerProguardFiles
+> Task :cloud_firestore:generateReleaseBuildConfig
+> Task :cloud_firestore:generateReleaseResValues
+> Task :cloud_firestore:generateReleaseResources
+> Task :cloud_firestore:packageReleaseResources
+> Task :cloud_firestore:parseReleaseLocalResources
+> Task :cloud_firestore:javaPreCompileRelease
+> Task :cloud_firestore:generateReleaseRFile
+> Task :firebase_core:generateReleaseBuildConfig
+> Task :firebase_core:generateReleaseResValues
+> Task :firebase_core:generateReleaseResources
+> Task :firebase_core:packageReleaseResources
+> Task :firebase_core:parseReleaseLocalResources
+> Task :cloud_functions:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :firebase_core:javaPreCompileRelease
+> Task :firebase_core:generateReleaseRFile
+> Task :cloud_functions:generateReleaseBuildConfig
+> Task :firebase_core:compileReleaseJavaWithJavac
+> Task :cloud_functions:generateReleaseResValues
+> Task :cloud_functions:generateReleaseResources
+> Task :firebase_core:bundleLibCompileToJarRelease
+> Task :cloud_functions:packageReleaseResources
+> Task :app:mergeDevReleaseNativeLibs
+> Task :cloud_firestore:compileReleaseJavaWithJavac
+> Task :cloud_firestore:mergeReleaseGeneratedProguardFiles
+> Task :cloud_functions:parseReleaseLocalResources
+> Task :cloud_firestore:exportReleaseConsumerProguardFiles
+> Task :cloud_functions:generateReleaseRFile
+> Task :device_info_plus:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :cloud_functions:javaPreCompileRelease
+> Task :app:stripDevReleaseDebugSymbols
+> Task :device_info_plus:generateReleaseResValues
+> Task :device_info_plus:generateReleaseResources
+> Task :device_info_plus:packageReleaseResources
+> Task :device_info_plus:parseReleaseLocalResources
+> Task :device_info_plus:javaPreCompileRelease
+> Task :health:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :health:generateReleaseResValues
+> Task :device_info_plus:generateReleaseRFile
+> Task :health:generateReleaseResources
+> Task :health:packageReleaseResources
+> Task :dynamic_color:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :health:parseReleaseLocalResources
+> Task :health:javaPreCompileRelease
+> Task :dynamic_color:generateReleaseResValues
+> Task :dynamic_color:generateReleaseResources
+> Task :health:generateReleaseRFile
+> Task :dynamic_color:packageReleaseResources
+> Task :dynamic_color:parseReleaseLocalResources
+> Task :dynamic_color:javaPreCompileRelease
+> Task :file_picker:generateReleaseResValues
+> Task :file_picker:generateReleaseResources
+> Task :dynamic_color:generateReleaseRFile
+> Task :file_picker:packageReleaseResources
+> Task :app:extractDevReleaseNativeSymbolTables
+> Task :file_picker:parseReleaseLocalResources
+> Task :file_picker:javaPreCompileRelease
+> Task :flutter_plugin_android_lifecycle:generateReleaseResValues
+> Task :flutter_plugin_android_lifecycle:generateReleaseResources
+> Task :file_picker:generateReleaseRFile
+> Task :flutter_plugin_android_lifecycle:packageReleaseResources
+> Task :firebase_analytics:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :flutter_plugin_android_lifecycle:javaPreCompileRelease
+> Task :flutter_plugin_android_lifecycle:parseReleaseLocalResources
+> Task :firebase_analytics:generateReleaseBuildConfig
+> Task :firebase_analytics:generateReleaseResValues
+> Task :firebase_analytics:generateReleaseResources
+> Task :flutter_plugin_android_lifecycle:generateReleaseRFile
+> Task :flutter_plugin_android_lifecycle:compileReleaseJavaWithJavac
+> Task :flutter_plugin_android_lifecycle:bundleLibCompileToJarRelease
+> Task :firebase_analytics:packageReleaseResources
+> Task :file_picker:compileReleaseJavaWithJavac
+> Task :file_picker:mergeReleaseGeneratedProguardFiles
+> Task :file_picker:exportReleaseConsumerProguardFiles
+> Task :firebase_analytics:parseReleaseLocalResources
+> Task :firebase_analytics:javaPreCompileRelease
+> Task :firebase_auth:generateReleaseBuildConfig
+> Task :firebase_auth:generateReleaseResValues
+> Task :firebase_analytics:generateReleaseRFile
+> Task :firebase_auth:generateReleaseResources
+> Task :firebase_auth:packageReleaseResources
+> Task :firebase_auth:parseReleaseLocalResources
+> Task :firebase_auth:javaPreCompileRelease
+> Task :firebase_auth:generateReleaseRFile
+> Task :firebase_crashlytics:generateReleaseBuildConfig
+
+> Task :dynamic_color:compileReleaseKotlin
+w: Inconsistent JVM-target compatibility detected for tasks 'compileReleaseJavaWithJavac' (1.8) and 'compileReleaseKotlin' (17).
+This will become an error in Gradle 8.0.
+Consider using JVM Toolchain: https://kotl.in/gradle/jvm/toolchain
+Learn more about JVM-target validation: https://kotl.in/gradle/jvm/target-validation 
+
+
+> Task :firebase_auth:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :firebase_auth:mergeReleaseGeneratedProguardFiles
+> Task :firebase_auth:exportReleaseConsumerProguardFiles
+> Task :firebase_crashlytics:generateReleaseResValues
+> Task :firebase_crashlytics:generateReleaseResources
+> Task :firebase_crashlytics:packageReleaseResources
+> Task :firebase_crashlytics:javaPreCompileRelease
+> Task :firebase_crashlytics:parseReleaseLocalResources
+> Task :firebase_core:mergeReleaseGeneratedProguardFiles
+> Task :flutter_foreground_task:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :firebase_core:exportReleaseConsumerProguardFiles
+> Task :flutter_foreground_task:generateReleaseResValues
+> Task :flutter_foreground_task:generateReleaseResources
+> Task :firebase_crashlytics:generateReleaseRFile
+> Task :flutter_foreground_task:packageReleaseResources
+> Task :firebase_crashlytics:compileReleaseJavaWithJavac
+> Task :firebase_crashlytics:mergeReleaseGeneratedProguardFiles
+> Task :firebase_crashlytics:exportReleaseConsumerProguardFiles
+> Task :shared_preferences_android:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared_preferences_android:generateReleaseResValues
+> Task :flutter_foreground_task:parseReleaseLocalResources
+> Task :shared_preferences_android:generateReleaseResources
+> Task :flutter_foreground_task:generateReleaseRFile
+> Task :shared_preferences_android:packageReleaseResources
+> Task :shared_preferences_android:parseReleaseLocalResources
+> Task :shared_preferences_android:javaPreCompileRelease
+> Task :flutter_foreground_task:javaPreCompileRelease
+> Task :flutter_local_notifications:generateReleaseResValues
+> Task :shared_preferences_android:generateReleaseRFile
+> Task :flutter_local_notifications:generateReleaseResources
+> Task :dynamic_color:compileReleaseJavaWithJavac NO-SOURCE
+> Task :dynamic_color:mergeReleaseGeneratedProguardFiles
+> Task :dynamic_color:exportReleaseConsumerProguardFiles
+
+> Task :device_info_plus:compileReleaseKotlin
+w: file:///Users/yumin/.pub-cache/hosted/pub.dev/device_info_plus-10.1.2/android/src/main/kotlin/dev/fluttercommunity/plus/device_info/MethodCallHandlerImpl.kt:75:47 'static field SERIAL: String!' is deprecated. Deprecated in Java.
+
+> Task :flutter_local_notifications:packageReleaseResources
+> Task :device_info_plus:compileReleaseJavaWithJavac NO-SOURCE
+> Task :flutter_local_notifications:parseReleaseLocalResources
+> Task :device_info_plus:mergeReleaseGeneratedProguardFiles
+> Task :device_info_plus:bundleLibCompileToJarRelease
+> Task :device_info_plus:exportReleaseConsumerProguardFiles
+> Task :flutter_native_timezone:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :flutter_native_timezone:generateReleaseResValues
+> Task :flutter_local_notifications:javaPreCompileRelease
+> Task :flutter_local_notifications:generateReleaseRFile
+> Task :flutter_native_timezone:generateReleaseResources
+> Task :flutter_local_notifications:compileReleaseJavaWithJavac
+> Task :flutter_local_notifications:mergeReleaseGeneratedProguardFiles
+> Task :flutter_local_notifications:exportReleaseConsumerProguardFiles
+> Task :flutter_native_timezone:packageReleaseResources
+> Task :flutter_native_timezone:parseReleaseLocalResources
+> Task :flutter_native_timezone:javaPreCompileRelease
+> Task :flutter_plugin_android_lifecycle:mergeReleaseGeneratedProguardFiles
+> Task :flutter_native_timezone:generateReleaseRFile
+> Task :flutter_plugin_android_lifecycle:exportReleaseConsumerProguardFiles
+> Task :flutter_secure_storage:generateReleaseBuildConfig
+> Task :flutter_secure_storage:generateReleaseResValues
+> Task :flutter_secure_storage:generateReleaseResources
+> Task :flutter_secure_storage:packageReleaseResources
+> Task :flutter_secure_storage:javaPreCompileRelease
+> Task :flutter_tts:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :flutter_secure_storage:parseReleaseLocalResources
+> Task :flutter_tts:generateReleaseResValues
+> Task :flutter_tts:generateReleaseResources
+> Task :flutter_secure_storage:generateReleaseRFile
+> Task :flutter_secure_storage:compileReleaseJavaWithJavac
+> Task :flutter_secure_storage:mergeReleaseGeneratedProguardFiles
+> Task :flutter_secure_storage:exportReleaseConsumerProguardFiles
+> Task :flutter_tts:packageReleaseResources
+> Task :flutter_tts:parseReleaseLocalResources
+> Task :flutter_tts:javaPreCompileRelease
+> Task :home_widget:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :flutter_tts:generateReleaseRFile
+> Task :home_widget:generateReleaseResValues
+> Task :home_widget:generateReleaseResources
+> Task :home_widget:packageReleaseResources
+> Task :home_widget:javaPreCompileRelease
+> Task :isar_flutter_libs:generateReleaseResValues
+> Task :home_widget:parseReleaseLocalResources
+> Task :isar_flutter_libs:generateReleaseResources
+> Task :home_widget:generateReleaseRFile
+> Task :isar_flutter_libs:packageReleaseResources
+> Task :flutter_native_timezone:compileReleaseKotlin
+> Task :flutter_native_timezone:compileReleaseJavaWithJavac NO-SOURCE
+> Task :flutter_native_timezone:mergeReleaseGeneratedProguardFiles
+> Task :flutter_native_timezone:exportReleaseConsumerProguardFiles
+> Task :isar_flutter_libs:parseReleaseLocalResources
+> Task :isar_flutter_libs:javaPreCompileRelease
+> Task :path_provider_android:generateReleaseResValues
+> Task :path_provider_android:generateReleaseResources
+> Task :isar_flutter_libs:generateReleaseRFile
+> Task :path_provider_android:packageReleaseResources
+> Task :isar_flutter_libs:compileReleaseJavaWithJavac
+> Task :isar_flutter_libs:mergeReleaseGeneratedProguardFiles
+> Task :isar_flutter_libs:exportReleaseConsumerProguardFiles
+> Task :path_provider_android:javaPreCompileRelease
+> Task :path_provider_android:parseReleaseLocalResources
+> Task :permission_handler_android:generateReleaseResValues
+> Task :permission_handler_android:generateReleaseResources
+> Task :path_provider_android:generateReleaseRFile
+> Task :permission_handler_android:packageReleaseResources
+
+> Task :cloud_functions:compileReleaseKotlin
+w: file:///Users/yumin/.pub-cache/hosted/pub.dev/cloud_functions-6.0.5/android/src/main/kotlin/io/flutter/plugins/firebase/functions/FirebaseFunctionsStreamHandler.kt:23:34 Unchecked cast of 'kotlin.Any' to 'kotlin.collections.Map<kotlin.String, kotlin.Any>'.
+w: file:///Users/yumin/.pub-cache/hosted/pub.dev/cloud_functions-6.0.5/android/src/main/kotlin/io/flutter/plugins/firebase/functions/FlutterFirebaseFunctionsPlugin.kt:175:33 Unchecked cast of 'kotlin.collections.Map<kotlin.String, kotlin.Any?>' to 'kotlin.collections.Map<kotlin.String, kotlin.Any>'.
+
+> Task :path_provider_android:compileReleaseJavaWithJavac
+> Task :cloud_functions:compileReleaseJavaWithJavac
+> Task :cloud_functions:mergeReleaseGeneratedProguardFiles
+> Task :cloud_functions:exportReleaseConsumerProguardFiles
+> Task :path_provider_android:mergeReleaseGeneratedProguardFiles
+> Task :path_provider_android:exportReleaseConsumerProguardFiles
+> Task :purchases_flutter:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :permission_handler_android:javaPreCompileRelease
+> Task :permission_handler_android:parseReleaseLocalResources
+> Task :purchases_flutter:generateReleaseResValues
+> Task :purchases_flutter:generateReleaseResources
+> Task :permission_handler_android:generateReleaseRFile
+> Task :purchases_flutter:packageReleaseResources
+> Task :permission_handler_android:compileReleaseJavaWithJavac
+> Task :permission_handler_android:mergeReleaseGeneratedProguardFiles
+> Task :permission_handler_android:exportReleaseConsumerProguardFiles
+> Task :record_android:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :purchases_flutter:parseReleaseLocalResources
+> Task :purchases_flutter:javaPreCompileRelease
+> Task :record_android:generateReleaseResValues
+> Task :record_android:generateReleaseResources
+> Task :purchases_flutter:generateReleaseRFile
+> Task :record_android:packageReleaseResources
+> Task :purchases_flutter:compileReleaseKotlin NO-SOURCE
+> Task :app:mergeDevReleaseNativeDebugMetadata
+> Task :purchases_flutter:compileReleaseJavaWithJavac
+> Task :purchases_flutter:mergeReleaseGeneratedProguardFiles
+> Task :purchases_flutter:exportReleaseConsumerProguardFiles
+
+> Task :firebase_analytics:compileReleaseKotlin
+w: file:///Users/yumin/.pub-cache/hosted/pub.dev/firebase_analytics-12.1.0/android/src/main/kotlin/io/flutter/plugins/firebase/analytics/FlutterFirebaseAnalyticsPlugin.kt:110:43 Unchecked cast of 'kotlin.Any?' to 'kotlin.collections.Map<kotlin.String, kotlin.Any>?'.
+w: file:///Users/yumin/.pub-cache/hosted/pub.dev/firebase_analytics-12.1.0/android/src/main/kotlin/io/flutter/plugins/firebase/analytics/FlutterFirebaseAnalyticsPlugin.kt:317:47 Unchecked cast of 'kotlin.collections.Map<*, *>' to 'kotlin.collections.Map<kotlin.String, kotlin.Any>'.
+w: file:///Users/yumin/.pub-cache/hosted/pub.dev/firebase_analytics-12.1.0/android/src/main/kotlin/io/flutter/plugins/firebase/analytics/FlutterFirebaseAnalyticsPlugin.kt:332:61 Unchecked cast of 'kotlin.collections.Map<*, *>' to 'kotlin.collections.Map<kotlin.String, kotlin.Any>'.
+
+> Task :record_android:parseReleaseLocalResources
+> Task :firebase_analytics:compileReleaseJavaWithJavac
+> Task :firebase_analytics:mergeReleaseGeneratedProguardFiles
+> Task :firebase_analytics:exportReleaseConsumerProguardFiles
+> Task :share_plus:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :share_plus:generateReleaseResValues
+> Task :record_android:javaPreCompileRelease
+> Task :record_android:generateReleaseRFile
+> Task :share_plus:generateReleaseResources
+> Task :share_plus:packageReleaseResources
+> Task :workmanager_android:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :workmanager_android:generateReleaseResValues
+> Task :share_plus:javaPreCompileRelease
+> Task :share_plus:parseReleaseLocalResources
+> Task :workmanager_android:generateReleaseResources
+> Task :share_plus:generateReleaseRFile
+> Task :workmanager_android:packageReleaseResources
+
+> Task :flutter_tts:compileReleaseKotlin
+w: Inconsistent JVM-target compatibility detected for tasks 'compileReleaseJavaWithJavac' (11) and 'compileReleaseKotlin' (17).
+This will become an error in Gradle 8.0.
+Consider using JVM Toolchain: https://kotl.in/gradle/jvm/toolchain
+Learn more about JVM-target validation: https://kotl.in/gradle/jvm/target-validation 
+
+
+> Task :workmanager_android:parseReleaseLocalResources
+> Task :workmanager_android:javaPreCompileRelease
+> Task :app:buildKotlinToolingMetadata
+> Task :workmanager_android:generateReleaseRFile
+
+> Task :home_widget:compileReleaseKotlin
+w: Inconsistent JVM-target compatibility detected for tasks 'compileReleaseJavaWithJavac' (1.8) and 'compileReleaseKotlin' (17).
+This will become an error in Gradle 8.0.
+Consider using JVM Toolchain: https://kotl.in/gradle/jvm/toolchain
+Learn more about JVM-target validation: https://kotl.in/gradle/jvm/target-validation 
+
+
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :audio_session:writeReleaseAarMetadata
+> Task :cloud_firestore:writeReleaseAarMetadata
+> Task :cloud_functions:writeReleaseAarMetadata
+> Task :device_info_plus:writeReleaseAarMetadata
+> Task :dynamic_color:writeReleaseAarMetadata
+> Task :file_picker:writeReleaseAarMetadata
+> Task :firebase_analytics:writeReleaseAarMetadata
+> Task :firebase_auth:writeReleaseAarMetadata
+> Task :firebase_core:writeReleaseAarMetadata
+> Task :firebase_crashlytics:writeReleaseAarMetadata
+> Task :flutter_foreground_task:writeReleaseAarMetadata
+> Task :flutter_local_notifications:writeReleaseAarMetadata
+> Task :flutter_native_timezone:writeReleaseAarMetadata
+> Task :flutter_plugin_android_lifecycle:writeReleaseAarMetadata
+> Task :flutter_secure_storage:writeReleaseAarMetadata
+> Task :app:checkDevReleaseDuplicateClasses
+> Task :flutter_tts:writeReleaseAarMetadata
+> Task :health:writeReleaseAarMetadata
+> Task :home_widget:writeReleaseAarMetadata
+> Task :isar_flutter_libs:writeReleaseAarMetadata
+> Task :just_audio:writeReleaseAarMetadata
+> Task :path_provider_android:writeReleaseAarMetadata
+> Task :permission_handler_android:writeReleaseAarMetadata
+> Task :purchases_flutter:writeReleaseAarMetadata
+> Task :record_android:writeReleaseAarMetadata
+> Task :share_plus:writeReleaseAarMetadata
+> Task :shared_preferences_android:writeReleaseAarMetadata
+> Task :workmanager_android:writeReleaseAarMetadata
+> Task :app:cleanMergeDevReleaseAssets
+> Task :app:mergeDevReleaseShaders
+> Task :app:compileDevReleaseShaders NO-SOURCE
+> Task :app:generateDevReleaseAssets UP-TO-DATE
+> Task :audio_session:mergeReleaseShaders
+> Task :audio_session:compileReleaseShaders NO-SOURCE
+> Task :audio_session:generateReleaseAssets UP-TO-DATE
+> Task :audio_session:mergeReleaseAssets
+> Task :cloud_firestore:mergeReleaseShaders
+> Task :cloud_firestore:compileReleaseShaders NO-SOURCE
+> Task :cloud_firestore:generateReleaseAssets UP-TO-DATE
+> Task :cloud_firestore:mergeReleaseAssets
+> Task :cloud_functions:mergeReleaseShaders
+> Task :cloud_functions:compileReleaseShaders NO-SOURCE
+> Task :cloud_functions:generateReleaseAssets UP-TO-DATE
+> Task :cloud_functions:mergeReleaseAssets
+> Task :device_info_plus:mergeReleaseShaders
+> Task :device_info_plus:compileReleaseShaders NO-SOURCE
+> Task :device_info_plus:generateReleaseAssets UP-TO-DATE
+> Task :device_info_plus:mergeReleaseAssets
+> Task :dynamic_color:mergeReleaseShaders
+> Task :dynamic_color:compileReleaseShaders NO-SOURCE
+> Task :dynamic_color:generateReleaseAssets UP-TO-DATE
+> Task :dynamic_color:mergeReleaseAssets
+> Task :app:checkDevReleaseAarMetadata
+> Task :file_picker:mergeReleaseShaders
+> Task :file_picker:compileReleaseShaders NO-SOURCE
+> Task :file_picker:generateReleaseAssets UP-TO-DATE
+> Task :file_picker:mergeReleaseAssets
+> Task :firebase_analytics:mergeReleaseShaders
+> Task :firebase_analytics:compileReleaseShaders NO-SOURCE
+> Task :firebase_analytics:generateReleaseAssets UP-TO-DATE
+> Task :firebase_analytics:mergeReleaseAssets
+> Task :firebase_auth:mergeReleaseShaders
+> Task :firebase_auth:compileReleaseShaders NO-SOURCE
+> Task :firebase_auth:generateReleaseAssets UP-TO-DATE
+> Task :firebase_auth:mergeReleaseAssets
+> Task :firebase_core:mergeReleaseShaders
+> Task :firebase_core:compileReleaseShaders NO-SOURCE
+> Task :firebase_core:generateReleaseAssets UP-TO-DATE
+> Task :firebase_core:mergeReleaseAssets
+> Task :firebase_crashlytics:mergeReleaseShaders
+> Task :firebase_crashlytics:compileReleaseShaders NO-SOURCE
+> Task :firebase_crashlytics:generateReleaseAssets UP-TO-DATE
+> Task :firebase_crashlytics:mergeReleaseAssets
+> Task :flutter_foreground_task:mergeReleaseShaders
+> Task :flutter_foreground_task:compileReleaseShaders NO-SOURCE
+> Task :flutter_foreground_task:generateReleaseAssets UP-TO-DATE
+> Task :flutter_foreground_task:mergeReleaseAssets
+> Task :flutter_local_notifications:mergeReleaseShaders
+> Task :flutter_local_notifications:compileReleaseShaders NO-SOURCE
+> Task :flutter_local_notifications:generateReleaseAssets UP-TO-DATE
+> Task :flutter_local_notifications:mergeReleaseAssets
+> Task :flutter_native_timezone:mergeReleaseShaders
+> Task :flutter_native_timezone:compileReleaseShaders NO-SOURCE
+> Task :flutter_native_timezone:generateReleaseAssets UP-TO-DATE
+> Task :flutter_native_timezone:mergeReleaseAssets
+> Task :flutter_plugin_android_lifecycle:mergeReleaseShaders
+> Task :flutter_plugin_android_lifecycle:compileReleaseShaders NO-SOURCE
+> Task :flutter_plugin_android_lifecycle:generateReleaseAssets UP-TO-DATE
+> Task :flutter_plugin_android_lifecycle:mergeReleaseAssets
+> Task :flutter_secure_storage:mergeReleaseShaders
+> Task :flutter_secure_storage:compileReleaseShaders NO-SOURCE
+> Task :flutter_secure_storage:generateReleaseAssets UP-TO-DATE
+> Task :flutter_secure_storage:mergeReleaseAssets
+> Task :flutter_tts:mergeReleaseShaders
+> Task :flutter_tts:compileReleaseShaders NO-SOURCE
+> Task :flutter_tts:generateReleaseAssets UP-TO-DATE
+> Task :flutter_tts:mergeReleaseAssets
+> Task :health:mergeReleaseShaders
+> Task :health:compileReleaseShaders NO-SOURCE
+> Task :health:generateReleaseAssets UP-TO-DATE
+> Task :health:mergeReleaseAssets
+> Task :home_widget:mergeReleaseShaders
+> Task :home_widget:compileReleaseShaders NO-SOURCE
+> Task :home_widget:generateReleaseAssets UP-TO-DATE
+> Task :home_widget:mergeReleaseAssets
+> Task :isar_flutter_libs:mergeReleaseShaders
+> Task :isar_flutter_libs:compileReleaseShaders NO-SOURCE
+> Task :isar_flutter_libs:generateReleaseAssets UP-TO-DATE
+> Task :isar_flutter_libs:mergeReleaseAssets
+> Task :just_audio:mergeReleaseShaders
+> Task :just_audio:compileReleaseShaders NO-SOURCE
+> Task :just_audio:generateReleaseAssets UP-TO-DATE
+> Task :just_audio:mergeReleaseAssets
+> Task :path_provider_android:mergeReleaseShaders
+> Task :path_provider_android:compileReleaseShaders NO-SOURCE
+> Task :path_provider_android:generateReleaseAssets UP-TO-DATE
+> Task :path_provider_android:mergeReleaseAssets
+> Task :permission_handler_android:mergeReleaseShaders
+> Task :permission_handler_android:compileReleaseShaders NO-SOURCE
+> Task :permission_handler_android:generateReleaseAssets UP-TO-DATE
+> Task :permission_handler_android:mergeReleaseAssets
+> Task :purchases_flutter:mergeReleaseShaders
+> Task :purchases_flutter:compileReleaseShaders NO-SOURCE
+> Task :purchases_flutter:generateReleaseAssets UP-TO-DATE
+> Task :purchases_flutter:mergeReleaseAssets
+> Task :record_android:mergeReleaseShaders
+> Task :record_android:compileReleaseShaders NO-SOURCE
+> Task :record_android:generateReleaseAssets UP-TO-DATE
+> Task :record_android:mergeReleaseAssets
+> Task :share_plus:mergeReleaseShaders
+> Task :share_plus:compileReleaseShaders NO-SOURCE
+> Task :share_plus:generateReleaseAssets UP-TO-DATE
+> Task :share_plus:mergeReleaseAssets
+> Task :shared_preferences_android:mergeReleaseShaders
+> Task :shared_preferences_android:compileReleaseShaders NO-SOURCE
+> Task :shared_preferences_android:generateReleaseAssets UP-TO-DATE
+> Task :shared_preferences_android:mergeReleaseAssets
+> Task :workmanager_android:mergeReleaseShaders
+> Task :workmanager_android:compileReleaseShaders NO-SOURCE
+> Task :workmanager_android:generateReleaseAssets UP-TO-DATE
+> Task :workmanager_android:mergeReleaseAssets
+> Task :app:mergeDevReleaseAssets
+
+> Task :flutter_tts:compileReleaseKotlin
+w: file:///Users/yumin/.pub-cache/hosted/pub.dev/flutter_tts-4.2.5/android/src/main/kotlin/com/eyedeadevelopment/fluttertts/FlutterTtsPlugin.kt:804:27 'fun requestAudioFocus(p0: AudioManager.OnAudioFocusChangeListener!, p1: Int, p2: Int): Int' is deprecated. Deprecated in Java.
+w: file:///Users/yumin/.pub-cache/hosted/pub.dev/flutter_tts-4.2.5/android/src/main/kotlin/com/eyedeadevelopment/fluttertts/FlutterTtsPlugin.kt:812:27 'fun abandonAudioFocus(p0: AudioManager.OnAudioFocusChangeListener!): Int' is deprecated. Deprecated in Java.
+
+> Task :app:copyFlutterAssetsDevRelease
+> Task :flutter_tts:compileReleaseJavaWithJavac NO-SOURCE
+> Task :flutter_tts:mergeReleaseGeneratedProguardFiles
+> Task :flutter_tts:exportReleaseConsumerProguardFiles
+> Task :app:generateDevReleaseResValues
+> Task :app:injectCrashlyticsMappingFileIdDevRelease
+> Task :app:processDevReleaseGoogleServices
+> Task :app:mapDevReleaseSourceSetPaths
+> Task :app:generateDevReleaseResources
+
+> Task :home_widget:compileReleaseKotlin
+w: file:///Users/yumin/.pub-cache/hosted/pub.dev/home_widget-0.9.0/android/src/main/kotlin/es/antonborri/home_widget/HomeWidgetBackgroundService.kt:7:8 'class JobIntentService : Service' is deprecated. Deprecated in Java.
+w: file:///Users/yumin/.pub-cache/hosted/pub.dev/home_widget-0.9.0/android/src/main/kotlin/es/antonborri/home_widget/HomeWidgetBackgroundService.kt:27:70 'class JobIntentService : Service' is deprecated. Deprecated in Java.
+w: file:///Users/yumin/.pub-cache/hosted/pub.dev/home_widget-0.9.0/android/src/main/kotlin/es/antonborri/home_widget/HomeWidgetBackgroundService.kt:41:28 'class HomeWidgetBackgroundService : MethodChannel.MethodCallHandler, JobIntentService' is deprecated. This class uses the deprecated JobIntentService. Use HomeWidgetBackgroundWorker instead. If encountered in the Android Manifest you can remove this service entry.
+
+> Task :shared_preferences_android:compileReleaseKotlin
+> Task :share_plus:compileReleaseKotlin
+> Task :health:compileReleaseKotlin
+> Task :workmanager_android:compileReleaseKotlin
+
+> Task :record_android:compileReleaseKotlin
+w: file:///Users/yumin/.pub-cache/hosted/pub.dev/record_android-1.4.5/android/src/main/kotlin/com/llfbandit/record/record/format/Format.kt:121:21 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'android.media.MediaCodecInfo.AudioCapabilities?'.
+w: file:///Users/yumin/.pub-cache/hosted/pub.dev/record_android-1.4.5/android/src/main/kotlin/com/llfbandit/record/record/format/Format.kt:123:11 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'android.media.MediaCodecInfo.AudioCapabilities?'.
+w: file:///Users/yumin/.pub-cache/hosted/pub.dev/record_android-1.4.5/android/src/main/kotlin/com/llfbandit/record/record/format/Format.kt:127:13 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'android.media.MediaCodecInfo.AudioCapabilities?'.
+w: file:///Users/yumin/.pub-cache/hosted/pub.dev/record_android-1.4.5/android/src/main/kotlin/com/llfbandit/record/record/format/Format.kt:135:25 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'android.media.MediaCodecInfo.AudioCapabilities?'.
+
+> Task :health:compileReleaseJavaWithJavac NO-SOURCE
+> Task :health:mergeReleaseGeneratedProguardFiles
+> Task :health:exportReleaseConsumerProguardFiles
+> Task :shared_preferences_android:compileReleaseJavaWithJavac
+> Task :home_widget:compileReleaseJavaWithJavac NO-SOURCE
+> Task :home_widget:mergeReleaseGeneratedProguardFiles
+> Task :home_widget:exportReleaseConsumerProguardFiles
+> Task :shared_preferences_android:bundleLibCompileToJarRelease
+> Task :app:mergeDevReleaseResources
+> Task :record_android:compileReleaseJavaWithJavac
+> Task :record_android:mergeReleaseGeneratedProguardFiles
+> Task :record_android:exportReleaseConsumerProguardFiles
+> Task :share_plus:compileReleaseJavaWithJavac NO-SOURCE
+> Task :share_plus:mergeReleaseGeneratedProguardFiles
+> Task :share_plus:exportReleaseConsumerProguardFiles
+> Task :shared_preferences_android:mergeReleaseGeneratedProguardFiles
+> Task :shared_preferences_android:exportReleaseConsumerProguardFiles
+> Task :workmanager_android:compileReleaseJavaWithJavac NO-SOURCE
+> Task :workmanager_android:mergeReleaseGeneratedProguardFiles
+> Task :workmanager_android:exportReleaseConsumerProguardFiles
+> Task :app:packageDevReleaseResources
+> Task :app:createDevReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksDevRelease
+> Task :app:parseDevReleaseLocalResources
+> Task :audio_session:extractDeepLinksRelease
+> Task :cloud_firestore:extractDeepLinksRelease
+
+> Task :audio_session:processReleaseManifest
+package="com.ryanheise.audio_session" found in source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/audio_session-0.1.25/android/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.ryanheise.audio_session" from the source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/audio_session-0.1.25/android/src/main/AndroidManifest.xml.
+
+> Task :cloud_functions:extractDeepLinksRelease
+
+> Task :cloud_firestore:processReleaseManifest
+package="io.flutter.plugins.firebase.firestore" found in source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/cloud_firestore-6.1.1/android/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="io.flutter.plugins.firebase.firestore" from the source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/cloud_firestore-6.1.1/android/src/main/AndroidManifest.xml.
+
+> Task :device_info_plus:extractDeepLinksRelease
+
+> Task :cloud_functions:processReleaseManifest
+package="io.flutter.plugins.firebase.functions" found in source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/cloud_functions-6.0.5/android/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="io.flutter.plugins.firebase.functions" from the source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/cloud_functions-6.0.5/android/src/main/AndroidManifest.xml.
+
+> Task :dynamic_color:extractDeepLinksRelease
+
+> Task :device_info_plus:processReleaseManifest
+package="dev.fluttercommunity.plus.device_info" found in source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/device_info_plus-10.1.2/android/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="dev.fluttercommunity.plus.device_info" from the source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/device_info_plus-10.1.2/android/src/main/AndroidManifest.xml.
+
+> Task :file_picker:extractDeepLinksRelease
+
+> Task :dynamic_color:processReleaseManifest
+package="io.material.plugins.dynamic_color" found in source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/dynamic_color-1.8.1/android/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="io.material.plugins.dynamic_color" from the source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/dynamic_color-1.8.1/android/src/main/AndroidManifest.xml.
+
+> Task :firebase_analytics:extractDeepLinksRelease
+
+> Task :file_picker:processReleaseManifest
+package="com.mr.flutter.plugin.filepicker" found in source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/android/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.mr.flutter.plugin.filepicker" from the source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/file_picker-8.3.7/android/src/main/AndroidManifest.xml.
+
+> Task :firebase_auth:extractDeepLinksRelease
+
+> Task :firebase_analytics:processReleaseManifest
+package="io.flutter.plugins.firebase.analytics" found in source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/firebase_analytics-12.1.0/android/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="io.flutter.plugins.firebase.analytics" from the source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/firebase_analytics-12.1.0/android/src/main/AndroidManifest.xml.
+
+> Task :firebase_core:extractDeepLinksRelease
+
+> Task :firebase_auth:processReleaseManifest
+package="io.flutter.plugins.firebase.auth" found in source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/firebase_auth-6.1.3/android/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="io.flutter.plugins.firebase.auth" from the source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/firebase_auth-6.1.3/android/src/main/AndroidManifest.xml.
+
+> Task :firebase_crashlytics:extractDeepLinksRelease
+
+> Task :firebase_core:processReleaseManifest
+package="io.flutter.plugins.firebase.core" found in source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/firebase_core-4.3.0/android/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="io.flutter.plugins.firebase.core" from the source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/firebase_core-4.3.0/android/src/main/AndroidManifest.xml.
+
+> Task :flutter_foreground_task:extractDeepLinksRelease
+
+> Task :firebase_crashlytics:processReleaseManifest
+package="io.flutter.plugins.firebase.crashlytics" found in source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/firebase_crashlytics-5.0.6/android/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="io.flutter.plugins.firebase.crashlytics" from the source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/firebase_crashlytics-5.0.6/android/src/main/AndroidManifest.xml.
+
+> Task :flutter_local_notifications:extractDeepLinksRelease
+> Task :flutter_foreground_task:processReleaseManifest
+> Task :flutter_native_timezone:extractDeepLinksRelease
+
+> Task :flutter_local_notifications:processReleaseManifest
+package="com.dexterous.flutterlocalnotifications" found in source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/flutter_local_notifications-17.2.4/android/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.dexterous.flutterlocalnotifications" from the source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/flutter_local_notifications-17.2.4/android/src/main/AndroidManifest.xml.
+
+> Task :flutter_plugin_android_lifecycle:extractDeepLinksRelease
+
+> Task :flutter_native_timezone:processReleaseManifest
+package="com.whelksoft.flutter_native_timezone" found in source AndroidManifest.xml: /Users/yumin/development/Flutter_Project/life_app/packages/flutter_native_timezone/android/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.whelksoft.flutter_native_timezone" from the source AndroidManifest.xml: /Users/yumin/development/Flutter_Project/life_app/packages/flutter_native_timezone/android/src/main/AndroidManifest.xml.
+
+> Task :flutter_secure_storage:extractDeepLinksRelease
+
+> Task :flutter_plugin_android_lifecycle:processReleaseManifest
+package="io.flutter.plugins.flutter_plugin_android_lifecycle" found in source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/flutter_plugin_android_lifecycle-2.0.33/android/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="io.flutter.plugins.flutter_plugin_android_lifecycle" from the source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/flutter_plugin_android_lifecycle-2.0.33/android/src/main/AndroidManifest.xml.
+
+> Task :flutter_tts:extractDeepLinksRelease
+
+> Task :flutter_secure_storage:processReleaseManifest
+package="com.it_nomads.fluttersecurestorage" found in source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/flutter_secure_storage-9.2.4/android/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.it_nomads.fluttersecurestorage" from the source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/flutter_secure_storage-9.2.4/android/src/main/AndroidManifest.xml.
+
+> Task :health:extractDeepLinksRelease
+> Task :home_widget:extractDeepLinksRelease
+
+> Task :flutter_tts:processReleaseManifest
+package="com.eyedeadevelopment.fluttertts" found in source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/flutter_tts-4.2.5/android/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.eyedeadevelopment.fluttertts" from the source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/flutter_tts-4.2.5/android/src/main/AndroidManifest.xml.
+
+> Task :health:processReleaseManifest
+> Task :isar_flutter_libs:extractDeepLinksRelease
+
+> Task :home_widget:processReleaseManifest
+package="es.antonborri.home_widget" found in source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/home_widget-0.9.0/android/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="es.antonborri.home_widget" from the source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/home_widget-0.9.0/android/src/main/AndroidManifest.xml.
+
+> Task :just_audio:extractDeepLinksRelease
+
+> Task :isar_flutter_libs:processReleaseManifest
+package="dev.isar.isar_flutter_libs" found in source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/isar_flutter_libs-3.1.0+1/android/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="dev.isar.isar_flutter_libs" from the source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/isar_flutter_libs-3.1.0+1/android/src/main/AndroidManifest.xml.
+
+> Task :path_provider_android:extractDeepLinksRelease
+
+> Task :just_audio:processReleaseManifest
+package="com.ryanheise.just_audio" found in source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/just_audio-0.9.44/android/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.ryanheise.just_audio" from the source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/just_audio-0.9.44/android/src/main/AndroidManifest.xml.
+
+> Task :permission_handler_android:extractDeepLinksRelease
+
+> Task :path_provider_android:processReleaseManifest
+package="io.flutter.plugins.pathprovider" found in source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/path_provider_android-2.2.22/android/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="io.flutter.plugins.pathprovider" from the source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/path_provider_android-2.2.22/android/src/main/AndroidManifest.xml.
+
+> Task :purchases_flutter:extractDeepLinksRelease
+
+> Task :permission_handler_android:processReleaseManifest
+package="com.baseflow.permissionhandler" found in source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/permission_handler_android-12.1.0/android/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.baseflow.permissionhandler" from the source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/permission_handler_android-12.1.0/android/src/main/AndroidManifest.xml.
+
+> Task :record_android:extractDeepLinksRelease
+
+> Task :purchases_flutter:processReleaseManifest
+package="com.revenuecat.purchases_flutter" found in source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/purchases_flutter-8.11.0/android/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.revenuecat.purchases_flutter" from the source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/purchases_flutter-8.11.0/android/src/main/AndroidManifest.xml.
+
+> Task :share_plus:extractDeepLinksRelease
+
+> Task :record_android:processReleaseManifest
+package="com.llfbandit.record" found in source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/record_android-1.4.5/android/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.llfbandit.record" from the source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/record_android-1.4.5/android/src/main/AndroidManifest.xml.
+
+> Task :shared_preferences_android:extractDeepLinksRelease
+
+> Task :share_plus:processReleaseManifest
+package="dev.fluttercommunity.plus.share" found in source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/share_plus-12.0.1/android/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="dev.fluttercommunity.plus.share" from the source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/share_plus-12.0.1/android/src/main/AndroidManifest.xml.
+
+> Task :workmanager_android:extractDeepLinksRelease
+
+> Task :shared_preferences_android:processReleaseManifest
+package="io.flutter.plugins.sharedpreferences" found in source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/shared_preferences_android-2.4.18/android/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="io.flutter.plugins.sharedpreferences" from the source AndroidManifest.xml: /Users/yumin/.pub-cache/hosted/pub.dev/shared_preferences_android-2.4.18/android/src/main/AndroidManifest.xml.
+
+> Task :workmanager_android:processReleaseManifest
+> Task :cloud_functions:bundleLibCompileToJarRelease
+> Task :cloud_firestore:bundleLibCompileToJarRelease
+> Task :app:processDevReleaseMainManifest
+> Task :app:processDevReleaseManifest
+> Task :dynamic_color:bundleLibCompileToJarRelease
+> Task :firebase_analytics:bundleLibCompileToJarRelease
+> Task :file_picker:bundleLibCompileToJarRelease
+> Task :firebase_crashlytics:bundleLibCompileToJarRelease
+> Task :flutter_native_timezone:bundleLibCompileToJarRelease
+> Task :app:processDevReleaseManifestForPackage
+> Task :isar_flutter_libs:bundleLibCompileToJarRelease
+> Task :flutter_local_notifications:bundleLibCompileToJarRelease
+> Task :flutter_tts:bundleLibCompileToJarRelease
+> Task :flutter_secure_storage:bundleLibCompileToJarRelease
+> Task :just_audio:bundleLibCompileToJarRelease
+> Task :home_widget:bundleLibCompileToJarRelease
+> Task :health:bundleLibCompileToJarRelease
+> Task :firebase_auth:bundleLibCompileToJarRelease
+> Task :path_provider_android:bundleLibCompileToJarRelease
+> Task :permission_handler_android:bundleLibCompileToJarRelease
+> Task :purchases_flutter:bundleLibCompileToJarRelease
+> Task :share_plus:bundleLibCompileToJarRelease
+> Task :app:javaPreCompileDevRelease
+> Task :record_android:bundleLibCompileToJarRelease
+> Task :workmanager_android:bundleLibCompileToJarRelease
+> Task :audio_session:bundleLibRuntimeToJarRelease
+> Task :device_info_plus:bundleLibRuntimeToJarRelease
+> Task :cloud_functions:bundleLibRuntimeToJarRelease
+> Task :dynamic_color:bundleLibRuntimeToJarRelease
+> Task :cloud_firestore:bundleLibRuntimeToJarRelease
+> Task :firebase_analytics:bundleLibRuntimeToJarRelease
+> Task :file_picker:bundleLibRuntimeToJarRelease
+> Task :firebase_crashlytics:bundleLibRuntimeToJarRelease
+> Task :firebase_core:bundleLibRuntimeToJarRelease
+> Task :flutter_native_timezone:bundleLibRuntimeToJarRelease
+> Task :flutter_local_notifications:bundleLibRuntimeToJarRelease
+> Task :flutter_plugin_android_lifecycle:bundleLibRuntimeToJarRelease
+> Task :firebase_auth:bundleLibRuntimeToJarRelease
+> Task :flutter_tts:bundleLibRuntimeToJarRelease
+> Task :flutter_secure_storage:bundleLibRuntimeToJarRelease
+> Task :isar_flutter_libs:bundleLibRuntimeToJarRelease
+> Task :path_provider_android:bundleLibRuntimeToJarRelease
+> Task :home_widget:bundleLibRuntimeToJarRelease
+> Task :just_audio:bundleLibRuntimeToJarRelease
+> Task :health:bundleLibRuntimeToJarRelease
+> Task :permission_handler_android:bundleLibRuntimeToJarRelease
+> Task :purchases_flutter:bundleLibRuntimeToJarRelease
+> Task :share_plus:bundleLibRuntimeToJarRelease
+> Task :record_android:bundleLibRuntimeToJarRelease
+> Task :workmanager_android:bundleLibRuntimeToJarRelease
+> Task :shared_preferences_android:bundleLibRuntimeToJarRelease
+> Task :app:extractProguardFiles
+> Task :audio_session:processReleaseJavaRes NO-SOURCE
+> Task :cloud_firestore:processReleaseJavaRes NO-SOURCE
+> Task :cloud_functions:processReleaseJavaRes
+> Task :device_info_plus:processReleaseJavaRes
+> Task :dynamic_color:processReleaseJavaRes
+> Task :file_picker:processReleaseJavaRes NO-SOURCE
+> Task :firebase_analytics:processReleaseJavaRes
+> Task :firebase_auth:processReleaseJavaRes NO-SOURCE
+> Task :firebase_core:processReleaseJavaRes NO-SOURCE
+> Task :firebase_crashlytics:processReleaseJavaRes NO-SOURCE
+> Task :flutter_local_notifications:processReleaseJavaRes NO-SOURCE
+> Task :flutter_native_timezone:processReleaseJavaRes
+> Task :flutter_plugin_android_lifecycle:processReleaseJavaRes NO-SOURCE
+> Task :flutter_secure_storage:processReleaseJavaRes NO-SOURCE
+> Task :flutter_tts:processReleaseJavaRes
+> Task :health:processReleaseJavaRes
+> Task :home_widget:processReleaseJavaRes
+> Task :isar_flutter_libs:processReleaseJavaRes NO-SOURCE
+> Task :just_audio:processReleaseJavaRes NO-SOURCE
+> Task :path_provider_android:processReleaseJavaRes NO-SOURCE
+> Task :permission_handler_android:processReleaseJavaRes NO-SOURCE
+> Task :purchases_flutter:processReleaseJavaRes NO-SOURCE
+> Task :record_android:processReleaseJavaRes
+> Task :share_plus:processReleaseJavaRes
+> Task :shared_preferences_android:processReleaseJavaRes
+> Task :workmanager_android:processReleaseJavaRes
+> Task :app:mergeDevReleaseStartupProfile
+> Task :app:compressDevReleaseAssets
+> Task :app:extractDevReleaseVersionControlInfo
+> Task :audio_session:createFullJarRelease
+> Task :audio_session:extractProguardFiles
+> Task :audio_session:generateReleaseLintModel
+> Task :audio_session:prepareLintJarForPublish
+> Task :cloud_firestore:createFullJarRelease
+> Task :cloud_firestore:extractProguardFiles
+> Task :firebase_core:createFullJarRelease
+> Task :firebase_core:extractProguardFiles
+> Task :firebase_core:generateReleaseLintModel
+> Task :firebase_core:prepareLintJarForPublish
+> Task :cloud_firestore:prepareLintJarForPublish
+
+> Task :flutter_foreground_task:compileReleaseKotlin
+w: file:///Users/yumin/development/Flutter_Project/life_app/packages/flutter_foreground_task/android/src/main/kotlin/com/pravera/flutter_foreground_task/service/ForegroundService.kt:262:3 'fun stopForeground(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///Users/yumin/development/Flutter_Project/life_app/packages/flutter_foreground_task/android/src/main/kotlin/com/pravera/flutter_foreground_task/service/ForegroundService.kt:280:32 'static field WIFI_MODE_FULL_HIGH_PERF: Int' is deprecated. Deprecated in Java.
+w: file:///Users/yumin/development/Flutter_Project/life_app/packages/flutter_foreground_task/android/src/main/kotlin/com/pravera/flutter_foreground_task/service/ForegroundService.kt:469:25 'constructor(p0: Int, p1: CharSequence!, p2: PendingIntent?): Notification.Action.Builder' is deprecated. Deprecated in Java.
+w: file:///Users/yumin/development/Flutter_Project/life_app/packages/flutter_foreground_task/android/src/main/kotlin/com/pravera/flutter_foreground_task/utils/ForegroundServiceUtils.kt:80:60 'static field FLAG_SHOW_WHEN_LOCKED: Int' is deprecated. Deprecated in Java.
+w: file:///Users/yumin/development/Flutter_Project/life_app/packages/flutter_foreground_task/android/src/main/kotlin/com/pravera/flutter_foreground_task/utils/ForegroundServiceUtils.kt:82:62 'static field FLAG_SHOW_WHEN_LOCKED: Int' is deprecated. Deprecated in Java.
+w: file:///Users/yumin/development/Flutter_Project/life_app/packages/flutter_foreground_task/android/src/main/kotlin/com/pravera/flutter_foreground_task/utils/ForegroundServiceUtils.kt:94:35 'static field SCREEN_BRIGHT_WAKE_LOCK: Int' is deprecated. Deprecated in Java.
+w: file:///Users/yumin/development/Flutter_Project/life_app/packages/flutter_foreground_task/android/src/main/kotlin/com/pravera/flutter_foreground_task/utils/ForegroundServiceUtils.kt:95:23 'static field ACQUIRE_CAUSES_WAKEUP: Int' is deprecated. Deprecated in Java.
+
+> Task :app:processDevReleaseResources
+> Task :cloud_firestore:generateReleaseLintModel
+> Task :flutter_foreground_task:compileReleaseJavaWithJavac NO-SOURCE
+> Task :flutter_foreground_task:mergeReleaseGeneratedProguardFiles
+> Task :flutter_foreground_task:exportReleaseConsumerProguardFiles
+> Task :flutter_foreground_task:bundleLibCompileToJarRelease
+> Task :flutter_foreground_task:bundleLibRuntimeToJarRelease
+> Task :flutter_foreground_task:processReleaseJavaRes
+> Task :cloud_functions:createFullJarRelease
+> Task :cloud_functions:extractProguardFiles
+> Task :cloud_functions:generateReleaseLintModel
+> Task :cloud_functions:prepareLintJarForPublish
+> Task :device_info_plus:createFullJarRelease
+> Task :device_info_plus:extractProguardFiles
+> Task :device_info_plus:generateReleaseLintModel
+> Task :device_info_plus:prepareLintJarForPublish
+> Task :dynamic_color:createFullJarRelease
+> Task :dynamic_color:extractProguardFiles
+> Task :app:compileDevReleaseKotlin
+> Task :dynamic_color:generateReleaseLintModel
+
+> Task :app:compileDevReleaseJavaWithJavac FAILED
+/Users/yumin/development/Flutter_Project/life_app/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java:109: error: package dev.flutter.plugins.integration_test does not exist
+      flutterEngine.getPlugins().add(new dev.flutter.plugins.integration_test.IntegrationTestPlugin());
+                                                                             ^
+1 error
+
+[Incubating] Problems report is available at: file:///Users/yumin/development/Flutter_Project/life_app/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDevReleaseJavaWithJavac'.
+> Compilation failed; see the compiler output below.
+  /Users/yumin/development/Flutter_Project/life_app/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java:109: error: package dev.flutter.plugins.integration_test does not exist
+        flutterEngine.getPlugins().add(new dev.flutter.plugins.integration_test.IntegrationTestPlugin());
+                                                                               ^
+  1 error
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 1m 31s
+611 actionable tasks: 607 executed, 4 up-to-date

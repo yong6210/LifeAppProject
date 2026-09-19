@@ -1,0 +1,247 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart
+00:00 +0: workout entries preserve a paused study and its persisted execution
+00:00 +1: two concurrent navigator starts accept one; workout pauses and resumes
+00:00 +2: invalid workout preset preserves the idle plan and concurrent preset selection is serialized
+00:00 +3: personal workout validates, serializes preparation, restores and records only elapsed time
+00:00 +4: study finishes only after final segment (rest: false)
+00:00 +5: study finishes only after final segment (rest: true)
+00:00 +6: one scheduled completion: workout=false OS first=false
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: Set:[4200]
+  Actual: Set:[1001]
+   Which: does not contain <4200>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:398:9)
+<asynchronous suspension>
+#5      main.timerTest.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:149:9)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart line 398
+The test description was:
+  one scheduled completion: workout=false OS first=false
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:00 +6 -1: one scheduled completion: workout=false OS first=false [E]
+  Test failed. See exception logs above.
+  The test description was: one scheduled completion: workout=false OS first=false
+  
+00:00 +6 -1: one scheduled completion: workout=false OS first=true
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: Set:[4200]
+  Actual: Set:[1001]
+   Which: does not contain <4200>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:398:9)
+<asynchronous suspension>
+#5      main.timerTest.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:149:9)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart line 398
+The test description was:
+  one scheduled completion: workout=false OS first=true
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:00 +6 -2: one scheduled completion: workout=false OS first=true [E]
+  Test failed. See exception logs above.
+  The test description was: one scheduled completion: workout=false OS first=true
+  
+00:00 +6 -2: one scheduled completion: workout=true OS first=false
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: Set:[4200]
+  Actual: Set:[1001]
+   Which: does not contain <4200>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:398:9)
+<asynchronous suspension>
+#5      main.timerTest.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:149:9)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart line 398
+The test description was:
+  one scheduled completion: workout=true OS first=false
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:00 +6 -3: one scheduled completion: workout=true OS first=false [E]
+  Test failed. See exception logs above.
+  The test description was: one scheduled completion: workout=true OS first=false
+  
+00:00 +6 -3: one scheduled completion: workout=true OS first=true
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: Set:[4200]
+  Actual: Set:[1001]
+   Which: does not contain <4200>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:398:9)
+<asynchronous suspension>
+#5      main.timerTest.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:149:9)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart line 398
+The test description was:
+  one scheduled completion: workout=true OS first=true
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:00 +6 -4: one scheduled completion: workout=true OS first=true [E]
+  Test failed. See exception logs above.
+  The test description was: one scheduled completion: workout=true OS first=true
+  
+00:00 +6 -4: failed reservation finishes without a second delivery path
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: empty
+  Actual: [1001]
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:418:5)
+<asynchronous suspension>
+#5      main.timerTest.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:149:9)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart line 418
+The test description was:
+  failed reservation finishes without a second delivery path
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:00 +6 -5: failed reservation finishes without a second delivery path [E]
+  Test failed. See exception logs above.
+  The test description was: failed reservation finishes without a second delivery path
+  
+00:00 +6 -5: expired restore does not repost a delivered alert (dismissed=false)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: [4200]
+  Actual: [4200, 1001]
+   Which: at location [1] is [4200, 1001] which longer than expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:442:7)
+<asynchronous suspension>
+#5      main.timerTest.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:149:9)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart line 442
+The test description was:
+  expired restore does not repost a delivered alert (dismissed=false)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:00 +6 -6: expired restore does not repost a delivered alert (dismissed=false) [E]
+  Test failed. See exception logs above.
+  The test description was: expired restore does not repost a delivered alert (dismissed=false)
+  
+00:00 +6 -6: expired restore does not repost a delivered alert (dismissed=true)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: [4200]
+  Actual: [4200, 1001]
+   Which: at location [1] is [4200, 1001] which longer than expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:442:7)
+<asynchronous suspension>
+#5      main.timerTest.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart:149:9)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart line 442
+The test description was:
+  expired restore does not repost a delivered alert (dismissed=true)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:00 +6 -7: expired restore does not repost a delivered alert (dismissed=true) [E]
+  Test failed. See exception logs above.
+  The test description was: expired restore does not repost a delivered alert (dismissed=true)
+  
+00:00 +6 -7: manual reset cancels the pending completion before its deadline
+00:00 +7 -7: study manual finish waits for DB retry and durable idle snapshot
+00:00 +8 -7: pause at deadline commits focus before the next tick (rest: false)
+00:00 +9 -7: pause at deadline commits focus before the next tick (rest: true)
+00:00 +10 -7: cancelled finish at zero preserves the real end on resume (reopen: false)
+00:00 +11 -7: cancelled finish at zero preserves the real end on resume (reopen: true)
+00:00 +12 -7: deadline pause with failed record keeps a same-ID retry
+00:00 +13 -7: existing execution check waits for saved timer restoration without replacing it
+00:00 +14 -7: background guard uses the same deadline after ticks and pauses
+00:00 +15 -7: sleep timer does not access the microphone without opt-in
+00:00 +16 -7: new study preparation cannot replace running or paused execution
+00:00 +17 -7: navigation prepares a mode only while idle
+00:00 +18 -7: navigation waits for restoration before checking idle
+00:00 +19 -7: prepared study routine waits for the user before starting a break
+00:00 +20 -7: finish saves only active seconds and keeps progress self-report separate
+00:00 +21 -7: natural completion retains task across restart without inventing an outcome
+00:00 +22 -7: natural DB failure holds the completed block for a same-ID retry
+00:00 +23 -7: failed natural save replays on restart and does not start the next block
+00:00 +24 -7: study flow marker survives pause and restart; only final rest can be ended
+00:00 +25 -7: study rest exit rejects foreign timers and pending natural writes
+00:00 +26 -7: partial finish retains civil-day seconds across midnight
+00:00 +27 -7: DB failure freezes the same payload across retry and app restart
+00:00 +28 -7: failed recovery write prevents DB commit and can retry
+00:00 +29 -7: pending finish survives a changed plan and blocks workout presets
+00:00 +30 -7: crash after DB commit but before final receipt replays the same key
+00:00 +31 -7: concurrent finish and reset cannot replace a pending DB write
+00:00 +32 -7: zero elapsed finish creates no execution record
+00:00 +33 -7: pause time is excluded while real start/end timestamps survive
+00:00 +34 -7: running snapshot restores from deadline without counting elapsed twice
+00:00 +35 -7: paused snapshot survives restart without counting time away
+00:00 +36 -7: next segment retains its deadline and completes
+00:00 +37 -7: late restore records only the elapsed segment and pauses the next
+00:00 +38 -7: slow persistence cannot complete the same segment twice
+00:00 +39 -7: legacy running snapshot preserves remaining time paused
+00:00 +40 -7: stale completion snapshot replays the same durable execution key
+00:00 +41 -7: repeating the same routine creates a different execution key
+00:00 +42 -7: midnight pause and restart retain only each days active seconds
+00:00 +43 -7: late restore splits active time at midnight using the old deadline
+00:00 +44 -7: interrupted late completion replays closed allocation without adding it twice
+00:00 +45 -7: notification denial does not abort timer execution or saving
+00:00 +46 -7: cancel failure still persists pause and reports unknown notification state
+00:00 +47 -7: foreground recheck reports revoked permission without rescheduling
+00:00 +48 -7: background repair uses the current segment identity and rejects legacy/invalid IDs
+00:00 +49 -7: paused restore retries previously failed notification cancellation
+00:00 +50 -7: Some tests failed.

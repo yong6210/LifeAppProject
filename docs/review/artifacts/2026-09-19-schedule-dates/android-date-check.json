@@ -1,0 +1,14 @@
+{
+  "build": 360930,
+  "device": "dedicated Android API 34 ARM64 emulator",
+  "language": "en",
+  "title": "QA_overnight_date",
+  "start": "2026-09-20T23:30:00",
+  "end": "2026-09-21T00:15:00",
+  "duration_minutes": 45,
+  "calendar_days_and_clock_text_inputs_used": true,
+  "preserved_after_force_stop_and_edit_reopen": true,
+  "synthetic_entry_deleted_after_check": true,
+  "crash_log_empty": true,
+  "physical_device_tested": false
+}

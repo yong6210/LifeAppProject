@@ -1,0 +1,14 @@
+      policyWhenElapsed: requester=-44s23ms app_standby=-10m43s575ms device_idle=-- battery_saver=-- tare=-10m44s23ms
+      whenElapsed=-44s23ms maxWhenElapsed=+15s977ms
+      listener=android.app.AlarmManager$ListenerWrapper@e1bef8
+    RTC_WAKEUP #2: Alarm{4225a95 type 0 origWhen 1789774667000 whenElapsed 695319 com.ymcompany.lifeapp.dev}
+      tag=*walarm*:com.ymcompany.lifeapp.dev/com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver
+      type=RTC_WAKEUP origWhen=2026-09-19 08:37:47.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5
+      policyWhenElapsed: requester=+41s375ms app_standby=-13s814ms device_idle=-- battery_saver=-13s814ms tare=-13s814ms
+      whenElapsed=+41s375ms maxWhenElapsed=+41s375ms
+      operation=PendingIntent{e7827aa: PendingIntentRecord{322d80d com.ymcompany.lifeapp.dev broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED #3: Alarm{cbadf9b type 3 origWhen 708319 whenElapsed 708319 android}
+      tag=*alarm*:TIME_TICK
+      type=ELAPSED origWhen=+54s375ms window=0 exactAllowReason=allow-listed repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+54s375ms app_standby=-5s621ms device_idle=-- battery_saver=-- tare=-5s621ms

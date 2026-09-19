@@ -12,7 +12,7 @@ import 'package:life_app/features/next_action/study_execution_page.dart';
 import 'package:life_app/features/onboarding/onboarding_page.dart';
 import 'package:life_app/features/timer/timer_controller.dart';
 import 'package:life_app/features/timer/focus_finish.dart';
-import 'package:life_app/features/timer/timer_page.dart';
+import 'package:life_app/features/sleep/bedtime_plan_page.dart';
 import 'package:life_app/l10n/app_localizations.dart';
 import 'package:life_app/main.dart' as app;
 import 'package:life_app/models/session.dart';
@@ -204,10 +204,10 @@ void main() {
     expect(bedtimeEntry.hitTestable(), findsOneWidget);
     await tester.tap(bedtimeEntry);
     await tester.pump(const Duration(milliseconds: 500));
-    await waitFor(() => find.byType(TimerPage).evaluate().isNotEmpty);
+    await waitFor(() => find.byType(BedtimePlanPage).evaluate().isNotEmpty);
     // Wait only for navigation: this page also has repeating visual animations.
     await waitFor(() =>
-        ModalRoute.of(tester.element(find.byType(TimerPage)))
+        ModalRoute.of(tester.element(find.byType(BedtimePlanPage)))
             ?.animation
             ?.status ==
         AnimationStatus.completed);
@@ -215,12 +215,12 @@ void main() {
     expect(container.read(timerControllerProvider).isRunning, isFalse);
     expect(container.read(timerControllerProvider).segmentRemainingSeconds,
         remaining);
-    // The ScaffoldMessenger may paint the same notice in both route scaffolds.
-    expect(find.text(tr('timer_existing_execution_opened')), findsWidgets);
+    // The bedtime plan is independent of the paused study timer.
+    expect(find.byKey(const Key('bedtime-wake-value')), findsOneWidget);
     // WidgetTester.pageBack searches the English tooltip "Back", which does
     // not find a Korean Material back button. Tap the actual route control.
     await tap(find.descendant(
-        of: find.byType(TimerPage), matching: find.byType(BackButton)));
+        of: find.byType(BedtimePlanPage), matching: find.byType(BackButton)));
     await tester.pump(const Duration(milliseconds: 500));
     await tap(find.byKey(const Key('home-next-study-action')), scroll: -200);
     await waitFor(() => find.byType(StudyActionPage).evaluate().isNotEmpty);

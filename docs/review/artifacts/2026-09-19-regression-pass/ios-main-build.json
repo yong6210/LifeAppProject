@@ -1,0 +1,9 @@
+{
+  "bundle_id": "com.ymcompany.lifeapp.dev",
+  "version": "1.0.0",
+  "build_number": "1",
+  "target": "lib/main.dart",
+  "mode": "debug simulator",
+  "physical_iphone_installable": false,
+  "verified_source_hashes_unchanged": true
+}

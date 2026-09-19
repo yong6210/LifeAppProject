@@ -33,6 +33,7 @@ import 'package:life_app/features/backup/backup_page.dart';
 import 'package:life_app/features/community/community_challenges_page.dart';
 import 'package:life_app/features/stats/stats_page.dart';
 import 'package:life_app/features/workout/workout_navigator_page.dart';
+import 'package:life_app/features/workout/workout_report_editor.dart';
 import 'package:life_app/features/workout/models/workout_navigator_models.dart';
 import 'package:life_app/features/workout/data/workout_routes.dart';
 import 'package:life_app/features/workout/workout_navigator_localization.dart';
@@ -274,7 +275,8 @@ class _TimerPageState extends ConsumerState<TimerPage> {
           'source': 'coach_card',
         });
         if (!mounted) return;
-        await Navigator.push<void>(context, WorkoutNavigatorPage.route());
+        await Navigator.push<void>(
+            context, WorkoutNavigatorPage.route(returnToTimer: true));
         break;
       case CoachAction.viewStats:
         if (!mounted) return;
@@ -328,6 +330,9 @@ class _TimerPageState extends ConsumerState<TimerPage> {
       return const _TimerDesktopLayout();
     }
     final currentSegment = state.currentSegment;
+    final personalWorkout = state.mode == 'custom_routine' &&
+        state.segments.length == 1 &&
+        currentSegment.id == 'personal_workout';
     final permissionStatus = ref.watch(timerPermissionStatusProvider);
     final isPremium = ref.watch(isPremiumProvider);
     final todaySummaryAsync = ref.watch(todaySummaryProvider);
@@ -411,7 +416,8 @@ class _TimerPageState extends ConsumerState<TimerPage> {
         'source': 'quick_card',
       });
       if (!context.mounted) return;
-      await Navigator.push<void>(context, WorkoutNavigatorPage.route());
+      await Navigator.push<void>(
+          context, WorkoutNavigatorPage.route(returnToTimer: true));
     }
 
     final List<Widget> modeHeader = [
@@ -422,7 +428,9 @@ class _TimerPageState extends ConsumerState<TimerPage> {
       _ModeMascot(mode: state.mode),
       const SizedBox(height: 12),
     ];
-    if (settings != null) {
+    if (personalWorkout) {
+      modeHeader.add(Text(l10n.tr('personal_workout_timer_help')));
+    } else if (settings != null) {
       switch (state.mode) {
         case 'focus':
           modeHeader
@@ -482,6 +490,19 @@ class _TimerPageState extends ConsumerState<TimerPage> {
       modeHeader.add(const SizedBox(height: 4));
     }
 
+    final workoutInProgress = personalWorkout ||
+        state.mode == 'workout' &&
+            (state.isRunning || state.sessionStartedAt != null);
+    final executionStatus = KeyedSubtree(
+      key: const Key('timer-execution-status'),
+      child: _TimerStatusCard(
+          segment: currentSegment,
+          segmentProgress: segmentProgress,
+          totalProgress: totalProgress,
+          state: state,
+          l10n: l10n),
+    );
+
     Widget buildTimerScaffold() {
       return Scaffold(
         appBar: AppBar(
@@ -509,7 +530,7 @@ class _TimerPageState extends ConsumerState<TimerPage> {
                 });
                 await Navigator.push<void>(
                   context,
-                  WorkoutNavigatorPage.route(),
+                  WorkoutNavigatorPage.route(returnToTimer: true),
                 );
               },
             ),
@@ -537,6 +558,10 @@ class _TimerPageState extends ConsumerState<TimerPage> {
                   child: ListView(
                     padding: DesignSpacing.screenPadding.copyWith(bottom: 16),
                     children: [
+                      if (workoutInProgress) ...[
+                        executionStatus,
+                        const SizedBox(height: 16),
+                      ],
                       ...modeHeader,
                       if (currentSegment.type == 'focus' && !state.isRunning)
                         const FocusEnvironmentHelpButton(),
@@ -577,20 +602,29 @@ class _TimerPageState extends ConsumerState<TimerPage> {
                         const SleepAnalysisResultCard(),
                       ],
                       const SizedBox(height: 16),
-                      _TimerStatusCard(
-                        segment: currentSegment,
-                        segmentProgress: segmentProgress,
-                        totalProgress: totalProgress,
-                        state: state,
-                        l10n: l10n,
-                      ),
+                      if (!workoutInProgress) executionStatus,
                       if (currentSegment.type == 'focus' || finishLocked) ...[
                         const SizedBox(height: 16),
                         FocusFinishPanel(timer: state, task: widget.taskLabel),
                       ],
                       if (state.mode == 'focus' ||
-                          state.mode == 'custom_routine')
+                          state.mode == 'custom_routine' && !personalWorkout)
                         const NaturalFocusResultPanel(),
+                      if (personalWorkout || state.mode == 'workout') ...[
+                        const SizedBox(height: 12),
+                        Text(l10n.tr('workout_report_timer_separate')),
+                        OutlinedButton.icon(
+                          key: const Key('timer-workout-report'),
+                          onPressed: () => Navigator.of(context).push<void>(
+                              MaterialPageRoute(
+                                  builder: (_) => WorkoutReportEditor(
+                                      activity: personalWorkout
+                                          ? currentSegment.label
+                                          : null))),
+                          icon: const Icon(Icons.edit_note),
+                          label: Text(l10n.tr('workout_report_add')),
+                        ),
+                      ],
                       if (state.mode == 'workout' &&
                           state.navigatorRoute != null) ...[
                         const SizedBox(height: 16),
@@ -611,7 +645,7 @@ class _TimerPageState extends ConsumerState<TimerPage> {
                       const SizedBox(height: 16),
                       _SegmentTimelineCard(state: state),
                       const SizedBox(height: 16),
-                      const _QuickPresetEditor(),
+                      if (!personalWorkout) const _QuickPresetEditor(),
                     ],
                   ),
                 ),

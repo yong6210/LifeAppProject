@@ -1,0 +1,7 @@
+Back [11,147][137,273]
+My workout timer [189,177][536,242]
+Enter a familiar workout and choose your time. This timer does not recommend movements, sets, or intensity. [53,336][1028,525]
+120 characters remaining [937,729][1028,776]
+3 characters remaining [975,938][1028,985]
+Press Start when ready. Pause or reset whenever needed. A finished countdown saves timer time, not proof of exercise. Resetting an unfinished timer discards its elapsed time. [53,1017][1028,1269]
+Prepare timer [53,1311][1028,1458]

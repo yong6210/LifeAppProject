@@ -1,0 +1,170 @@
+--------- beginning of main
+09-19 08:12:55.394  4150  4150 I any.lifeapp.dev: Late-enabling -Xcheck:jni
+09-19 08:12:55.435  4150  4150 I any.lifeapp.dev: Using CollectorTypeCC GC.
+09-19 08:12:55.480  4150  4150 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10192; state: ENABLED
+09-19 08:12:55.481  4150  4150 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10192; state: ENABLED
+09-19 08:12:55.489  4150  4150 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+09-19 08:12:55.489  4150  4150 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+09-19 08:12:55.492  4150  4150 W ziparchive: Unable to open '/data/app/~~6-JLHJwX3Gmri_N24HIj7g==/com.ymcompany.lifeapp.dev-7YBh-C1_YIuWiUiKCCvA7A==/base.dm': No such file or directory
+09-19 08:12:55.492  4150  4150 W ziparchive: Unable to open '/data/app/~~6-JLHJwX3Gmri_N24HIj7g==/com.ymcompany.lifeapp.dev-7YBh-C1_YIuWiUiKCCvA7A==/base.dm': No such file or directory
+09-19 08:12:55.942  4150  4150 D nativeloader: Configuring clns-6 for other apk /data/app/~~6-JLHJwX3Gmri_N24HIj7g==/com.ymcompany.lifeapp.dev-7YBh-C1_YIuWiUiKCCvA7A==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~6-JLHJwX3Gmri_N24HIj7g==/com.ymcompany.lifeapp.dev-7YBh-C1_YIuWiUiKCCvA7A==/lib/arm64:/data/app/~~6-JLHJwX3Gmri_N24HIj7g==/com.ymcompany.lifeapp.dev-7YBh-C1_YIuWiUiKCCvA7A==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.ymcompany.lifeapp.dev
+09-19 08:12:55.973  4150  4150 V GraphicsEnvironment: Currently set values for:
+09-19 08:12:55.973  4150  4150 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+09-19 08:12:55.973  4150  4150 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+09-19 08:12:55.973  4150  4150 V GraphicsEnvironment: ANGLE GameManagerService for com.ymcompany.lifeapp.dev: false
+09-19 08:12:55.973  4150  4150 V GraphicsEnvironment: com.ymcompany.lifeapp.dev is not listed in per-application setting
+09-19 08:12:55.973  4150  4150 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+09-19 08:12:55.983  4150  4150 D WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+09-19 08:12:56.032  4150  4150 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+09-19 08:12:56.034  4150  4192 D WM-ForceStopRunnable: The default process name was not specified.
+09-19 08:12:56.034  4150  4192 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10192; state: ENABLED
+09-19 08:12:56.035  4150  4192 D WM-ForceStopRunnable: Performing cleanup operations.
+09-19 08:12:56.090  4150  4196 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+09-19 08:12:56.094  4150  4196 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+09-19 08:12:56.101  4150  4196 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+09-19 08:12:56.156  4150  4192 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10192; state: ENABLED
+09-19 08:12:56.164  4150  4199 D FlutterJNI: Beginning load of flutter...
+09-19 08:12:56.171  4150  4211 I ResourceExtractor: Resource version mismatch res_timestamp-360920-1789773175113
+09-19 08:12:56.193  4150  4199 D FlutterJNI: flutter (null) was loaded normally!
+09-19 08:12:56.555  4150  4211 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/kernel_blob.bin
+09-19 08:12:56.555  4150  4211 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/vm_snapshot_data
+09-19 08:12:56.606  4150  4211 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/isolate_snapshot_data
+09-19 08:12:56.626  4150  4150 W any.lifeapp.dev: type=1400 audit(0.0:22): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=51770 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.ymcompany.lifeapp.dev
+09-19 08:12:56.661  4150  4216 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+09-19 08:12:56.672  4150  4223 I flutter : The Dart VM service is listening on http://127.0.0.1:43807/cM3pAE7r51w=/
+09-19 08:12:56.919  4150  4228 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.dm': No such file or directory
+09-19 08:12:56.919  4150  4228 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.dm': No such file or directory
+09-19 08:12:56.920  4150  4150 I TextToSpeech: Sucessfully bound to com.google.android.tts
+09-19 08:12:56.923  4150  4228 I DynamiteModule: Considering local module com.google.android.gms.measurement.dynamite:155 and remote module com.google.android.gms.measurement.dynamite:90
+09-19 08:12:56.923  4150  4228 I DynamiteModule: Selected local version of com.google.android.gms.measurement.dynamite
+09-19 08:12:56.968  4150  4150 D CompatibilityChangeReporter: Compat change id reported: 193247900; UID 10192; state: ENABLED
+09-19 08:12:56.978  4150  4166 I TextToSpeech: Connected to TTS engine
+09-19 08:12:56.984  4150  4211 I TextToSpeech: Setting up the connection to TTS engine...
+09-19 08:12:56.996  4150  4150 W any.lifeapp.dev: Accessing hidden method Landroid/view/accessibility/AccessibilityNodeInfo;->getSourceNodeId()J (unsupported,test-api, reflection, allowed)
+09-19 08:12:56.997  4150  4150 W any.lifeapp.dev: Accessing hidden method Landroid/view/accessibility/AccessibilityRecord;->getSourceNodeId()J (unsupported, reflection, allowed)
+09-19 08:12:56.997  4150  4150 W any.lifeapp.dev: Accessing hidden field Landroid/view/accessibility/AccessibilityNodeInfo;->mChildNodeIds:Landroid/util/LongArray; (unsupported, reflection, allowed)
+09-19 08:12:56.997  4150  4150 W any.lifeapp.dev: Accessing hidden method Landroid/util/LongArray;->get(I)J (unsupported, reflection, allowed)
+09-19 08:12:57.002  4150  4234 I FA      : App measurement deactivated via the manifest
+09-19 08:12:57.003  4150  4234 I FA      : App measurement initialized, version: 133005
+09-19 08:12:57.003  4150  4234 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+09-19 08:12:57.003  4150  4234 I FA      : To enable faster debug mode event logging run:
+09-19 08:12:57.003  4150  4234 I FA      :   adb shell setprop debug.firebase.analytics.app com.ymcompany.lifeapp.dev
+09-19 08:12:57.016  4150  4150 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10192; state: DISABLED
+09-19 08:12:57.019  4150  4150 W OpenGLRenderer: Unknown dataspace 0
+09-19 08:12:57.382  4150  4150 I Choreographer: Skipped 79 frames!  The application may be doing too much work on its main thread.
+09-19 08:12:57.398  4150  4194 W OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+09-19 08:12:57.398  4150  4194 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+09-19 08:12:57.422  4150  4216 I Gralloc4: mapper 4.x is not supported
+09-19 08:12:57.459  4150  4194 E OpenGLRenderer: Unable to match the desired swap behavior.
+09-19 08:12:57.959  4150  4150 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+09-19 08:12:58.122  4150  4150 W isarworker: type=1400 audit(0.0:23): avc:  denied  { getattr } for  path="/metadata" dev="vdd1" ino=2 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:metadata_file:s0 tclass=dir permissive=0 app=com.ymcompany.lifeapp.dev
+09-19 08:12:58.122  4150  4150 W isarworker: type=1400 audit(0.0:24): avc:  denied  { getattr } for  path="/system_dlkm" dev="dm-1" ino=38 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:system_dlkm_file:s0 tclass=dir permissive=0 app=com.ymcompany.lifeapp.dev
+09-19 08:12:58.122  4150  4150 W isarworker: type=1400 audit(0.0:25): avc:  denied  { getattr } for  path="/apex/apex-info-list.xml" dev="tmpfs" ino=88 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:apex_info_file:s0 tclass=file permissive=0 app=com.ymcompany.lifeapp.dev
+09-19 08:12:58.122  4150  4150 W isarworker: type=1400 audit(0.0:26): avc:  denied  { getattr } for  path="/linkerconfig" dev="tmpfs" ino=3 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:linkerconfig_file:s0 tclass=dir permissive=0 app=com.ymcompany.lifeapp.dev
+09-19 08:12:58.122  4150  4150 W isarworker: type=1400 audit(0.0:27): avc:  denied  { getattr } for  path="/linkerconfig" dev="tmpfs" ino=3 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:linkerconfig_file:s0 tclass=dir permissive=0 app=com.ymcompany.lifeapp.dev
+09-19 08:12:58.122  4150  4150 W isarworker: type=1400 audit(0.0:28): avc:  denied  { getattr } for  path="/metadata" dev="vdd1" ino=2 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:metadata_file:s0 tclass=dir permissive=0 app=com.ymcompany.lifeapp.dev
+09-19 08:12:58.122  4150  4150 W isarworker: type=1400 audit(0.0:29): avc:  denied  { getattr } for  path="/system_dlkm" dev="dm-1" ino=38 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:system_dlkm_file:s0 tclass=dir permissive=0 app=com.ymcompany.lifeapp.dev
+09-19 08:12:58.126  4150  4150 W isarworker: type=1400 audit(0.0:30): avc:  denied  { getattr } for  path="/apex/apex-info-list.xml" dev="tmpfs" ino=88 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:apex_info_file:s0 tclass=file permissive=0 app=com.ymcompany.lifeapp.dev
+09-19 08:12:58.126  4150  4150 W isarworker: type=1400 audit(0.0:31): avc:  denied  { getattr } for  path="/linkerconfig" dev="tmpfs" ino=3 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:linkerconfig_file:s0 tclass=dir permissive=0 app=com.ymcompany.lifeapp.dev
+09-19 08:12:58.135  4150  4150 I flutter : dynamic_color: Core palette detected.
+09-19 08:12:58.749  4150  4150 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+09-19 08:12:58.749  4150  4150 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+09-19 08:12:59.032  4150  4216 D EGL_emulation: app_time_stats: avg=164.14ms min=32.40ms max=410.12ms count=8
+09-19 08:13:02.456  4150  4258 D ProfileInstaller: Installing profile for com.ymcompany.lifeapp.dev
+09-19 08:13:20.273  4150  4216 D EGL_emulation: app_time_stats: avg=7074.60ms min=11.22ms max=21172.78ms count=3
+09-19 08:13:21.687  4150  4216 D EGL_emulation: app_time_stats: avg=50.02ms min=4.54ms max=920.17ms count=28
+09-19 08:13:21.735  4150  4194 D EGL_emulation: app_time_stats: avg=11876.17ms min=1071.88ms max=22680.46ms count=2
+09-19 08:13:28.537  4150  4216 D EGL_emulation: app_time_stats: avg=3424.94ms min=68.99ms max=6780.90ms count=2
+09-19 08:13:39.371  4150  4194 D EGL_emulation: app_time_stats: avg=17635.88ms min=17635.88ms max=17635.88ms count=1
+09-19 08:13:39.376  4150  4216 D EGL_emulation: app_time_stats: avg=10838.91ms min=10838.91ms max=10838.91ms count=1
+09-19 08:13:40.395  4150  4216 D EGL_emulation: app_time_stats: avg=1016.45ms min=1016.45ms max=1016.45ms count=1
+09-19 08:13:40.405  4150  4194 D EGL_emulation: app_time_stats: avg=1033.23ms min=1033.23ms max=1033.23ms count=1
+09-19 08:13:41.401  4150  4216 D EGL_emulation: app_time_stats: avg=167.13ms min=14.79ms max=901.90ms count=6
+09-19 08:13:41.437  4150  4194 D EGL_emulation: app_time_stats: avg=1030.78ms min=1030.78ms max=1030.78ms count=1
+09-19 08:13:42.652  4150  4216 D EGL_emulation: app_time_stats: avg=40.32ms min=13.87ms max=735.76ms count=31
+09-19 08:13:42.668  4150  4194 D EGL_emulation: app_time_stats: avg=1230.76ms min=1230.76ms max=1230.76ms count=1
+09-19 08:13:57.834  4150  4194 D EGL_emulation: app_time_stats: avg=15166.69ms min=15166.69ms max=15166.69ms count=1
+09-19 08:13:57.845  4150  4216 D EGL_emulation: app_time_stats: avg=7596.73ms min=21.74ms max=15171.73ms count=2
+09-19 08:13:58.878  4150  4216 D EGL_emulation: app_time_stats: avg=516.42ms min=359.01ms max=673.84ms count=2
+09-19 08:13:58.902  4150  4194 D EGL_emulation: app_time_stats: avg=1067.42ms min=1067.42ms max=1067.42ms count=1
+09-19 08:13:59.913  4150  4216 D EGL_emulation: app_time_stats: avg=517.40ms min=81.59ms max=953.22ms count=2
+09-19 08:14:00.032  4150  4194 D EGL_emulation: app_time_stats: avg=1129.86ms min=1129.86ms max=1129.86ms count=1
+09-19 08:14:01.206  4150  4194 D EGL_emulation: app_time_stats: avg=1174.63ms min=1174.63ms max=1174.63ms count=1
+09-19 08:14:01.211  4150  4216 D EGL_emulation: app_time_stats: avg=84.91ms min=2.44ms max=1029.50ms count=15
+09-19 08:14:28.527  4150  4216 D EGL_emulation: app_time_stats: avg=27316.29ms min=27316.29ms max=27316.29ms count=1
+09-19 08:14:49.465  4150  4216 D EGL_emulation: app_time_stats: avg=20937.38ms min=20937.38ms max=20937.38ms count=1
+09-19 08:14:50.095  4150  4194 D EGL_emulation: app_time_stats: avg=48888.41ms min=48888.41ms max=48888.41ms count=1
+09-19 08:14:51.136  4150  4216 D EGL_emulation: app_time_stats: avg=65.94ms min=9.19ms max=1042.64ms count=25
+09-19 08:14:51.151  4150  4194 D EGL_emulation: app_time_stats: avg=1056.41ms min=1056.41ms max=1056.41ms count=1
+09-19 08:14:58.541  4150  4216 D EGL_emulation: app_time_stats: avg=7404.32ms min=7404.32ms max=7404.32ms count=1
+09-19 08:15:05.925  4150  4194 D EGL_emulation: app_time_stats: avg=14774.09ms min=14774.09ms max=14774.09ms count=1
+09-19 08:15:05.933  4150  4216 D EGL_emulation: app_time_stats: avg=7391.98ms min=7391.98ms max=7391.98ms count=1
+09-19 08:15:06.976  4150  4216 D EGL_emulation: app_time_stats: avg=1043.24ms min=1043.24ms max=1043.24ms count=1
+09-19 08:15:06.986  4150  4194 D EGL_emulation: app_time_stats: avg=1060.04ms min=1060.04ms max=1060.04ms count=1
+09-19 08:15:07.918  4150  4150 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+09-19 08:15:07.918  4150  4150 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+09-19 08:15:08.002  4150  4216 D EGL_emulation: app_time_stats: avg=341.96ms min=12.50ms max=927.45ms count=3
+09-19 08:15:08.049  4150  4194 D EGL_emulation: app_time_stats: avg=1063.06ms min=1063.06ms max=1063.06ms count=1
+09-19 08:15:09.076  4150  4216 D EGL_emulation: app_time_stats: avg=69.19ms min=0.58ms max=879.49ms count=13
+09-19 08:15:09.083  4150  4194 D EGL_emulation: app_time_stats: avg=1034.56ms min=1034.56ms max=1034.56ms count=1
+09-19 08:15:17.213  4150  4216 D EGL_emulation: app_time_stats: avg=4068.22ms min=16.67ms max=8119.78ms count=2
+09-19 08:15:17.383  4150  4194 D EGL_emulation: app_time_stats: avg=8299.04ms min=8299.04ms max=8299.04ms count=1
+09-19 08:15:18.505  4150  4216 D EGL_emulation: app_time_stats: avg=58.99ms min=0.76ms max=1007.68ms count=18
+09-19 08:15:18.523  4150  4194 D EGL_emulation: app_time_stats: avg=1139.94ms min=1139.94ms max=1139.94ms count=1
+09-19 08:15:19.405  4150  4150 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+09-19 08:15:19.405  4150  4150 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+09-19 08:15:19.516  4150  4216 D EGL_emulation: app_time_stats: avg=137.82ms min=0.90ms max=879.56ms count=7
+09-19 08:15:19.532  4150  4194 D EGL_emulation: app_time_stats: avg=1008.61ms min=1008.61ms max=1008.61ms count=1
+09-19 08:15:20.556  4150  4216 D EGL_emulation: app_time_stats: avg=71.68ms min=0.78ms max=842.88ms count=12
+09-19 08:15:20.568  4150  4194 D EGL_emulation: app_time_stats: avg=1035.92ms min=1035.92ms max=1035.92ms count=1
+09-19 08:15:28.536  4150  4216 D EGL_emulation: app_time_stats: avg=7978.93ms min=7978.93ms max=7978.93ms count=1
+09-19 08:15:47.081  4150  4194 D EGL_emulation: app_time_stats: avg=26513.36ms min=26513.36ms max=26513.36ms count=1
+09-19 08:15:47.094  4150  4216 D EGL_emulation: app_time_stats: avg=18558.35ms min=18558.35ms max=18558.35ms count=1
+09-19 08:15:48.138  4150  4216 D EGL_emulation: app_time_stats: avg=1043.13ms min=1043.13ms max=1043.13ms count=1
+09-19 08:15:48.155  4150  4194 D EGL_emulation: app_time_stats: avg=1073.48ms min=1073.48ms max=1073.48ms count=1
+09-19 08:15:49.207  4150  4194 D EGL_emulation: app_time_stats: avg=1052.76ms min=1052.76ms max=1052.76ms count=1
+09-19 08:15:49.229  4150  4216 D EGL_emulation: app_time_stats: avg=363.83ms min=23.55ms max=974.88ms count=3
+09-19 08:15:50.253  4150  4216 D EGL_emulation: app_time_stats: avg=100.14ms min=0.82ms max=889.32ms count=9
+09-19 08:15:50.266  4150  4194 D EGL_emulation: app_time_stats: avg=1058.45ms min=1058.45ms max=1058.45ms count=1
+09-19 08:15:58.540  4150  4216 D EGL_emulation: app_time_stats: avg=8286.93ms min=8286.93ms max=8286.93ms count=1
+09-19 08:15:58.734  4150  4194 D EGL_emulation: app_time_stats: avg=8468.25ms min=8468.25ms max=8468.25ms count=1
+09-19 08:15:59.890  4150  4216 D EGL_emulation: app_time_stats: avg=55.37ms min=0.55ms max=1009.35ms count=20
+09-19 08:15:59.906  4150  4194 D EGL_emulation: app_time_stats: avg=1171.48ms min=1171.48ms max=1171.48ms count=1
+09-19 08:16:00.881  4150  4150 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+09-19 08:16:00.881  4150  4150 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+09-19 08:16:00.974  4150  4216 D EGL_emulation: app_time_stats: avg=361.40ms min=21.25ms max=968.42ms count=3
+09-19 08:16:01.022  4150  4194 D EGL_emulation: app_time_stats: avg=1115.27ms min=1115.27ms max=1115.27ms count=1
+09-19 08:16:02.048  4150  4216 D EGL_emulation: app_time_stats: avg=104.04ms min=1.43ms max=932.96ms count=10
+09-19 08:16:02.052  4150  4194 D EGL_emulation: app_time_stats: avg=1030.05ms min=1030.05ms max=1030.05ms count=1
+09-19 08:16:17.994  4150  4216 D EGL_emulation: app_time_stats: avg=7967.33ms min=8.52ms max=15926.14ms count=2
+09-19 08:16:18.136  4150  4194 D EGL_emulation: app_time_stats: avg=16084.69ms min=16084.69ms max=16084.69ms count=1
+09-19 08:16:19.294  4150  4216 D EGL_emulation: app_time_stats: avg=58.86ms min=0.56ms max=1012.80ms count=18
+09-19 08:16:19.304  4150  4194 D EGL_emulation: app_time_stats: avg=1167.17ms min=1167.17ms max=1167.17ms count=1
+09-19 08:16:20.220  4150  4150 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+09-19 08:16:20.220  4150  4150 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+09-19 08:16:20.299  4150  4216 D EGL_emulation: app_time_stats: avg=197.83ms min=1.09ms max=913.46ms count=5
+09-19 08:16:20.333  4150  4194 D EGL_emulation: app_time_stats: avg=1029.09ms min=1029.09ms max=1029.09ms count=1
+09-19 08:16:21.370  4150  4194 D EGL_emulation: app_time_stats: avg=1037.71ms min=1037.71ms max=1037.71ms count=1
+09-19 08:16:21.372  4150  4216 D EGL_emulation: app_time_stats: avg=61.44ms min=0.61ms max=841.35ms count=14
+09-19 08:16:22.394  4150  4216 D EGL_emulation: app_time_stats: avg=506.74ms min=4.49ms max=1008.99ms count=2
+09-19 08:16:22.553  4150  4194 D EGL_emulation: app_time_stats: avg=1182.00ms min=1182.00ms max=1182.00ms count=1
+09-19 08:16:23.738  4150  4216 D EGL_emulation: app_time_stats: avg=67.19ms min=6.28ms max=1035.69ms count=20
+09-19 08:16:23.739  4150  4194 D EGL_emulation: app_time_stats: avg=1185.88ms min=1185.88ms max=1185.88ms count=1
+09-19 08:16:24.694  4150  4150 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+09-19 08:16:24.694  4150  4150 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+09-19 08:16:24.761  4150  4216 D EGL_emulation: app_time_stats: avg=511.40ms min=72.51ms max=950.29ms count=2
+09-19 08:16:24.817  4150  4194 D EGL_emulation: app_time_stats: avg=1078.40ms min=1078.40ms max=1078.40ms count=1
+09-19 08:16:25.837  4150  4216 D EGL_emulation: app_time_stats: avg=69.01ms min=0.59ms max=872.69ms count=13
+09-19 08:16:25.838  4150  4194 D EGL_emulation: app_time_stats: avg=1020.42ms min=1020.42ms max=1020.42ms count=1
+09-19 08:16:26.858  4150  4216 D EGL_emulation: app_time_stats: avg=1021.43ms min=1021.43ms max=1021.43ms count=1
+09-19 08:16:27.033  4150  4194 D EGL_emulation: app_time_stats: avg=1195.63ms min=1195.63ms max=1195.63ms count=1
+09-19 08:16:28.236  4150  4216 D EGL_emulation: app_time_stats: avg=47.69ms min=0.60ms max=1001.15ms count=23
+09-19 08:16:28.254  4150  4194 D EGL_emulation: app_time_stats: avg=1220.58ms min=1220.58ms max=1220.58ms count=1
+09-19 08:16:29.159  4150  4150 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+09-19 08:16:29.159  4150  4150 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+09-19 08:16:29.248  4150  4216 D EGL_emulation: app_time_stats: avg=122.00ms min=0.76ms max=654.67ms count=8
+09-19 08:16:29.270  4150  4194 D EGL_emulation: app_time_stats: avg=1015.66ms min=1015.66ms max=1015.66ms count=1
+09-19 08:16:30.305  4150  4194 D EGL_emulation: app_time_stats: avg=1034.93ms min=1034.93ms max=1034.93ms count=1
+09-19 08:16:30.305  4150  4216 D EGL_emulation: app_time_stats: avg=65.87ms min=0.61ms max=838.89ms count=13
+09-19 08:16:58.533  4150  4216 D EGL_emulation: app_time_stats: avg=28227.24ms min=28227.24ms max=28227.24ms count=1
+09-19 08:17:28.619  4150  4216 D EGL_emulation: app_time_stats: avg=30085.92ms min=30085.92ms max=30085.92ms count=1

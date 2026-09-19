@@ -1,0 +1,13 @@
+{
+  "file": "build/observation/lifeapp-observation-dev-20260919-day-sleep.apk",
+  "bytes": 240573114,
+  "sha256": "ab94e569dca6d59195db2606df6f975756d1e3fb44d603978e61379353f28d10",
+  "entrypoint": "lib/main.dart",
+  "flavor": "dev",
+  "mode": "debug",
+  "identity": [
+    "package: name='com.ymcompany.lifeapp.dev' versionCode='360919' versionName='0.9.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+    "sdkVersion:'26'",
+    "targetSdkVersion:'36'"
+  ]
+}

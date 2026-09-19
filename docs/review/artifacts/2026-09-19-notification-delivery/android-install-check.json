@@ -1,0 +1,28 @@
+{
+  "device": "lifeapp_study_journey_20260919 / Android API 34 / arm64 / emulator-5554",
+  "locale": "en",
+  "update_path": [
+    360924,
+    360925,
+    360926
+  ],
+  "data_cleared": false,
+  "final_apk_sha256": "eda474721b54a9818a9d00c59d5f3aecd81b922a0b3c6779befe3efe24fa547a",
+  "permission_denial_build": 360925,
+  "notification_denied_keeps_timer_ready": true,
+  "exact_alarm_denied_keeps_timer_ready": true,
+  "final_delivery_build": 360926,
+  "final_screen_state_at_observation": "Asleep",
+  "scheduled_end_epoch_ms": 1789776614000,
+  "completion_notification_when_epoch_ms": 1789776614388,
+  "observed_remaining_app_notification_ids": [
+    1001
+  ],
+  "final_body": "Custom routine is finished.",
+  "notification_shade_visually_verified": true,
+  "workout_minutes_after_restart": 4,
+  "workout_minutes_note": "One minute from earlier QA plus three one-minute runs in this turn, including reproduction and two fix builds. Aggregate/UI check, not a row-ID audit.",
+  "fatal_crash_log_empty": true,
+  "physical_device_tested": false,
+  "sound_vibration_or_duplicate_alert_count_measured": false
+}

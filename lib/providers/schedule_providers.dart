@@ -50,7 +50,8 @@ class ScheduleController extends Notifier<ScheduleState> {
       final entries = await _store.loadEntries();
       final routines = await _store.loadRoutines();
       state = state.copyWith(
-        entries: entries..sort((a, b) => a.startTime.compareTo(b.startTime)),
+        entries: [...entries]
+          ..sort((a, b) => a.startTime.compareTo(b.startTime)),
         routines: routines,
         isLoading: false,
         clearError: true,
@@ -60,35 +61,44 @@ class ScheduleController extends Notifier<ScheduleState> {
     }
   }
 
-  Future<void> refresh() async => _load();
+  Future<void> refresh() async {
+    if (state.isLoading) return;
+    state = state.copyWith(isLoading: true);
+    await _load();
+  }
 
   Future<void> addOrUpdateEntry(ScheduleEntry entry) async {
+    if (state.isLoading || state.error != null) {
+      throw StateError('Schedules must be loaded before editing');
+    }
     final entries = [...state.entries];
-    final existingIndex = entries.indexWhere((item) => item.id == entry.id);
-    if (existingIndex >= 0) {
-      entries[existingIndex] = entry;
+    final index = entries.indexWhere((item) => item.id == entry.id);
+    if (index >= 0) {
+      entries[index] = entry;
     } else {
       entries.add(entry);
     }
     entries.sort((a, b) => a.startTime.compareTo(b.startTime));
-    state = state.copyWith(entries: entries, isLoading: true);
-    await _store.saveEntries(entries);
-    state = state.copyWith(
-      entries: entries,
-      isLoading: false,
-      clearError: true,
-    );
+    await _saveEntries(entries);
   }
 
   Future<void> deleteEntry(String id) async {
-    final entries = state.entries.where((entry) => entry.id != id).toList();
-    state = state.copyWith(entries: entries, isLoading: true);
-    await _store.saveEntries(entries);
-    state = state.copyWith(
-      entries: entries,
-      isLoading: false,
-      clearError: true,
-    );
+    if (state.isLoading || state.error != null) {
+      throw StateError('Schedules must be loaded before editing');
+    }
+    await _saveEntries(state.entries.where((entry) => entry.id != id).toList());
+  }
+
+  Future<void> _saveEntries(List<ScheduleEntry> entries) async {
+    state = state.copyWith(isLoading: true);
+    try {
+      await _store.saveEntries(entries);
+      state =
+          state.copyWith(entries: entries, isLoading: false, clearError: true);
+    } catch (_) {
+      state = state.copyWith(isLoading: false);
+      rethrow;
+    }
   }
 
   Future<void> addOrUpdateRoutine(CustomRoutine routine) async {
@@ -109,9 +119,8 @@ class ScheduleController extends Notifier<ScheduleState> {
   }
 
   Future<void> deleteRoutine(String id) async {
-    final routines = state.routines
-        .where((routine) => routine.id != id)
-        .toList();
+    final routines =
+        state.routines.where((routine) => routine.id != id).toList();
     state = state.copyWith(routines: routines, isLoading: true);
     await _store.saveRoutines(routines);
     state = state.copyWith(

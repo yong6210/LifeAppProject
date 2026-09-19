@@ -92,7 +92,13 @@ class _FigmaWorkoutTabState extends ConsumerState<FigmaWorkoutTab>
 
   Future<void> _handleStartWorkout(WorkoutLightPreset preset) async {
     final controller = ref.read(timerControllerProvider.notifier);
-    await controller.startWorkoutLightPreset(preset.id);
+    if (!await controller.startWorkoutLightPreset(preset.id)) {
+      if (mounted) {
+        _showWorkoutSnackbar(
+            context, context.l10n.tr('workout_existing_execution'));
+      }
+      return;
+    }
 
     AnalyticsService.logEvent('figma_workout_start', {
       'preset_id': preset.id,

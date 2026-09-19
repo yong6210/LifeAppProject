@@ -8,9 +8,9 @@ import 'package:life_app/services/schedule/schedule_models.dart';
 
 class ScheduleStore {
   ScheduleStore({Uuid? uuid, Future<Directory> Function()? documentsDirBuilder})
-    : _uuid = uuid ?? const Uuid(),
-      _documentsDirBuilder =
-          documentsDirBuilder ?? getApplicationDocumentsDirectory;
+      : _uuid = uuid ?? const Uuid(),
+        _documentsDirBuilder =
+            documentsDirBuilder ?? getApplicationDocumentsDirectory;
 
   final Uuid _uuid;
   final Future<Directory> Function() _documentsDirBuilder;
@@ -36,7 +36,14 @@ class ScheduleStore {
 
   Future<void> saveEntries(List<ScheduleEntry> entries) async {
     final file = await _entriesFile();
-    await file.writeAsString(encodeScheduleEntries(entries));
+    final temporary = File('${file.path}.tmp');
+    try {
+      await temporary.writeAsString(encodeScheduleEntries(entries),
+          flush: true);
+      await temporary.rename(file.path);
+    } finally {
+      if (await temporary.exists()) await temporary.delete();
+    }
   }
 
   Future<List<CustomRoutine>> loadRoutines() async {

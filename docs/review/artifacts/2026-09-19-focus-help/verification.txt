@@ -1,0 +1,17 @@
+00:54 +379 ~1: All tests passed!
+
+Waiting for another flutter command to release the startup lock...
+Analyzing life_app...                                           
+No issues found! (ran in 50.1s)
+
+Running Gradle task 'assembleDevDebug'...                          13.5s
+✓ Built build/app/outputs/flutter-apk/app-dev-debug.apk
+
+Building com.ymcompany.lifeapp.dev for simulator (ios)...
+Running Xcode build...                                          
+Xcode build done.                                           50.5s
+✓ Built build/ios/iphonesimulator/Runner.app
+
+FLUTTER_TARGET=lib/main.dart; QA/VERIFY flags absent.
+
+6 new tests. 379 passed, 1 existing skip. Native OS settings / physical devices / interruption reduction not tested.

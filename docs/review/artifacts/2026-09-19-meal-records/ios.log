@@ -1,0 +1,8 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/integration_test/meal_entry_test.dart
+Running Xcode build...                                          
+Xcode build done.                                           74.5s
+00:00 +0: native meal create, reuse draft/cancel/save, edit, delete and reload
+MEAL_SCREENSHOT: /Users/yumin/Library/Developer/CoreSimulator/Devices/463CDBAB-3C0A-4922-9A5D-6E1E4C985A9D/data/Containers/Data/Application/7E7AB556-F4AF-489E-BE55-34F7711E9049/Library/Application Support/meal_qa/meal_history.png
+MEAL_NATIVE: ko create, reuse, edit, delete, native reload passed
+00:20 +1: (tearDownAll)
+00:20 +1: All tests passed!

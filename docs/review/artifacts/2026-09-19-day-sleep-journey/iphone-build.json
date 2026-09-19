@@ -1,0 +1,18 @@
+{
+  "path": "build/ios/iphoneos/Runner.app",
+  "build_kind": "unsigned physical-device debug build; not an installable IPA",
+  "entrypoint": "lib/main.dart",
+  "flavor": "dev",
+  "bundle_id": "com.ymcompany.lifeapp.dev",
+  "version": "0.9.0",
+  "build_number": "360919",
+  "minimum_os": "15.0",
+  "platform": "iphoneos",
+  "sdk": "iphoneos18.5",
+  "architectures": "arm64",
+  "runner_sha256": "52778e65f8d905f9b82c334192505c59254f2f46367b147053b4674e9dbf4615",
+  "embedded_provisioning_profile": false,
+  "codesign_status": "build/ios/iphoneos/Runner.app: code object is not signed at all",
+  "installed_on_physical_device": false,
+  "runtime_tested_on_physical_device": false
+}

@@ -1,0 +1,6 @@
+Back [11,147][137,273]
+Morning sleep report [189,177][602,242]
+One optional report per date. Open a saved date to edit it. Times are displayed in your device’s local time. [53,336][1028,525]
+Report for today [53,567][1028,714]
+Choose another date [53,735][591,866]
+No self-reports yet. Missing records do not mean you did not sleep. [53,929][1028,1055]

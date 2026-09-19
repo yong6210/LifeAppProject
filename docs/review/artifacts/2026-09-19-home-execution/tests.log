@@ -1,0 +1,68 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart
+00:00 +0: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab shows progress section while settings are loading
+00:00 +1: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab shows unavailable records rather than zero when the summary fails
+00:01 +2: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab renders progress and premium sections when data is ready
+00:01 +3: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab sleep timer minutes do not become sleep goal progress
+00:01 +4: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab home study entries open the same preparation without starting
+00:01 +5: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_execution_card_test.dart: waits for restoration; idle result hides the card without mutating timer
+00:01 +6: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_execution_card_test.dart: waits for restoration; idle result hides the card without mutating timer
+00:02 +7: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_execution_card_test.dart: waits for restoration; idle result hides the card without mutating timer
+00:02 +8: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab home fits narrow screens and larger text in en
+00:02 +9: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab home fits narrow screens and larger text in en
+00:02 +10: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab home fits narrow screens and larger text in en
+00:02 +11: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_execution_card_test.dart: running/paused true timer remains stable across ticks in ko at 320px
+00:02 +12: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab formats routine stat using localized hour-minute labels
+00:02 +13: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab formats routine stat using localized hour-minute labels
+00:02 +14: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_execution_card_test.dart: running/paused true timer remains stable across ticks in en at 320px
+00:02 +15: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_execution_card_test.dart: pending/failed saves are not presented as ordinary paused time
+00:02 +16: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_execution_card_test.dart: a finish during navigation check prevents opening and repeated taps
+00:03 +17: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: workout entries preserve a paused study and its persisted execution
+00:03 +18: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: two concurrent navigator starts accept one; workout pauses and resumes
+00:03 +19: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: invalid workout preset preserves the idle plan and concurrent preset selection is serialized
+00:03 +20: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: personal workout validates, serializes preparation, restores and records only elapsed time
+00:03 +21: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: study finishes only after final segment (rest: false)
+00:03 +22: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: study finishes only after final segment (rest: true)
+00:03 +23: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: study manual finish waits for DB retry and durable idle snapshot
+00:03 +24: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: pause at deadline commits focus before the next tick (rest: false)
+00:03 +25: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: pause at deadline commits focus before the next tick (rest: true)
+00:03 +26: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: cancelled finish at zero preserves the real end on resume (reopen: false)
+00:03 +27: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: cancelled finish at zero preserves the real end on resume (reopen: true)
+00:03 +28: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: deadline pause with failed record keeps a same-ID retry
+00:03 +29: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: existing execution check waits for saved timer restoration without replacing it
+00:03 +30: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: background guard uses the same deadline after ticks and pauses
+00:03 +31: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: sleep timer does not access the microphone without opt-in
+00:03 +32: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: new study preparation cannot replace running or paused execution
+00:03 +33: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: navigation prepares a mode only while idle
+00:03 +34: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: navigation waits for restoration before checking idle
+00:03 +35: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: prepared study routine waits for the user before starting a break
+00:03 +36: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: finish saves only active seconds and keeps progress self-report separate
+00:03 +37: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: natural completion retains task across restart without inventing an outcome
+00:03 +38: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: natural DB failure holds the completed block for a same-ID retry
+00:03 +39: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: failed natural save replays on restart and does not start the next block
+00:03 +40: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: study flow marker survives pause and restart; only final rest can be ended
+00:03 +41: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: study rest exit rejects foreign timers and pending natural writes
+00:03 +42: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: partial finish retains civil-day seconds across midnight
+00:03 +43: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: DB failure freezes the same payload across retry and app restart
+00:03 +44: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: failed recovery write prevents DB commit and can retry
+00:03 +45: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: pending finish survives a changed plan and blocks workout presets
+00:03 +46: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: crash after DB commit but before final receipt replays the same key
+00:03 +47: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: concurrent finish and reset cannot replace a pending DB write
+00:03 +48: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: zero elapsed finish creates no execution record
+00:03 +49: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: pause time is excluded while real start/end timestamps survive
+00:03 +50: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: running snapshot restores from deadline without counting elapsed twice
+00:03 +51: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: paused snapshot survives restart without counting time away
+00:03 +52: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: next segment retains its deadline and completes
+00:03 +53: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: late restore records only the elapsed segment and pauses the next
+00:03 +54: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: slow persistence cannot complete the same segment twice
+00:03 +55: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: legacy running snapshot preserves remaining time paused
+00:03 +56: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: stale completion snapshot replays the same durable execution key
+00:03 +57: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: repeating the same routine creates a different execution key
+00:03 +58: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: midnight pause and restart retain only each days active seconds
+00:03 +59: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: late restore splits active time at midnight using the old deadline
+00:03 +60: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: interrupted late completion replays closed allocation without adding it twice
+00:03 +61: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: notification denial does not abort timer execution or saving
+00:03 +62: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: cancel failure still persists pause and reports unknown notification state
+00:03 +63: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: foreground recheck reports revoked permission without rescheduling
+00:03 +64: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: background repair uses the current segment identity and rejects legacy/invalid IDs
+00:03 +65: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: paused restore retries previously failed notification cancellation
+00:04 +66: All tests passed!

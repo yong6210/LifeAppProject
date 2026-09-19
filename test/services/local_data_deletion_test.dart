@@ -137,6 +137,7 @@ void main() {
       () async {
     for (final name in [
       'schedule_entries.json',
+      'schedule_entries.json.tmp',
       'custom_routines.json',
       'wearable_summary.json',
       'sleep_sound_fixture.m4a',

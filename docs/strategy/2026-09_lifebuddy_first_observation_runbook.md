@@ -1,5 +1,9 @@
 # 첫 관찰 실행 카드 — N3d
 
+최신 일반 앱은 [하루 흐름 APK 0.9.0 (360930)](../review/2026-09-19_schedule_dates.md)이며 [짧은 사용 확인표](2026-09_daily_flow_observation.md)를 따른다. 식사·직접 운동·홈 실행 복귀까지 포함한다. 아래 day-sleep 및 공부 파일 식별은 이전 버전 이력이다.
+
+하루·취침·아침 흐름의 후속 확인은 [새 진행표](2026-09_day_sleep_observation.md)와 [해당 일반 앱 파일 식별](../review/2026-09-19_day_sleep_journey.md#일반-android-확인용-앱)을 사용한다. 아래 파일 식별은 이전 공부/집중 환경 관찰 버전의 이력이며 새 취침·아침 기능을 포함하지 않는다.
+
 2026-09-19 갱신. 실기기 검사·모집·사용자 관찰은 미실시다. 로컬 기본 빌드와 복구 코드 백업·기기 기록 삭제 후속을 반영했다. 하루 생활 앱과 캐릭터의 비전은 유지하며, 첫 확인 대상은 공부 구성을 고르는 수고다. 기술 검사 통과와 실제 수요 검증을 구분한다.
 
 ## 1. 지금 실행할 순서
@@ -85,12 +89,12 @@ H1 인터뷰는 지금 가능하다. H2의 네이티브 직접 조작은 D1~D4 �
 
 ## 최신 파일 식별 — 2026-09-19 후속
 
-일반 Android 앱: [lifeapp-observation-dev-20260919-study-finish.apk](../../build/observation/lifeapp-observation-dev-20260919-study-finish.apk).
+일반 Android 앱: [lifeapp-observation-dev-20260919-focus-help.apk](../../build/observation/lifeapp-observation-dev-20260919-focus-help.apk).
 `lib/main.dart`, dev flavor, debug 서명, 원격 기능 기본 꺼짐이며 QA 삭제 실행기가 아니다. 패키지 `com.ymcompany.lifeapp.dev`, 실제 버전 `0.9.0 (360919)`, minSdk 26 / targetSdk 36이다. SDK 설치 범위와 실제 검증 범위는 다르다.
 
-- 크기: 240475820바이트
-- SHA-256: `4566e267e4363ae45a7ccc1e86825a9c80a6ca946d2ddd479409d1c4d14bbe64`
-- [바이너리 식별 기록](../review/artifacts/2026-09-19-study-finish/observation_apk_manifest.json)
+- 크기: 215787258바이트
+- SHA-256: `20bce308749fdeadc74075bbed6ff5b7961fcad504f637783ffea55b62b1037e`
+- [바이너리 식별 기록](../review/artifacts/2026-09-19-focus-help/observation_apk_manifest.json)
 - [프로세스 종료·삭제·복구 검사와 오디오 수정](../review/2026-09-19_process_deletion_and_audio.md): 단위/위젯 345 통과·기존 제외 1, 분석 지적 0, Android/iOS 가상기기의 별도 QA 검사. 실기기 D1~D9와 실제 참여자 관찰은 미실시다.
 
 파일 해시가 다르면 같은 관찰 버전으로 취급하지 않는다. 커밋되지 않은 변경이 있어 Git HEAD만으로는 파일을 식별할 수 없다. 이 링크는 로컬 파일이며 외부 공유 주소가 아니다. `build/qa/`와 `tool/local_deletion_process_qa_app.dart`의 빌드는 참여자에게 주지 않는다.
@@ -105,6 +109,10 @@ H1 인터뷰는 지금 가능하다. H2의 네이티브 직접 조작은 D1~D4 �
 
 공부 종료 후속: [완료 화면과 다음 준비](../review/2026-09-19_study_finish_screen.md). 구성 선택 A/B 측정 뒤 별도로 “지금 어떤 상태라고 보이나요? 다음 공부는 어떻게 시작하겠어요?”를 묻는다. 휴식 대기·일시정지·전체 구성 종료의 혼동과 진행자 도움을 기록한다. 실기기·참여자 검증은 미실시다.
 
-최신 종료 화면 빌드: 전체 373 통과·기존 skip 1, 정적 분석 지적 0. Android 일반 앱/iOS 시뮬레이터 빌드 통과. [검증 발췌](../review/artifacts/2026-09-19-study-finish/verification.txt). 위 최신 파일 식별은 이 빌드에 해당한다.
+이전 종료 화면 빌드: 전체 373 통과·기존 skip 1, 정적 분석 지적 0. Android 일반 앱/iOS 시뮬레이터 빌드 통과. [검증 발췌](../review/artifacts/2026-09-19-study-finish/verification.txt). 현재 최신 파일은 아래 집중 환경 안내 후속을 포함한다.
 
-2026-09-19 네이티브 실행 후속: [Android/iOS 복귀·완료·다음 실행 검증](../review/2026-09-19_study_native_journey.md). 두 가상기기에서 60초와 다음 5초를 별도 ID의 2건으로 기록하고 완료 화면까지 확인했다. 영어/한국어 시험 선택자 오류를 교정한 뒤 최종 통과했다. 이 결과로 D1~D4의 실기기 결과를 바꾸지 않는다. 제품 소스 변경이 없어 위 고정 관찰 APK와 해시는 유지한다.
+2026-09-19 네이티브 실행 후속: [Android/iOS 복귀·완료·다음 실행 검증](../review/2026-09-19_study_native_journey.md). 두 가상기기에서 60초와 다음 5초를 별도 ID의 2건으로 기록하고 완료 화면까지 확인했다. 영어/한국어 시험 선택자 오류를 교정한 뒤 최종 통과했다. 이 결과로 D1~D4의 실기기 결과를 바꾸지 않는다. 이 검사는 당시 제품 소스 변경 없이 수행했다. 이후 집중 환경 안내 변경의 실기기/네이티브 조작 검증을 포함하지 않는다.
+
+선택적 집중 환경 관찰: [방해 알림 안내](../review/2026-09-19_focus_environment_help.md)는 H2 구성 선택 시간 측정 뒤, 외부 알림 방해를 겪은 사람에게만 제시한다. 안내 열람과 실제 모드 활성/차단 효과를 구분하는지 확인한다. 이미 OS 설정으로 충분한 경우에는 별도 앱의 수요로 세지 않는다. 실기기에서는 종료 알림 허용 여부도 별도 확인한다.
+
+최신 관찰 빌드(집중 환경 안내): 전체 379 통과·기존 skip 1, 정적 분석 지적 0, Android 일반/iOS simulator 빌드 통과. [검증 발췌](../review/artifacts/2026-09-19-focus-help/verification.txt). 위 최신 파일 식별은 이 빌드에 해당하며 실제 OS 설정 조작·차단 효과 검증은 포함하지 않는다.

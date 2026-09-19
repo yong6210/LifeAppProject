@@ -11,8 +11,10 @@ import 'package:life_app/features/next_action/study_action_page.dart';
 import 'package:life_app/features/backup/backup_page.dart';
 import 'package:life_app/features/stats/stats_page.dart';
 import 'package:life_app/features/subscription/paywall_page.dart';
-import 'package:life_app/features/timer/timer_page.dart';
-import 'package:life_app/features/workout/workout_navigator_page.dart';
+import 'package:life_app/features/day/day_overview_card.dart';
+import 'package:life_app/features/home/home_execution_card.dart';
+import 'package:life_app/features/sleep/bedtime_plan_page.dart';
+import 'package:life_app/features/workout/workout_reports_page.dart';
 import 'package:life_app/l10n/app_localizations.dart';
 import 'package:life_app/providers/auth_providers.dart';
 import 'package:life_app/providers/session_providers.dart';
@@ -74,7 +76,7 @@ class HomeDashboardTab extends ConsumerWidget {
       Navigator.push(
         context,
         MaterialPageRoute<void>(
-          builder: (_) => const WorkoutNavigatorPage(),
+          builder: (_) => const WorkoutReportsPage(),
         ),
       );
     }
@@ -83,7 +85,7 @@ class HomeDashboardTab extends ConsumerWidget {
       Navigator.push(
         context,
         MaterialPageRoute<void>(
-          builder: (_) => const TimerPage(initialMode: 'sleep'),
+          builder: (_) => const BedtimePlanPage(),
         ),
       );
     }
@@ -136,7 +138,7 @@ class HomeDashboardTab extends ConsumerWidget {
         onPrimary: openWorkout,
       ),
       _RoutineCardData(
-        title: l10n.tr('home_sleep_timer_title'),
+        title: l10n.tr('bedtime_title'),
         description: l10n.tr('home_dashboard_card_sleep_description'),
         minutes: todaySummary?.sleep,
         accent: AppTheme.brandPrimary,
@@ -169,6 +171,7 @@ class HomeDashboardTab extends ConsumerWidget {
                 onOpenSettings: openAccount,
               ),
               const SizedBox(height: 20),
+              const HomeExecutionCard(),
               _GreetingSection(
                 greeting: greeting,
                 subtitle: greetingSubtitle,
@@ -176,6 +179,8 @@ class HomeDashboardTab extends ConsumerWidget {
               if (banner != null) ...[const SizedBox(height: 20), banner],
               const SizedBox(height: 24),
               const _StudyPreparationCard(),
+              const SizedBox(height: 20),
+              const DayOverviewCard(),
               const SizedBox(height: 28),
               AppSectionHeader(
                 key: const Key('home_section_progress'),

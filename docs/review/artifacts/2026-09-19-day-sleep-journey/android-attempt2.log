@@ -1,0 +1,35 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/integration_test/day_sleep_journey_test.dart
+Running Gradle task 'assembleDevDebug'...                          25.9s
+✓ Built build/app/outputs/flutter-apk/app-dev-debug.apk
+Installing build/app/outputs/flutter-apk/app-dev-debug.apk...      1,134ms
+00:00 +0: day, preserved study, bedtime sound and morning report
+dynamic_color: Core palette detected.
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: true
+  Actual: <false>
+Journey step timed out
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.waitFor (file:///Users/yumin/development/Flutter_Project/life_app/integration_test/day_sleep_journey_test.dart:42:7)
+<asynchronous suspension>
+#5      main.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/integration_test/day_sleep_journey_test.dart:118:5)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/yumin/development/Flutter_Project/life_app/integration_test/day_sleep_journey_test.dart line 42
+The test description was:
+  day, preserved study, bedtime sound and morning report
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:41 +0 -1: day, preserved study, bedtime sound and morning report [E]
+  Test failed. See exception logs above.
+  The test description was: day, preserved study, bedtime sound and morning report
+  
+00:41 +0 -1: (tearDownAll)
+00:42 +0 -1: Some tests failed.

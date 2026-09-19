@@ -1,0 +1,5 @@
+Back [11,147][137,273]
+Workout records [189,177][517,242]
+Prepare a timer for your own workout or record what you actually did. / No performance reports yet. Missing records do not mean no exercise. [53,336][1028,1002]
+My workout timer [53,493][532,624]
+Record performance [53,656][1028,803]

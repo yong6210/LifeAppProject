@@ -1,0 +1,13 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_schedule_persistence_test.dart
+00:00 +0: /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_schedule_persistence_test.dart: disk replacement preserves the previous file if writing fails
+00:00 +1: /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_schedule_persistence_test.dart: failed update or deletion retains previous schedules and permits retry
+00:00 +2: /Users/yumin/development/Flutter_Project/life_app/test/services/local_data_deletion_test.dart: incomplete or failed staged request never authorizes deletion
+00:00 +3: /Users/yumin/development/Flutter_Project/life_app/test/services/local_data_deletion_test.dart: plugin copies and renamed imports are removed only from app cache
+00:00 +4: /Users/yumin/development/Flutter_Project/life_app/test/services/local_data_deletion_test.dart: no destructive step runs without a persisted request
+00:00 +5: /Users/yumin/development/Flutter_Project/life_app/test/services/local_data_deletion_test.dart: stop failure blocks storage deletion and survives service recreation
+00:00 +6: /Users/yumin/development/Flutter_Project/life_app/test/services/local_data_deletion_test.dart: partial erasure never reports success; retry is idempotent
+00:00 +7: /Users/yumin/development/Flutter_Project/life_app/test/services/local_data_deletion_test.dart: duplicate retry shares one operation and marker remains until completion
+00:00 +8: /Users/yumin/development/Flutter_Project/life_app/test/services/local_data_deletion_test.dart: request removal failure cannot become a success
+00:00 +9: /Users/yumin/development/Flutter_Project/life_app/test/services/local_data_deletion_test.dart: owned file cleanup includes schedules and backups but preserves unrelated files
+00:00 +10: /Users/yumin/development/Flutter_Project/life_app/test/services/local_data_deletion_test.dart: cleanup unlinks owned links without touching their external targets
+00:00 +11: All tests passed!

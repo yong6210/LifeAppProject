@@ -1,0 +1,15 @@
+{
+  "git_head": "355d74044103bccddb815c51e3fed33eb6c74e05",
+  "includes_uncommitted_changes": true,
+  "flutter": "3.35.3",
+  "files": {
+    "lib/features/schedule/schedule_page.dart": "86497f6befb3680a559ea02d7239c584878072bc95a58cf0f3404e43aaff3704",
+    "lib/features/home/home_dashboard.dart": "6dbd7b8283163d8a13aaf156047e85d2ac0403cb2c987fe917e947f5617ce528",
+    "lib/features/more/more_page.dart": "521150396ec06cb84d63053543ccc85ae0883204d90bab25791e2d0ea7d56b91",
+    "lib/features/timer/timer_controller.dart": "20c5d0362dbdddc7cc0e8f0b893ba6275ef1877e9a462949bf5835a64a3aaec1",
+    "lib/l10n/intl_en.arb": "86543e749a6dcd05b473bafe62f58fe3890bdc4c323a248eda13030542ed0212",
+    "lib/l10n/intl_ko.arb": "8ec9af79383aa1ae5c1d3ec58b3a67ff2cdba73676c845942d6c63fe80e2e3c2",
+    "integration_test/day_sleep_journey_test.dart": "98471b9fec8c1cabe066c79ac1f3541ca93579b86275f801685ec388ed80bec7",
+    "pubspec.lock": "53f5e6c9171179b5e73319d4951e533c5dbfe46e52287c9a07ca1f01a3ffb08c"
+  }
+}

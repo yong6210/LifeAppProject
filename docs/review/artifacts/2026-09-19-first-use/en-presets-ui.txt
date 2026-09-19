@@ -1,0 +1,7 @@
+Get Started [42,169][318,250]
+Pick a starter routine [63,430][648,511]
+These examples only change timer defaults. They do not create schedules or reminders. Choose one, or tap Start to keep the current defaults. [63,553][1017,868]
+Focused study routine / Example timer defaults with 25 minutes of focus and a 5-minute break. [118,987][962,1622]
+Knowledge worker routine / Example timer defaults with 50 minutes of focus and a 10-minute break. [118,1764][962,2048]
+3 / 3 [63,2153][555,2232]
+Start [597,2111][1017,2274]

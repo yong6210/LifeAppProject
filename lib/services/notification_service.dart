@@ -416,6 +416,8 @@ String _modeLabel(AppLocalizations l10n, String mode) {
       return l10n.tr('timer_mode_workout');
     case 'sleep':
       return l10n.tr('timer_mode_sleep');
+    case 'custom_routine':
+      return l10n.tr('schedule_routine_type_custom');
     default:
       return mode;
   }

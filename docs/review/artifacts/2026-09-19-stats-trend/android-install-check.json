@@ -1,0 +1,38 @@
+{
+  "device": "lifeapp_study_journey_20260919 / Android API 34 / arm64 / emulator-5554",
+  "locale": "en",
+  "update_from": 360923,
+  "update_to": 360924,
+  "apk_sha256": "fe82e195b7f3a9788ed88d8ac62f2a65222179f4fcd3c99503c43c9b4430659f",
+  "clear_data": false,
+  "checks": {
+    "daily": {
+      "trend_visible": true,
+      "workout_minutes": 1,
+      "loading_absent": true
+    },
+    "weekly": {
+      "trend_visible": true,
+      "workout_minutes": 1,
+      "loading_absent": true
+    },
+    "monthly": {
+      "trend_visible": true,
+      "workout_minutes": 1,
+      "loading_absent": true
+    },
+    "daily-return": {
+      "trend_visible": true,
+      "workout_minutes": 1,
+      "loading_absent": true
+    },
+    "after-restart": {
+      "trend_visible": true,
+      "workout_minutes": 1,
+      "loading_absent": true
+    }
+  },
+  "fatal_crash_log_empty": true,
+  "physical_device_tested": false,
+  "notes": "Existing synthetic workout record; only result display checked. Empty/error cases use widget tests."
+}

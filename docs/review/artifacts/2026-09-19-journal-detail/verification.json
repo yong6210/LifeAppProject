@@ -1,0 +1,12 @@
+{
+  "flutter": "3.35.3",
+  "full_tests_passed": 512,
+  "full_tests_skipped": 0,
+  "journal_file_tests_passed": 3,
+  "analysis": "No issues found!",
+  "production_files_match_previous_source_check": true,
+  "apk_version_code": 360930,
+  "apk_sha256": "83a31d7c283c3fc38e910267f707d9c3fd16742e77f84054038214a816c436fa",
+  "new_apk_built": false,
+  "physical_device_and_participant_validation": "not performed"
+}

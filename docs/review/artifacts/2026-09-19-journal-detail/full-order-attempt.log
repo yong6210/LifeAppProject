@@ -1,0 +1,552 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/test/design/app_theme_contrast_test.dart
+00:00 +0: /Users/yumin/development/Flutter_Project/life_app/test/design/app_theme_contrast_test.dart: light theme timer, headings and labels have readable surface contrast
+00:00 +1: /Users/yumin/development/Flutter_Project/life_app/test/l10n/app_localizations_test.dart: AppLocalizations loads English fallback
+00:00 +2: /Users/yumin/development/Flutter_Project/life_app/test/l10n/app_localizations_test.dart: AppLocalizations loads Korean overlay and formats placeholders
+00:00 +3: /Users/yumin/development/Flutter_Project/life_app/test/l10n/app_localizations_test.dart: AppLocalizations returns key when translation missing in all locales
+00:00 +4: /Users/yumin/development/Flutter_Project/life_app/test/core/firebase/models/settings_remote_test.dart: SettingsRemoteDto fromSettings captures sleep mixer and smart alarm fields
+00:00 +5: /Users/yumin/development/Flutter_Project/life_app/test/core/firebase/models/settings_remote_test.dart: SettingsRemoteDto fromMap falls back to existing values when fields missing
+00:00 +6: /Users/yumin/development/Flutter_Project/life_app/test/core/firebase/models/settings_remote_test.dart: SettingsRemoteDto applyTo writes sleep mixer fields to target settings
+00:01 +7: /Users/yumin/development/Flutter_Project/life_app/test/core/firebase/firestore_sync_service_test.dart: (setUpAll)
+00:01 +7: /Users/yumin/development/Flutter_Project/life_app/test/core/firebase/firestore_sync_service_test.dart: FirestoreSyncService sleep mixer sync syncPendingChanges pushes mixer fields
+00:01 +8: /Users/yumin/development/Flutter_Project/life_app/test/core/firebase/firestore_sync_service_test.dart: FirestoreSyncService sleep mixer sync syncPendingChanges pushes mixer fields
+00:01 +9: /Users/yumin/development/Flutter_Project/life_app/test/core/firebase/firestore_sync_service_test.dart: FirestoreSyncService sleep mixer sync syncPendingChanges pushes mixer fields
+00:02 +10: /Users/yumin/development/Flutter_Project/life_app/test/core/firebase/firestore_sync_service_test.dart: FirestoreSyncService sleep mixer sync syncPendingChanges pushes mixer fields
+00:02 +11: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: unsupported portable fields and oversized files are rejected
+00:02 +12: /Users/yumin/development/Flutter_Project/life_app/test/core/firebase/firestore_sync_service_test.dart: FirestoreSyncService sleep mixer sync pullInitialData applies mixer fields from remote
+00:02 +13: /Users/yumin/development/Flutter_Project/life_app/test/core/firebase/firestore_sync_service_test.dart: FirestoreSyncService sleep mixer sync pullInitialData applies mixer fields from remote
+00:02 +14: /Users/yumin/development/Flutter_Project/life_app/test/core/firebase/firestore_sync_service_test.dart: FirestoreSyncService sleep mixer sync pullInitialData applies mixer fields from remote
+00:02 +15: /Users/yumin/development/Flutter_Project/life_app/test/core/firebase/firestore_sync_service_test.dart: FirestoreSyncService sleep mixer sync pullInitialData applies mixer fields from remote
+00:02 +16: /Users/yumin/development/Flutter_Project/life_app/test/core/firebase/firestore_sync_service_test.dart: FirestoreSyncService sleep mixer sync pullInitialData applies mixer fields from remote
+00:02 +17: /Users/yumin/development/Flutter_Project/life_app/test/core/firebase/firestore_sync_service_test.dart: FirestoreSyncService sleep mixer sync pullInitialData applies mixer fields from remote
+00:03 +18: /Users/yumin/development/Flutter_Project/life_app/test/core/firebase/firestore_sync_service_test.dart: FirestoreSyncService sleep mixer sync pullInitialData applies mixer fields from remote
+00:03 +19: /Users/yumin/development/Flutter_Project/life_app/test/core/firebase/firestore_sync_service_test.dart: FirestoreSyncService sleep mixer sync pullInitialData applies mixer fields from remote
+00:03 +20: /Users/yumin/development/Flutter_Project/life_app/test/core/firebase/firestore_sync_service_test.dart: FirestoreSyncService sleep mixer sync pullInitialData applies mixer fields from remote
+00:03 +21: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: portable restore cancellation preserves records, correct code restores selected archive
+00:03 +22: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: cancelled recovery-code setup creates no backup and reports no success
+00:03 +23: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: local file save / destination selected false
+00:03 +24: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: local file save / destination selected true
+00:03 +25: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: native save error preserves previous backup and allows a fresh retry
+00:03 +26: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: picker failure and unrelated file leave records intact; retry can restore
+00:03 +27: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: share ShareResultStatus.success / saved false records only verified storage
+00:03 +28: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: share ShareResultStatus.success / saved true records only verified storage
+00:03 +29: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: share ShareResultStatus.dismissed / saved false records only verified storage
+00:03 +30: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: share ShareResultStatus.dismissed / saved true records only verified storage
+00:03 +31: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: share ShareResultStatus.unavailable / saved false records only verified storage
+00:03 +32: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: share ShareResultStatus.unavailable / saved true records only verified storage
+00:03 +33: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: share failure does not advance backup date or success history
+00:03 +34: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: departed backup screen never opens share sheet or marks success
+00:03 +35: /Users/yumin/development/Flutter_Project/life_app/test/backup_service_test.dart: paused timer and cloud sync block restore before picking a file
+00:05 +36: /Users/yumin/development/Flutter_Project/life_app/test/providers/settings_mutation_lifetime_test.dart: unobserved settings write survives auto-dispose until persistence ends
+00:05 +37: /Users/yumin/development/Flutter_Project/life_app/test/providers/settings_mutation_lifetime_test.dart: failed settings write is reported to the caller without marking complete
+00:05 +38: /Users/yumin/development/Flutter_Project/life_app/test/providers/onboarding_providers_test.dart: LifestyleSelectionController starts empty
+00:05 +39: /Users/yumin/development/Flutter_Project/life_app/test/providers/backup_providers_test.dart: backupProviderOptionsProvider analytics logs parsed status when remote config payload is valid
+00:05 +40: /Users/yumin/development/Flutter_Project/life_app/test/providers/onboarding_providers_test.dart: LifestyleSelectionController adds selection up to max and rejects extra
+00:05 +41: /Users/yumin/development/Flutter_Project/life_app/test/providers/onboarding_providers_test.dart: LifestyleSelectionController adds selection up to max and rejects extra
+00:05 +42: /Users/yumin/development/Flutter_Project/life_app/test/providers/onboarding_providers_test.dart: LifestyleSelectionController reselecting manual clears others
+00:05 +43: /Users/yumin/development/Flutter_Project/life_app/test/providers/onboarding_providers_test.dart: LifestyleSelectionController clear removes all selections
+00:05 +44: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: workout entries preserve a paused study and its persisted execution
+00:05 +45: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: workout entries preserve a paused study and its persisted execution
+00:05 +46: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: workout entries preserve a paused study and its persisted execution
+00:05 +47: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: workout entries preserve a paused study and its persisted execution
+00:05 +48: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: workout entries preserve a paused study and its persisted execution
+00:05 +49: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: workout entries preserve a paused study and its persisted execution
+00:05 +50: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: two concurrent navigator starts accept one; workout pauses and resumes
+00:06 +51: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: invalid workout preset preserves the idle plan and concurrent preset selection is serialized
+00:06 +52: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController start then pause timer touches audio, notifications, and foreground bridges
+00:06 +53: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController start then pause timer touches audio, notifications, and foreground bridges
+00:06 +54: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController start then pause timer touches audio, notifications, and foreground bridges
+00:06 +55: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController start then pause timer touches audio, notifications, and foreground bridges
+00:06 +56: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: one scheduled completion: workout=false OS first=false
+00:06 +57: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: one scheduled completion: workout=false OS first=false
+00:06 +58: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: one scheduled completion: workout=false OS first=false
+00:06 +59: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: one scheduled completion: workout=false OS first=false
+00:06 +60: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +61: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +62: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +63: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +64: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +65: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +66: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +67: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +68: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +69: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +70: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +71: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +72: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +73: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +74: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +75: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +76: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +77: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +78: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +79: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +80: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +81: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +82: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +83: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +84: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +85: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +86: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +87: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +88: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +89: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +90: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +91: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +92: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +93: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +94: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +95: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +96: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +97: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +98: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +99: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +100: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +101: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +102: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +103: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +104: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +105: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +106: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +107: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +108: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +109: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +110: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +111: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +112: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:06 +113: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:07 +114: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_performance_test.dart: Journal calendar maintains smooth scrolling performance
+00:07 +115: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_performance_test.dart: Journal calendar maintains smooth scrolling performance
+00:07 +116: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_performance_test.dart: Journal calendar maintains smooth scrolling performance
+00:07 +117: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_performance_test.dart: Journal calendar maintains smooth scrolling performance
+00:07 +118: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_performance_test.dart: Journal calendar maintains smooth scrolling performance
+journal_calendar_perf: build=0.00ms raster=0.00ms
+00:07 +119: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +120: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +121: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +122: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +123: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +124: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +125: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +126: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +127: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +128: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +129: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +130: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +131: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +132: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +133: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +134: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +135: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +136: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +137: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +138: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +139: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +140: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +141: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +142: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +143: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +144: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +145: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:11 +146: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:12 +147: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:12 +148: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:12 +149: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:12 +150: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:18 +151: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:18 +152: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:18 +153: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:18 +154: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:18 +155: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:18 +156: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:18 +157: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:18 +158: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:18 +159: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:19 +160: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:19 +161: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:19 +162: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:19 +163: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:19 +164: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:19 +165: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:19 +166: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:19 +167: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:19 +168: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:19 +169: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:19 +170: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:19 +171: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:19 +172: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:19 +173: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:19 +174: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:20 +175: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:20 +176: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:20 +177: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:20 +178: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:20 +179: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:20 +180: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:20 +181: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:20 +182: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:20 +183: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:20 +184: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:20 +185: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:20 +186: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:23 +187: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:23 +188: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:24 +189: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:24 +190: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:24 +191: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:24 +192: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:24 +193: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:24 +194: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:24 +195: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:24 +196: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:24 +197: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:24 +198: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:24 +199: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:24 +200: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:24 +201: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:24 +202: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:24 +203: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:24 +204: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:24 +205: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:24 +206: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:25 +207: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:25 +208: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:26 +209: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:26 +210: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:26 +211: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:28 +212: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:28 +213: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:28 +214: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:28 +215: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:33 +216: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:33 +217: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:33 +218: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:33 +219: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:33 +220: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:33 +221: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:33 +222: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:33 +223: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:33 +224: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:33 +225: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:33 +226: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:33 +227: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:33 +228: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:34 +229: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:34 +230: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:34 +231: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:35 +232: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:35 +233: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:37 +234: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:37 +235: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:37 +236: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:37 +237: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:37 +238: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:37 +239: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:37 +240: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:37 +241: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:37 +242: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:37 +243: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:37 +244: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:37 +245: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:37 +246: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:37 +247: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:37 +248: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:40 +249: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:40 +250: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:41 +251: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:41 +252: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:41 +253: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:41 +254: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:41 +255: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:41 +256: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:41 +257: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:41 +258: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:41 +259: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:41 +260: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:41 +261: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:41 +262: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:41 +263: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:41 +264: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:41 +265: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:41 +266: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:41 +267: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:41 +268: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:41 +269: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:41 +270: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:41 +271: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:41 +272: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:41 +273: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:41 +274: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:42 +275: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:42 +276: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:42 +277: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:42 +278: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:42 +279: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:42 +280: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:42 +281: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:42 +282: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:42 +283: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:42 +284: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:42 +285: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:42 +286: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:42 +287: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:43 +288: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:43 +289: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:43 +290: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:43 +291: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:43 +292: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:43 +293: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:43 +294: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:43 +295: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:43 +296: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:44 +297: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:44 +298: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:44 +299: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:44 +300: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:45 +301: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:45 +302: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:45 +303: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:45 +304: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:45 +305: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:45 +306: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:45 +307: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +308: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +309: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +310: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +311: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +312: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +313: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +314: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +315: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +316: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +317: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +318: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +319: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +320: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +321: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +322: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +323: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +324: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +325: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +326: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +327: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +328: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +329: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +330: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +331: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +332: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:46 +333: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:47 +334: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:47 +335: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:47 +336: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:47 +337: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:47 +338: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:47 +339: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:47 +340: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:47 +341: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:47 +342: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:47 +343: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:47 +344: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:48 +345: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:48 +346: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:48 +347: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:48 +348: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:48 +349: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:48 +350: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:48 +351: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:50 +352: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:50 +353: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:50 +354: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:51 +355: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:51 +356: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:51 +357: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:51 +358: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:51 +359: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:51 +360: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:51 +361: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:52 +362: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:52 +363: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:53 +364: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:53 +365: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:53 +366: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:53 +367: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:53 +368: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:54 +369: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:54 +370: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:54 +371: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:54 +372: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:54 +373: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:54 +374: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:54 +375: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:55 +376: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:55 +377: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:55 +378: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:55 +379: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:55 +380: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:55 +381: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:55 +382: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:55 +383: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:55 +384: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:55 +385: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:55 +386: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:57 +387: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:57 +388: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:57 +389: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:57 +390: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:57 +391: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:57 +392: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:57 +393: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:57 +394: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:57 +395: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:57 +396: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:57 +397: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:57 +398: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:57 +399: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:57 +400: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:57 +401: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:57 +402: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:57 +403: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:57 +404: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:57 +405: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:57 +406: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:57 +407: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:57 +408: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:58 +409: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:58 +410: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:58 +411: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:58 +412: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:58 +413: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+00:58 +414: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:01 +415: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:01 +416: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:01 +417: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:01 +418: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:01 +419: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:01 +420: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:01 +421: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:01 +422: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:01 +423: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:01 +424: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:01 +425: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:01 +426: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:01 +427: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:01 +428: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:01 +429: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:01 +430: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:01 +431: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:01 +432: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:01 +433: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:01 +434: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:01 +435: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:01 +436: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:02 +437: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:03 +438: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:03 +439: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:03 +440: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:03 +441: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:03 +442: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:03 +443: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:03 +444: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:03 +445: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:03 +446: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:03 +447: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:03 +448: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:03 +449: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:03 +450: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:03 +451: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:03 +452: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:03 +453: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:03 +454: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:03 +455: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:04 +456: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:04 +457: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:04 +458: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:04 +459: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:04 +460: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:09 +461: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:09 +462: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:09 +463: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:09 +464: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:09 +465: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:09 +466: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:09 +467: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:09 +468: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:09 +469: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:09 +470: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:11 +471: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:11 +472: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:11 +473: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:16 +474: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:16 +475: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:16 +476: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:16 +477: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:16 +478: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:16 +479: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:16 +480: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:16 +481: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:16 +482: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:16 +483: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:16 +484: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:20 +485: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:20 +486: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:21 +486: /Users/yumin/development/Flutter_Project/life_app/test/services/sync/offline_sync_service_test.dart: OfflineSyncService flushPendingActions keeps items when handler throws
+Failed to process offline sync action: Exception: Simulated failure
+#0      main.<anonymous closure>.<anonymous closure>.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/services/sync/offline_sync_service_test.dart:81:9)
+#1      OfflineSyncService.flushPendingActions (package:life_app/services/sync/offline_sync_service.dart:48:22)
+<asynchronous suspension>
+#2      main.<anonymous closure>.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/test/services/sync/offline_sync_service_test.dart:90:7)
+<asynchronous suspension>
+#3      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:242:9)
+<asynchronous suspension>
+#4      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:240:7)
+<asynchronous suspension>
+#5      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:282:9)
+<asynchronous suspension>
+
+01:21 +487: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:21 +488: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:21 +489: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:21 +490: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:21 +491: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:21 +492: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:21 +493: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:21 +493: /Users/yumin/development/Flutter_Project/life_app/test/services/timer_audio_service_test.dart: late playback errors are handled and audio can still be stopped
+Timer ambience playback failed (StateError).
+01:21 +494: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:21 +495: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:21 +496: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:21 +497: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:21 +498: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:21 +499: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:21 +500: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:21 +501: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:21 +502: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:21 +503: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:21 +504: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:21 +505: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:21 +506: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:21 +507: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:22 +508: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:22 +509: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:22 +510: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+01:24 +511: /Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart: Timeline entry opens detail sheet with buddy comment and suggestions
+unhandled error during finalization of test:
+/Users/yumin/development/Flutter_Project/life_app/test/features/journal/journal_calendar_test.dart
+PathNotFoundException: Deletion failed, path = '/var/folders/5h/1f0yff150ld49pp7ntdbl6l40000gn/T/flutter_tools.GOcDtv/flutter_test_listener.zx2but' (OS Error: No such file or directory, errno = 2)
+#0      _Directory._deleteSync (dart:io/directory_impl.dart:225:7)
+#1      FileSystemEntity.deleteSync (dart:io/file_system_entity.dart:425:7)
+#2      ForwardingFileSystemEntity.deleteSync (package:file/src/forwarding/forwarding_file_system_entity.dart:70:16)
+#3      ErrorHandlingDirectory.deleteSync.<anonymous closure> (package:flutter_tools/src/base/error_handling_io.dart:451:22)
+#4      _runSync (package:flutter_tools/src/base/error_handling_io.dart:552:14)
+#5      ErrorHandlingDirectory.deleteSync (package:flutter_tools/src/base/error_handling_io.dart:450:12)
+#6      FlutterPlatform._createListenerDart.<anonymous closure> (package:flutter_tools/src/test/flutter_platform.dart:787:15)
+#7      FlutterPlatform._startTest.finalize (package:flutter_tools/src/test/flutter_platform.dart:592:26)
+<asynchronous suspension>
+#8      Future.wait.<anonymous closure> (dart:async/future.dart:525:21)
+<asynchronous suspension>
+#9      _DefaultShutdownHooks.runShutdownHooks (package:flutter_tools/src/base/process.dart:73:7)
+<asynchronous suspension>
+#10     exitWithHooks (package:flutter_tools/src/base/process.dart:648:3)
+<asynchronous suspension>
+#11     LocalSignals._handleSignal (package:flutter_tools/src/base/signals.dart:144:7)
+<asynchronous suspension>
+

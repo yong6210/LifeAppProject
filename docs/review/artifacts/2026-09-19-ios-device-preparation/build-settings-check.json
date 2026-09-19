@@ -1,0 +1,35 @@
+{
+  "script_cases": [
+    {
+      "configuration": "Debug-dev",
+      "uploader_called_in_stub": false
+    },
+    {
+      "configuration": "Debug-prod",
+      "uploader_called_in_stub": false
+    },
+    {
+      "configuration": "Release-dev",
+      "uploader_called_in_stub": false
+    },
+    {
+      "configuration": "Profile-dev",
+      "uploader_called_in_stub": false
+    },
+    {
+      "configuration": "Release-prod",
+      "uploader_called_in_stub": true
+    },
+    {
+      "configuration": "Profile-prod",
+      "uploader_called_in_stub": true
+    },
+    {
+      "configuration": "Release-staging",
+      "uploader_called_in_stub": true
+    }
+  ],
+  "dev_profile_and_release_match_service_plist": true,
+  "existing_firebase_configuration_preserved": true,
+  "actual_upload_performed": false
+}

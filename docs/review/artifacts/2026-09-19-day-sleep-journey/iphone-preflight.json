@@ -1,0 +1,15 @@
+{
+  "checked_at_utc": "2026-09-18T21:55:37.673513+00:00",
+  "xcode": "Xcode 16.4\nBuild version 16F6",
+  "iphoneos_sdk": "18.5",
+  "physical_device_check": "No connected Android; known iPhone and iPad offline",
+  "local_app_or_wildcard_profiles_found": 0,
+  "source_background_modes": [
+    "audio",
+    "processing"
+  ],
+  "planned_build": "dev debug, lib/main.dart, device target, code signing disabled",
+  "installation_verified": false,
+  "physical_runtime_verified": false,
+  "development_certificate_team_matches_project": true
+}

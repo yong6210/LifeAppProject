@@ -1,0 +1,21 @@
+{
+  "file": "build/observation/lifeapp-observation-dev-20260919-schedule-save.apk",
+  "bytes": 75345846,
+  "sha256": "42b818361b86d886023a5dd9bca45855df484272c8447c018d5b7a1fb0db8a1e",
+  "build_number": 360929,
+  "build_name": "0.9.0",
+  "flavor": "dev",
+  "mode": "release",
+  "entrypoint": "lib/main.dart",
+  "debuggable": false,
+  "signing": "existing local Android debug certificate; not production signing",
+  "signer_matches_360928": true,
+  "aot_libraries": [
+    "lib/arm64-v8a/libapp.so",
+    "lib/armeabi-v7a/libapp.so",
+    "lib/x86_64/libapp.so"
+  ],
+  "kernel_blob_present": false,
+  "crashlytics_mapping_upload_excluded": true,
+  "includes_uncommitted_changes": true
+}

@@ -1,0 +1,11 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/integration_test/workout_entry_test.dart
+Running Gradle task 'assembleDevDebug'...                          37.3s
+✓ Built build/app/outputs/flutter-apk/app-dev-debug.apk
+Installing build/app/outputs/flutter-apk/app-dev-debug.apk...        948ms
+00:00 +0: workout entry preserves study and opens the running timer
+dynamic_color: Core palette detected.
+WORKOUT_SCREENSHOT: /data/user/0/com.ymcompany.lifeapp.dev/files/workout_qa/workout_blocked.png
+WORKOUT_SCREENSHOT: /data/user/0/com.ymcompany.lifeapp.dev/files/workout_qa/workout_timer.png
+WORKOUT_NATIVE: paused study preserved; explicit finish kept 4s; workout started in TimerPage, paused and persisted; no inferred workout completion
+00:49 +1: (tearDownAll)
+00:50 +1: All tests passed!

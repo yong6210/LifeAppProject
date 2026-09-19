@@ -1,0 +1,7 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/integration_test/sleep_report_test.dart
+Running Xcode build...                                          
+Xcode build done.                                           51.8s
+00:00 +0: native morning report: explicit unknown, edit, reload, delete
+SLEEP_REPORT_NATIVE: ko unknown save, explicit date/time edit, native prefs reload after each mutation, cancel/delete passed
+00:11 +1: (tearDownAll)
+00:12 +1: All tests passed!

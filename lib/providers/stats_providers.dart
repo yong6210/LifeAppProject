@@ -116,6 +116,16 @@ class StatsTrendRequest {
 
   final StatsTrendBucket bucket;
   final int count;
+
+  // Family keys must remain equal when a widget recreates the same request.
+  @override
+  bool operator ==(Object other) =>
+      other is StatsTrendRequest &&
+      other.bucket == bucket &&
+      other.count == count;
+
+  @override
+  int get hashCode => Object.hash(bucket, count);
 }
 
 class StatsTrendEntry {

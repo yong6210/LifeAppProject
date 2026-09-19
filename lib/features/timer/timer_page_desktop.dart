@@ -96,7 +96,8 @@ class _TimerDesktopLayoutState extends ConsumerState<_TimerDesktopLayout> {
                 'source': 'desktop_app_bar',
               });
               if (!context.mounted) return;
-              await Navigator.push<void>(context, WorkoutNavigatorPage.route());
+              await Navigator.push<void>(
+                  context, WorkoutNavigatorPage.route(returnToTimer: true));
             },
           ),
           IconButton(
@@ -361,7 +362,8 @@ class _TimerDesktopLayoutState extends ConsumerState<_TimerDesktopLayout> {
               'source': 'desktop_card',
             });
             if (!context.mounted) return;
-            await Navigator.push<void>(context, WorkoutNavigatorPage.route());
+            await Navigator.push<void>(
+                context, WorkoutNavigatorPage.route(returnToTimer: true));
           },
           child: Text(l10n.tr('timer_desktop_open_navigator')),
         ),
@@ -450,7 +452,13 @@ class _TimerDesktopLayoutState extends ConsumerState<_TimerDesktopLayout> {
     if (presetId == null) return;
     final granted = await _ensurePermissions(context);
     if (!granted) return;
-    await controller.startWorkoutLightPreset(presetId);
+    if (!await controller.startWorkoutLightPreset(presetId)) {
+      if (context.mounted) {
+        showAppMessageSnackBar(
+            context, context.l10n.tr('workout_existing_execution'));
+      }
+      return;
+    }
     final current = ref.read(timerControllerProvider);
     if (!current.isRunning) {
       await controller.toggleStartStop();

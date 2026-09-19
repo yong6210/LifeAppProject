@@ -1,0 +1,37 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/integration_test/day_sleep_journey_test.dart
+Running Gradle task 'assembleDevDebug'...                          38.4s
+✓ Built build/app/outputs/flutter-apk/app-dev-debug.apk
+Installing build/app/outputs/flutter-apk/app-dev-debug.apk...      1,132ms
+00:00 +0: day, preserved study, bedtime sound and morning report
+dynamic_color: Core palette detected.
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.state (package:flutter_test/src/controller.dart:908:42)
+#2      WidgetTester.showKeyboard.<anonymous closure> (package:flutter_test/src/widget_tester.dart:1125:42)
+#5      TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#6      WidgetTester.showKeyboard (package:flutter_test/src/widget_tester.dart:1124:27)
+#7      WidgetTester.enterText.<anonymous closure> (package:flutter_test/src/widget_tester.dart:1160:13)
+#10     TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#11     WidgetTester.enterText (package:flutter_test/src/widget_tester.dart:1159:27)
+#12     main.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/integration_test/day_sleep_journey_test.dart:116:18)
+<asynchronous suspension>
+#13     testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#14     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 5 frames from dart:async and package:stack_trace)
+
+The test description was:
+  day, preserved study, bedtime sound and morning report
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:11 +0 -1: day, preserved study, bedtime sound and morning report [E]
+  Test failed. See exception logs above.
+  The test description was: day, preserved study, bedtime sound and morning report
+  
+00:11 +0 -1: (tearDownAll)
+00:12 +0 -1: Some tests failed.

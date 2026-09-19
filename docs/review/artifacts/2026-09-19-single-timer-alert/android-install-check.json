@@ -1,0 +1,28 @@
+{
+  "device": "lifeapp_study_journey_20260919 / Android API 34 / arm64 / emulator-5554",
+  "locale": "en",
+  "update_from": 360926,
+  "update_to": 360927,
+  "data_cleared": false,
+  "apk_sha256": "b2fe9ab94009b32c4cb15af85f69f278bdfb69a43406c29a82f739dfc8050bfc",
+  "scheduled_timer_id": 4200,
+  "scheduled_timer_enqueue_count": 1,
+  "extra_completion_1001_enqueue_count": 0,
+  "all_app_enqueue_ids": [
+    1000,
+    1000,
+    1000,
+    4200,
+    2147483647
+  ],
+  "additional_ranker_group_summary_observed": true,
+  "screen_at_deadline_observation": "Asleep",
+  "timer_notification_retained_after_completion": true,
+  "notification_shade_visually_verified": true,
+  "explicit_reset_removed_app_notifications": true,
+  "workout_minutes_after_restart": 5,
+  "workout_minutes_note": "Earlier synthetic 4 minutes plus this one-minute run; aggregate/UI check, not all DB row IDs.",
+  "fatal_crash_log_empty": true,
+  "physical_device_tested": false,
+  "physical_sound_vibration_count_measured": false
+}

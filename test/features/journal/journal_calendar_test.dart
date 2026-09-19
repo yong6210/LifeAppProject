@@ -11,6 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:life_app/features/journal/journal_entry.dart';
 import 'package:life_app/features/journal/journal_page.dart';
 import 'package:life_app/l10n/app_localizations.dart';
+import 'package:life_app/l10n/l10n_loader.dart';
 import 'package:life_app/providers/journal_providers.dart';
 import 'package:life_app/services/journal/journal_store.dart';
 
@@ -35,7 +36,10 @@ class _TestLocalizationsDelegate
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  setUpAll(() {
+  setUpAll(() async {
+    // Preload once before any widget test can start an asset read in fake async.
+    // Loading midway through the file can wait on an earlier test's cached read.
+    await loadAppLocalizations();
     _testLocalizations = AppLocalizations.testing(
       translations: _testTranslations,
     );
@@ -167,8 +171,6 @@ void main() {
   testWidgets(
     'Timeline entry opens detail sheet with buddy comment and suggestions',
     (tester) async {
-      // TODO: This test needs to be updated to match current UI structure
-      // Skipping for now as it depends on specific scroll behavior
       final now = DateTime.now();
       final today = DateUtils.dateOnly(now);
       final dayBefore = DateUtils.dateOnly(
@@ -212,38 +214,24 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final listFinder = find.byType(ListView);
-      final scrollableFinder = find.descendant(
-        of: find.byType(JournalPage),
-        matching: find.byType(Scrollable),
-      );
-
-      await tester.drag(listFinder, const Offset(0, -800));
-      await tester.pumpAndSettle();
-      await tester.drag(listFinder, const Offset(0, -800));
-      await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(
-        find.text('Timeline'),
-        400,
-        scrollable: scrollableFinder.last,
-      );
-      await tester.pumpAndSettle();
-
-      final deleteButtons = find.byTooltip('기록 삭제');
-      expect(deleteButtons, findsWidgets);
-
-      final timelineCard = find.byKey(
-        const ValueKey('timeline-entry-focus-day'),
-      );
-      await tester.pump();
-      expect(timelineCard, findsOneWidget);
-      await tester.scrollUntilVisible(
-        timelineCard,
-        400,
-        scrollable: scrollableFinder.last,
-      );
+      final container = ProviderScope.containerOf(
+          tester.element(find.byType(JournalPage)),
+          listen: false);
+      expect(container.read(journalBuddyCommentProvider).hasValue, isTrue);
+      final timelineCard =
+          find.byKey(const ValueKey('timeline-entry-focus-day'));
+      final pageScroll = find
+          .descendant(
+              of: find.byType(JournalPage),
+              matching: find.byWidgetPredicate((widget) =>
+                  widget is Scrollable &&
+                  widget.axisDirection == AxisDirection.down))
+          .first;
+      await tester.scrollUntilVisible(timelineCard, 250,
+          scrollable: pageScroll, maxScrolls: 40);
       await tester.ensureVisible(timelineCard);
-      // Tap the card directly (using GestureDetector, not InkWell)
+      await tester.pumpAndSettle();
+      expect(timelineCard.hitTestable(), findsOneWidget);
       await tester.tap(timelineCard);
       await tester.pumpAndSettle();
       final exception = tester.takeException();
@@ -254,20 +242,42 @@ void main() {
       expect(
         find.descendant(
           of: sheetFinder,
-          matching: find.textContaining('야근했구나…'),
+          matching: find
+              .text(_testLocalizations.tr('journal_buddy_comment_overtime')),
         ),
         findsOneWidget,
       );
       expect(
-        find.descendant(of: sheetFinder, matching: find.text('모닝 스트레칭 10분')),
+        find.descendant(
+            of: sheetFinder,
+            matching: find.text(_testLocalizations
+                .tr('journal_suggestion_morning_stretch_title'))),
         findsOneWidget,
       );
       expect(
-        find.descendant(of: sheetFinder, matching: find.text('이 날짜로 새 기록 작성')),
+        find.descendant(
+            of: sheetFinder,
+            matching: find.text(
+                _testLocalizations.tr('journal_detail_new_entry_for_date'))),
         findsOneWidget,
       );
+      expect(
+          find.descendant(
+              of: sheetFinder, matching: find.text('야근 때문에 너무 피곤했어')),
+          findsOneWidget);
+      // Opening and closing details must leave both saved entries intact.
+      await tester.tap(find.descendant(
+          of: sheetFinder,
+          matching: find.byTooltip(_testLocalizations.tr('common_close'))));
+      await tester.pumpAndSettle();
+      expect(sheetFinder, findsNothing);
+      expect(timelineCard.hitTestable(), findsOneWidget);
+      expect(
+          (await container.read(journalEntriesProvider.future))
+              .map((entry) => entry.id)
+              .toSet(),
+          {'focus-day', 'previous'});
     },
-    skip: true,
   );
 }
 

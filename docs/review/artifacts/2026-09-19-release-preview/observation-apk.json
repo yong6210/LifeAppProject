@@ -1,0 +1,31 @@
+{
+  "file": "build/observation/lifeapp-observation-dev-20260919-release.apk",
+  "bytes": 75345834,
+  "sha256": "7378e33f8f84d2d53ee393d06bf29bb2807671f0effd8e0fe0f0934e85274efc",
+  "build_number": 360923,
+  "build_name": "0.9.0",
+  "flavor": "dev",
+  "mode": "release",
+  "entrypoint": "lib/main.dart",
+  "debuggable": false,
+  "signing": "existing local Android debug certificate; not production signing",
+  "signer_matches_360921": true,
+  "aot_libraries": [
+    "lib/arm64-v8a/libapp.so",
+    "lib/armeabi-v7a/libapp.so",
+    "lib/x86_64/libapp.so"
+  ],
+  "kernel_blob_present": false,
+  "localization_assets_match_source": true,
+  "crashlytics_mapping_upload_excluded": true,
+  "identity": [
+    "package: name='com.ymcompany.lifeapp.dev' versionCode='360923' versionName='0.9.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+    "sdkVersion:'26'",
+    "targetSdkVersion:'36'",
+    "launchable-activity: name='com.ymcompany.lifeapp.MainActivity'  label='' icon=''",
+    "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'"
+  ],
+  "source_commit": "355d74044103bccddb815c51e3fed33eb6c74e05",
+  "includes_uncommitted_changes": true,
+  "notification_type_token_rules": true
+}

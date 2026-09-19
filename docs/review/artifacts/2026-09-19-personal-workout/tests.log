@@ -1,0 +1,102 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_report_store_test.dart
+00:00 +0: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_report_store_test.dart: create, reopen, edit same ID, delete only one report; unknown stays null
+00:00 +1: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_report_store_test.dart: same activity can be saved twice with distinct IDs and writes serialize
+00:00 +2: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_report_store_test.dart: stale edit/delete blocked, even after delete and recreate
+00:00 +3: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_report_store_test.dart: failed native write does not publish cached data and retry works
+00:00 +4: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_report_store_test.dart: unreadable history is preserved and blocks writes
+00:00 +5: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_report_store_test.dart: blank names and future activities cannot persist; blank note normalizes to unknown
+00:03 +6: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_navigator_page_test.dart: (setUpAll)
+00:03 +6: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_navigator_page_test.dart: paused execution is preserved and offers resume at 320px in ko
+00:05 +7: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_navigator_page_test.dart: paused execution is preserved and offers resume at 320px in ko
+00:05 +8: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_navigator_page_test.dart: paused execution is preserved and offers resume at 320px in ko
+00:06 +9: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_navigator_page_test.dart: paused execution is preserved and offers resume at 320px in ko
+00:07 +10: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_navigator_page_test.dart: paused execution is preserved and offers resume at 320px in en
+00:08 +11: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_navigator_page_test.dart: pending restoration disables a second start; failure keeps selection and allows retry
+00:09 +12: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:10 +13: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:10 +14: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:10 +15: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:11 +16: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in ko
+00:13 +17: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_reports_page_test.dart: record some/unknown/none, edit and delete at 320px in en
+00:15 +18: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/personal_workout_page_test.dart: personal workout validates, prevents duplicate preparation and preserves blocked draft in ko
+00:16 +19: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/personal_workout_page_test.dart: personal workout validates, prevents duplicate preparation and preserves blocked draft in ko
+00:16 +20: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/personal_workout_page_test.dart: personal workout validates, prevents duplicate preparation and preserves blocked draft in ko
+00:16 +21: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/personal_workout_page_test.dart: personal workout validates, prevents duplicate preparation and preserves blocked draft in ko
+00:16 +22: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/personal_workout_page_test.dart: personal workout validates, prevents duplicate preparation and preserves blocked draft in ko
+00:16 +23: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/personal_workout_page_test.dart: personal workout validates, prevents duplicate preparation and preserves blocked draft in ko
+00:16 +24: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/personal_workout_page_test.dart: personal workout validates, prevents duplicate preparation and preserves blocked draft in ko
+00:18 +25: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/personal_workout_page_test.dart: personal workout validates, prevents duplicate preparation and preserves blocked draft in en
+00:19 +26: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_navigator_controller_test.dart: recommends closest predefined running route
+00:19 +27: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_navigator_controller_test.dart: falls back to dynamic route when no preset matches
+00:19 +28: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_navigator_controller_test.dart: predefined routes have offline summaries and segments
+00:19 +29: /Users/yumin/development/Flutter_Project/life_app/test/features/workout/workout_navigator_controller_test.dart: logs recommendation view when target changes
+00:19 +30: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController start then pause timer touches audio, notifications, and foreground bridges
+00:19 +31: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController configures sleep ambience from settings on init
+00:19 +32: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController defaults to custom mix when preset id missing (migration)
+00:19 +33: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController refreshCurrentPlan keeps configured sleep preset
+00:19 +34: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController deletion preparation stops timer services without erasing records
+00:21 +35: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController reset clears running state and cancels scheduled work
+00:21 +36: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController startWorkoutLightPreset selects preset and persists selection
+00:21 +37: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_controller_test.dart: TimerController persists state to shared preferences for restoration
+00:21 +38: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: workout entries preserve a paused study and its persisted execution
+00:22 +39: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: two concurrent navigator starts accept one; workout pauses and resumes
+00:22 +40: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: invalid workout preset preserves the idle plan and concurrent preset selection is serialized
+00:22 +41: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: personal workout validates, serializes preparation, restores and records only elapsed time
+00:22 +42: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: study finishes only after final segment (rest: false)
+00:22 +43: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: study finishes only after final segment (rest: true)
+00:22 +44: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: study manual finish waits for DB retry and durable idle snapshot
+00:22 +45: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: pause at deadline commits focus before the next tick (rest: false)
+00:22 +46: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: pause at deadline commits focus before the next tick (rest: true)
+00:22 +47: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: cancelled finish at zero preserves the real end on resume (reopen: false)
+00:22 +48: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: cancelled finish at zero preserves the real end on resume (reopen: true)
+00:22 +49: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: deadline pause with failed record keeps a same-ID retry
+00:22 +50: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: existing execution check waits for saved timer restoration without replacing it
+00:22 +51: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: background guard uses the same deadline after ticks and pauses
+00:22 +52: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: sleep timer does not access the microphone without opt-in
+00:22 +53: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: new study preparation cannot replace running or paused execution
+00:22 +54: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: navigation prepares a mode only while idle
+00:22 +55: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: navigation waits for restoration before checking idle
+00:23 +56: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: prepared study routine waits for the user before starting a break
+00:23 +57: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: finish saves only active seconds and keeps progress self-report separate
+00:23 +58: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: natural completion retains task across restart without inventing an outcome
+00:23 +59: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: natural DB failure holds the completed block for a same-ID retry
+00:23 +60: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: failed natural save replays on restart and does not start the next block
+00:23 +61: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: (setUpAll)
+00:23 +62: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: (setUpAll)
+00:23 +63: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: (setUpAll)
+00:23 +63: /Users/yumin/development/Flutter_Project/life_app/test/timer/timer_recording_test.dart: partial finish retains civil-day seconds across midnight
+00:23 +64: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:23 +65: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:23 +66: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:23 +67: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:23 +68: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:23 +69: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:23 +70: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:23 +71: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:23 +72: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:23 +73: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:23 +74: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:23 +75: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:23 +76: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:23 +77: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:23 +78: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:23 +79: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:23 +80: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:23 +81: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:23 +82: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:23 +83: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:23 +84: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:23 +85: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:23 +86: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:23 +87: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: opening another mode preserves the current timer without auto-resuming
+00:25 +88: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab shows progress section while settings are loading
+00:27 +89: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: workout quick card opens navigator and logs analytics
+00:27 +90: /Users/yumin/development/Flutter_Project/life_app/test/features/timer/timer_page_workout_entry_test.dart: workout quick card opens navigator and logs analytics
+00:28 +91: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab renders progress and premium sections when data is ready
+00:28 +92: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab sleep timer minutes do not become sleep goal progress
+00:28 +93: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab home study entries open the same preparation without starting
+00:30 +94: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab pending records are not shown as zero
+00:30 +95: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab home fits narrow screens and larger text in ko
+00:32 +96: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab home fits narrow screens and larger text in en
+00:32 +97: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab formats routine stat using localized hour-minute labels
+00:33 +98: All tests passed!

@@ -1,0 +1,8 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/test/features/stats/stats_page_test.dart
+00:00 +0: loaded trends survive rebuilds and tab changes in ko
+00:00 +1: completed empty query in ko
+00:00 +2: completed failed query in ko
+00:00 +3: loaded trends survive rebuilds and tab changes in en
+00:00 +4: completed empty query in en
+00:00 +5: completed failed query in en
+00:01 +6: All tests passed!

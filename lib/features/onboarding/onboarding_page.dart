@@ -396,7 +396,7 @@ const _defaultOnboardingPages = <Object>[
     bodyKey: 'onboarding_intro_focus_body',
   ),
   _OnboardingInfoPage(
-    icon: Icons.cloud_sync_outlined,
+    icon: Icons.storage_outlined,
     titleKey: 'onboarding_intro_backup_title',
     bodyKey: 'onboarding_intro_backup_body',
   ),

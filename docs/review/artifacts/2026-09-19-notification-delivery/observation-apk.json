@@ -1,0 +1,21 @@
+{
+  "file": "build/observation/lifeapp-observation-dev-20260919-alerts.apk",
+  "bytes": 75345834,
+  "sha256": "eda474721b54a9818a9d00c59d5f3aecd81b922a0b3c6779befe3efe24fa547a",
+  "build_number": 360926,
+  "build_name": "0.9.0",
+  "flavor": "dev",
+  "mode": "release",
+  "entrypoint": "lib/main.dart",
+  "debuggable": false,
+  "signing": "existing local Android debug certificate; not production signing",
+  "signer_matches_360924": true,
+  "aot_libraries": [
+    "lib/arm64-v8a/libapp.so",
+    "lib/armeabi-v7a/libapp.so",
+    "lib/x86_64/libapp.so"
+  ],
+  "kernel_blob_present": false,
+  "crashlytics_mapping_upload_excluded": true,
+  "includes_uncommitted_changes": true
+}

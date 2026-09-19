@@ -1,0 +1,8 @@
+Back [11,147][137,273]
+Statistics [189,179][378,240]
+Daily / Tab 1 of 3 [0,283][360,412]
+Weekly / Tab 2 of 3 [360,283][720,412]
+Monthly / Tab 3 of 3 [720,283][1080,412]
+Complete more sessions to unlock weekly highlights. [53,454][1028,748]
+Totals / 0 min / Total / Focus 0 min / Rest 0 min / Workout 0 min / Sleep 0 min [53,790][1028,1530]
+Loading trends... [53,1572][1028,1766]

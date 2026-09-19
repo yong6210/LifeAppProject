@@ -1,0 +1,27 @@
+{
+  "installed_apk_sha256": "7378e33f8f84d2d53ee393d06bf29bb2807671f0effd8e0fe0f0934e85274efc",
+  "matches_deliverable": true,
+  "api": "34",
+  "abi_tested": "arm64-v8a",
+  "record_before_update_preserved": true,
+  "new_meal_persisted_after_force_stop": true,
+  "scheduled_alarm_deadline_unchanged": [
+    "2026-09-19 08:37:47.000"
+  ],
+  "timer_restored_after_reinstall": true,
+  "stats_before": "Workout 0 min",
+  "stats_after": "Workout 1 min",
+  "stats_after_force_stop": "Workout 1 min",
+  "fatal_crashes_after_fix": 0,
+  "runtime_error_markers": [],
+  "notification_permission": "granted on dedicated emulator",
+  "exact_alarm_permission": "allowed on dedicated emulator",
+  "physical_devices_tested": false,
+  "notification_delivery_at_deadline": "not separately asserted",
+  "installation_sequence": [
+    360921,
+    360922,
+    360923,
+    360923
+  ]
+}

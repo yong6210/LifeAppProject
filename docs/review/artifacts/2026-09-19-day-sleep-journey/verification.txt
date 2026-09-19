@@ -1,0 +1,10 @@
+Flutter 3.35.3
+Unit/widget regressions: 77 passed
+Android API 34 full-main journey: passed (study 4s, one unchanged appointment, one unchanged plan, one explicit report)
+iOS 18.6 Korean full-main journey: passed (same invariants, study 4s)
+Analyze: no issues
+Dart format: no changes
+git diff --check: passed
+Android ordinary APK: built, identified in observation-apk.json, installed on QA emulator, cold-start onboarding verified
+iOS ordinary simulator app: built; FLUTTER_TARGET=lib/main.dart
+Real devices, overnight lock/background, notification delivery, user observation: not performed

@@ -1,0 +1,15 @@
+{
+  "version": "0.9.0",
+  "build": "360930",
+  "bundle_id": "com.ymcompany.lifeapp.dev",
+  "arch": "arm64",
+  "signed": false,
+  "embedded_profile": false,
+  "unsigned_build_passed": true,
+  "device_install_tested": false,
+  "android_apk_sha256": "83a31d7c283c3fc38e910267f707d9c3fd16742e77f84054038214a816c436fa",
+  "runner_sha256": "4cc23c3246189d4f701b13e0d6b518514de2eb97ed7fa6bb6753d41b49f88991",
+  "app_framework_sha256": "449ce24f624d2e02a383fd579dc9152ccf68662fcbdc81e5d1d0a759a4705073",
+  "build_output": "build/ios/iphoneos/Runner.app",
+  "build_output_is_mutable": true
+}

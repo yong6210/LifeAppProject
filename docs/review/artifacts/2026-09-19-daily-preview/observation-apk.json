@@ -1,0 +1,19 @@
+{
+  "file": "build/observation/lifeapp-observation-dev-20260919-daily-flow.apk",
+  "bytes": 178515624,
+  "sha256": "e1c0a3a830a3e2c86632289b950a281c6bc8e88f20b0ebe71b9bba6410ef6a7c",
+  "entrypoint": "lib/main.dart",
+  "flavor": "dev",
+  "mode": "debug",
+  "build_name": "0.9.0",
+  "build_number": 360920,
+  "identity": [
+    "package: name='com.ymcompany.lifeapp.dev' versionCode='360920' versionName='0.9.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+    "sdkVersion:'26'",
+    "targetSdkVersion:'36'",
+    "launchable-activity: name='com.ymcompany.lifeapp.MainActivity'  label='' icon=''"
+  ],
+  "source_commit": "355d74044103bccddb815c51e3fed33eb6c74e05",
+  "includes_uncommitted_changes": true,
+  "online_services_opt_in_flags": false
+}

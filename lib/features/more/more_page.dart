@@ -5,8 +5,9 @@ import 'package:life_app/design/app_theme.dart';
 import 'package:life_app/features/backup/backup_page.dart';
 import 'package:life_app/features/journal/journal_page.dart';
 import 'package:life_app/features/stats/stats_page.dart';
-import 'package:life_app/features/timer/timer_page.dart';
-import 'package:life_app/features/workout/workout_navigator_page.dart';
+import 'package:life_app/features/next_action/study_action_page.dart';
+import 'package:life_app/features/sleep/bedtime_plan_page.dart';
+import 'package:life_app/features/workout/workout_reports_page.dart';
 import 'package:life_app/l10n/app_localizations.dart';
 import 'package:life_app/widgets/page_frame.dart';
 
@@ -30,7 +31,7 @@ class MorePage extends ConsumerWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute<void>(
-                  builder: (_) => const TimerPage(initialMode: 'focus'),
+                  builder: (_) => const StudyActionPage(),
                 ),
               );
             },
@@ -48,7 +49,7 @@ class MorePage extends ConsumerWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute<void>(
-                  builder: (_) => const WorkoutNavigatorPage(),
+                  builder: (_) => const WorkoutReportsPage(),
                 ),
               );
             },
@@ -61,7 +62,7 @@ class MorePage extends ConsumerWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute<void>(
-                  builder: (_) => const TimerPage(initialMode: 'sleep'),
+                  builder: (_) => const BedtimePlanPage(),
                 ),
               );
             },

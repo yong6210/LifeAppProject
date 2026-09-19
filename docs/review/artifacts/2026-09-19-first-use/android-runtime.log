@@ -1,0 +1,123 @@
+--------- beginning of main
+09-19 08:22:52.203  4688  4688 I any.lifeapp.dev: Late-enabling -Xcheck:jni
+09-19 08:22:52.225  4688  4688 I any.lifeapp.dev: Using CollectorTypeCC GC.
+09-19 08:22:52.298  4688  4688 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10192; state: ENABLED
+09-19 08:22:52.299  4688  4688 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10192; state: ENABLED
+09-19 08:22:52.304  4688  4688 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+09-19 08:22:52.304  4688  4688 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+09-19 08:22:52.305  4688  4688 W ziparchive: Unable to open '/data/app/~~FATpl1nVwz-qSfnT-2AEhg==/com.ymcompany.lifeapp.dev-OM3lW2UMSea1PpXZl2YI1w==/base.dm': No such file or directory
+09-19 08:22:52.305  4688  4688 W ziparchive: Unable to open '/data/app/~~FATpl1nVwz-qSfnT-2AEhg==/com.ymcompany.lifeapp.dev-OM3lW2UMSea1PpXZl2YI1w==/base.dm': No such file or directory
+09-19 08:22:52.616  4688  4688 D nativeloader: Configuring clns-6 for other apk /data/app/~~FATpl1nVwz-qSfnT-2AEhg==/com.ymcompany.lifeapp.dev-OM3lW2UMSea1PpXZl2YI1w==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~FATpl1nVwz-qSfnT-2AEhg==/com.ymcompany.lifeapp.dev-OM3lW2UMSea1PpXZl2YI1w==/lib/arm64:/data/app/~~FATpl1nVwz-qSfnT-2AEhg==/com.ymcompany.lifeapp.dev-OM3lW2UMSea1PpXZl2YI1w==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.ymcompany.lifeapp.dev
+09-19 08:22:52.624  4688  4688 V GraphicsEnvironment: Currently set values for:
+09-19 08:22:52.624  4688  4688 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+09-19 08:22:52.624  4688  4688 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+09-19 08:22:52.625  4688  4688 V GraphicsEnvironment: ANGLE GameManagerService for com.ymcompany.lifeapp.dev: false
+09-19 08:22:52.625  4688  4688 V GraphicsEnvironment: com.ymcompany.lifeapp.dev is not listed in per-application setting
+09-19 08:22:52.625  4688  4688 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+09-19 08:22:52.635  4688  4688 D WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+09-19 08:22:52.654  4688  4688 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+09-19 08:22:52.656  4688  4711 D WM-ForceStopRunnable: The default process name was not specified.
+09-19 08:22:52.656  4688  4711 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10192; state: ENABLED
+09-19 08:22:52.657  4688  4711 D WM-ForceStopRunnable: Performing cleanup operations.
+09-19 08:22:52.670  4688  4715 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+09-19 08:22:52.672  4688  4715 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+09-19 08:22:52.674  4688  4715 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+09-19 08:22:52.685  4688  4711 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10192; state: ENABLED
+09-19 08:22:52.686  4688  4711 D WM-ForceStopRunnable: Application was force-stopped, rescheduling.
+09-19 08:22:52.694  4688  4716 D FlutterJNI: Beginning load of flutter...
+09-19 08:22:52.694  4688  4717 I ResourceExtractor: Resource version mismatch res_timestamp-360921-1789773660605
+09-19 08:22:52.716  4688  4716 D FlutterJNI: flutter (null) was loaded normally!
+09-19 08:22:52.951  4688  4717 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/kernel_blob.bin
+09-19 08:22:52.952  4688  4717 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/vm_snapshot_data
+09-19 08:22:52.987  4688  4717 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/isolate_snapshot_data
+09-19 08:22:52.992  4688  4688 W any.lifeapp.dev: type=1400 audit(0.0:69): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=58830 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.ymcompany.lifeapp.dev
+09-19 08:22:53.011  4688  4720 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+09-19 08:22:53.036  4688  4727 I flutter : The Dart VM service is listening on http://127.0.0.1:36141/rx_dDnlFcNc=/
+09-19 08:22:53.173  4688  4731 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.dm': No such file or directory
+09-19 08:22:53.173  4688  4731 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.dm': No such file or directory
+09-19 08:22:53.175  4688  4731 I DynamiteModule: Considering local module com.google.android.gms.measurement.dynamite:155 and remote module com.google.android.gms.measurement.dynamite:90
+09-19 08:22:53.175  4688  4731 I DynamiteModule: Selected local version of com.google.android.gms.measurement.dynamite
+09-19 08:22:53.179  4688  4688 I TextToSpeech: Sucessfully bound to com.google.android.tts
+09-19 08:22:53.185  4688  4708 I TextToSpeech: Connected to TTS engine
+09-19 08:22:53.189  4688  4717 I TextToSpeech: Setting up the connection to TTS engine...
+09-19 08:22:53.199  4688  4688 D CompatibilityChangeReporter: Compat change id reported: 193247900; UID 10192; state: ENABLED
+09-19 08:22:53.213  4688  4688 W any.lifeapp.dev: Accessing hidden method Landroid/view/accessibility/AccessibilityNodeInfo;->getSourceNodeId()J (unsupported,test-api, reflection, allowed)
+09-19 08:22:53.213  4688  4688 W any.lifeapp.dev: Accessing hidden method Landroid/view/accessibility/AccessibilityRecord;->getSourceNodeId()J (unsupported, reflection, allowed)
+09-19 08:22:53.213  4688  4688 W any.lifeapp.dev: Accessing hidden field Landroid/view/accessibility/AccessibilityNodeInfo;->mChildNodeIds:Landroid/util/LongArray; (unsupported, reflection, allowed)
+09-19 08:22:53.213  4688  4688 W any.lifeapp.dev: Accessing hidden method Landroid/util/LongArray;->get(I)J (unsupported, reflection, allowed)
+09-19 08:22:53.231  4688  4688 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10192; state: DISABLED
+09-19 08:22:53.233  4688  4688 W OpenGLRenderer: Unknown dataspace 0
+09-19 08:22:53.257  4688  4737 I FA      : App measurement deactivated via the manifest
+09-19 08:22:53.258  4688  4737 I FA      : App measurement initialized, version: 133005
+09-19 08:22:53.258  4688  4737 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+09-19 08:22:53.258  4688  4737 I FA      : To enable faster debug mode event logging run:
+09-19 08:22:53.258  4688  4737 I FA      :   adb shell setprop debug.firebase.analytics.app com.ymcompany.lifeapp.dev
+09-19 08:22:53.597  4688  4688 I Choreographer: Skipped 55 frames!  The application may be doing too much work on its main thread.
+09-19 08:22:53.611  4688  4713 W OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+09-19 08:22:53.611  4688  4713 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+09-19 08:22:53.615  4688  4720 I Gralloc4: mapper 4.x is not supported
+09-19 08:22:53.651  4688  4713 E OpenGLRenderer: Unable to match the desired swap behavior.
+09-19 08:22:54.205  4688  4688 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+09-19 08:22:54.560  4688  4688 W isarworker: type=1400 audit(0.0:70): avc:  denied  { getattr } for  path="/metadata" dev="vdd1" ino=2 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:metadata_file:s0 tclass=dir permissive=0 app=com.ymcompany.lifeapp.dev
+09-19 08:22:54.560  4688  4688 W isarworker: type=1400 audit(0.0:71): avc:  denied  { getattr } for  path="/system_dlkm" dev="dm-1" ino=38 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:system_dlkm_file:s0 tclass=dir permissive=0 app=com.ymcompany.lifeapp.dev
+09-19 08:22:54.560  4688  4688 W isarworker: type=1400 audit(0.0:72): avc:  denied  { getattr } for  path="/apex/apex-info-list.xml" dev="tmpfs" ino=88 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:apex_info_file:s0 tclass=file permissive=0 app=com.ymcompany.lifeapp.dev
+09-19 08:22:54.560  4688  4688 W isarworker: type=1400 audit(0.0:73): avc:  denied  { getattr } for  path="/linkerconfig" dev="tmpfs" ino=3 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:linkerconfig_file:s0 tclass=dir permissive=0 app=com.ymcompany.lifeapp.dev
+09-19 08:22:54.560  4688  4688 W isarworker: type=1400 audit(0.0:74): avc:  denied  { getattr } for  path="/linkerconfig" dev="tmpfs" ino=3 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:linkerconfig_file:s0 tclass=dir permissive=0 app=com.ymcompany.lifeapp.dev
+09-19 08:22:54.564  4688  4688 W isarworker: type=1400 audit(0.0:75): avc:  denied  { getattr } for  path="/metadata" dev="vdd1" ino=2 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:metadata_file:s0 tclass=dir permissive=0 app=com.ymcompany.lifeapp.dev
+09-19 08:22:54.564  4688  4688 W isarworker: type=1400 audit(0.0:76): avc:  denied  { getattr } for  path="/system_dlkm" dev="dm-1" ino=38 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:system_dlkm_file:s0 tclass=dir permissive=0 app=com.ymcompany.lifeapp.dev
+09-19 08:22:54.564  4688  4688 W isarworker: type=1400 audit(0.0:77): avc:  denied  { getattr } for  path="/apex/apex-info-list.xml" dev="tmpfs" ino=88 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:apex_info_file:s0 tclass=file permissive=0 app=com.ymcompany.lifeapp.dev
+09-19 08:22:54.897  4688  4688 I flutter : dynamic_color: Core palette detected.
+09-19 08:22:55.185  4688  4688 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+09-19 08:22:55.185  4688  4688 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+09-19 08:22:55.283  4688  4720 D EGL_emulation: app_time_stats: avg=168.11ms min=17.06ms max=431.59ms count=8
+09-19 08:22:56.368  4688  4720 D EGL_emulation: app_time_stats: avg=108.82ms min=0.76ms max=838.42ms count=9
+09-19 08:22:56.381  4688  4713 D EGL_emulation: app_time_stats: avg=1075.96ms min=971.61ms max=1180.30ms count=2
+09-19 08:22:59.363  4688  4783 D ProfileInstaller: Installing profile for com.ymcompany.lifeapp.dev
+09-19 08:23:06.335  4688  4713 D EGL_emulation: app_time_stats: avg=9954.13ms min=9954.13ms max=9954.13ms count=1
+09-19 08:23:06.343  4688  4720 D EGL_emulation: app_time_stats: avg=4987.84ms min=16.06ms max=9959.63ms count=2
+09-19 08:23:07.375  4688  4720 D EGL_emulation: app_time_stats: avg=1031.21ms min=1031.21ms max=1031.21ms count=1
+09-19 08:23:07.383  4688  4713 D EGL_emulation: app_time_stats: avg=1047.73ms min=1047.73ms max=1047.73ms count=1
+09-19 08:23:08.385  4688  4720 D EGL_emulation: app_time_stats: avg=252.52ms min=11.38ms max=929.72ms count=4
+09-19 08:23:08.513  4688  4713 D EGL_emulation: app_time_stats: avg=1129.97ms min=1129.97ms max=1129.97ms count=1
+09-19 08:23:09.617  4688  4713 D EGL_emulation: app_time_stats: avg=1103.88ms min=1103.88ms max=1103.88ms count=1
+09-19 08:23:09.620  4688  4720 D EGL_emulation: app_time_stats: avg=38.75ms min=1.30ms max=740.82ms count=30
+09-19 08:23:11.466  4688  4713 D EGL_emulation: app_time_stats: avg=1849.10ms min=1849.10ms max=1849.10ms count=1
+09-19 08:23:11.468  4688  4720 D EGL_emulation: app_time_stats: avg=1847.90ms min=1847.90ms max=1847.90ms count=1
+09-19 08:23:12.506  4688  4720 D EGL_emulation: app_time_stats: avg=1037.37ms min=1037.37ms max=1037.37ms count=1
+09-19 08:23:12.515  4688  4713 D EGL_emulation: app_time_stats: avg=1048.63ms min=1048.63ms max=1048.63ms count=1
+09-19 08:23:13.515  4688  4720 D EGL_emulation: app_time_stats: avg=168.26ms min=16.23ms max=921.14ms count=6
+09-19 08:23:13.563  4688  4713 D EGL_emulation: app_time_stats: avg=1047.69ms min=1047.69ms max=1047.69ms count=1
+09-19 08:23:14.767  4688  4713 D EGL_emulation: app_time_stats: avg=1204.13ms min=1204.13ms max=1204.13ms count=1
+09-19 08:23:14.773  4688  4720 D EGL_emulation: app_time_stats: avg=40.55ms min=13.58ms max=743.92ms count=31
+09-19 08:23:16.613  4688  4713 D EGL_emulation: app_time_stats: avg=1846.44ms min=1846.44ms max=1846.44ms count=1
+09-19 08:23:16.616  4688  4720 D EGL_emulation: app_time_stats: avg=1842.99ms min=1842.99ms max=1842.99ms count=1
+09-19 08:23:17.652  4688  4720 D EGL_emulation: app_time_stats: avg=1035.81ms min=1035.81ms max=1035.81ms count=1
+09-19 08:23:17.665  4688  4713 D EGL_emulation: app_time_stats: avg=1051.07ms min=1051.07ms max=1051.07ms count=1
+09-19 08:23:18.739  4688  4720 D EGL_emulation: app_time_stats: avg=271.74ms min=9.09ms max=935.21ms count=4
+09-19 08:23:18.814  4688  4713 D EGL_emulation: app_time_stats: avg=1149.29ms min=1149.29ms max=1149.29ms count=1
+09-19 08:23:20.004  4688  4720 D EGL_emulation: app_time_stats: avg=81.78ms min=1.33ms max=1025.46ms count=15
+09-19 08:23:20.014  4688  4713 D EGL_emulation: app_time_stats: avg=1200.37ms min=1200.37ms max=1200.37ms count=1
+09-19 08:23:21.747  4688  4720 D EGL_emulation: app_time_stats: avg=871.52ms min=13.96ms max=1729.08ms count=2
+09-19 08:23:22.314  4688  4713 D EGL_emulation: app_time_stats: avg=2299.49ms min=2299.49ms max=2299.49ms count=1
+09-19 08:23:23.350  4688  4713 D EGL_emulation: app_time_stats: avg=1035.68ms min=1035.68ms max=1035.68ms count=1
+09-19 08:23:23.351  4688  4720 D EGL_emulation: app_time_stats: avg=44.14ms min=1.11ms max=1036.58ms count=28
+09-19 08:23:24.923  4688  4720 D EGL_emulation: app_time_stats: avg=1572.41ms min=1572.41ms max=1572.41ms count=1
+09-19 08:23:40.169  4688  4713 D EGL_emulation: app_time_stats: avg=16819.12ms min=16819.12ms max=16819.12ms count=1
+09-19 08:23:40.187  4688  4720 D EGL_emulation: app_time_stats: avg=15264.26ms min=15264.26ms max=15264.26ms count=1
+09-19 08:23:41.235  4688  4720 D EGL_emulation: app_time_stats: avg=1047.30ms min=1047.30ms max=1047.30ms count=1
+09-19 08:23:41.248  4688  4713 D EGL_emulation: app_time_stats: avg=1078.38ms min=1078.38ms max=1078.38ms count=1
+09-19 08:23:42.253  4688  4720 D EGL_emulation: app_time_stats: avg=1017.81ms min=1017.81ms max=1017.81ms count=1
+09-19 08:23:42.263  4688  4688 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+09-19 08:23:42.263  4688  4688 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+09-19 08:23:42.396  4688  4713 D EGL_emulation: app_time_stats: avg=1147.38ms min=1147.38ms max=1147.38ms count=1
+09-19 08:23:43.436  4688  4713 D EGL_emulation: app_time_stats: avg=1040.40ms min=1040.40ms max=1040.40ms count=1
+09-19 08:23:43.440  4688  4720 D EGL_emulation: app_time_stats: avg=96.22ms min=0.93ms max=946.55ms count=11
+09-19 08:23:44.521  4688  4713 D EGL_emulation: app_time_stats: avg=1084.59ms min=1084.59ms max=1084.59ms count=1
+09-19 08:23:44.523  4688  4720 D EGL_emulation: app_time_stats: avg=1082.16ms min=1082.16ms max=1082.16ms count=1
+09-19 08:23:45.570  4688  4720 D EGL_emulation: app_time_stats: avg=1047.51ms min=1047.51ms max=1047.51ms count=1
+09-19 08:23:45.579  4688  4713 D EGL_emulation: app_time_stats: avg=1058.53ms min=1058.53ms max=1058.53ms count=1
+09-19 08:23:46.650  4688  4720 D EGL_emulation: app_time_stats: avg=359.96ms min=16.27ms max=969.85ms count=3
+09-19 08:23:46.655  4688  4713 D EGL_emulation: app_time_stats: avg=1075.91ms min=1075.91ms max=1075.91ms count=1
+09-19 08:23:47.710  4688  4720 D EGL_emulation: app_time_stats: avg=115.40ms min=2.25ms max=932.69ms count=9
+09-19 08:23:47.729  4688  4713 D EGL_emulation: app_time_stats: avg=1073.83ms min=1073.83ms max=1073.83ms count=1
+09-19 08:23:54.910  4688  4720 D EGL_emulation: app_time_stats: avg=3599.84ms min=23.93ms max=7175.75ms count=2

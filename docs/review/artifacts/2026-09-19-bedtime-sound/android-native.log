@@ -1,0 +1,11 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/integration_test/bedtime_sound_test.dart
+Running Gradle task 'assembleDevDebug'...                          26.7s
+✓ Built build/app/outputs/flutter-apk/app-dev-debug.apk
+Installing build/app/outputs/flutter-apk/app-dev-debug.apk...      1,042ms
+00:00 +0: native finite rain, pause, deadline resume and stop
+BEDTIME_NATIVE: real rain progressed; pause kept original deadline
+BEDTIME_NATIVE: finite playlist completed without Dart deadline timer
+BEDTIME_NATIVE: 30-minute finite source loaded, played, stopped
+BEDTIME_NATIVE: 60-minute finite source loaded, played, stopped
+00:04 +1: (tearDownAll)
+00:04 +1: All tests passed!

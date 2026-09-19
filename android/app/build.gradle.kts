@@ -121,6 +121,7 @@ android {
         release {
             isMinifyEnabled = true          // ← 코드 축소 ON (R8)
             isShrinkResources = true        // ← 리소스 축소 ON
+            proguardFiles("proguard-rules.pro")
             signingConfig = if (releaseSigning.storeFile != null) {
                 releaseSigning
             } else {

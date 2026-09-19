@@ -1,0 +1,6 @@
+Warning: Building for device with codesigning disabled. You will have to manually codesign before deploying to device.
+Building com.ymcompany.lifeapp.dev for device (ios-release)...
+Running pod install...                                             11.2s
+Running Xcode build...                                          
+Xcode build done.                                           19.1s
+✓ Built build/ios/iphoneos/Runner.app (65.2MB)

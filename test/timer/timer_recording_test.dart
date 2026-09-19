@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
+import 'package:life_app/features/workout/data/workout_routes.dart';
+import 'package:life_app/features/workout/models/workout_navigator_models.dart';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -55,6 +57,54 @@ class FailingNotifications extends FakeNotificationBridge {
   Future<void> cancelNotificationRange(int baseId, int count) async {
     if (failCancel) throw StateError('cancel failed');
     await super.cancelNotificationRange(baseId, count);
+  }
+}
+
+class ScheduledCompletionNotifications extends FakeNotificationBridge {
+  final pending = <int>{};
+  final visible = <int>{};
+  final posts = <int>[];
+  bool failSchedule = false;
+
+  void deliver(int id) {
+    if (pending.remove(id)) {
+      visible.add(id);
+      posts.add(id);
+    }
+  }
+
+  @override
+  Future<void> scheduleTimerEnd(
+      {required int id,
+      required String title,
+      required String body,
+      required DateTime scheduledAt}) async {
+    if (failSchedule) {
+      throw const NotificationScheduleException('denied',
+          permissionRequired: true);
+    }
+    pending.add(id);
+    await super.scheduleTimerEnd(
+        id: id, title: title, body: body, scheduledAt: scheduledAt);
+  }
+
+  @override
+  Future<void> showDone({required String mode}) async {
+    visible.add(1001);
+    posts.add(1001);
+  }
+
+  @override
+  Future<void> cancelNotificationRange(int baseId, int count) async {
+    pending.removeWhere((id) => id >= baseId && id < baseId + count);
+    visible.removeWhere((id) => id >= baseId && id < baseId + count);
+    await super.cancelNotificationRange(baseId, count);
+  }
+
+  @override
+  Future<void> cancelTimerNotifications() async {
+    visible.remove(1001);
+    await super.cancelTimerNotifications();
   }
 }
 
@@ -164,6 +214,126 @@ void main() {
         studyFlow: studyFlow);
   }
 
+  Future<bool> startNavigator(TimerController controller) =>
+      controller.startNavigatorWorkout(
+          route: workoutNavigatorRoutes.first,
+          target: const WorkoutNavigatorTarget.duration(
+              discipline: WorkoutDiscipline.running,
+              intensity: WorkoutIntensity.moderate,
+              minutes: 35),
+          voiceGuidanceEnabled: false,
+          checklistCheckedCount: 0);
+
+  timerTest(
+      'workout entries preserve a paused study and its persisted execution',
+      (tester) async {
+    var controller = await create(tester);
+    await start(controller, studyFlow: true);
+    await tester.pump(const Duration(seconds: 7));
+    await controller.toggleStartStop();
+    final prefs = await SharedPreferences.getInstance();
+    final before = prefs.getString('timer_state_v2');
+    final state = controller.state;
+    expect(await startNavigator(controller), isFalse);
+    expect(await controller.startWorkoutLightPreset('run_light'), isFalse);
+    expect(await controller.preparePersonalWorkout(name: '걷기', minutes: 10),
+        isFalse);
+    expect(identical(controller.state, state), isTrue);
+    expect(prefs.getString('timer_state_v2'), before);
+    expect(controller.isStudyFlow, isTrue);
+    expect(records, isEmpty);
+    containers.last.dispose();
+    containers.removeLast();
+    controller = await create(tester);
+    expect(await startNavigator(controller), isFalse);
+    expect(controller.state.segmentRemainingSeconds,
+        state.segmentRemainingSeconds);
+    expect(controller.isStudyFlow, isTrue);
+  });
+
+  timerTest(
+      'two concurrent navigator starts accept one; workout pauses and resumes',
+      (tester) async {
+    final controller = await create(tester);
+    final results = await Future.wait(
+        [startNavigator(controller), startNavigator(controller)]);
+    expect(results.where((value) => value).length, 1);
+    expect(controller.state.isRunning, isTrue);
+    expect(controller.state.mode, 'workout');
+    final before = controller.state.segmentRemainingSeconds;
+    await tester.pump(const Duration(seconds: 3));
+    await controller.toggleStartStop();
+    expect(controller.state.segmentRemainingSeconds, before - 3);
+    final remaining = controller.state.segmentRemainingSeconds;
+    await tester.pump(const Duration(seconds: 10));
+    expect(controller.state.segmentRemainingSeconds, remaining);
+    expect(await controller.startWorkoutLightPreset('run_light'), isFalse);
+    await controller.toggleStartStop();
+    expect(controller.state.isRunning, isTrue);
+    expect(records, isEmpty);
+  });
+
+  timerTest(
+      'invalid workout preset preserves the idle plan and concurrent preset selection is serialized',
+      (tester) async {
+    final controller = await create(tester);
+    final state = controller.state;
+    expect(await controller.startWorkoutLightPreset('unknown'), isFalse);
+    expect(identical(controller.state, state), isTrue);
+    final results = await Future.wait([
+      controller.startWorkoutLightPreset('run_light'),
+      controller.startWorkoutLightPreset('ride_light')
+    ]);
+    expect(results.where((value) => value).length, 1);
+    expect(controller.state.workoutPresetId, 'run_light');
+    expect(controller.state.isRunning, isFalse);
+  });
+
+  timerTest(
+      'personal workout validates, serializes preparation, restores and records only elapsed time',
+      (tester) async {
+    var controller = await create(tester);
+    final before = controller.state;
+    expect(
+        await controller.preparePersonalWorkout(name: '', minutes: 1), isFalse);
+    expect(await controller.preparePersonalWorkout(name: '걷기', minutes: 181),
+        isFalse);
+    expect(identical(controller.state, before), isTrue);
+    final prepared = await Future.wait([
+      controller.preparePersonalWorkout(name: '내 산책', minutes: 1),
+      controller.preparePersonalWorkout(name: '다른 운동', minutes: 2),
+    ]);
+    expect(prepared, [true, false]);
+    expect(controller.state.isRunning, isFalse);
+    expect(controller.state.currentSegment.label, '내 산책');
+    expect(records, isEmpty);
+    await controller.toggleStartStop();
+    await tester.pump(const Duration(seconds: 3));
+    await controller.toggleStartStop();
+    expect(controller.state.remainingSeconds, 57);
+    containers.last.dispose();
+    containers.removeLast();
+    controller = await create(tester);
+    expect(controller.state.currentSegment.id, 'personal_workout');
+    expect(controller.state.currentSegment.label, '내 산책');
+    expect(controller.state.remainingSeconds, 57);
+    expect(controller.state.isRunning, isFalse);
+    await tester.pump(const Duration(seconds: 10));
+    expect(controller.state.remainingSeconds, 57);
+    await controller.toggleStartStop();
+    await tester.pump(const Duration(seconds: 57));
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(Duration.zero);
+    }
+    expect(records, hasLength(1));
+    expect(records.single.type, 'workout');
+    expect(records.single.activeSeconds, 60);
+    expect(
+        (await SharedPreferences.getInstance()).getString('workout_reports_v1'),
+        isNull);
+    expect(controller.state.isRunning, isFalse);
+  });
+
   for (final hasRest in [false, true]) {
     timerTest('study finishes only after final segment (rest: $hasRest)',
         (tester) async {
@@ -209,6 +379,139 @@ void main() {
       expect(container.read(studyExecutionFinishedProvider), isFalse);
     });
   }
+
+  for (final workout in [false, true]) {
+    for (final deliveredFirst in [false, true]) {
+      timerTest(
+          'one scheduled completion: workout=$workout OS first=$deliveredFirst',
+          (tester) async {
+        final notifications = ScheduledCompletionNotifications();
+        final controller = await create(tester, notifications: notifications);
+        if (workout) {
+          await controller.preparePersonalWorkout(
+              name: 'Test workout', minutes: 1);
+          await controller.toggleStartStop();
+        } else {
+          await start(controller, studyFlow: true);
+        }
+        if (deliveredFirst) notifications.deliver(4200);
+        await tester.pump(const Duration(minutes: 1));
+        for (var i = 0; i < 20; i++) {
+          await tester.pump(Duration.zero);
+        }
+        if (!deliveredFirst) notifications.deliver(4200);
+        expect(records, hasLength(1));
+        expect(records.single.durationSeconds, 60);
+        expect(await controller.hasUnfinishedExecution(), isFalse);
+        expect(controller.state.isRunning, isFalse);
+        expect(notifications.visible, {4200});
+        expect(notifications.posts, [4200]);
+        await controller.reset();
+        expect(notifications.visible, isEmpty);
+        expect(notifications.pending, isEmpty);
+        expect(notifications.posts, [4200]);
+      });
+    }
+  }
+
+  timerTest('failed reservation finishes without a second delivery path',
+      (tester) async {
+    final notifications = ScheduledCompletionNotifications()
+      ..failSchedule = true;
+    final controller = await create(tester, notifications: notifications);
+    await start(controller, studyFlow: true);
+    expect(controller.state.notificationStatus,
+        TimerNotificationStatus.permissionRequired);
+    await tester.pump(const Duration(minutes: 1));
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(Duration.zero);
+    }
+    expect(notifications.posts, isEmpty);
+    expect(notifications.pending, isEmpty);
+    expect(records, hasLength(1));
+    expect(await controller.hasUnfinishedExecution(), isFalse);
+    expect(containers.last.read(studyExecutionFinishedProvider), isTrue);
+  });
+
+  for (final dismissed in [false, true]) {
+    timerTest(
+        'expired restore does not repost a delivered alert (dismissed=$dismissed)',
+        (tester) async {
+      var clock = DateTime.utc(2026, 9, 19, 10);
+      final notifications = ScheduledCompletionNotifications();
+      final first =
+          await create(tester, now: () => clock, notifications: notifications);
+      await start(first, studyFlow: true);
+      containers.removeLast().dispose();
+      clock = clock.add(const Duration(minutes: 2));
+      notifications.deliver(4200);
+      if (dismissed) notifications.visible.clear();
+      final restored =
+          await create(tester, now: () => clock, notifications: notifications);
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(Duration.zero);
+      }
+      expect(await restored.hasUnfinishedExecution(), isFalse);
+      expect(records, hasLength(1));
+      expect(notifications.posts, [4200]);
+      expect(notifications.visible, dismissed ? <int>{} : {4200});
+    });
+  }
+
+  timerTest(
+      'last segment keeps its own ID while stale neighboring IDs are cleared',
+      (tester) async {
+    final notifications = ScheduledCompletionNotifications();
+    final controller = await create(tester, notifications: notifications);
+    await start(controller, segments: 2);
+    await tester.pump(const Duration(minutes: 1));
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(Duration.zero);
+    }
+    expect(controller.state.currentSegmentIndex, 1);
+    if (!controller.state.isRunning) await controller.toggleStartStop();
+    notifications.pending.addAll({4200, 4211});
+    await tester.pump(const Duration(minutes: 1));
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(Duration.zero);
+    }
+    expect(notifications.pending, {4210});
+    notifications.deliver(4210);
+    expect(notifications.posts, [4210]);
+    expect(records, hasLength(2));
+  });
+
+  timerTest('pause cancels delivery and resume keeps only the new deadline',
+      (tester) async {
+    final notifications = ScheduledCompletionNotifications();
+    final controller = await create(tester, notifications: notifications);
+    await start(controller);
+    await tester.pump(const Duration(seconds: 5));
+    await controller.toggleStartStop();
+    notifications.deliver(4200);
+    expect(notifications.posts, isEmpty);
+    await controller.toggleStartStop();
+    await tester.pump(const Duration(minutes: 1));
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(Duration.zero);
+    }
+    notifications.deliver(4200);
+    expect(notifications.posts, [4200]);
+    expect(records.single.durationSeconds, 60);
+  });
+
+  timerTest('manual reset cancels the pending completion before its deadline',
+      (tester) async {
+    final notifications = ScheduledCompletionNotifications();
+    final controller = await create(tester, notifications: notifications);
+    await start(controller);
+    await tester.pump(const Duration(seconds: 5));
+    await controller.reset();
+    notifications.deliver(4200);
+    expect(notifications.posts, isEmpty);
+    expect(notifications.pending, isEmpty);
+    expect(records, isEmpty);
+  });
 
   timerTest('study manual finish waits for DB retry and durable idle snapshot',
       (tester) async {

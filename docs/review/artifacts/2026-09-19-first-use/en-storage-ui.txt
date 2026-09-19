@@ -1,0 +1,5 @@
+Get Started [42,169][318,250]
+Know where your records are saved [63,682][1017,845]
+Records are stored on this device by default. Backups do not include all app data. Check what is included on the backup screen before relying on a backup. [63,887][1017,1281]
+2 / 3 [63,2153][555,2232]
+Next [597,2111][1017,2274]

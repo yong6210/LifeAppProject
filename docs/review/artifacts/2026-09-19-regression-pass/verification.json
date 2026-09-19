@@ -1,0 +1,16 @@
+{
+  "unit_widget_tests_passed": 511,
+  "existing_skipped_tests": 1,
+  "ios_integration_scenarios_passed": 1,
+  "ios_scenario_language": "en",
+  "schedule_count": 1,
+  "preserved_study_seconds": 4,
+  "bedtime_plan_preserved": true,
+  "sound_close_and_no_auto_play": true,
+  "explicit_sleep_report_count": 1,
+  "sleep_interval_unknown": true,
+  "ordinary_ios_simulator_main_build_and_onboarding": true,
+  "android_apk_360930_hash_unchanged": true,
+  "product_code_changed_in_this_pass": false,
+  "physical_device_tested": false
+}

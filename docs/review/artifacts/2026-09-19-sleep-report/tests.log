@@ -1,0 +1,76 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_report_store_test.dart
+00:00 +0: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_report_store_test.dart: create, reload, update and delete leave plan/audio/timer/journal untouched
+00:00 +1: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_report_store_test.dart: concurrent distinct dates serialize without losing history
+00:00 +2: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_report_store_test.dart: duplicate create and stale edit/delete cannot overwrite another report
+00:00 +3: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_report_store_test.dart: delete then recreate never reuses a revision from an old editor
+00:00 +4: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_report_store_test.dart: failed saves/deletes retain stored history and allow retry
+00:00 +5: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_report_store_test.dart: corrupt history blocks new saves rather than silently replacing it
+00:00 +6: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_report_store_test.dart: future data rejected before persistence
+00:02 +7: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:02 +8: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:02 +9: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:02 +10: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:02 +11: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:02 +12: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:02 +13: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:02 +14: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:02 +15: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:02 +16: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:02 +17: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:02 +18: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:02 +19: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:02 +20: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:02 +21: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:02 +22: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:02 +23: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:02 +24: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:02 +25: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:02 +26: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:02 +27: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_sound_page_test.dart: sound controls, close, and reopen work at 320px in ko
+00:03 +28: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:03 +29: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:03 +30: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:03 +31: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:03 +32: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:03 +33: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in ko
+00:04 +34: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in en
+00:04 +35: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in en
+00:04 +36: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: unknown, date/time edit, cancel/delete at 320px in en
+00:05 +37: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: save and reopen at 320px with large text in ko
+00:05 +38: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: save and reopen at 320px with large text in ko
+00:05 +39: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: cancelled picker leaves unknown; stale edit does not overwrite
+00:06 +40: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/sleep_reports_page_test.dart: cancelled picker leaves unknown; stale edit does not overwrite
+00:06 +41: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: late plan displays reduced opportunity and keeps exact wake date
+00:06 +42: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: late plan displays reduced opportunity and keeps exact wake date
+00:06 +43: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: load failure is retryable and cannot overwrite an unseen plan
+00:06 +44: /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_overview_card_test.dart: shows overlap through next morning without modifying either plan
+00:06 +45: /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_overview_card_test.dart: shows overlap through next morning without modifying either plan
+00:06 +46: /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_overview_card_test.dart: shows overlap through next morning without modifying either plan
+00:06 +47: /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_overview_card_test.dart: failed reads remain unknown rather than no schedules or no plan
+00:06 +48: /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_overview_card_test.dart: expired plan stays historical instead of repeating or reporting sleep
+00:06 +49: /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_overview_card_test.dart: bedtime entry is available on a narrow screen in ko
+00:07 +50: /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_overview_card_test.dart: morning report entry works even if plan failed in ko
+00:07 +51: /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_overview_card_test.dart: bedtime entry is available on a narrow screen in en
+00:07 +52: /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_overview_card_test.dart: morning report entry works even if plan failed in en
+00:09 +53: /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_schedule_test.dart: ongoing and future schedules appear, completed and touching boundaries do not
+00:09 +54: /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_schedule_test.dart: a recurring overnight schedule includes yesterday occurrence
+00:09 +55: /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_schedule_test.dart: weekdays exclude Saturday and repeats never predate the original
+00:11 +56: /Users/yumin/development/Flutter_Project/life_app/test/l10n/app_localizations_test.dart: AppLocalizations loads English fallback
+00:11 +57: /Users/yumin/development/Flutter_Project/life_app/test/l10n/app_localizations_test.dart: AppLocalizations loads Korean overlay and formats placeholders
+00:11 +58: /Users/yumin/development/Flutter_Project/life_app/test/l10n/app_localizations_test.dart: AppLocalizations returns key when translation missing in all locales
+00:11 +59: /Users/yumin/development/Flutter_Project/life_app/test/services/bedtime_sound_engine_test.dart: finite playlist matches 15, 30, 60 minute limits without infinite looping
+00:11 +60: /Users/yumin/development/Flutter_Project/life_app/test/services/bedtime_sound_engine_test.dart: resume seeks to remaining native audio and play future does not block controls
+00:11 +61: /Users/yumin/development/Flutter_Project/life_app/test/services/bedtime_sound_engine_test.dart: native event stream errors are surfaced even with an unfinished play future
+00:11 +62: /Users/yumin/development/Flutter_Project/life_app/test/services/bedtime_sound_engine_test.dart: expired deadline never calls play
+00:11 +63: /Users/yumin/development/Flutter_Project/life_app/test/services/bedtime_sound_engine_test.dart: headphone removal stops immediately and interruption end cannot restart
+00:11 +64: /Users/yumin/development/Flutter_Project/life_app/test/services/bedtime_sound_engine_test.dart: asynchronous play future errors reach the controller
+00:11 +65: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab shows progress section while settings are loading
+00:12 +66: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab shows unavailable records rather than zero when the summary fails
+00:12 +67: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab renders progress and premium sections when data is ready
+00:12 +68: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab sleep timer minutes do not become sleep goal progress
+00:12 +69: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab home study entries open the same preparation without starting
+00:12 +70: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab pending records are not shown as zero
+00:13 +71: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab home fits narrow screens and larger text in ko
+00:13 +72: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab home fits narrow screens and larger text in en
+00:13 +73: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab formats routine stat using localized hour-minute labels
+00:13 +74: All tests passed!

@@ -1,0 +1,25 @@
+{
+  "device": "lifeapp_study_journey_20260919",
+  "android_api": "34",
+  "installed_apk_sha256": "e1c0a3a830a3e2c86632289b950a281c6bc8e88f20b0ebe71b9bba6410ef6a7c",
+  "matches_deliverable": true,
+  "identity": [
+    "versionCode=360920 minSdk=26 targetSdk=36",
+    "versionName=0.9.0",
+    "lastUpdateTime=2026-09-19 08:12:55",
+    "firstInstallTime=2026-09-19 08:12:55"
+  ],
+  "launch": "cold launch succeeded; onboarding completed",
+  "entry_pages": [
+    "home",
+    "meal records",
+    "workout records",
+    "personal workout",
+    "bedtime plan",
+    "morning sleep report",
+    "bedtime sound",
+    "schedule"
+  ],
+  "runtime_error_markers": [],
+  "physical_device_tested": false
+}

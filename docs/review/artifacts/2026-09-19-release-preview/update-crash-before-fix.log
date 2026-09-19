@@ -1,0 +1,23 @@
+--------- beginning of crash
+09-19 08:31:59.972  4731  4731 E AndroidRuntime: FATAL EXCEPTION: main
+09-19 08:31:59.972  4731  4731 E AndroidRuntime: Process: com.ymcompany.lifeapp.dev, PID: 4731
+09-19 08:31:59.972  4731  4731 E AndroidRuntime: java.lang.RuntimeException: Unable to start receiver com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver: java.lang.IllegalStateException: TypeToken must be created with a type argument: new TypeToken<...>() {}; When using code shrinkers (ProGuard, R8, ...) make sure that generic signatures are preserved.
+09-19 08:31:59.972  4731  4731 E AndroidRuntime: 	at android.app.ActivityThread.handleReceiver(ActivityThread.java:4458)
+09-19 08:31:59.972  4731  4731 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleReceiver(Unknown Source:0)
+09-19 08:31:59.972  4731  4731 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2256)
+09-19 08:31:59.972  4731  4731 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+09-19 08:31:59.972  4731  4731 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:205)
+09-19 08:31:59.972  4731  4731 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:294)
+09-19 08:31:59.972  4731  4731 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+09-19 08:31:59.972  4731  4731 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+09-19 08:31:59.972  4731  4731 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+09-19 08:31:59.972  4731  4731 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+09-19 08:31:59.972  4731  4731 E AndroidRuntime: Caused by: java.lang.IllegalStateException: TypeToken must be created with a type argument: new TypeToken<...>() {}; When using code shrinkers (ProGuard, R8, ...) make sure that generic signatures are preserved.
+09-19 08:31:59.972  4731  4731 E AndroidRuntime: 	at c7.a.e(r8-map-id-1938e9e53d5bfe99787d72c95edaf77f32e537ccd62492f923096f56a9eb1eeb:41)
+09-19 08:31:59.972  4731  4731 E AndroidRuntime: 	at c7.a.<init>(r8-map-id-1938e9e53d5bfe99787d72c95edaf77f32e537ccd62492f923096f56a9eb1eeb:2)
+09-19 08:31:59.972  4731  4731 E AndroidRuntime: 	at com.dexterous.flutterlocalnotifications.FlutterLocalNotificationsPlugin$a.<init>(r8-map-id-1938e9e53d5bfe99787d72c95edaf77f32e537ccd62492f923096f56a9eb1eeb:1)
+09-19 08:31:59.972  4731  4731 E AndroidRuntime: 	at com.dexterous.flutterlocalnotifications.FlutterLocalNotificationsPlugin.loadScheduledNotifications(r8-map-id-1938e9e53d5bfe99787d72c95edaf77f32e537ccd62492f923096f56a9eb1eeb:26)
+09-19 08:31:59.972  4731  4731 E AndroidRuntime: 	at com.dexterous.flutterlocalnotifications.FlutterLocalNotificationsPlugin.rescheduleNotifications(r8-map-id-1938e9e53d5bfe99787d72c95edaf77f32e537ccd62492f923096f56a9eb1eeb:1)
+09-19 08:31:59.972  4731  4731 E AndroidRuntime: 	at com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver.onReceive(r8-map-id-1938e9e53d5bfe99787d72c95edaf77f32e537ccd62492f923096f56a9eb1eeb:39)
+09-19 08:31:59.972  4731  4731 E AndroidRuntime: 	at android.app.ActivityThread.handleReceiver(ActivityThread.java:4449)
+09-19 08:31:59.972  4731  4731 E AndroidRuntime: 	... 9 more

@@ -1,0 +1,16 @@
+{
+  "build": 360928,
+  "device": "dedicated Android API 34 ARM64 emulator",
+  "language": "en",
+  "entry_screens": {
+    "more-study.xml": "Choose a study session",
+    "more-workout.xml": "Workout records",
+    "more-personal-workout.xml": "My workout timer",
+    "more-bedtime.xml": "Bedtime plan",
+    "home-workout.xml": "Workout records"
+  },
+  "crash_log_empty": true,
+  "timer_started": false,
+  "new_record_saved": false,
+  "physical_device_tested": false
+}

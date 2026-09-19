@@ -445,8 +445,10 @@ class _TrendListState extends ConsumerState<_TrendList> {
           children: [
             Padding(
               padding: const EdgeInsets.all(16),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              child: Wrap(
+                spacing: 16,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Text(
                     _trendTitle(widget.bucket, l10n),
@@ -729,13 +731,16 @@ class _MetricChip extends StatelessWidget {
             decoration: BoxDecoration(color: color, shape: BoxShape.circle),
           ),
           const SizedBox(width: 8),
-          Text(
-            '${metric.label} ${_formatMinutes(metric.minutes, l10n)}',
-            style:
-                (dense ? theme.textTheme.bodySmall : theme.textTheme.bodyMedium)
-                    ?.copyWith(
-              fontWeight: FontWeight.w600,
-              color: theme.colorScheme.onSurface,
+          Flexible(
+            child: Text(
+              '${metric.label} ${_formatMinutes(metric.minutes, l10n)}',
+              style: (dense
+                      ? theme.textTheme.bodySmall
+                      : theme.textTheme.bodyMedium)
+                  ?.copyWith(
+                fontWeight: FontWeight.w600,
+                color: theme.colorScheme.onSurface,
+              ),
             ),
           ),
         ],

@@ -1,0 +1,245 @@
+Activity Resolver Table:
+  Schemes:
+      genericidp:
+        80de3e0 com.ymcompany.lifeapp.dev/com.google.firebase.auth.internal.GenericIdpActivity filter 8987699
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "genericidp"
+          Authority: "firebase.auth": -1
+          Path: "PatternMatcher{LITERAL: /}"
+      recaptcha:
+        634d5e com.ymcompany.lifeapp.dev/com.google.firebase.auth.internal.RecaptchaActivity filter 8ec53f
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "recaptcha"
+          Authority: "firebase.auth": -1
+          Path: "PatternMatcher{LITERAL: /}"
+
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        8192212 com.ymcompany.lifeapp.dev/com.ymcompany.lifeapp.MainActivity filter 7012de3
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+
+Receiver Resolver Table:
+  Non-Data Actions:
+      android.intent.action.QUICKBOOT_POWERON:
+        492e16a com.ymcompany.lifeapp.dev/com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver filter 534765b
+          Action: "android.intent.action.QUICKBOOT_POWERON"
+          Action: "com.htc.intent.action.QUICKBOOT_POWERON"
+          Action: "android.intent.action.BOOT_COMPLETED"
+          Action: "android.intent.action.MY_PACKAGE_REPLACED"
+      com.htc.intent.action.QUICKBOOT_POWERON:
+        492e16a com.ymcompany.lifeapp.dev/com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver filter 534765b
+          Action: "android.intent.action.QUICKBOOT_POWERON"
+          Action: "com.htc.intent.action.QUICKBOOT_POWERON"
+          Action: "android.intent.action.BOOT_COMPLETED"
+          Action: "android.intent.action.MY_PACKAGE_REPLACED"
+      androidx.profileinstaller.action.SAVE_PROFILE:
+        ede791a com.ymcompany.lifeapp.dev/androidx.profileinstaller.ProfileInstallReceiver filter cf0df41
+          Action: "androidx.profileinstaller.action.SAVE_PROFILE"
+      com.amazon.inapp.purchasing.NOTIFY:
+        4ea33c2 com.ymcompany.lifeapp.dev/com.amazon.device.iap.ResponseReceiver filter d8955d3
+          Action: "com.amazon.inapp.purchasing.NOTIFY"
+      EXTRA_CHOSEN_COMPONENT:
+        4af62a4 com.ymcompany.lifeapp.dev/dev.fluttercommunity.plus.share.SharePlusPendingIntent filter d93280d
+          Action: "EXTRA_CHOSEN_COMPONENT"
+      androidx.profileinstaller.action.INSTALL_PROFILE:
+        ede791a com.ymcompany.lifeapp.dev/androidx.profileinstaller.ProfileInstallReceiver filter 1bbac4b
+          Action: "androidx.profileinstaller.action.INSTALL_PROFILE"
+      androidx.profileinstaller.action.SKIP_FILE:
+        ede791a com.ymcompany.lifeapp.dev/androidx.profileinstaller.ProfileInstallReceiver filter 8696628
+          Action: "androidx.profileinstaller.action.SKIP_FILE"
+      com.pravera.flutter_foreground_task.ACTION:
+        a9d5e0c com.ymcompany.lifeapp.dev/com.pravera.flutter_foreground_task.service.TaskBroadcastReceiver filter f0e355
+          Action: "com.pravera.flutter_foreground_task.ACTION"
+      androidx.profileinstaller.action.BENCHMARK_OPERATION:
+        ede791a com.ymcompany.lifeapp.dev/androidx.profileinstaller.ProfileInstallReceiver filter 3db0ce6
+          Action: "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+      android.intent.action.BOOT_COMPLETED:
+        492e16a com.ymcompany.lifeapp.dev/com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver filter 534765b
+          Action: "android.intent.action.QUICKBOOT_POWERON"
+          Action: "com.htc.intent.action.QUICKBOOT_POWERON"
+          Action: "android.intent.action.BOOT_COMPLETED"
+          Action: "android.intent.action.MY_PACKAGE_REPLACED"
+        675aa36 com.ymcompany.lifeapp.dev/com.pravera.flutter_foreground_task.service.BootReceiver filter 5ba1d37
+          Action: "android.intent.action.BOOT_COMPLETED"
+        c2bca0e com.ymcompany.lifeapp.dev/androidx.work.impl.background.systemalarm.RescheduleReceiver filter b097c2f
+          Action: "android.intent.action.BOOT_COMPLETED"
+      android.appwidget.action.APPWIDGET_UPDATE:
+        8c84ef8 com.ymcompany.lifeapp.dev/com.ymcompany.lifeapp.LifeAppWidgetProvider filter 1295fd1
+          Action: "android.appwidget.action.APPWIDGET_UPDATE"
+      androidx.work.diagnostics.REQUEST_DIAGNOSTICS:
+        23a623c com.ymcompany.lifeapp.dev/androidx.work.impl.diagnostics.DiagnosticsReceiver filter 3324bc5
+          Action: "androidx.work.diagnostics.REQUEST_DIAGNOSTICS"
+      android.intent.action.MY_PACKAGE_REPLACED:
+        492e16a com.ymcompany.lifeapp.dev/com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver filter 534765b
+          Action: "android.intent.action.QUICKBOOT_POWERON"
+          Action: "com.htc.intent.action.QUICKBOOT_POWERON"
+          Action: "android.intent.action.BOOT_COMPLETED"
+          Action: "android.intent.action.MY_PACKAGE_REPLACED"
+        fd20510 com.ymcompany.lifeapp.dev/androidx.glance.appwidget.MyPackageReplacedReceiver filter 4573809
+          Action: "android.intent.action.MY_PACKAGE_REPLACED"
+
+Service Resolver Table:
+  Non-Data Actions:
+      androidx.health.platform.client.ACTION_BIND_SDK_SERVICE:
+        216c227 com.ymcompany.lifeapp.dev/androidx.health.platform.client.impl.sdkservice.HealthDataSdkService filter 402bcd4
+          Action: "androidx.health.platform.client.ACTION_BIND_SDK_SERVICE"
+
+Domain verification status:
+
+Permissions:
+  Permission [com.ymcompany.lifeapp.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION] (e4b2ed8):
+    sourcePackage=com.ymcompany.lifeapp.dev
+    uid=10192 gids=[] type=0 prot=signature
+    perm=PermissionInfo{158f231 com.ymcompany.lifeapp.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}
+    flags=0x0
+
+Registered ContentProviders:
+  com.ymcompany.lifeapp.dev/androidx.startup.InitializationProvider:
+    Provider{f903d16 com.ymcompany.lifeapp.dev/androidx.startup.InitializationProvider}
+  com.ymcompany.lifeapp.dev/dev.fluttercommunity.plus.share.ShareFileProvider:
+    Provider{80ae697 com.ymcompany.lifeapp.dev/dev.fluttercommunity.plus.share.ShareFileProvider}
+
+ContentProvider Authorities:
+  [com.ymcompany.lifeapp.dev.androidx-startup]:
+    Provider{f903d16 com.ymcompany.lifeapp.dev/androidx.startup.InitializationProvider}
+      applicationInfo=ApplicationInfo{eb06084 com.ymcompany.lifeapp.dev}
+  [com.ymcompany.lifeapp.dev.flutter.share_provider]:
+    Provider{80ae697 com.ymcompany.lifeapp.dev/dev.fluttercommunity.plus.share.ShareFileProvider}
+      applicationInfo=ApplicationInfo{899806d com.ymcompany.lifeapp.dev}
+
+Key Set Manager:
+  [com.ymcompany.lifeapp.dev]
+      Signing KeySets: 76
+
+Packages:
+  Package [com.ymcompany.lifeapp.dev] (fcb14a2):
+    appId=10192
+    pkg=Package{10d5533 com.ymcompany.lifeapp.dev}
+    codePath=/data/app/~~7ErEO47b67fhNHpyZcFf9g==/com.ymcompany.lifeapp.dev-VaYVbqKfDITdi4bbyHyewQ==
+    resourcePath=/data/app/~~7ErEO47b67fhNHpyZcFf9g==/com.ymcompany.lifeapp.dev-VaYVbqKfDITdi4bbyHyewQ==
+    legacyNativeLibraryDir=/data/app/~~7ErEO47b67fhNHpyZcFf9g==/com.ymcompany.lifeapp.dev-VaYVbqKfDITdi4bbyHyewQ==/lib
+    extractNativeLibs=false
+    primaryCpuAbi=arm64-v8a
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=360926 minSdk=26 targetSdk=36
+    minExtensionVersions=[]
+    versionName=0.9.0
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=2
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    queriesIntents=[Intent { act=android.intent.action.PROCESS_TEXT dat=content://*/... typ=text/plain }, Intent { act=android.intent.action.GET_CONTENT dat=content://*/... typ=*/* }, Intent { act=com.android.vending.billing.InAppBillingService.BIND }, Intent { act=com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND }]
+    dataDir=/data/user/0/com.ymcompany.lifeapp.dev
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesOptionalLibraries:
+      androidx.window.extensions
+      androidx.window.sidecar
+      android.ext.adservices
+    usesLibraryFiles:
+      /system_ext/framework/androidx.window.extensions.jar
+      /system_ext/framework/androidx.window.sidecar.jar
+    timeStamp=2026-09-19 09:08:33
+    lastUpdateTime=2026-09-19 09:08:33
+    installerPackageName=null
+    installerPackageUid=-1
+    initiatingPackageName=com.android.shell
+    originatingPackageName=null
+    packageSource=1
+    appMetadataFilePath=null
+    signatures=PackageSignatures{b1500f0 version:2, signatures:[91aa48d3], past signatures:[]}
+    installPermissionsFixed=true
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    declared permissions:
+      com.ymcompany.lifeapp.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature
+    requested permissions:
+      android.permission.POST_NOTIFICATIONS
+      android.permission.FOREGROUND_SERVICE
+      android.permission.FOREGROUND_SERVICE_DATA_SYNC
+      android.permission.RECEIVE_BOOT_COMPLETED
+      android.permission.WAKE_LOCK
+      android.permission.SCHEDULE_EXACT_ALARM
+      android.permission.ACCESS_NOTIFICATION_POLICY
+      android.permission.VIBRATE
+      android.permission.ACCESS_NETWORK_STATE
+      android.permission.INTERNET
+      android.permission.RECORD_AUDIO
+      com.google.android.gms.permission.AD_ID
+      android.permission.ACCESS_ADSERVICES_ATTRIBUTION
+      android.permission.ACCESS_ADSERVICES_AD_ID
+      com.google.android.c2dm.permission.RECEIVE
+      com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE
+      com.google.android.providers.gsf.permission.READ_GSERVICES
+      com.android.vending.BILLING
+      com.ymcompany.lifeapp.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+    install permissions:
+      com.google.android.c2dm.permission.RECEIVE: granted=true
+      android.permission.ACCESS_NOTIFICATION_POLICY: granted=true
+      com.google.android.providers.gsf.permission.READ_GSERVICES: granted=true
+      android.permission.FOREGROUND_SERVICE: granted=true
+      android.permission.RECEIVE_BOOT_COMPLETED: granted=true
+      android.permission.ACCESS_ADSERVICES_AD_ID: granted=true
+      android.permission.INTERNET: granted=true
+      android.permission.FOREGROUND_SERVICE_DATA_SYNC: granted=true
+      android.permission.ACCESS_NETWORK_STATE: granted=true
+      android.permission.ACCESS_ADSERVICES_ATTRIBUTION: granted=true
+      android.permission.SCHEDULE_EXACT_ALARM: granted=false
+      android.permission.VIBRATE: granted=true
+      com.ymcompany.lifeapp.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      com.google.android.gms.permission.AD_ID: granted=true
+      android.permission.WAKE_LOCK: granted=true
+    User 0: ceDataInode=335919 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+      installReason=0
+      firstInstallTime=2026-09-19 08:12:55
+      uninstallReason=0
+      overlay paths:
+        /product/overlay/EmulationPixel7/EmulationPixel7Overlay.apk
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+      legacy overlay paths:
+        /product/overlay/EmulationPixel7/EmulationPixel7Overlay.apk
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+      gids=[3003]
+      runtime permissions:
+        android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.RECORD_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+      disabledComponents:
+        androidx.work.impl.background.systemalarm.RescheduleReceiver
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  queries via package name:
+  queries via component:
+    com.google.android.settings.intelligence:
+      com.ymcompany.lifeapp.dev
+    com.google.android.apps.messaging:
+      com.ymcompany.lifeapp.dev
+    com.ymcompany.lifeapp.dev:
+      com.google.android.documentsui
+      com.google.android.apps.docs
+      com.google.android.apps.photos
+      com.google.android.contacts
+  queryable via interaction:
+    User 0:
+      [android,com.android.keychain,com.android.settings,com.android.wallpaperbackup,com.android.location.fused,com.android.localtransport,com.android.providers.settings,com.android.emulator.multidisplay,com.android.dynsystem,com.android.inputdevices,com.android.server.telecom]:
+        com.ymcompany.lifeapp.dev
+  queryable via uses-library:
+
+Dexopt state:
+  [com.ymcompany.lifeapp.dev]
+    path: /data/app/~~7ErEO47b67fhNHpyZcFf9g==/com.ymcompany.lifeapp.dev-VaYVbqKfDITdi4bbyHyewQ==/base.apk
+      arm64: [status=verify] [reason=install] [primary-abi]
+        [location is /data/app/~~7ErEO47b67fhNHpyZcFf9g==/com.ymcompany.lifeapp.dev-VaYVbqKfDITdi4bbyHyewQ==/oat/arm64/base.odex]
+
+Compiler stats:
+  [com.ymcompany.lifeapp.dev]
+    (No recorded stats)

@@ -1,0 +1,32 @@
+{
+  "file": "build/observation/failed/lifeapp-dev-release-360922-update-crash.apk",
+  "bytes": 75345834,
+  "sha256": "68cfb74d3244b28e4582f8a08e504b52fa9d5cb0a3846652c5cefe53de3fa7ee",
+  "build_number": 360922,
+  "build_name": "0.9.0",
+  "flavor": "dev",
+  "mode": "release",
+  "entrypoint": "lib/main.dart",
+  "debuggable": false,
+  "signing": "existing local Android debug certificate; not production signing",
+  "signer_matches_360921": true,
+  "aot_libraries": [
+    "lib/arm64-v8a/libapp.so",
+    "lib/armeabi-v7a/libapp.so",
+    "lib/x86_64/libapp.so"
+  ],
+  "kernel_blob_present": false,
+  "localization_assets_match_source": true,
+  "crashlytics_mapping_upload_excluded": true,
+  "identity": [
+    "package: name='com.ymcompany.lifeapp.dev' versionCode='360922' versionName='0.9.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+    "sdkVersion:'26'",
+    "targetSdkVersion:'36'",
+    "launchable-activity: name='com.ymcompany.lifeapp.MainActivity'  label='' icon=''",
+    "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'"
+  ],
+  "source_commit": "355d74044103bccddb815c51e3fed33eb6c74e05",
+  "includes_uncommitted_changes": true,
+  "usable": false,
+  "failure": "R8 removed Gson TypeToken signature; update receiver crashes"
+}

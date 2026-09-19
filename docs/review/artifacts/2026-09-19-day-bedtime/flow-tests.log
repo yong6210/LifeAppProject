@@ -1,0 +1,35 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_test.dart
+00:00 +0: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_test.dart: preparation is separate from time in bed across midnight
+00:00 +1: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_test.dart: late night keeps wake time and exposes reduced opportunity
+00:00 +2: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_test.dart: past wake or insufficient preparation is invalid without rolling a day
+00:00 +3: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_test.dart: stored plan preserves an exact instant on reload, even when expired
+00:00 +4: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_test.dart: unreadable plan remains a load error rather than an empty plan
+00:00 +5: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_test.dart: rejects unsupported schema and duration values
+00:00 +6: /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_schedule_persistence_test.dart: failed update or deletion retains previous schedules and permits retry
+00:00 +7: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: save and reopen at 320px with large text in ko
+00:01 +8: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: save and reopen at 320px with large text in ko
+00:01 +9: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: save and reopen at 320px with large text in ko
+00:01 +10: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: save and reopen at 320px with large text in ko
+00:01 +11: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: save and reopen at 320px with large text in ko
+00:01 +12: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: save and reopen at 320px with large text in ko
+00:01 +13: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: save and reopen at 320px with large text in ko
+00:01 +14: /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_overview_card_test.dart: shows overlap through next morning without modifying either plan
+00:01 +15: /Users/yumin/development/Flutter_Project/life_app/test/features/sleep/bedtime_plan_page_test.dart: save and reopen at 320px with large text in en
+00:01 +16: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab shows progress section while settings are loading
+00:01 +17: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab shows progress section while settings are loading
+00:01 +18: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab shows progress section while settings are loading
+00:01 +19: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab shows progress section while settings are loading
+00:01 +20: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab shows progress section while settings are loading
+00:01 +21: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab shows progress section while settings are loading
+00:01 +22: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab shows progress section while settings are loading
+00:01 +23: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab shows progress section while settings are loading
+00:01 +24: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab shows progress section while settings are loading
+00:02 +25: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab shows unavailable records rather than zero when the summary fails
+00:02 +26: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab renders progress and premium sections when data is ready
+00:02 +27: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab sleep timer minutes do not become sleep goal progress
+00:02 +28: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab home study entries open the same preparation without starting
+00:02 +29: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab pending records are not shown as zero
+00:02 +30: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab home fits narrow screens and larger text in ko
+00:02 +31: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab home fits narrow screens and larger text in en
+00:03 +32: /Users/yumin/development/Flutter_Project/life_app/test/features/home/home_dashboard_tab_test.dart: HomeDashboardTab formats routine stat using localized hour-minute labels
+00:03 +33: All tests passed!

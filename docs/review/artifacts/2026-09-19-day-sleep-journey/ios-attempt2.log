@@ -1,0 +1,34 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/integration_test/day_sleep_journey_test.dart
+Running Xcode build...                                          
+Xcode build done.                                           66.1s
+00:00 +0: day, preserved study, bedtime sound and morning report
+dynamic_color: Dynamic color not detected on this device.
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.first (dart:core/iterable.dart:663:7)
+#1      _FirstFinderMixin.filter (package:flutter_test/src/finders.dart:1332:28)
+#3      Iterable.single (dart:core/iterable.dart:694:13)
+#4      WidgetController.element (package:flutter_test/src/controller.dart:864:30)
+#5      main.<anonymous closure>.tap (file:///Users/yumin/development/Flutter_Project/life_app/integration_test/day_sleep_journey_test.dart:55:45)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///Users/yumin/development/Flutter_Project/life_app/integration_test/day_sleep_journey_test.dart:142:5)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 2 frames from dart:async-patch and package:stack_trace)
+
+The test description was:
+  day, preserved study, bedtime sound and morning report
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:17 +0 -1: day, preserved study, bedtime sound and morning report [E]
+  Test failed. See exception logs above.
+  The test description was: day, preserved study, bedtime sound and morning report
+  
+00:17 +0 -1: (tearDownAll)
+00:18 +0 -1: Some tests failed.

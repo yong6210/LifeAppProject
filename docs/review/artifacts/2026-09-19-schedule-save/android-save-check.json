@@ -1,0 +1,12 @@
+{
+  "build": 360929,
+  "device": "dedicated Android API 34 ARM64 emulator",
+  "language": "en",
+  "saved_title": "QA_schedule_save",
+  "saved_and_reopened_after_force_stop": true,
+  "cancel_returned_to_saved_list": true,
+  "synthetic_entry_deleted_after_check": true,
+  "crash_log_empty": true,
+  "slow_and_failed_writes": "covered by widget tests, not induced on this emulator",
+  "physical_device_tested": false
+}

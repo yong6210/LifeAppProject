@@ -1,0 +1,15 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/integration_test/home_execution_journey_test.dart
+Running Gradle task 'assembleDevDebug'...                          48.5s
+✓ Built build/app/outputs/flutter-apk/app-dev-debug.apk
+Installing build/app/outputs/flutter-apk/app-dev-debug.apk...      1,114ms
+00:00 +0: home reopens study and workout without changing execution
+dynamic_color: Core palette detected.
+WORKOUT_SCREENSHOT: /data/user/0/com.ymcompany.lifeapp.dev/files/workout_qa/home_study_resume.png
+WORKOUT_SCREENSHOT: /data/user/0/com.ymcompany.lifeapp.dev/files/workout_qa/workout_blocked.png
+WORKOUT_SCREENSHOT: /data/user/0/com.ymcompany.lifeapp.dev/files/workout_qa/workout_timer.png
+WORKOUT_SCREENSHOT: /data/user/0/com.ymcompany.lifeapp.dev/files/workout_qa/personal_workout_timer.png
+WORKOUT_SCREENSHOT: /data/user/0/com.ymcompany.lifeapp.dev/files/workout_qa/personal_workout_report.png
+WORKOUT_SCREENSHOT: /data/user/0/com.ymcompany.lifeapp.dev/files/workout_qa/home_workout_resume.png
+HOME_EXECUTION_NATIVE: direct home study/workout return kept paused state, remaining time and existing records; both destination screens verified
+01:43 +1: (tearDownAll)
+01:45 +1: All tests passed!

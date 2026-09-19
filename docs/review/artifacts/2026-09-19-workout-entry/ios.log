@@ -1,0 +1,10 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/integration_test/workout_entry_test.dart
+Running Xcode build...                                          
+Xcode build done.                                           40.8s
+00:00 +0: workout entry preserves study and opens the running timer
+dynamic_color: Dynamic color not detected on this device.
+WORKOUT_SCREENSHOT: /Users/yumin/Library/Developer/CoreSimulator/Devices/463CDBAB-3C0A-4922-9A5D-6E1E4C985A9D/data/Containers/Data/Application/B69EFAF0-9CA4-4398-96EF-9FEF001C45AF/Library/Application Support/workout_qa/workout_blocked.png
+WORKOUT_SCREENSHOT: /Users/yumin/Library/Developer/CoreSimulator/Devices/463CDBAB-3C0A-4922-9A5D-6E1E4C985A9D/data/Containers/Data/Application/B69EFAF0-9CA4-4398-96EF-9FEF001C45AF/Library/Application Support/workout_qa/workout_timer.png
+WORKOUT_NATIVE: paused study preserved; explicit finish kept 4s; workout started in TimerPage, paused and persisted; no inferred workout completion
+00:46 +1: (tearDownAll)
+00:47 +1: All tests passed!

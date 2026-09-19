@@ -1,0 +1,12 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/integration_test/day_sleep_journey_test.dart
+Running Xcode build...                                          
+Xcode build done.                                           88.5s
+00:00 +0: day, preserved study, bedtime sound and morning report
+dynamic_color: Dynamic color not detected on this device.
+DAY_JOURNEY_SCREENSHOT: /Users/yumin/Library/Developer/CoreSimulator/Devices/8FC732EF-BF72-4C67-A1EA-AEA9E8F12A3F/data/Containers/Data/Application/28DD74D3-4A72-4E69-B7AE-223EA4D15446/Library/Application Support/day_sleep_qa/bedtime_plan.png
+DAY_JOURNEY: schedule saved; plan kept paused study; sound blocked without replacing it
+DAY_JOURNEY_SCREENSHOT: /Users/yumin/Library/Developer/CoreSimulator/Devices/8FC732EF-BF72-4C67-A1EA-AEA9E8F12A3F/data/Containers/Data/Application/28DD74D3-4A72-4E69-B7AE-223EA4D15446/Library/Application Support/day_sleep_qa/bedtime_sound.png
+DAY_JOURNEY_SCREENSHOT: /Users/yumin/Library/Developer/CoreSimulator/Devices/8FC732EF-BF72-4C67-A1EA-AEA9E8F12A3F/data/Containers/Data/Application/28DD74D3-4A72-4E69-B7AE-223EA4D15446/Library/Application Support/day_sleep_qa/morning_report.png
+DAY_JOURNEY: en; schedule=1 unchanged; plan unchanged; study=4s unchanged; sound closed/no auto-play; report=1 explicit/partial unknown
+01:16 +1: (tearDownAll)
+01:17 +1: All tests passed!

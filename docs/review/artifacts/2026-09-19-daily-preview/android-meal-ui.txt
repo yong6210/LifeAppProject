@@ -1,0 +1,4 @@
+Back [11,147][137,273]
+Meal records [189,177][448,242]
+Note what you ate and how much. Reuse a recent record and adjust it for another meal. / No meal records yet. A missing record does not mean you skipped a meal. [53,336][1028,840]
+Record a meal [53,493][1028,640]

@@ -1,0 +1,476 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/integration_test/day_sleep_journey_test.dart
+Running Gradle task 'assembleDevDebug'...                          31.6s
+✓ Built build/app/outputs/flutter-apk/app-dev-debug.apk
+Installing build/app/outputs/flutter-apk/app-dev-debug.apk...        898ms
+00:00 +0: day, preserved study, bedtime sound and morning report
+dynamic_color: Core palette detected.
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during performLayout():
+BoxConstraints forces an infinite width.
+These invalid constraints were provided to RenderPhysicalShape's layout() function by the following
+function, which probably computed the invalid constraints in question:
+  RenderConstrainedBox.performLayout (package:flutter/src/rendering/proxy_box.dart:293:14)
+The offending constraints were:
+  BoxConstraints(w=Infinity, 56.0<=h<=Infinity)
+
+The relevant error-causing widget was:
+  FilledButton
+  FilledButton:file:///Users/yumin/development/Flutter_Project/life_app/lib/features/schedule/schedule_page.dart:357:25
+
+When the exception was thrown, this was the stack:
+#0      BoxConstraints.debugAssertIsValid.<anonymous closure>.throwError (package:flutter/src/rendering/box.dart:549:9)
+#1      BoxConstraints.debugAssertIsValid.<anonymous closure> (package:flutter/src/rendering/box.dart:611:11)
+#2      BoxConstraints.debugAssertIsValid (package:flutter/src/rendering/box.dart:619:6)
+#3      RenderObject.layout (package:flutter/src/rendering/object.dart:2662:19)
+#4      RenderConstrainedBox.performLayout (package:flutter/src/rendering/proxy_box.dart:293:14)
+#5      RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#6      ChildLayoutHelper.layoutChild (package:flutter/src/rendering/layout_helper.dart:62:11)
+#7      _RenderInputPadding._computeSize (package:flutter/src/material/button_style_button.dart:698:41)
+#8      _RenderInputPadding.performLayout (package:flutter/src/material/button_style_button.dart:728:12)
+#9      RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#10     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#11     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#12     ChildLayoutHelper.layoutChild (package:flutter/src/rendering/layout_helper.dart:62:11)
+#13     RenderFlex._computeSizes (package:flutter/src/rendering/flex.dart:1161:28)
+#14     RenderFlex.performLayout (package:flutter/src/rendering/flex.dart:1257:32)
+#15     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#16     ChildLayoutHelper.layoutChild (package:flutter/src/rendering/layout_helper.dart:62:11)
+#17     RenderFlex._computeSizes (package:flutter/src/rendering/flex.dart:1161:28)
+#18     RenderFlex.performLayout (package:flutter/src/rendering/flex.dart:1257:32)
+#19     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#20     _RenderSingleChildViewport.performLayout (package:flutter/src/widgets/single_child_scroll_view.dart:502:14)
+#21     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#22     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#23     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#24     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#25     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#26     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#27     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#28     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#29     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#30     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#31     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#32     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#33     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#34     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#35     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#36     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#37     _RenderCustomClip.performLayout (package:flutter/src/rendering/proxy_box.dart:1481:11)
+#38     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#39     RenderPadding.performLayout (package:flutter/src/rendering/shifted_box.dart:243:12)
+#40     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#41     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#42     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#43     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#44     RenderCustomPaint.performLayout (package:flutter/src/rendering/custom_paint.dart:574:11)
+#45     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#46     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#47     _RenderCustomClip.performLayout (package:flutter/src/rendering/proxy_box.dart:1481:11)
+#48     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#49     RenderConstrainedBox.performLayout (package:flutter/src/rendering/proxy_box.dart:293:14)
+#50     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#51     RenderPositionedBox.performLayout (package:flutter/src/rendering/shifted_box.dart:465:14)
+#52     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#53     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#54     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#55     _RenderBottomSheetLayoutWithSizeListener.performLayout (package:flutter/src/material/bottom_sheet.dart:639:11)
+#56     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#57     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#58     _RenderCustomClip.performLayout (package:flutter/src/rendering/proxy_box.dart:1481:11)
+#59     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#60     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#61     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#62     RenderPadding.performLayout (package:flutter/src/rendering/shifted_box.dart:243:12)
+#63     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#64     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#65     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#66     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#67     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#68     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#69     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#70     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#71     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#72     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#73     RenderOffstage.performLayout (package:flutter/src/rendering/proxy_box.dart:3848:13)
+#74     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#75     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#76     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#77     _RenderTheaterMixin.layoutChild (package:flutter/src/widgets/overlay.dart:1085:13)
+#78     _RenderTheater.performLayout (package:flutter/src/widgets/overlay.dart:1430:9)
+#79     RenderObject._layoutWithoutResize (package:flutter/src/rendering/object.dart:2610:7)
+#80     PipelineOwner.flushLayout (package:flutter/src/rendering/object.dart:1157:18)
+#81     PipelineOwner.flushLayout (package:flutter/src/rendering/object.dart:1170:15)
+#82     RendererBinding.drawFrame (package:flutter/src/rendering/binding.dart:629:23)
+#83     WidgetsBinding.drawFrame (package:flutter/src/widgets/binding.dart:1261:13)
+#84     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:495:5)
+#85     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1434:15)
+#86     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1347:9)
+#87     LiveTestWidgetsFlutterBinding.handleDrawFrame (package:flutter_test/src/binding.dart:1886:13)
+#88     SchedulerBinding._handleDrawFrame (package:flutter/src/scheduler/binding.dart:1200:5)
+#92     _invoke (dart:ui/hooks.dart:332:10)
+#93     PlatformDispatcher._drawFrame (dart:ui/platform_dispatcher.dart:444:5)
+#94     _drawFrame (dart:ui/hooks.dart:302:31)
+(elided 3 frames from dart:async)
+
+The following RenderObject was being processed when the exception was fired: RenderConstrainedBox#a92ea relayoutBoundary=up21 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE:
+  creator: ConstrainedBox ← _InputPadding ← Semantics ← FilledButton ← Row ← Column ←
+    _SingleChildViewport ← IgnorePointer-[GlobalKey#1d5c6] ← Semantics ← Listener ← _GestureSemantics
+    ← RawGestureDetector-[LabeledGlobalKey<RawGestureDetectorState>#45a97] ← ⋯
+  parentData: offset=Offset(0.0, 0.0) (can use size)
+  constraints: BoxConstraints(unconstrained)
+  size: MISSING
+  additionalConstraints: BoxConstraints(w=Infinity, 56.0<=h<=Infinity)
+This RenderObject had the following descendants (showing up to depth 5):
+    child: RenderPhysicalShape#63c59 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+      child: RenderCustomPaint#bd1b4 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+        child: _RenderInkFeatures#bc033 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+          child: RenderSemanticsAnnotations#80a3b NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+            child: RenderMouseRegion#2c999 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during performLayout():
+RenderBox was not laid out: RenderConstrainedBox#a92ea relayoutBoundary=up21 NEEDS-PAINT
+NEEDS-COMPOSITING-BITS-UPDATE
+'package:flutter/src/rendering/box.dart':
+Failed assertion: line 2251 pos 12: 'hasSize'
+
+Either the assertion indicates an error in the framework itself, or we should provide substantially
+more information in this error message to help you determine and fix the underlying cause.
+In either case, please report this assertion by filing a bug on GitHub:
+  https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+
+The relevant error-causing widget was:
+  FilledButton
+  FilledButton:file:///Users/yumin/development/Flutter_Project/life_app/lib/features/schedule/schedule_page.dart:357:25
+
+When the exception was thrown, this was the stack:
+#2      RenderBox.size (package:flutter/src/rendering/box.dart:2251:12)
+#3      ChildLayoutHelper.layoutChild (package:flutter/src/rendering/layout_helper.dart:63:18)
+#4      _RenderInputPadding._computeSize (package:flutter/src/material/button_style_button.dart:698:41)
+#5      _RenderInputPadding.performLayout (package:flutter/src/material/button_style_button.dart:728:12)
+#6      RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#7      RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#8      RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#9      ChildLayoutHelper.layoutChild (package:flutter/src/rendering/layout_helper.dart:62:11)
+#10     RenderFlex._computeSizes (package:flutter/src/rendering/flex.dart:1161:28)
+#11     RenderFlex.performLayout (package:flutter/src/rendering/flex.dart:1257:32)
+#12     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#13     ChildLayoutHelper.layoutChild (package:flutter/src/rendering/layout_helper.dart:62:11)
+#14     RenderFlex._computeSizes (package:flutter/src/rendering/flex.dart:1161:28)
+#15     RenderFlex.performLayout (package:flutter/src/rendering/flex.dart:1257:32)
+#16     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#17     _RenderSingleChildViewport.performLayout (package:flutter/src/widgets/single_child_scroll_view.dart:502:14)
+#18     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#19     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#20     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#21     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#22     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#23     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#24     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#25     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#26     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#27     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#28     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#29     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#30     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#31     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#32     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#33     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#34     _RenderCustomClip.performLayout (package:flutter/src/rendering/proxy_box.dart:1481:11)
+#35     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#36     RenderPadding.performLayout (package:flutter/src/rendering/shifted_box.dart:243:12)
+#37     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#38     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#39     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#40     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#41     RenderCustomPaint.performLayout (package:flutter/src/rendering/custom_paint.dart:574:11)
+#42     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#43     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#44     _RenderCustomClip.performLayout (package:flutter/src/rendering/proxy_box.dart:1481:11)
+#45     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#46     RenderConstrainedBox.performLayout (package:flutter/src/rendering/proxy_box.dart:293:14)
+#47     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#48     RenderPositionedBox.performLayout (package:flutter/src/rendering/shifted_box.dart:465:14)
+#49     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#50     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#51     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#52     _RenderBottomSheetLayoutWithSizeListener.performLayout (package:flutter/src/material/bottom_sheet.dart:639:11)
+#53     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#54     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#55     _RenderCustomClip.performLayout (package:flutter/src/rendering/proxy_box.dart:1481:11)
+#56     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#57     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#58     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#59     RenderPadding.performLayout (package:flutter/src/rendering/shifted_box.dart:243:12)
+#60     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#61     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#62     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#63     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#64     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#65     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#66     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#67     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#68     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#69     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#70     RenderOffstage.performLayout (package:flutter/src/rendering/proxy_box.dart:3848:13)
+#71     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#72     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#73     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#74     _RenderTheaterMixin.layoutChild (package:flutter/src/widgets/overlay.dart:1085:13)
+#75     _RenderTheater.performLayout (package:flutter/src/widgets/overlay.dart:1430:9)
+#76     RenderObject._layoutWithoutResize (package:flutter/src/rendering/object.dart:2610:7)
+#77     PipelineOwner.flushLayout (package:flutter/src/rendering/object.dart:1157:18)
+#78     PipelineOwner.flushLayout (package:flutter/src/rendering/object.dart:1170:15)
+#79     RendererBinding.drawFrame (package:flutter/src/rendering/binding.dart:629:23)
+#80     WidgetsBinding.drawFrame (package:flutter/src/widgets/binding.dart:1261:13)
+#81     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:495:5)
+#82     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1434:15)
+#83     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1347:9)
+#84     LiveTestWidgetsFlutterBinding.handleDrawFrame (package:flutter_test/src/binding.dart:1886:13)
+#85     SchedulerBinding._handleDrawFrame (package:flutter/src/scheduler/binding.dart:1200:5)
+#89     _invoke (dart:ui/hooks.dart:332:10)
+#90     PlatformDispatcher._drawFrame (dart:ui/platform_dispatcher.dart:444:5)
+#91     _drawFrame (dart:ui/hooks.dart:302:31)
+(elided 5 frames from class _AssertionError and dart:async)
+
+The following RenderObject was being processed when the exception was fired: _RenderInputPadding#9b192 relayoutBoundary=up20 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE:
+  creator: _InputPadding ← Semantics ← FilledButton ← Row ← Column ← _SingleChildViewport ←
+    IgnorePointer-[GlobalKey#1d5c6] ← Semantics ← Listener ← _GestureSemantics ←
+    RawGestureDetector-[LabeledGlobalKey<RawGestureDetectorState>#45a97] ← Listener ← ⋯
+  parentData: <none> (can use size)
+  constraints: BoxConstraints(unconstrained)
+  size: MISSING
+This RenderObject had the following descendants (showing up to depth 5):
+    child: RenderConstrainedBox#a92ea relayoutBoundary=up21 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+      child: RenderPhysicalShape#63c59 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+        child: RenderCustomPaint#bd1b4 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+          child: _RenderInkFeatures#bc033 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+            child: RenderSemanticsAnnotations#80a3b NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during performLayout():
+RenderBox was not laid out: _RenderInputPadding#9b192 relayoutBoundary=up20 NEEDS-PAINT
+NEEDS-COMPOSITING-BITS-UPDATE
+'package:flutter/src/rendering/box.dart':
+Failed assertion: line 2251 pos 12: 'hasSize'
+
+Either the assertion indicates an error in the framework itself, or we should provide substantially
+more information in this error message to help you determine and fix the underlying cause.
+In either case, please report this assertion by filing a bug on GitHub:
+  https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+
+The relevant error-causing widget was:
+  FilledButton
+  FilledButton:file:///Users/yumin/development/Flutter_Project/life_app/lib/features/schedule/schedule_page.dart:357:25
+
+When the exception was thrown, this was the stack:
+#2      RenderBox.size (package:flutter/src/rendering/box.dart:2251:12)
+#3      RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:62)
+#4      RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#5      ChildLayoutHelper.layoutChild (package:flutter/src/rendering/layout_helper.dart:62:11)
+#6      RenderFlex._computeSizes (package:flutter/src/rendering/flex.dart:1161:28)
+#7      RenderFlex.performLayout (package:flutter/src/rendering/flex.dart:1257:32)
+#8      RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#9      ChildLayoutHelper.layoutChild (package:flutter/src/rendering/layout_helper.dart:62:11)
+#10     RenderFlex._computeSizes (package:flutter/src/rendering/flex.dart:1161:28)
+#11     RenderFlex.performLayout (package:flutter/src/rendering/flex.dart:1257:32)
+#12     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#13     _RenderSingleChildViewport.performLayout (package:flutter/src/widgets/single_child_scroll_view.dart:502:14)
+#14     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#15     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#16     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#17     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#18     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#19     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#20     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#21     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#22     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#23     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#24     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#25     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#26     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#27     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#28     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#29     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#30     _RenderCustomClip.performLayout (package:flutter/src/rendering/proxy_box.dart:1481:11)
+#31     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#32     RenderPadding.performLayout (package:flutter/src/rendering/shifted_box.dart:243:12)
+#33     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#34     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#35     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#36     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#37     RenderCustomPaint.performLayout (package:flutter/src/rendering/custom_paint.dart:574:11)
+#38     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#39     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#40     _RenderCustomClip.performLayout (package:flutter/src/rendering/proxy_box.dart:1481:11)
+#41     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#42     RenderConstrainedBox.performLayout (package:flutter/src/rendering/proxy_box.dart:293:14)
+#43     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#44     RenderPositionedBox.performLayout (package:flutter/src/rendering/shifted_box.dart:465:14)
+#45     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#46     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+00:15 +0 -1: day, preserved study, bedtime sound and morning report [E]
+  Test failed. See exception logs above.
+  The test description was: day, preserved study, bedtime sound and morning report
+  
+  'package:flutter_test/src/binding.dart': Failed assertion: line 2156 pos 12: '_pendingFrame == null': is not true.
+  dart:core                                                                                                              _AssertionError._throwNew
+  package:flutter_test/src/binding.dart 2156:12                                                                          LiveTestWidgetsFlutterBinding.postTest
+  ===== asynchronous gap ===========================
+  package:stream_channel                                                                                                 _GuaranteeSink.add
+  var/folders/5h/1f0yff150ld49pp7ntdbl6l40000gn/T/flutter_tools.Hx5iQI/flutter_test_listener.DMPeAh/listener.dart 56:22  main.<fn>
+  
+00:15 +0 -1: (tearDownAll)
+00:15 +0 -1: day, preserved study, bedtime sound and morning report
+#47     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#48     _RenderBottomSheetLayoutWithSizeListener.performLayout (package:flutter/src/material/bottom_sheet.dart:639:11)
+#49     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#50     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#51     _RenderCustomClip.performLayout (package:flutter/src/rendering/proxy_box.dart:1481:11)
+#52     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#53     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#54     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#55     RenderPadding.performLayout (package:flutter/src/rendering/shifted_box.dart:243:12)
+#56     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#57     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#58     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#59     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#60     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#61     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#62     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#63     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#64     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#65     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#66     RenderOffstage.performLayout (package:flutter/src/rendering/proxy_box.dart:3848:13)
+#67     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#68     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#69     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#70     _RenderTheaterMixin.layoutChild (package:flutter/src/widgets/overlay.dart:1085:13)
+#71     _RenderTheater.performLayout (package:flutter/src/widgets/overlay.dart:1430:9)
+#72     RenderObject._layoutWithoutResize (package:flutter/src/rendering/object.dart:2610:7)
+#73     PipelineOwner.flushLayout (package:flutter/src/rendering/object.dart:1157:18)
+#74     PipelineOwner.flushLayout (package:flutter/src/rendering/object.dart:1170:15)
+#75     RendererBinding.drawFrame (package:flutter/src/rendering/binding.dart:629:23)
+#76     WidgetsBinding.drawFrame (package:flutter/src/widgets/binding.dart:1261:13)
+#77     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:495:5)
+#78     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1434:15)
+#79     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1347:9)
+#80     LiveTestWidgetsFlutterBinding.handleDrawFrame (package:flutter_test/src/binding.dart:1886:13)
+#81     SchedulerBinding._handleDrawFrame (package:flutter/src/scheduler/binding.dart:1200:5)
+#85     _invoke (dart:ui/hooks.dart:332:10)
+#86     PlatformDispatcher._drawFrame (dart:ui/platform_dispatcher.dart:444:5)
+#87     _drawFrame (dart:ui/hooks.dart:302:31)
+(elided 5 frames from class _AssertionError and dart:async)
+
+The following RenderObject was being processed when the exception was fired: RenderSemanticsAnnotations#36543 relayoutBoundary=up19 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE:
+  creator: Semantics ← FilledButton ← Row ← Column ← _SingleChildViewport ←
+    IgnorePointer-[GlobalKey#1d5c6] ← Semantics ← Listener ← _GestureSemantics ←
+    RawGestureDetector-[LabeledGlobalKey<RawGestureDetectorState>#45a97] ← Listener ← _ScrollableScope
+    ← ⋯
+  parentData: offset=Offset(0.0, 0.0); flex=null; fit=null (can use size)
+  constraints: BoxConstraints(unconstrained)
+  semantic boundary
+  size: MISSING
+This RenderObject had the following descendants (showing up to depth 5):
+    child: _RenderInputPadding#9b192 relayoutBoundary=up20 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+      child: RenderConstrainedBox#a92ea relayoutBoundary=up21 NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+        child: RenderPhysicalShape#63c59 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+          child: RenderCustomPaint#bd1b4 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+            child: _RenderInkFeatures#bc033 NEEDS-LAYOUT NEEDS-PAINT NEEDS-COMPOSITING-BITS-UPDATE
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during performLayout():
+RenderBox was not laid out: RenderSemanticsAnnotations#36543 relayoutBoundary=up19 NEEDS-PAINT
+NEEDS-COMPOSITING-BITS-UPDATE
+'package:flutter/src/rendering/box.dart':
+Failed assertion: line 2251 pos 12: 'hasSize'
+
+Either the assertion indicates an error in the framework itself, or we should provide substantially
+more information in this error message to help you determine and fix the underlying cause.
+In either case, please report this assertion by filing a bug on GitHub:
+  https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+
+The relevant error-causing widget was:
+  Row
+  Row:file:///Users/yumin/development/Flutter_Project/life_app/lib/features/schedule/schedule_page.dart:349:21
+
+When the exception was thrown, this was the stack:
+#2      RenderBox.size (package:flutter/src/rendering/box.dart:2251:12)
+#3      ChildLayoutHelper.layoutChild (package:flutter/src/rendering/layout_helper.dart:63:18)
+#4      RenderFlex._computeSizes (package:flutter/src/rendering/flex.dart:1161:28)
+#5      RenderFlex.performLayout (package:flutter/src/rendering/flex.dart:1257:32)
+#6      RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#7      ChildLayoutHelper.layoutChild (package:flutter/src/rendering/layout_helper.dart:62:11)
+#8      RenderFlex._computeSizes (package:flutter/src/rendering/flex.dart:1161:28)
+#9      RenderFlex.performLayout (package:flutter/src/rendering/flex.dart:1257:32)
+#10     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#11     _RenderSingleChildViewport.performLayout (package:flutter/src/widgets/single_child_scroll_view.dart:502:14)
+#12     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#13     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#14     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#15     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#16     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#17     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#18     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#19     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#20     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#21     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#22     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#23     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#24     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#25     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#26     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#27     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#28     _RenderCustomClip.performLayout (package:flutter/src/rendering/proxy_box.dart:1481:11)
+#29     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#30     RenderPadding.performLayout (package:flutter/src/rendering/shifted_box.dart:243:12)
+#31     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#32     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#33     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#34     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#35     RenderCustomPaint.performLayout (package:flutter/src/rendering/custom_paint.dart:574:11)
+#36     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#37     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#38     _RenderCustomClip.performLayout (package:flutter/src/rendering/proxy_box.dart:1481:11)
+#39     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#40     RenderConstrainedBox.performLayout (package:flutter/src/rendering/proxy_box.dart:293:14)
+#41     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#42     RenderPositionedBox.performLayout (package:flutter/src/rendering/shifted_box.dart:465:14)
+#43     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#44     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#45     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#46     _RenderBottomSheetLayoutWithSizeListener.performLayout (package:flutter/src/material/bottom_sheet.dart:639:11)
+#47     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#48     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#49     _RenderCustomClip.performLayout (package:flutter/src/rendering/proxy_box.dart:1481:11)
+#50     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#51     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#52     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#53     RenderPadding.performLayout (package:flutter/src/rendering/shifted_box.dart:243:12)
+#54     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#55     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#56     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#57     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#58     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#59     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#60     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#61     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#62     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#63     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#64     RenderOffstage.performLayout (package:flutter/src/rendering/proxy_box.dart:3848:13)
+#65     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#66     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:115:18)
+#67     RenderObject.layout (package:flutter/src/rendering/object.dart:2762:7)
+#68     _RenderTheaterMixin.layoutChild (package:flutter/src/widgets/overlay.dart:1085:13)
+#69     _RenderTheater.performLayout (package:flutter/src/widgets/overlay.dart:1430:9)
+#70     RenderObject._layoutWithoutResize (package:flutter/src/rendering/object.dart:2610:7)
+#71     PipelineOwner.flushLayout (package:flutter/src/rendering/object.dart:1157:18)
+#72     PipelineOwner.flushLayout (package:flutter/src/rendering/object.dart:1170:15)
+#73     RendererBinding.drawFrame (package:flutter/src/rendering/binding.dart:629:23)
+#74     WidgetsBinding.drawFrame (package:flutter/src/widgets/binding.dart:1261:13)
+#75     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:495:5)
+#76     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1434:15)
+#77     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1347:9)
+#78     LiveTestWidgetsFlutterBinding.handleDrawFrame (package:flutter_test/src/binding.dart:1886:13)
+#79     SchedulerBinding._handleDrawFrame (package:flutter/src/scheduler/binding.dart:1200:5)
+00:16 +0 -1: Some tests failed.

@@ -1,0 +1,26 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_schedule_persistence_test.dart
+00:00 +0: /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_schedule_persistence_test.dart: fresh disk store loads an empty day and accepts its first appointment
+00:00 +1: /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_schedule_persistence_test.dart: disk replacement preserves the previous file if writing fails
+00:00 +2: /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_schedule_persistence_test.dart: failed update or deletion retains previous schedules and permits retry
+00:00 +3: /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_overview_card_test.dart: shows overlap through next morning without modifying either plan
+00:00 +4: /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_overview_card_test.dart: shows overlap through next morning without modifying either plan
+00:00 +5: /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_overview_card_test.dart: shows overlap through next morning without modifying either plan
+00:00 +6: /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_overview_card_test.dart: shows overlap through next morning without modifying either plan
+00:00 +7: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:00 +8: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:00 +9: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:01 +10: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:01 +11: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:01 +12: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:01 +13: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: pending schedule save blocks duplicate submit and dismissal
+00:01 +14: /Users/yumin/development/Flutter_Project/life_app/test/features/day/day_overview_card_test.dart: bedtime entry is available on a narrow screen in en
+00:01 +15: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: failed schedule save keeps draft and allows explicit retry
+00:01 +16: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: failed schedule save keeps draft and allows explicit retry
+00:01 +17: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: idle cancel and system back discard without writing
+00:01 +18: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: explicit dates keep an overnight schedule on reopening in ko
+00:02 +19: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: explicit dates keep an overnight schedule on reopening in en
+00:02 +20: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: canceling either picker keeps both original endpoints
+00:02 +21: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: equal or earlier end stays visible and cannot be saved
+00:03 +22: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: first schedule editor saves with app theme at 320px in ko
+00:03 +23: /Users/yumin/development/Flutter_Project/life_app/test/features/day/schedule_page_test.dart: first schedule editor saves with app theme at 320px in en
+00:03 +24: All tests passed!

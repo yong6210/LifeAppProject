@@ -59,12 +59,14 @@ class TimerController extends Notifier<TimerState> {
   final DateTime Function() _now;
   bool _completingSegment = false;
   bool _finishingFocus = false;
+  bool _preparingWorkout = false;
   FocusFinishReceipt? _pendingFocusFinish;
   FocusFinishReceipt? _lastFocusFinish;
   DateTime? _lastActiveEndedAt;
 
   void _ensureNoPendingFinish() {
-    if (_finishingFocus ||
+    if (_preparingWorkout ||
+        _finishingFocus ||
         _pendingFocusFinish != null ||
         _completingSegment ||
         ref.read(focusCompletionSaveProvider) !=
@@ -346,7 +348,8 @@ class TimerController extends Notifier<TimerState> {
   /// persisted execution or a pending save is still being restored.
   Future<bool> hasUnfinishedExecution() async {
     await _initialization;
-    return _hasUnfinishedExecution ||
+    return _preparingWorkout ||
+        _hasUnfinishedExecution ||
         _pendingFocusFinish != null ||
         _finishingFocus ||
         _completingSegment ||
@@ -395,40 +398,56 @@ class TimerController extends Notifier<TimerState> {
     await selectMode(mode);
   }
 
-  Future<void> startWorkoutLightPreset(String presetId) async {
+  /// Reserve preparation before the first side effect. All workout entries
+  /// preserve running/paused executions and reject a second overlapping start.
+  Future<bool> _prepareWorkout(Future<void> Function() action) async {
     await _initialization;
+    if (_preparingWorkout) return false;
+    _ensureNoPendingFinish();
+    if (_hasUnfinishedExecution) return false;
+    _preparingWorkout = true;
+    try {
+      await action();
+      return true;
+    } finally {
+      _preparingWorkout = false;
+    }
+  }
+
+  Future<bool> startWorkoutLightPreset(String presetId) async {
+    // Preserve the existing pending-save guard even for an invalid preset.
+    await _initialization;
+    if (_preparingWorkout) return false;
     _ensureNoPendingFinish();
     final preset = _findWorkoutPreset(presetId);
-    if (preset == null) {
-      await selectMode('workout');
-      return;
-    }
+    if (preset == null) return false;
+    return _prepareWorkout(() async {
+      final soundEnabled = state.isSoundEnabled;
+      _studyFlow = false;
+      _focusTaskLabel = null;
+      final plan = TimerPlanFactory.createWorkoutLightPlan(preset);
+      _lastFocusFinish = null;
+      _publishFinish(FocusFinishPhase.idle);
+      _currentPlan = plan;
+      _clearNavigatorContext();
+      await _setWorkoutPreset(preset.id);
+      unawaited(
+        ref
+            .read(settingsMutationControllerProvider.notifier)
+            .saveLastMode('workout'),
+      );
 
-    final soundEnabled = state.isSoundEnabled;
-    _studyFlow = false;
-    _focusTaskLabel = null;
-    final plan = TimerPlanFactory.createWorkoutLightPlan(preset);
-    _lastFocusFinish = null;
-    _publishFinish(FocusFinishPhase.idle);
-    _currentPlan = plan;
-    _clearNavigatorContext();
-    await _setWorkoutPreset(preset.id);
-    unawaited(
-      ref
-          .read(settingsMutationControllerProvider.notifier)
-          .saveLastMode('workout'),
-    );
-
-    _resetRecording();
-    state = TimerState.idle(
-      plan: plan,
-      soundEnabled: soundEnabled,
-      workoutPresetId: preset.id,
-    );
-    await _audioService.setEnabled(false);
-    await _foreground.stop();
-    await _background.cancelGuard();
-    await _persistState();
+      _resetRecording();
+      state = TimerState.idle(
+        plan: plan,
+        soundEnabled: soundEnabled,
+        workoutPresetId: preset.id,
+      );
+      await _audioService.setEnabled(false);
+      await _foreground.stop();
+      await _background.cancelGuard();
+      await _persistState();
+    });
   }
 
   Future<bool> startCustomRoutine({
@@ -475,68 +494,107 @@ class TimerController extends Notifier<TimerState> {
     return true;
   }
 
-  Future<void> startNavigatorWorkout({
+  /// A user-defined countdown. Its elapsed session is not a performance report.
+  Future<bool> preparePersonalWorkout({
+    required String name,
+    required int minutes,
+  }) async {
+    if (name.trim().isEmpty ||
+        name.length > 120 ||
+        minutes < 1 ||
+        minutes > 180) {
+      return false;
+    }
+    return _prepareWorkout(() async {
+      final plan = TimerPlan(mode: 'custom_routine', segments: [
+        TimerSegment(
+          id: 'personal_workout',
+          type: 'workout',
+          label: name.trim(),
+          duration: Duration(minutes: minutes),
+          autoStartNext: false,
+        ),
+      ]);
+      await _cancelScheduledNotifications();
+      await _stopTicker();
+      await _audioService.setEnabled(false);
+      await _background.cancelGuard();
+      await _cancelSleepSoundCapture();
+      await _foreground.stop();
+      _lastFocusFinish = null;
+      _publishFinish(FocusFinishPhase.idle);
+      _studyFlow = false;
+      _focusTaskLabel = null;
+      _currentPlan = plan;
+      _clearNavigatorContext();
+      _resetRecording();
+      state = TimerState.idle(plan: plan, soundEnabled: state.isSoundEnabled);
+      await _persistState();
+    });
+  }
+
+  Future<bool> startNavigatorWorkout({
     required WorkoutNavigatorRoute route,
     required WorkoutNavigatorTarget target,
     required bool voiceGuidanceEnabled,
     required int checklistCheckedCount,
-  }) async {
-    await _initialization;
-    _ensureNoPendingFinish();
-    final soundEnabled = state.isSoundEnabled;
-    await _cancelScheduledNotifications();
-    await _stopTicker();
-    await _audioService.setEnabled(false);
-    await _background.cancelGuard();
-    await _cancelSleepSoundCapture();
-    await _foreground.stop();
+  }) =>
+      _prepareWorkout(() async {
+        final soundEnabled = state.isSoundEnabled;
+        await _cancelScheduledNotifications();
+        await _stopTicker();
+        await _audioService.setEnabled(false);
+        await _background.cancelGuard();
+        await _cancelSleepSoundCapture();
+        await _foreground.stop();
 
-    _navigatorRoute = route;
-    _navigatorTarget = target;
-    _navigatorCueTriggers
-      ..clear()
-      ..addAll(
-        route.voiceCues
-            .map(
-              (cue) => _NavigatorCueTrigger(
-                offsetSeconds: cue.offset.inSeconds.clamp(0, 24 * 3600).toInt(),
-                message: cue.message,
-              ),
-            )
-            .toList()
-          ..sort((a, b) => a.offsetSeconds.compareTo(b.offsetSeconds)),
-      );
-    _navigatorVoiceEnabled = voiceGuidanceEnabled;
-    _navigatorChecklistCheckedCount = checklistCheckedCount;
+        _navigatorRoute = route;
+        _navigatorTarget = target;
+        _navigatorCueTriggers
+          ..clear()
+          ..addAll(
+            route.voiceCues
+                .map(
+                  (cue) => _NavigatorCueTrigger(
+                    offsetSeconds:
+                        cue.offset.inSeconds.clamp(0, 24 * 3600).toInt(),
+                    message: cue.message,
+                  ),
+                )
+                .toList()
+              ..sort((a, b) => a.offsetSeconds.compareTo(b.offsetSeconds)),
+          );
+        _navigatorVoiceEnabled = voiceGuidanceEnabled;
+        _navigatorChecklistCheckedCount = checklistCheckedCount;
 
-    _studyFlow = false;
-    _focusTaskLabel = null;
-    final plan = _buildNavigatorPlan(route);
-    _lastFocusFinish = null;
-    _publishFinish(FocusFinishPhase.idle);
-    _currentPlan = plan;
-    _resetRecording();
-    state = TimerState.idle(
-      plan: plan,
-      soundEnabled: soundEnabled,
-      navigatorRoute: route,
-      navigatorTarget: target,
-      navigatorVoiceEnabled: voiceGuidanceEnabled,
-      navigatorLastSummary: null,
-      workoutPresetId: null,
-    );
+        _studyFlow = false;
+        _focusTaskLabel = null;
+        final plan = _buildNavigatorPlan(route);
+        _lastFocusFinish = null;
+        _publishFinish(FocusFinishPhase.idle);
+        _currentPlan = plan;
+        _resetRecording();
+        state = TimerState.idle(
+          plan: plan,
+          soundEnabled: soundEnabled,
+          navigatorRoute: route,
+          navigatorTarget: target,
+          navigatorVoiceEnabled: voiceGuidanceEnabled,
+          navigatorLastSummary: null,
+          workoutPresetId: null,
+        );
 
-    await AnalyticsService.logEvent('workout_navigator_start_session', {
-      'route_id': route.id,
-      'target_type': target.type.name,
-      'target_value': target.value,
-      'voice_guidance_enabled': voiceGuidanceEnabled,
-      'checklist_checked_count': checklistCheckedCount,
-    });
+        await AnalyticsService.logEvent('workout_navigator_start_session', {
+          'route_id': route.id,
+          'target_type': target.type.name,
+          'target_value': target.value,
+          'voice_guidance_enabled': voiceGuidanceEnabled,
+          'checklist_checked_count': checklistCheckedCount,
+        });
 
-    await _persistState();
-    await _start();
-  }
+        await _persistState();
+        await _start();
+      });
 
   Future<void> refreshCurrentPlan() async {
     await _initialization;
@@ -609,7 +667,7 @@ class TimerController extends Notifier<TimerState> {
     if (errors.isNotEmpty) throw StateError('Some timer services did not stop');
   }
 
-  Future<void> _reset() async {
+  Future<void> _reset({int? preserveNotificationId}) async {
     if (!_finishingFocus) {
       _lastFocusFinish = null;
       _publishFinish(FocusFinishPhase.idle);
@@ -626,7 +684,7 @@ class TimerController extends Notifier<TimerState> {
     );
     await _stopTicker();
     await _audioService.setEnabled(false);
-    await _cancelScheduledNotifications();
+    await _cancelScheduledNotifications(preserveId: preserveNotificationId);
     await _foreground.stop();
     await _background.cancelGuard();
     await _cancelSleepSoundCapture();
@@ -1112,8 +1170,16 @@ class TimerController extends Notifier<TimerState> {
     _completingSegment = true;
     _ticker?.cancel();
     _ticker = null;
+    // The OS owns delivery at the deadline. Keep that reservation/delivered
+    // alert through natural completion, even if its receiver runs after us.
+    final preserveNotificationId = record &&
+            state.isLastSegment &&
+            _segmentEndAt != null &&
+            !_segmentEndAt!.isAfter(_now())
+        ? _notificationRepairId
+        : null;
     try {
-      await _cancelScheduledNotifications();
+      await _cancelScheduledNotifications(preserveId: preserveNotificationId);
 
       final segment = state.currentSegment;
       if (_allowHaptics) {
@@ -1196,11 +1262,6 @@ class TimerController extends Notifier<TimerState> {
         if (state.mode == 'workout') {
           await _workoutCues.speakComplete(l10n: l10n);
         }
-        try {
-          await _notifications.showDone(mode: state.mode);
-        } catch (_) {
-          // A delivery failure must not leave an already-saved segment running.
-        }
         await _audioService.setEnabled(false);
         final startedAt = state.sessionStartedAt;
         final elapsed = startedAt != null
@@ -1236,7 +1297,7 @@ class TimerController extends Notifier<TimerState> {
             checklistCheckedCount: _navigatorChecklistCheckedCount,
           );
         }
-        await _reset();
+        await _reset(preserveNotificationId: preserveNotificationId);
         if (summary != null) {
           state = state.copyWith(
             navigatorLastSummary: summary,
@@ -1246,6 +1307,8 @@ class TimerController extends Notifier<TimerState> {
         }
         await _clearPersistedState();
         ref.read(studyExecutionFinishedProvider.notifier).state = _studyFlow;
+        // Do not send an additional immediate alert. A failed reservation is
+        // reported while running; finishing/late restoration must not re-alert.
         return;
       }
 
@@ -1705,14 +1768,27 @@ class TimerController extends Notifier<TimerState> {
     await prefs.remove(_prefsKey);
   }
 
-  Future<void> _cancelScheduledNotifications({int? segmentCount}) async {
+  Future<void> _cancelScheduledNotifications(
+      {int? segmentCount, int? preserveId}) async {
     var count = segmentCount ?? _currentPlan?.segments.length;
     count ??= state.segments.length;
     try {
-      await _notifications.cancelNotificationRange(
-        _notificationIdBase,
-        count * 10 + 10,
-      );
+      final endId = _notificationIdBase + count * 10 + 10;
+      if (preserveId != null &&
+          preserveId >= _notificationIdBase &&
+          preserveId < endId) {
+        if (preserveId > _notificationIdBase) {
+          await _notifications.cancelNotificationRange(
+              _notificationIdBase, preserveId - _notificationIdBase);
+        }
+        if (preserveId + 1 < endId) {
+          await _notifications.cancelNotificationRange(
+              preserveId + 1, endId - preserveId - 1);
+        }
+      } else {
+        await _notifications.cancelNotificationRange(
+            _notificationIdBase, endId - _notificationIdBase);
+      }
       await _notifications.cancelTimerNotifications();
       state = state.copyWith(
           notificationStatus: TimerNotificationStatus.notScheduled);

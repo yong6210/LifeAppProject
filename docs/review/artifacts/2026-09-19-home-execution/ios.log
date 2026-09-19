@@ -1,0 +1,14 @@
+00:00 +0: loading /Users/yumin/development/Flutter_Project/life_app/integration_test/home_execution_journey_test.dart
+Running Xcode build...                                          
+Xcode build done.                                           50.6s
+00:00 +0: home reopens study and workout without changing execution
+dynamic_color: Dynamic color not detected on this device.
+WORKOUT_SCREENSHOT: /Users/yumin/Library/Developer/CoreSimulator/Devices/463CDBAB-3C0A-4922-9A5D-6E1E4C985A9D/data/Containers/Data/Application/35AE0694-EA5D-4CCD-B016-BCB99D40D83E/Library/Application Support/workout_qa/home_study_resume.png
+WORKOUT_SCREENSHOT: /Users/yumin/Library/Developer/CoreSimulator/Devices/463CDBAB-3C0A-4922-9A5D-6E1E4C985A9D/data/Containers/Data/Application/35AE0694-EA5D-4CCD-B016-BCB99D40D83E/Library/Application Support/workout_qa/workout_blocked.png
+WORKOUT_SCREENSHOT: /Users/yumin/Library/Developer/CoreSimulator/Devices/463CDBAB-3C0A-4922-9A5D-6E1E4C985A9D/data/Containers/Data/Application/35AE0694-EA5D-4CCD-B016-BCB99D40D83E/Library/Application Support/workout_qa/workout_timer.png
+WORKOUT_SCREENSHOT: /Users/yumin/Library/Developer/CoreSimulator/Devices/463CDBAB-3C0A-4922-9A5D-6E1E4C985A9D/data/Containers/Data/Application/35AE0694-EA5D-4CCD-B016-BCB99D40D83E/Library/Application Support/workout_qa/personal_workout_timer.png
+WORKOUT_SCREENSHOT: /Users/yumin/Library/Developer/CoreSimulator/Devices/463CDBAB-3C0A-4922-9A5D-6E1E4C985A9D/data/Containers/Data/Application/35AE0694-EA5D-4CCD-B016-BCB99D40D83E/Library/Application Support/workout_qa/personal_workout_report.png
+WORKOUT_SCREENSHOT: /Users/yumin/Library/Developer/CoreSimulator/Devices/463CDBAB-3C0A-4922-9A5D-6E1E4C985A9D/data/Containers/Data/Application/35AE0694-EA5D-4CCD-B016-BCB99D40D83E/Library/Application Support/workout_qa/home_workout_resume.png
+HOME_EXECUTION_NATIVE: direct home study/workout return kept paused state, remaining time and existing records; both destination screens verified
+01:55 +1: (tearDownAll)
+01:55 +1: All tests passed!

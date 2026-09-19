@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:life_app/features/timer/timer_page.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:life_app/design/app_theme.dart';
 import 'package:life_app/design/design_tokens.dart';
@@ -12,11 +13,13 @@ import 'package:life_app/widgets/glass_card.dart';
 import 'package:life_app/widgets/page_frame.dart';
 
 class WorkoutNavigatorPage extends ConsumerStatefulWidget {
-  const WorkoutNavigatorPage({super.key});
+  const WorkoutNavigatorPage({super.key, this.returnToTimer = false});
 
-  static Route<void> route() {
+  final bool returnToTimer;
+
+  static Route<void> route({bool returnToTimer = false}) {
     return MaterialPageRoute<void>(
-      builder: (_) => const WorkoutNavigatorPage(),
+      builder: (_) => WorkoutNavigatorPage(returnToTimer: returnToTimer),
     );
   }
 
@@ -27,6 +30,53 @@ class WorkoutNavigatorPage extends ConsumerStatefulWidget {
 
 class _WorkoutNavigatorPageState extends ConsumerState<WorkoutNavigatorPage> {
   final Map<String, bool> _checklistState = {};
+  bool _starting = false;
+  bool _blocked = false;
+  String? _startError;
+
+  void _openTimer() {
+    if (widget.returnToTimer) {
+      Navigator.of(context).pop();
+    } else {
+      Navigator.of(context).pushReplacement<void, void>(MaterialPageRoute(
+          settings: const RouteSettings(name: '/workout-timer'),
+          builder: (_) => const TimerPage()));
+    }
+  }
+
+  Future<void> _start(
+      WorkoutNavigatorState selection, WorkoutNavigatorRoute route) async {
+    if (_starting) return;
+    setState(() {
+      _starting = true;
+      _blocked = false;
+      _startError = null;
+    });
+    try {
+      final controller = ref.read(timerControllerProvider.notifier);
+      if (await controller.hasUnfinishedExecution()) {
+        if (mounted) setState(() => _blocked = true);
+        return;
+      }
+      final started = await controller.startNavigatorWorkout(
+          route: route,
+          target: selection.target,
+          voiceGuidanceEnabled: selection.voiceGuidanceEnabled,
+          checklistCheckedCount:
+              _checklistState.values.where((value) => value).length);
+      if (!mounted) return;
+      if (!started) {
+        setState(() => _blocked = true);
+        return;
+      }
+      _openTimer();
+    } catch (_) {
+      if (mounted) setState(() => _startError = 'workout_start_failed');
+    } finally {
+      if (mounted) setState(() => _starting = false);
+    }
+  }
+
   List<_ChecklistItem> _checklistItems(AppLocalizations l10n) => [
         _ChecklistItem(
           id: 'hydrate',
@@ -63,10 +113,9 @@ class _WorkoutNavigatorPageState extends ConsumerState<WorkoutNavigatorPage> {
     );
     final localizedTips = localizedWorkoutNavigatorTips(localizedRoute, l10n);
     final theme = Theme.of(context);
-    final navigator = Navigator.of(context);
     final checklistItems = _checklistItems(l10n);
 
-    return Scaffold(
+    final page = Scaffold(
       appBar: AppBar(title: Text(l10n.tr('workoutNavigatorTitle'))),
       body: AppPageFrame(
         maxWidth: 960,
@@ -496,39 +545,24 @@ class _WorkoutNavigatorPageState extends ConsumerState<WorkoutNavigatorPage> {
                     label: Text(l10n.tr('workoutNavigatorOfflineButton')),
                   ),
                   const SizedBox(height: 8),
+                  if (_blocked) ...[
+                    Text(l10n.tr('workout_existing_execution'),
+                        key: const Key('workout-start-blocked')),
+                    OutlinedButton(
+                        key: const Key('workout-open-existing'),
+                        onPressed: _starting ? null : _openTimer,
+                        child: Text(l10n.tr('next_action_resume'))),
+                  ],
+                  if (_startError != null)
+                    Text(l10n.tr(_startError!),
+                        key: const Key('workout-start-error')),
                   SizedBox(
                     width: double.infinity,
                     child: FilledButton.icon(
-                      onPressed: () async {
-                        final target = navigatorState.target;
-                        final checked = _checklistState.entries
-                            .where((entry) => entry.value)
-                            .length;
-                        await AnalyticsService.logEvent(
-                          'workout_navigator_start_button',
-                          {
-                            'route_id': localizedRoute.id,
-                            'discipline': localizedRoute.discipline.name,
-                            'intensity': localizedRoute.intensity.name,
-                            'target_type': target.type.name,
-                            'target_value': target.value,
-                            'voice_guidance_enabled':
-                                navigatorState.voiceGuidanceEnabled,
-                            'checklist_checked_count': checked,
-                          },
-                        );
-                        await ref
-                            .read(timerControllerProvider.notifier)
-                            .startNavigatorWorkout(
-                              route: localizedRoute,
-                              target: target,
-                              voiceGuidanceEnabled:
-                                  navigatorState.voiceGuidanceEnabled,
-                              checklistCheckedCount: checked,
-                            );
-                        if (!mounted) return;
-                        navigator.pop();
-                      },
+                      key: const Key('workout-start'),
+                      onPressed: _starting || !navigatorState.isHydrated
+                          ? null
+                          : () => _start(navigatorState, localizedRoute),
                       icon: const Icon(Icons.play_arrow_rounded),
                       label: Text(l10n.tr('workoutNavigatorStartButton')),
                     ),
@@ -540,6 +574,9 @@ class _WorkoutNavigatorPageState extends ConsumerState<WorkoutNavigatorPage> {
         ),
       ),
     );
+    return PopScope(
+        canPop: !_starting,
+        child: AbsorbPointer(absorbing: _starting, child: page));
   }
 
   String _labelForIntensity(AppLocalizations l10n, WorkoutIntensity intensity) {
@@ -841,8 +878,10 @@ class _SliderTile extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            spacing: 12,
+            runSpacing: 8,
             children: [
               Text(label, style: Theme.of(context).textTheme.titleSmall),
               Text(
@@ -890,7 +929,7 @@ class _InfoBadge extends StatelessWidget {
         children: [
           Icon(icon, size: 18, color: AppTheme.brandPrimary),
           const SizedBox(width: 6),
-          Text(label),
+          Flexible(child: Text(label)),
         ],
       ),
     );

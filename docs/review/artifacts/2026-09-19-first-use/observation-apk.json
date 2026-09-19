@@ -1,0 +1,19 @@
+{
+  "file": "build/observation/lifeapp-observation-dev-20260919-first-use.apk",
+  "bytes": 178559012,
+  "sha256": "675aee056a6bd3620d26ce94a2cba9b0f1d6ddf5388419db66eb4b1f4c624d18",
+  "entrypoint": "lib/main.dart",
+  "flavor": "dev",
+  "mode": "debug",
+  "build_name": "0.9.0",
+  "build_number": 360921,
+  "identity": [
+    "package: name='com.ymcompany.lifeapp.dev' versionCode='360921' versionName='0.9.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+    "sdkVersion:'26'",
+    "targetSdkVersion:'36'",
+    "launchable-activity: name='com.ymcompany.lifeapp.MainActivity'  label='' icon=''"
+  ],
+  "source_commit": "355d74044103bccddb815c51e3fed33eb6c74e05",
+  "includes_uncommitted_changes": true,
+  "localization_assets_match_source": true
+}

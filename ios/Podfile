@@ -105,6 +105,12 @@ post_install do |installer|
       config.build_settings['SWIFT_VERSION'] = '5.0'
       config.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'
       config.build_settings['CLANG_WARN_NON_MODULAR_INCLUDE_IN_FRAMEWORK_MODULE'] = 'NO'
+      if target.name == 'permission_handler_apple'
+        # Timer Start requests notifications through permission_handler. Its
+        # Apple implementation defaults to disabled without this definition.
+        definitions = Array(config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] || '$(inherited)')
+        config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] = (definitions + ['PERMISSION_NOTIFICATIONS=1']).uniq
+      end
     end
   end
 end

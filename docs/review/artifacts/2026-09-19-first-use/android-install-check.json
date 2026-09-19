@@ -1,0 +1,20 @@
+{
+  "avd": "lifeapp_study_journey_20260919",
+  "android_api": "34",
+  "font_scale": "1.3",
+  "locales_checked": [
+    "ko-KR",
+    "en-US"
+  ],
+  "installed_apk_sha256": "675aee056a6bd3620d26ce94a2cba9b0f1d6ddf5388419db66eb4b1f4c624d18",
+  "matches_deliverable": true,
+  "checks": [
+    "cold launch",
+    "three onboarding pages",
+    "skip preset to home",
+    "open personal workout",
+    "full time unit and range displayed"
+  ],
+  "runtime_error_markers": [],
+  "physical_device_tested": false
+}
