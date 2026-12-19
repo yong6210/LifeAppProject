@@ -91,9 +91,13 @@ class UserContentBackupExtras implements BackupExtrasSource {
           entry.key.substring(_schedulePrefix.length): entry.value,
     };
     await _scheduleStore.importRaw(scheduleFiles);
+    // A restore replaces the journal too: no journal in the backup means an
+    // empty journal, not "keep what this device has".
     final journal = extras[_journalKey];
     if (journal != null) {
       await JournalStore.importRaw(journal);
+    } else {
+      await JournalStore.clear();
     }
     final lifePreferences = extras[_lifePreferencesKey];
     if (lifePreferences != null) {
@@ -154,6 +158,11 @@ class BackupService {
   final BackupExtrasSource? _extrasSource;
   final BackupPassphraseKdf passphraseKdf;
   static const _fileExtension = 'lifeappbackup';
+
+  /// Upper bounds for Argon2 settings read from a backup file.
+  static const int maxKdfMemoryKiB = 65536;
+  static const int maxKdfIterations = 10;
+  static const int maxKdfParallelism = 4;
 
   /// Version 1 encrypted the raw Isar file. Version 2 encrypts a JSON
   /// payload holding the Isar file plus [BackupExtrasSource] data. Version 3
@@ -342,12 +351,30 @@ class BackupService {
         if (passphrase == null || passphrase.isEmpty) {
           throw const BackupPassphraseRequired();
         }
+        // The manifest is read before AES-GCM can authenticate the file, so
+        // bound the Argon2 settings: a tampered file must not be able to
+        // make the phone allocate gigabytes or spin for minutes.
+        final memoryKiB = (kdf['memoryKiB'] as num?)?.toInt() ?? -1;
+        final iterations = (kdf['iterations'] as num?)?.toInt() ?? -1;
+        final parallelism = (kdf['parallelism'] as num?)?.toInt() ?? -1;
+        final salt = base64Decode(kdf['salt'] as String? ?? '');
+        if (kdf['name'] != 'argon2id' ||
+            memoryKiB < 8 ||
+            memoryKiB > maxKdfMemoryKiB ||
+            iterations < 1 ||
+            iterations > maxKdfIterations ||
+            parallelism < 1 ||
+            parallelism > maxKdfParallelism ||
+            salt.length < 8 ||
+            salt.length > 64) {
+          throw const FormatException('Unsupported backup key settings');
+        }
         key = await _deriveKey(
           passphrase: passphrase,
-          salt: base64Decode(kdf['salt'] as String),
-          memoryKiB: (kdf['memoryKiB'] as num).toInt(),
-          iterations: (kdf['iterations'] as num).toInt(),
-          parallelism: (kdf['parallelism'] as num).toInt(),
+          salt: salt,
+          memoryKiB: memoryKiB,
+          iterations: iterations,
+          parallelism: parallelism,
         );
       } else {
         key = await keyManager.obtainKey();
@@ -372,12 +399,14 @@ class BackupService {
           // Made before the switch to SQLite: `db` is an Isar file.
           await _restoreLegacyDatabaseBytes(dbBytes);
         }
-        final extras = (payload['extras'] as Map?)?.map(
-          (key, value) => MapEntry(key.toString(), value.toString()),
-        );
-        if (extras != null && extras.isNotEmpty) {
-          await _extrasSource?.importExtras(extras);
-        }
+        final extras =
+            (payload['extras'] as Map?)?.map(
+              (key, value) => MapEntry(key.toString(), value.toString()),
+            ) ??
+            const <String, String>{};
+        // Always import, even when empty, so data that was not in the
+        // backup does not survive the restore.
+        await _extrasSource?.importExtras(extras);
       } else {
         await _restoreLegacyDatabaseBytes(Uint8List.fromList(plainBytes));
       }

@@ -1,6 +1,6 @@
 import java.io.FileInputStream
-import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
+import java.time.Duration
+import java.time.Instant
 import java.util.Properties
 
 plugins {
@@ -32,13 +32,14 @@ android {
         (project.findProperty("LIFEAPP_VERSION_NAME") ?: env["LIFEAPP_VERSION_NAME"])
             ?.toString()
             ?.takeIf { it.isNotBlank() }
-    // yyMMddHH (예: 26121914) — 시간 단위까지 넣어 같은 날 여러 번 올려도 겹치지 않고,
-    // 예전 방식(100000 + yyMMdd)으로 올린 번호보다 항상 크다.
+    // 2020-01-01(UTC) 이후 지난 분(分). 빌드마다 1분 단위로 달라 같은 시간에 다시 올려도
+    // 겹치지 않고, 예전 방식(100000 + yyMMdd, 최대 약 109만)보다 항상 크다.
     // 직접 정하려면 LIFEAPP_VERSION_CODE를 준다.
-    val dateCode = LocalDateTime.now()
-        .format(DateTimeFormatter.ofPattern("yyMMddHH"))
-        .toInt()
-    val defaultVersionCode = dateCode
+    val minutesSince2020 = Duration.between(
+        Instant.parse("2020-01-01T00:00:00Z"),
+        Instant.now(),
+    ).toMinutes().toInt()
+    val defaultVersionCode = minutesSince2020
     // 버전 이름은 pubspec.yaml의 version을 따른다.
     val defaultVersionName = flutter.versionName
 

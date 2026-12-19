@@ -66,11 +66,16 @@ class ScheduleStore {
   }
 
   /// Restores files produced by [exportRaw]. Unknown names are ignored.
+  ///
+  /// A restore replaces what is on the device: a file the backup did not
+  /// contain is removed, so nothing outside the backup is kept.
   Future<void> importRaw(Map<String, String> files) async {
     for (final file in [await _entriesFile(), await _routinesFile()]) {
       final raw = files[p.basename(file.path)];
       if (raw != null) {
         await _writeAtomically(file, raw);
+      } else if (await file.exists()) {
+        await file.delete();
       }
     }
   }

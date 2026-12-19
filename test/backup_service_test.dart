@@ -323,4 +323,45 @@ void main() {
       },
     );
   });
+
+  test('restore replaces data outside Isar even when the backup has none',
+      () async {
+    final extras = _FakeExtrasSource();
+    final withExtras = BackupService(
+      keyManager: EncryptionKeyManager(storage: secureStorage),
+      settingsDataSource: dataSource,
+      readDatabaseBytes: () async => Uint8List.fromList(databaseBytes),
+      restoreDatabaseBytes: (bytes) async {
+        databaseBytes = Uint8List.fromList(bytes);
+      },
+      extrasSource: extras,
+    );
+
+    final backupFile = await withExtras.createEncryptedBackup();
+    await withExtras.restoreFromFile(backupFile);
+
+    // Called with an empty map, so the source clears what is on the device.
+    expect(extras.imported, isEmpty);
+    expect(extras.imported, isNotNull);
+  });
+
+  test('rejects a backup whose key settings are out of bounds', () async {
+    final cheap = BackupService(
+      keyManager: EncryptionKeyManager(storage: secureStorage),
+      settingsDataSource: dataSource,
+      readDatabaseBytes: () async => Uint8List.fromList(databaseBytes),
+      restoreDatabaseBytes: (_) async {},
+      passphraseKdf: const BackupPassphraseKdf(memoryKiB: 64, iterations: 1),
+    );
+    final backupFile = await cheap.createEncryptedBackup(passphrase: 'pass1234');
+    final manifest =
+        jsonDecode(await backupFile.readAsString()) as Map<String, dynamic>;
+    (manifest['kdf'] as Map<String, dynamic>)['memoryKiB'] = 1 << 30;
+    await backupFile.writeAsString(jsonEncode(manifest));
+
+    expect(
+      () => cheap.restoreFromFile(backupFile, passphrase: 'pass1234'),
+      throwsA(isA<FormatException>()),
+    );
+  });
 }
