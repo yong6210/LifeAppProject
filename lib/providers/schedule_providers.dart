@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:life_app/services/notification_service.dart';
 import 'package:life_app/services/schedule/schedule_models.dart';
 import 'package:life_app/services/schedule/schedule_store.dart';
 
@@ -37,10 +38,12 @@ class ScheduleState {
 
 class ScheduleController extends Notifier<ScheduleState> {
   late final ScheduleStore _store;
+  late final RoutineReminderSync _syncReminders;
 
   @override
   ScheduleState build() {
     _store = ref.watch(scheduleStoreProvider);
+    _syncReminders = ref.watch(routineReminderSyncProvider);
     Future<void>.microtask(_load);
     return ScheduleState.initial();
   }
@@ -55,12 +58,19 @@ class ScheduleController extends Notifier<ScheduleState> {
         isLoading: false,
         clearError: true,
       );
+      _scheduleReminders(state.entries);
     } catch (error) {
       state = state.copyWith(isLoading: false, error: error);
     }
   }
 
   Future<void> refresh() async => _load();
+
+  /// Reminders are best effort: a failure to schedule must never block
+  /// saving the user's to-dos.
+  void _scheduleReminders(List<ScheduleEntry> entries) {
+    _syncReminders(entries).catchError((Object _) {});
+  }
 
   Future<void> addOrUpdateEntry(ScheduleEntry entry) async {
     final entries = [...state.entries];
@@ -78,6 +88,7 @@ class ScheduleController extends Notifier<ScheduleState> {
       isLoading: false,
       clearError: true,
     );
+    _scheduleReminders(entries);
   }
 
   Future<void> deleteEntry(String id) async {
@@ -89,6 +100,7 @@ class ScheduleController extends Notifier<ScheduleState> {
       isLoading: false,
       clearError: true,
     );
+    _scheduleReminders(entries);
   }
 
   Future<void> addOrUpdateRoutine(CustomRoutine routine) async {
@@ -121,6 +133,14 @@ class ScheduleController extends Notifier<ScheduleState> {
     );
   }
 }
+
+typedef RoutineReminderSync = Future<void> Function(List<ScheduleEntry>);
+
+/// Schedules local notifications for to-dos and routines. Tests can
+/// override it with a no-op.
+final routineReminderSyncProvider = Provider<RoutineReminderSync>((ref) {
+  return NotificationService.syncRoutineReminders;
+});
 
 final scheduleStoreProvider = Provider<ScheduleStore>((ref) {
   return ScheduleStore();

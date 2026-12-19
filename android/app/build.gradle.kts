@@ -1,5 +1,5 @@
 import java.io.FileInputStream
-import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Properties
 
@@ -32,11 +32,15 @@ android {
         (project.findProperty("LIFEAPP_VERSION_NAME") ?: env["LIFEAPP_VERSION_NAME"])
             ?.toString()
             ?.takeIf { it.isNotBlank() }
-    val dateCode = LocalDate.now()
-        .format(DateTimeFormatter.ofPattern("yyMMdd"))
+    // yyMMddHH (예: 26121914) — 시간 단위까지 넣어 같은 날 여러 번 올려도 겹치지 않고,
+    // 예전 방식(100000 + yyMMdd)으로 올린 번호보다 항상 크다.
+    // 직접 정하려면 LIFEAPP_VERSION_CODE를 준다.
+    val dateCode = LocalDateTime.now()
+        .format(DateTimeFormatter.ofPattern("yyMMddHH"))
         .toInt()
-    val defaultVersionCode = 100_000 + dateCode
-    val defaultVersionName = "0.9.0"
+    val defaultVersionCode = dateCode
+    // 버전 이름은 pubspec.yaml의 version을 따른다.
+    val defaultVersionName = flutter.versionName
 
     defaultConfig {
         applicationId = "com.ymcompany.lifeapp"

@@ -30,7 +30,18 @@ class _SchedulePageState extends ConsumerState<SchedulePage> {
     final entries = [...scheduleState.entries]
       ..sort((a, b) => a.startTime.compareTo(b.startTime));
     final filteredEntries = _applyFilter(entries, today);
-    final taskEntries = filteredEntries.where(_isTaskEntry).toList();
+    final todayDate = DateTime(today.year, today.month, today.day);
+    // Finished one-off tasks from earlier days fold away so the list stays
+    // about today. The Done filter still shows them.
+    final taskEntries = filteredEntries
+        .where(_isTaskEntry)
+        .where(
+          (entry) =>
+              _filter == _ScheduleFilter.done ||
+              !entry.isCompleted ||
+              !entry.startTime.toLocal().isBefore(todayDate),
+        )
+        .toList();
     // Repeating entries are shown as today's occurrence only, ordered by
     // their time of day.
     final routineEntries = filteredEntries

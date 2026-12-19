@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -520,8 +521,11 @@ class AccountPage extends ConsumerWidget {
                                 },
                               ),
                             ),
-                            const SizedBox(height: 16),
-                            timerDiagnosticsAsync.when(
+                            // Timer accuracy diagnostics are a developer tool;
+                            // keep them out of the My tab in store builds.
+                            if (kDebugMode) const SizedBox(height: 16),
+                            if (kDebugMode)
+                              timerDiagnosticsAsync.when(
                               loading: () => const _LoadingCard(),
                               error: (error, _) => _ErrorCard(
                                 title: l10n.tr('account_diagnostics_title'),

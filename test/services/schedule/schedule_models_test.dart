@@ -1,10 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:life_app/services/schedule/schedule_models.dart';
 
-ScheduleEntry _routine(
-  ScheduleRepeatRule rule, {
-  Set<String>? completedDates,
-}) {
+ScheduleEntry _routine(ScheduleRepeatRule rule, {Set<String>? completedDates}) {
   // Monday, December 14, 2026, 07:00 local time.
   final start = DateTime(2026, 12, 14, 7);
   return ScheduleEntry(

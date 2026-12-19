@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:cryptography/cryptography.dart';
@@ -89,6 +90,33 @@ class UserContentBackupExtras implements BackupExtrasSource {
   }
 }
 
+/// Thrown when a backup was protected with a passphrase and none was given.
+class BackupPassphraseRequired implements Exception {
+  const BackupPassphraseRequired();
+}
+
+/// Thrown when a backup cannot be decrypted: a wrong passphrase, or a
+/// backup made without one on another device or before a reinstall.
+class BackupKeyMismatch implements Exception {
+  const BackupKeyMismatch({required this.usedPassphrase});
+
+  final bool usedPassphrase;
+}
+
+/// Argon2id settings for passphrase backups. The defaults follow OWASP's
+/// minimum recommendation; tests pass cheaper ones.
+class BackupPassphraseKdf {
+  const BackupPassphraseKdf({
+    this.memoryKiB = 19456,
+    this.iterations = 2,
+    this.parallelism = 1,
+  });
+
+  final int memoryKiB;
+  final int iterations;
+  final int parallelism;
+}
+
 class BackupService {
   BackupService({
     required this.keyManager,
@@ -96,6 +124,7 @@ class BackupService {
     Future<Uint8List> Function()? readDatabaseBytes,
     Future<void> Function(Uint8List bytes)? restoreDatabaseBytes,
     BackupExtrasSource? extrasSource,
+    this.passphraseKdf = const BackupPassphraseKdf(),
   }) : _settingsDataSource = settingsDataSource,
        _readDatabaseBytes = readDatabaseBytes ?? _defaultReadDatabaseBytes,
        _restoreDatabaseBytes =
@@ -107,6 +136,7 @@ class BackupService {
   final Future<Uint8List> Function() _readDatabaseBytes;
   final Future<void> Function(Uint8List bytes) _restoreDatabaseBytes;
   final BackupExtrasSource? _extrasSource;
+  final BackupPassphraseKdf passphraseKdf;
   static const _fileExtension = 'lifeappbackup';
 
   /// Version 1 encrypted the raw Isar file. Version 2 encrypts a JSON
@@ -115,7 +145,36 @@ class BackupService {
 
   String get backupFileExtension => _fileExtension;
 
-  Future<File> createEncryptedBackup() async {
+  Future<SecretKey> _deriveKey({
+    required String passphrase,
+    required List<int> salt,
+    required int memoryKiB,
+    required int iterations,
+    required int parallelism,
+  }) {
+    final argon2 = Argon2id(
+      memory: memoryKiB,
+      iterations: iterations,
+      parallelism: parallelism,
+      hashLength: 32,
+    );
+    return argon2.deriveKeyFromPassword(password: passphrase, nonce: salt);
+  }
+
+  /// Whether restoring [backupFile] needs the passphrase chosen at backup.
+  Future<bool> requiresPassphrase(File backupFile) async {
+    final manifestMap =
+        jsonDecode(await backupFile.readAsString()) as Map<String, dynamic>;
+    return manifestMap['kdf'] is Map;
+  }
+
+  /// Creates an encrypted backup file.
+  ///
+  /// Without [passphrase] the key stays in this device's secure storage, so
+  /// the file can only be restored on this install. With a passphrase the
+  /// key is derived from it (Argon2id), so the file can be restored on a new
+  /// phone.
+  Future<File> createEncryptedBackup({String? passphrase}) async {
     return AnalyticsService.traceAsync<File>('backup_create', () async {
       File? backupFile;
       try {
@@ -127,7 +186,17 @@ class BackupService {
         final settings = await _settingsDataSource.ensure();
         final now = DateTime.now().toUtc();
         final algorithm = AesGcm.with256bits();
-        final key = await keyManager.obtainKey();
+        final usePassphrase = passphrase != null && passphrase.isNotEmpty;
+        final salt = usePassphrase ? _randomBytes(16) : const <int>[];
+        final key = usePassphrase
+            ? await _deriveKey(
+                passphrase: passphrase!,
+                salt: salt,
+                memoryKiB: passphraseKdf.memoryKiB,
+                iterations: passphraseKdf.iterations,
+                parallelism: passphraseKdf.parallelism,
+              )
+            : await keyManager.obtainKey();
         final nonce = algorithm.newNonce();
         final extras = await _extrasSource?.exportExtras() ?? const {};
         final payload = utf8.encode(
@@ -146,6 +215,14 @@ class BackupService {
           'nonce': base64Encode(nonce),
           'ciphertext': base64Encode(secretBox.cipherText),
           'mac': base64Encode(secretBox.mac.bytes),
+          if (usePassphrase)
+            'kdf': {
+              'name': 'argon2id',
+              'memoryKiB': passphraseKdf.memoryKiB,
+              'iterations': passphraseKdf.iterations,
+              'parallelism': passphraseKdf.parallelism,
+              'salt': base64Encode(salt),
+            },
         };
 
         final sanitizedTimestamp = now.toIso8601String().replaceAll(':', '-');
@@ -223,7 +300,7 @@ class BackupService {
     });
   }
 
-  Future<void> restoreFromFile(File backupFile) async {
+  Future<void> restoreFromFile(File backupFile, {String? passphrase}) async {
     await AnalyticsService.traceAsync<void>('backup_restore', () async {
       final manifestMap =
           jsonDecode(await backupFile.readAsString()) as Map<String, dynamic>;
@@ -234,8 +311,28 @@ class BackupService {
       final secretBox = SecretBox(cipherText, nonce: nonce, mac: Mac(macBytes));
 
       final algorithm = AesGcm.with256bits();
-      final key = await keyManager.obtainKey();
-      final plainBytes = await algorithm.decrypt(secretBox, secretKey: key);
+      final kdf = manifestMap['kdf'];
+      final SecretKey key;
+      if (kdf is Map) {
+        if (passphrase == null || passphrase.isEmpty) {
+          throw const BackupPassphraseRequired();
+        }
+        key = await _deriveKey(
+          passphrase: passphrase,
+          salt: base64Decode(kdf['salt'] as String),
+          memoryKiB: (kdf['memoryKiB'] as num).toInt(),
+          iterations: (kdf['iterations'] as num).toInt(),
+          parallelism: (kdf['parallelism'] as num).toInt(),
+        );
+      } else {
+        key = await keyManager.obtainKey();
+      }
+      final List<int> plainBytes;
+      try {
+        plainBytes = await algorithm.decrypt(secretBox, secretKey: key);
+      } on SecretBoxAuthenticationError {
+        throw BackupKeyMismatch(usedPassphrase: kdf is Map);
+      }
       final version = (manifestMap['version'] as num?)?.toInt() ?? 1;
 
       if (version >= 2) {
@@ -318,6 +415,11 @@ class BackupService {
       settings.backupHistory.removeLast();
     }
   }
+}
+
+List<int> _randomBytes(int length) {
+  final random = Random.secure();
+  return List<int>.generate(length, (_) => random.nextInt(256));
 }
 
 Future<Uint8List> _defaultReadDatabaseBytes() async {

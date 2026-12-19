@@ -188,4 +188,87 @@ void main() {
 
     expect(String.fromCharCodes(databaseBytes), 'legacy-db');
   });
+
+  group('passphrase backups', () {
+    late BackupService cheap;
+
+    setUp(() {
+      cheap = BackupService(
+        keyManager: EncryptionKeyManager(storage: secureStorage),
+        settingsDataSource: dataSource,
+        readDatabaseBytes: () async => Uint8List.fromList(databaseBytes),
+        restoreDatabaseBytes: (bytes) async {
+          databaseBytes = Uint8List.fromList(bytes);
+        },
+        // Cheap settings keep the test fast; the app uses the defaults.
+        passphraseKdf: const BackupPassphraseKdf(memoryKiB: 64, iterations: 1),
+      );
+    });
+
+    test('restores on another device with the passphrase', () async {
+      final backupFile = await cheap.createEncryptedBackup(
+        passphrase: 'correct horse',
+      );
+      expect(await cheap.requiresPassphrase(backupFile), isTrue);
+
+      // A new phone: empty secure storage, so a different device key.
+      final otherDevice = BackupService(
+        keyManager: EncryptionKeyManager(storage: _FakeSecureStorage()),
+        settingsDataSource: dataSource,
+        readDatabaseBytes: () async => Uint8List(0),
+        restoreDatabaseBytes: (bytes) async {
+          databaseBytes = Uint8List.fromList(bytes);
+        },
+      );
+      databaseBytes = Uint8List.fromList('mutated-db'.codeUnits);
+
+      await otherDevice.restoreFromFile(backupFile, passphrase: 'correct horse');
+
+      expect(String.fromCharCodes(databaseBytes), 'initial-db');
+    });
+
+    test('asks for the passphrase and rejects a wrong one', () async {
+      final backupFile = await cheap.createEncryptedBackup(
+        passphrase: 'correct horse',
+      );
+
+      expect(
+        () => cheap.restoreFromFile(backupFile),
+        throwsA(isA<BackupPassphraseRequired>()),
+      );
+      expect(
+        () => cheap.restoreFromFile(backupFile, passphrase: 'wrong'),
+        throwsA(
+          isA<BackupKeyMismatch>().having(
+            (e) => e.usedPassphrase,
+            'usedPassphrase',
+            isTrue,
+          ),
+        ),
+      );
+    });
+
+    test('a device-key backup on another device reports the mismatch', () async {
+      final backupFile = await service.createEncryptedBackup();
+      expect(await service.requiresPassphrase(backupFile), isFalse);
+
+      final otherDevice = BackupService(
+        keyManager: EncryptionKeyManager(storage: _FakeSecureStorage()),
+        settingsDataSource: dataSource,
+        readDatabaseBytes: () async => Uint8List(0),
+        restoreDatabaseBytes: (_) async {},
+      );
+
+      expect(
+        () => otherDevice.restoreFromFile(backupFile),
+        throwsA(
+          isA<BackupKeyMismatch>().having(
+            (e) => e.usedPassphrase,
+            'usedPassphrase',
+            isFalse,
+          ),
+        ),
+      );
+    });
+  });
 }
