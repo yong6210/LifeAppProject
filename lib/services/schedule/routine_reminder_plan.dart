@@ -68,21 +68,20 @@ class RoutineReminderPlan {
     }
 
     for (final entry in sorted) {
+      if (entry.archived || !entry.reminderEnabled) continue;
       switch (entry.repeatRule) {
         case ScheduleRepeatRule.none:
           final start = entry.startTime.toLocal();
-          if (!entry.isCompleted && start.isAfter(now)) {
+          if (entry.hasDueDate && !entry.isCompleted && start.isAfter(now)) {
             add(entry, start, RoutineReminderRepeat.once);
           }
         case ScheduleRepeatRule.daily:
           add(entry, _nextOccurrence(entry, now), RoutineReminderRepeat.daily);
         case ScheduleRepeatRule.weekdays:
         case ScheduleRepeatRule.weekend:
+        case ScheduleRepeatRule.custom:
           // One weekly notification per scheduled weekday.
-          final days = entry.repeatRule == ScheduleRepeatRule.weekdays
-              ? const [1, 2, 3, 4, 5]
-              : const [6, 7];
-          for (final weekday in days) {
+          for (final weekday in entry.repeatWeekdays) {
             add(
               entry,
               _nextOnWeekday(entry, weekday, now),

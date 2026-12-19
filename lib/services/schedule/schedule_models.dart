@@ -1,6 +1,42 @@
 import 'dart:convert';
 
-enum ScheduleRepeatRule { none, daily, weekdays, weekend }
+enum ScheduleRepeatRule {
+  none,
+  daily,
+  weekdays,
+  weekend,
+
+  /// Repeats on the days listed in [ScheduleEntry.weekdays].
+  custom,
+}
+
+/// Part of the day a routine belongs to. The Today screen groups routines
+/// by it, so a routine without a reminder still has a place in the day.
+enum ScheduleTimeSlot {
+  morning,
+  day,
+  evening,
+  night,
+  anytime;
+
+  /// Slot that a legacy entry falls into, from its start time.
+  static ScheduleTimeSlot fromHour(int hour) {
+    if (hour >= 5 && hour < 11) return ScheduleTimeSlot.morning;
+    if (hour >= 11 && hour < 17) return ScheduleTimeSlot.day;
+    if (hour >= 17 && hour < 21) return ScheduleTimeSlot.evening;
+    return ScheduleTimeSlot.night;
+  }
+
+  /// Hour used as the start time when the user picks a slot without an
+  /// exact reminder time. It only orders entries inside the slot.
+  int get defaultHour => switch (this) {
+    ScheduleTimeSlot.morning => 8,
+    ScheduleTimeSlot.day => 13,
+    ScheduleTimeSlot.evening => 19,
+    ScheduleTimeSlot.night => 22,
+    ScheduleTimeSlot.anytime => 12,
+  };
+}
 
 /// Local calendar day key such as `2026-12-19`.
 ///
@@ -40,11 +76,27 @@ class ScheduleEntry {
     this.isCompleted = false,
     Set<String>? completedDates,
     this.notes,
+    List<int>? weekdays,
+    ScheduleTimeSlot? timeSlot,
+    this.reminderEnabled = true,
+    this.archived = false,
+    this.timerMinutes,
+    this.hasDueDate = true,
+    this.completedAt,
     DateTime? createdAt,
     DateTime? updatedAt,
-  })  : completedDates = Set.unmodifiable(completedDates ?? const <String>{}),
-        createdAt = createdAt ?? DateTime.now().toUtc(),
-        updatedAt = updatedAt ?? DateTime.now().toUtc();
+  }) : completedDates = Set.unmodifiable(completedDates ?? const <String>{}),
+       weekdays = List.unmodifiable(
+         ((weekdays ?? const <int>[])
+               .where((d) => d >= 1 && d <= 7)
+               .toSet()
+               .toList())
+           ..sort(),
+       ),
+       timeSlot =
+           timeSlot ?? ScheduleTimeSlot.fromHour(startTime.toLocal().hour),
+       createdAt = createdAt ?? DateTime.now().toUtc(),
+       updatedAt = updatedAt ?? DateTime.now().toUtc();
 
   factory ScheduleEntry.fromJson(Map<String, dynamic> json) {
     final repeatRule = _enumByName(
@@ -55,8 +107,7 @@ class ScheduleEntry {
     final updatedAt = DateTime.tryParse(json['updatedAt'] as String? ?? '');
     final legacyCompleted = json['isCompleted'] as bool? ?? false;
     final completedDates = <String>{
-      ...((json['completedDates'] as List?) ?? const [])
-          .whereType<String>(),
+      ...((json['completedDates'] as List?) ?? const []).whereType<String>(),
     };
 
     // Files written before per-day completion stored a single flag for
@@ -84,6 +135,23 @@ class ScheduleEntry {
       isCompleted: repeatRule == ScheduleRepeatRule.none && legacyCompleted,
       completedDates: completedDates,
       notes: json['notes'] as String?,
+      weekdays: ((json['weekdays'] as List?) ?? const [])
+          .whereType<num>()
+          .map((d) => d.toInt())
+          .toList(),
+      timeSlot: json.containsKey('timeSlot')
+          ? _enumByName(
+              ScheduleTimeSlot.values,
+              json['timeSlot'],
+              ScheduleTimeSlot.anytime,
+            )
+          : null,
+      // Entries saved before reminders became optional always had one.
+      reminderEnabled: json['reminderEnabled'] as bool? ?? true,
+      archived: json['archived'] as bool? ?? false,
+      timerMinutes: (json['timerMinutes'] as num?)?.toInt(),
+      hasDueDate: json['hasDueDate'] as bool? ?? true,
+      completedAt: DateTime.tryParse(json['completedAt'] as String? ?? ''),
       createdAt: DateTime.tryParse(json['createdAt'] as String? ?? ''),
       updatedAt: updatedAt,
     );
@@ -96,6 +164,7 @@ class ScheduleEntry {
   final String routineId;
   final ScheduleRoutineType routineType;
   final ScheduleRepeatRule repeatRule;
+
   /// Completion of a one-off task. Repeating entries use [completedDates].
   final bool isCompleted;
 
@@ -103,10 +172,45 @@ class ScheduleEntry {
   /// completed.
   final Set<String> completedDates;
   final String? notes;
+
+  /// Days of the week ([DateTime.monday] to [DateTime.sunday]) for
+  /// [ScheduleRepeatRule.custom].
+  final List<int> weekdays;
+
+  /// Part of the day the entry is grouped under.
+  final ScheduleTimeSlot timeSlot;
+
+  /// Whether a notification fires at [startTime]. When false, [startTime]
+  /// only orders the entry inside its [timeSlot].
+  final bool reminderEnabled;
+
+  /// Archived routines leave the Today screen but keep their history.
+  final bool archived;
+
+  /// Length of the routine's built-in timer, if it has one.
+  final int? timerMinutes;
+
+  /// False for a one-off to-do without a date. Such a to-do stays on the
+  /// Today screen until it is done.
+  final bool hasDueDate;
+
+  /// When a one-off to-do was checked, so the Today screen can tidy it away
+  /// the next day.
+  final DateTime? completedAt;
   final DateTime createdAt;
   final DateTime updatedAt;
 
   bool get isRepeating => repeatRule != ScheduleRepeatRule.none;
+
+  /// Days of the week this entry repeats on, from [DateTime.monday] (1) to
+  /// [DateTime.sunday] (7). Empty for one-off entries.
+  List<int> get repeatWeekdays => switch (repeatRule) {
+    ScheduleRepeatRule.none => const [],
+    ScheduleRepeatRule.daily => const [1, 2, 3, 4, 5, 6, 7],
+    ScheduleRepeatRule.weekdays => const [1, 2, 3, 4, 5],
+    ScheduleRepeatRule.weekend => const [6, 7],
+    ScheduleRepeatRule.custom => weekdays,
+  };
 
   /// Whether this entry should appear on the given local [day].
   bool occursOn(DateTime day) {
@@ -114,14 +218,7 @@ class ScheduleEntry {
     final firstDay = _localDateOnly(startTime);
     if (!isRepeating) return target == firstDay;
     if (target.isBefore(firstDay)) return false;
-    final isWeekend =
-        target.weekday == DateTime.saturday || target.weekday == DateTime.sunday;
-    return switch (repeatRule) {
-      ScheduleRepeatRule.none => target == firstDay,
-      ScheduleRepeatRule.daily => true,
-      ScheduleRepeatRule.weekdays => !isWeekend,
-      ScheduleRepeatRule.weekend => isWeekend,
-    };
+    return repeatWeekdays.contains(target.weekday);
   }
 
   /// Whether the entry counts as done on the given local [day].
@@ -134,7 +231,12 @@ class ScheduleEntry {
   ScheduleEntry withCompletionOn(DateTime day, bool done, {DateTime? now}) {
     final stamp = (now ?? DateTime.now()).toUtc();
     if (!isRepeating) {
-      return copyWith(isCompleted: done, updatedAt: stamp);
+      return ScheduleEntry.fromJson({
+        ...toJson(),
+        'isCompleted': done,
+        'completedAt': done ? stamp.toIso8601String() : null,
+        'updatedAt': stamp.toIso8601String(),
+      });
     }
     final key = scheduleDateKey(day);
     final next = {...completedDates};
@@ -183,6 +285,51 @@ class ScheduleEntry {
     return streak;
   }
 
+  /// Longest run of consecutive completed scheduled days up to [today].
+  /// Today only ends a run once it is over, so an unchecked today does not
+  /// count as a miss yet.
+  int bestStreakAsOf(DateTime today) {
+    if (!isRepeating) return 0;
+    final end = _localDateOnly(today);
+    var cursor = _localDateOnly(startTime);
+    var best = 0;
+    var run = 0;
+    while (!cursor.isAfter(end)) {
+      if (occursOn(cursor)) {
+        if (isCompletedOn(cursor)) {
+          run++;
+          if (run > best) best = run;
+        } else if (cursor != end) {
+          run = 0;
+        }
+      }
+      cursor = DateTime(cursor.year, cursor.month, cursor.day + 1);
+    }
+    return best;
+  }
+
+  /// Completed and scheduled day counts between [from] and [today]
+  /// (inclusive). An unchecked [today] is left out because the day is not
+  /// over yet.
+  ({int done, int scheduled}) completionBetween(DateTime from, DateTime today) {
+    if (!isRepeating) return (done: 0, scheduled: 0);
+    final end = _localDateOnly(today);
+    var cursor = _localDateOnly(from);
+    var done = 0;
+    var scheduled = 0;
+    while (!cursor.isAfter(end)) {
+      if (occursOn(cursor)) {
+        final completed = isCompletedOn(cursor);
+        if (cursor != end || completed) {
+          scheduled++;
+          if (completed) done++;
+        }
+      }
+      cursor = DateTime(cursor.year, cursor.month, cursor.day + 1);
+    }
+    return (done: done, scheduled: scheduled);
+  }
+
   ScheduleEntry copyWith({
     String? id,
     DateTime? startTime,
@@ -194,6 +341,13 @@ class ScheduleEntry {
     bool? isCompleted,
     Set<String>? completedDates,
     String? notes,
+    List<int>? weekdays,
+    ScheduleTimeSlot? timeSlot,
+    bool? reminderEnabled,
+    bool? archived,
+    int? timerMinutes,
+    bool clearTimer = false,
+    bool? hasDueDate,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) {
@@ -208,6 +362,13 @@ class ScheduleEntry {
       isCompleted: isCompleted ?? this.isCompleted,
       completedDates: completedDates ?? this.completedDates,
       notes: notes ?? this.notes,
+      weekdays: weekdays ?? this.weekdays,
+      timeSlot: timeSlot ?? this.timeSlot,
+      reminderEnabled: reminderEnabled ?? this.reminderEnabled,
+      archived: archived ?? this.archived,
+      timerMinutes: clearTimer ? null : (timerMinutes ?? this.timerMinutes),
+      hasDueDate: hasDueDate ?? this.hasDueDate,
+      completedAt: completedAt,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );
@@ -225,6 +386,13 @@ class ScheduleEntry {
       'isCompleted': isCompleted,
       'completedDates': (completedDates.toList()..sort()),
       'notes': notes,
+      'weekdays': weekdays,
+      'timeSlot': timeSlot.name,
+      'reminderEnabled': reminderEnabled,
+      'archived': archived,
+      'timerMinutes': timerMinutes,
+      'hasDueDate': hasDueDate,
+      'completedAt': completedAt?.toIso8601String(),
       'createdAt': createdAt.toIso8601String(),
       'updatedAt': updatedAt.toIso8601String(),
     };
@@ -241,8 +409,8 @@ class CustomRoutine {
     this.segments = const [],
     DateTime? createdAt,
     DateTime? updatedAt,
-  })  : createdAt = createdAt ?? DateTime.now().toUtc(),
-        updatedAt = updatedAt ?? DateTime.now().toUtc();
+  }) : createdAt = createdAt ?? DateTime.now().toUtc(),
+       updatedAt = updatedAt ?? DateTime.now().toUtc();
 
   factory CustomRoutine.fromJson(Map<String, dynamic> json) {
     return CustomRoutine(
@@ -251,7 +419,8 @@ class CustomRoutine {
       durationMinutes: (json['durationMinutes'] as num).toInt(),
       description: json['description'] as String?,
       audioAsset: json['audioAsset'] as String?,
-      segments: (json['segments'] as List?)
+      segments:
+          (json['segments'] as List?)
               ?.map(
                 (item) => RoutineSegment.fromJson(
                   Map<String, dynamic>.from(item as Map),
