@@ -332,7 +332,9 @@ class _SchedulePageState extends ConsumerState<SchedulePage> {
                       initialSelection: repeatRule,
                       label: Text(l10n.tr('schedule_field_repeat')),
                       dropdownMenuEntries: [
-                        for (final rule in ScheduleRepeatRule.values)
+                        for (final rule in ScheduleRepeatRule.values.where(
+                          (rule) => rule != ScheduleRepeatRule.custom,
+                        ))
                           DropdownMenuEntry(
                             value: rule,
                             label: l10n.tr('schedule_repeat_${rule.name}'),

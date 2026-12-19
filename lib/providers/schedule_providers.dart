@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:life_app/providers/day_settings_providers.dart';
 import 'package:life_app/services/notification_service.dart';
 import 'package:life_app/services/schedule/schedule_models.dart';
 import 'package:life_app/services/schedule/schedule_store.dart';
@@ -44,6 +45,11 @@ class ScheduleController extends Notifier<ScheduleState> {
   ScheduleState build() {
     _store = ref.watch(scheduleStoreProvider);
     _syncReminders = ref.watch(routineReminderSyncProvider);
+    // The switch loads its saved value asynchronously, so the first sync can
+    // run with the default. Re-apply whenever the value changes.
+    ref.listen<bool>(routineRemindersEnabledProvider, (previous, next) {
+      if (previous != next) _scheduleReminders(state.entries);
+    });
     Future<void>.microtask(_load);
     return ScheduleState.initial();
   }
@@ -69,7 +75,35 @@ class ScheduleController extends Notifier<ScheduleState> {
   /// Reminders are best effort: a failure to schedule must never block
   /// saving the user's to-dos.
   void _scheduleReminders(List<ScheduleEntry> entries) {
-    _syncReminders(entries).catchError((Object _) {});
+    final enabled = ref.read(routineRemindersEnabledProvider);
+    _syncReminders(enabled ? entries : const []).catchError((Object _) {});
+  }
+
+  /// Re-applies reminders, for example after the global switch changed.
+  void resyncReminders() => _scheduleReminders(state.entries);
+
+  /// Checks or unchecks [entry] for the given [day] and saves it.
+  Future<void> setCompletion(ScheduleEntry entry, DateTime day, bool done) {
+    final current = state.entries.firstWhere(
+      (item) => item.id == entry.id,
+      orElse: () => entry,
+    );
+    return addOrUpdateEntry(current.withCompletionOn(day, done));
+  }
+
+  /// Adds several entries with a single save, for the starter routines.
+  Future<void> addEntries(List<ScheduleEntry> newEntries) async {
+    if (newEntries.isEmpty) return;
+    final entries = [...state.entries, ...newEntries]
+      ..sort((a, b) => a.startTime.compareTo(b.startTime));
+    state = state.copyWith(entries: entries, isLoading: true);
+    await _store.saveEntries(entries);
+    state = state.copyWith(
+      entries: entries,
+      isLoading: false,
+      clearError: true,
+    );
+    _scheduleReminders(entries);
   }
 
   Future<void> addOrUpdateEntry(ScheduleEntry entry) async {

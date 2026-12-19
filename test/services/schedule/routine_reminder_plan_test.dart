@@ -98,4 +98,47 @@ void main() {
       isTrue,
     );
   });
+
+  group('redesign fields', () {
+    test('custom weekdays get one weekly reminder per chosen day', () {
+      final entry = ScheduleEntry(
+        id: 'recycling',
+        title: 'recycling',
+        startTime: DateTime(2026, 12, 1, 20),
+        endTime: DateTime(2026, 12, 1, 20, 30),
+        routineId: 'custom_manual',
+        repeatRule: ScheduleRepeatRule.custom,
+        weekdays: const [3, 6],
+      );
+      final plan = RoutineReminderPlan.build([entry], now: now);
+      expect(plan, hasLength(2));
+      expect(
+        plan.map((r) => r.firstFireAt),
+        containsAll([DateTime(2026, 12, 19, 20), DateTime(2026, 12, 23, 20)]),
+      );
+      expect(
+        plan.every((r) => r.repeat == RoutineReminderRepeat.weekly),
+        isTrue,
+      );
+    });
+
+    test('no reminder for archived, reminder-off or undated entries', () {
+      final base = _entry(
+        'a',
+        ScheduleRepeatRule.daily,
+        start: DateTime(2026, 12, 1, 21),
+      );
+      final plan = RoutineReminderPlan.build([
+        base.copyWith(id: 'archived', archived: true),
+        base.copyWith(id: 'quiet', reminderEnabled: false),
+        _entry(
+          'undated',
+          ScheduleRepeatRule.none,
+          start: DateTime(2026, 12, 19, 21),
+        ).copyWith(hasDueDate: false),
+        base.copyWith(id: 'kept'),
+      ], now: now);
+      expect(plan.map((r) => r.entryId), ['kept']);
+    });
+  });
 }
