@@ -7,6 +7,7 @@ import 'package:life_app/design/ui_tokens.dart';
 import 'package:life_app/features/journal/journal_entry.dart';
 import 'package:life_app/l10n/app_localizations.dart';
 import 'package:life_app/providers/journal_providers.dart';
+import 'package:life_app/providers/feature_flags.dart';
 import 'package:life_app/services/journal/life_buddy_comment_service.dart';
 import 'package:life_app/widgets/app_state_widgets.dart';
 import 'package:life_app/widgets/glass_card.dart';
@@ -43,7 +44,10 @@ class _JournalPageState extends ConsumerState<JournalPage> {
   Widget build(BuildContext context) {
     final entriesAsync = ref.watch(journalEntriesProvider);
     final summaryAsync = ref.watch(journalSummaryProvider);
-    final commentAsync = ref.watch(journalBuddyCommentProvider);
+    final buddyEnabled = ref.watch(communityAndBuddyEnabledProvider);
+    final commentAsync = buddyEnabled
+        ? ref.watch(journalBuddyCommentProvider)
+        : const AsyncValue<LifeBuddyComment?>.data(null);
     final entries = entriesAsync.asData?.value ?? const <JournalEntry>[];
     final entryMap = <DateTime, JournalEntry>{
       for (final entry in entries) DateUtils.dateOnly(entry.date): entry,
@@ -201,12 +205,14 @@ class _JournalPageState extends ConsumerState<JournalPage> {
                         summary: summaryAsync,
                         onRetry: () => ref.invalidate(journalSummaryProvider),
                       ),
-                      const SizedBox(height: 16),
-                      _BuddyCommentCard(
-                        comment: commentAsync,
-                        onRetry: () =>
-                            ref.invalidate(journalBuddyCommentProvider),
-                      ),
+                      if (buddyEnabled) ...[
+                        const SizedBox(height: 16),
+                        _BuddyCommentCard(
+                          comment: commentAsync,
+                          onRetry: () =>
+                              ref.invalidate(journalBuddyCommentProvider),
+                        ),
+                      ],
                       const SizedBox(height: 24),
                       const Divider(),
                       Text('Timeline',
@@ -285,7 +291,9 @@ class _JournalPageState extends ConsumerState<JournalPage> {
   void _handleTimelineTap(JournalEntry entry, List<JournalEntry> allEntries) {
     _handleDateSelected(entry.date);
     const engine = LifeBuddyCommentEngine();
-    final comment = engine.generate(allEntries);
+    final comment = ref.read(communityAndBuddyEnabledProvider)
+        ? engine.generate(allEntries)
+        : null;
     final suggestions = _suggestionsForEntry(entry);
     _showEntryDetailSheet(entry, comment, suggestions);
   }

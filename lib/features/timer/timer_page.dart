@@ -22,6 +22,7 @@ import 'package:life_app/services/analytics/analytics_service.dart';
 import 'package:life_app/services/analytics/growth_kpi_events.dart';
 import 'package:life_app/features/backup/backup_page.dart';
 import 'package:life_app/features/community/community_challenges_page.dart';
+import 'package:life_app/widgets/community_buddy_gate.dart';
 import 'package:life_app/features/stats/stats_page.dart';
 import 'package:life_app/features/workout/workout_navigator_page.dart';
 import 'package:life_app/features/workout/models/workout_navigator_models.dart';
@@ -980,17 +981,19 @@ class _TimerPageState extends ConsumerState<TimerPage> {
                 );
               },
             ),
-            IconButton(
-              tooltip: l10n.tr('community_title'),
-              icon: const Icon(Icons.groups_rounded),
-              onPressed: () async {
-                await Navigator.push<void>(
-                  context,
-                  MaterialPageRoute<void>(
-                    builder: (_) => const CommunityChallengesPage(),
-                  ),
-                );
-              },
+            CommunityBuddyGate(
+              child: IconButton(
+                tooltip: l10n.tr('community_title'),
+                icon: const Icon(Icons.groups_rounded),
+                onPressed: () async {
+                  await Navigator.push<void>(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) => const CommunityChallengesPage(),
+                    ),
+                  );
+                },
+              ),
             ),
           ],
         ),
