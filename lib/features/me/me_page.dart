@@ -64,14 +64,11 @@ class MePage extends ConsumerWidget {
                   hint: l10n.tr('life_me_reminders_hint'),
                   trailing: Switch(
                     value: remindersOn,
-                    onChanged: (value) async {
-                      await ref
-                          .read(routineRemindersEnabledProvider.notifier)
-                          .set(value);
-                      ref
-                          .read(scheduleControllerProvider.notifier)
-                          .resyncReminders();
-                    },
+                    // The schedule controller re-applies reminders when
+                    // this value changes.
+                    onChanged: (value) => ref
+                        .read(routineRemindersEnabledProvider.notifier)
+                        .set(value),
                   ),
                 ),
               ],

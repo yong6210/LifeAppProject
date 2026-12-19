@@ -15,6 +15,7 @@ import 'package:life_app/l10n/app_localizations.dart';
 import 'package:life_app/providers/day_settings_providers.dart';
 import 'package:life_app/providers/journal_providers.dart';
 import 'package:life_app/providers/schedule_providers.dart';
+import 'package:life_app/services/schedule/logical_day.dart';
 import 'package:life_app/services/schedule/schedule_models.dart';
 
 /// "오늘": the screen the app opens on. Today's routines grouped by part of
@@ -501,7 +502,13 @@ class _JournalCard extends ConsumerWidget {
     final l10n = context.l10n;
     final c = LifeColors.of(context);
     final latest = ref.watch(latestJournalEntryProvider).asData?.value;
-    final JournalEntry? entry = latest != null && _sameDay(latest.date, today)
+    final dayStart = ref.watch(dayStartHourProvider);
+    // The journal dates entries by the clock, so one written at 1 AM has the
+    // next calendar date while Today still shows the previous day.
+    final JournalEntry? entry =
+        latest != null &&
+            (_sameDay(latest.date, today) ||
+                logicalDay(latest.date, dayStart) == today)
         ? latest
         : null;
     final note = entry?.notes?.trim();

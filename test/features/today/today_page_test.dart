@@ -156,4 +156,23 @@ void main() {
     final saved = store.entries.firstWhere((e) => e.id == 'recycle');
     expect(saved.isCompletedOn(today), isFalse);
   });
+
+  testWidgets('a journal entry written after midnight counts for the day', (
+    tester,
+  ) async {
+    await pumpLife(
+      tester,
+      const TodayPage(),
+      store: seeded(),
+      now: DateTime(2026, 12, 20, 1),
+      latestJournal: JournalEntry(
+        id: 'j',
+        date: DateTime(2026, 12, 20, 0, 50),
+        mood: '피곤해요',
+        sleepHours: 6,
+      ),
+    );
+    await tester.scrollUntilVisible(find.text('오늘 기록: 피곤해요'), 200);
+    expect(find.text('오늘 기록: 피곤해요'), findsOneWidget);
+  });
 }

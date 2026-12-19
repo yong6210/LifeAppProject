@@ -45,6 +45,11 @@ class ScheduleController extends Notifier<ScheduleState> {
   ScheduleState build() {
     _store = ref.watch(scheduleStoreProvider);
     _syncReminders = ref.watch(routineReminderSyncProvider);
+    // The switch loads its saved value asynchronously, so the first sync can
+    // run with the default. Re-apply whenever the value changes.
+    ref.listen<bool>(routineRemindersEnabledProvider, (previous, next) {
+      if (previous != next) _scheduleReminders(state.entries);
+    });
     Future<void>.microtask(_load);
     return ScheduleState.initial();
   }
