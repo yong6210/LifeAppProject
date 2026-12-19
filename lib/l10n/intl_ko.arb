@@ -40,6 +40,7 @@
   "schedule_status_done": "완료",
   "schedule_action_edit": "수정",
   "schedule_action_delete": "삭제",
+  "schedule_streak_days": "{count}일 연속",
   "schedule_default_focus": "기본 집중 세션",
   "schedule_field_title": "제목",
   "schedule_field_title_hint": "예: 오전 집중 세션",

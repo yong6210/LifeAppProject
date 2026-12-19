@@ -39,6 +39,8 @@ jobs:
         flavor: [dev, staging, prod]
     env:
       FLAVOR: ${{ matrix.flavor }}
+      # CI has no release key; allow debug signing for build checks only.
+      LIFEAPP_ALLOW_DEBUG_SIGNED_RELEASE: "true"
     steps:
       - uses: actions/checkout@v4
       - name: Cache Pub packages

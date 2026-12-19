@@ -41,7 +41,7 @@ class RevenueCatKeyStore {
   }
 
   static Future<String?> androidKey() async {
-    const envKey = RevenueCatKeys.androidKey;
+    final envKey = RevenueCatKeys.androidKey;
     if (!_isPlaceholder(envKey)) {
       return envKey;
     }
@@ -51,7 +51,7 @@ class RevenueCatKeyStore {
   }
 
   static Future<String?> iosKey() async {
-    const envKey = RevenueCatKeys.iosKey;
+    final envKey = RevenueCatKeys.iosKey;
     if (!_isPlaceholder(envKey)) {
       return envKey;
     }

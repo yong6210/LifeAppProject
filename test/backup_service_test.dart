@@ -1,5 +1,8 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
+
+import 'package:cryptography/cryptography.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:life_app/models/settings.dart';
@@ -31,6 +34,19 @@ class _FakeSettingsDataSource implements BackupSettingsDataSource {
   @override
   Future<void> update(void Function(Settings settings) mutate) async {
     mutate(_settings);
+  }
+}
+
+class _FakeExtrasSource implements BackupExtrasSource {
+  Map<String, String> current = {};
+  Map<String, String>? imported;
+
+  @override
+  Future<Map<String, String>> exportExtras() async => Map.of(current);
+
+  @override
+  Future<void> importExtras(Map<String, String> extras) async {
+    imported = Map.of(extras);
   }
 }
 
@@ -113,5 +129,63 @@ void main() {
 
     final metadata = await service.readMetadata(backupFile);
     expect(metadata.schemaVersion, restoredSettings.schemaVersion);
+  });
+
+  test('backs up and restores data stored outside Isar', () async {
+    final extras = _FakeExtrasSource()
+      ..current = {
+        'schedule/schedule_entries.json': '[{"id":"wake"}]',
+        'journal/entries': '[{"id":"j1"}]',
+      };
+    final withExtras = BackupService(
+      keyManager: EncryptionKeyManager(storage: secureStorage),
+      settingsDataSource: dataSource,
+      readDatabaseBytes: () async => Uint8List.fromList(databaseBytes),
+      restoreDatabaseBytes: (bytes) async {
+        databaseBytes = Uint8List.fromList(bytes);
+      },
+      extrasSource: extras,
+    );
+
+    final backupFile = await withExtras.createEncryptedBackup();
+    final manifest =
+        jsonDecode(await backupFile.readAsString()) as Map<String, dynamic>;
+    expect(manifest['version'], BackupService.currentFormatVersion);
+
+    extras.current = {};
+    databaseBytes = Uint8List.fromList('mutated-db'.codeUnits);
+    await withExtras.restoreFromFile(backupFile);
+
+    expect(String.fromCharCodes(databaseBytes), 'initial-db');
+    expect(extras.imported, {
+      'schedule/schedule_entries.json': '[{"id":"wake"}]',
+      'journal/entries': '[{"id":"j1"}]',
+    });
+  });
+
+  test('still restores version 1 backups', () async {
+    final key = await EncryptionKeyManager(storage: secureStorage).obtainKey();
+    final algorithm = AesGcm.with256bits();
+    final nonce = algorithm.newNonce();
+    final box = await algorithm.encrypt(
+      'legacy-db'.codeUnits,
+      secretKey: key,
+      nonce: nonce,
+    );
+    final legacyFile = File(p.join(tempDir.path, 'legacy.lifeappbackup'))
+      ..writeAsStringSync(
+        jsonEncode({
+          'version': 1,
+          'createdAt': DateTime.utc(2026).toIso8601String(),
+          'schemaVersion': 1,
+          'nonce': base64Encode(nonce),
+          'ciphertext': base64Encode(box.cipherText),
+          'mac': base64Encode(box.mac.bytes),
+        }),
+      );
+
+    await service.restoreFromFile(legacyFile);
+
+    expect(String.fromCharCodes(databaseBytes), 'legacy-db');
   });
 }

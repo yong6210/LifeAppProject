@@ -40,6 +40,7 @@
   "schedule_status_done": "Done",
   "schedule_action_edit": "Edit",
   "schedule_action_delete": "Delete",
+  "schedule_streak_days": "{count}-day streak",
   "schedule_default_focus": "Default focus session",
   "schedule_field_title": "Title",
   "schedule_field_title_hint": "e.g. Morning focus session",

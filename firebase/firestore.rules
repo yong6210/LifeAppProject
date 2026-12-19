@@ -22,10 +22,14 @@ service cloud.firestore {
         || request.auth.uid in resource.data.memberIds
         || resource.data.privacy == 'public'
       );
-      allow update, delete: if isSignedIn() && (
-        resource.data.ownerId == request.auth.uid
-        || request.auth.uid in resource.data.memberIds
+      // Owners may edit the challenge but not hand it to someone else.
+      // Members may update the member list (progress, leaving) but may only
+      // remove themselves and never add other people. Anyone signed in may
+      // join a public challenge by adding only their own uid.
+      allow update: if isSignedIn() && (
+        isOwnerUpdate() || isMemberUpdate() || isJoin()
       );
+      allow delete: if isSignedIn() && resource.data.ownerId == request.auth.uid;
 
       match /members/{memberId} {
         allow read: if isSignedIn() && (
@@ -39,6 +43,42 @@ service cloud.firestore {
 
   function isSignedIn() {
     return request.auth != null;
+  }
+
+  function addedMemberIds() {
+    return request.resource.data.memberIds.toSet()
+      .difference(resource.data.memberIds.toSet());
+  }
+
+  function removedMemberIds() {
+    return resource.data.memberIds.toSet()
+      .difference(request.resource.data.memberIds.toSet());
+  }
+
+  function changesOnlyMembers() {
+    return request.resource.data.diff(resource.data).affectedKeys()
+      .hasOnly(['members', 'memberIds']);
+  }
+
+  function isOwnerUpdate() {
+    return resource.data.ownerId == request.auth.uid
+      && request.resource.data.ownerId == resource.data.ownerId;
+  }
+
+  function isMemberUpdate() {
+    return request.auth.uid in resource.data.memberIds
+      && changesOnlyMembers()
+      && addedMemberIds().size() == 0
+      && removedMemberIds().hasOnly([request.auth.uid]);
+  }
+
+  function isJoin() {
+    return !(request.auth.uid in resource.data.memberIds)
+      && resource.data.privacy == 'public'
+      && changesOnlyMembers()
+      && addedMemberIds().size() == 1
+      && addedMemberIds().hasOnly([request.auth.uid])
+      && removedMemberIds().size() == 0;
   }
 
   function isChallengeMember(challengeId) {

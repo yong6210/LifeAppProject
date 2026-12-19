@@ -13,6 +13,8 @@ import 'package:life_app/services/analytics/analytics_service.dart';
 import 'package:life_app/services/backup/encryption_key_manager.dart';
 import 'package:life_app/services/backup/backup_metrics.dart';
 import 'package:life_app/services/db.dart';
+import 'package:life_app/services/journal/journal_store.dart';
+import 'package:life_app/services/schedule/schedule_store.dart';
 
 class BackupMetadata {
   BackupMetadata({required this.createdAt, required this.schemaVersion});
@@ -40,22 +42,76 @@ class IsarBackupSettingsDataSource implements BackupSettingsDataSource {
   }
 }
 
+/// User data kept outside Isar (to-dos, routines, journal) that must travel
+/// with the encrypted backup.
+abstract class BackupExtrasSource {
+  /// Named text payloads, for example raw JSON files.
+  Future<Map<String, String>> exportExtras();
+
+  Future<void> importExtras(Map<String, String> extras);
+}
+
+/// Backs up the Tasks tab files and the journal, which live outside Isar.
+class UserContentBackupExtras implements BackupExtrasSource {
+  UserContentBackupExtras({ScheduleStore? scheduleStore})
+    : _scheduleStore = scheduleStore ?? ScheduleStore();
+
+  final ScheduleStore _scheduleStore;
+  static const _schedulePrefix = 'schedule/';
+  static const _journalKey = 'journal/entries';
+
+  @override
+  Future<Map<String, String>> exportExtras() async {
+    final result = <String, String>{};
+    final scheduleFiles = await _scheduleStore.exportRaw();
+    scheduleFiles.forEach((name, raw) {
+      result['$_schedulePrefix$name'] = raw;
+    });
+    final journal = await JournalStore.exportRaw();
+    if (journal != null) {
+      result[_journalKey] = journal;
+    }
+    return result;
+  }
+
+  @override
+  Future<void> importExtras(Map<String, String> extras) async {
+    final scheduleFiles = <String, String>{
+      for (final entry in extras.entries)
+        if (entry.key.startsWith(_schedulePrefix))
+          entry.key.substring(_schedulePrefix.length): entry.value,
+    };
+    await _scheduleStore.importRaw(scheduleFiles);
+    final journal = extras[_journalKey];
+    if (journal != null) {
+      await JournalStore.importRaw(journal);
+    }
+  }
+}
+
 class BackupService {
   BackupService({
     required this.keyManager,
     required BackupSettingsDataSource settingsDataSource,
     Future<Uint8List> Function()? readDatabaseBytes,
     Future<void> Function(Uint8List bytes)? restoreDatabaseBytes,
+    BackupExtrasSource? extrasSource,
   }) : _settingsDataSource = settingsDataSource,
        _readDatabaseBytes = readDatabaseBytes ?? _defaultReadDatabaseBytes,
        _restoreDatabaseBytes =
-           restoreDatabaseBytes ?? _defaultRestoreDatabaseBytes;
+           restoreDatabaseBytes ?? _defaultRestoreDatabaseBytes,
+       _extrasSource = extrasSource;
 
   final EncryptionKeyManager keyManager;
   final BackupSettingsDataSource _settingsDataSource;
   final Future<Uint8List> Function() _readDatabaseBytes;
   final Future<void> Function(Uint8List bytes) _restoreDatabaseBytes;
+  final BackupExtrasSource? _extrasSource;
   static const _fileExtension = 'lifeappbackup';
+
+  /// Version 1 encrypted the raw Isar file. Version 2 encrypts a JSON
+  /// payload holding the Isar file plus [BackupExtrasSource] data.
+  static const int currentFormatVersion = 2;
 
   String get backupFileExtension => _fileExtension;
 
@@ -73,14 +129,18 @@ class BackupService {
         final algorithm = AesGcm.with256bits();
         final key = await keyManager.obtainKey();
         final nonce = algorithm.newNonce();
+        final extras = await _extrasSource?.exportExtras() ?? const {};
+        final payload = utf8.encode(
+          jsonEncode({'db': base64Encode(dbFileBytes), 'extras': extras}),
+        );
         final secretBox = await algorithm.encrypt(
-          dbFileBytes,
+          payload,
           secretKey: key,
           nonce: nonce,
         );
 
         final manifest = {
-          'version': 1,
+          'version': currentFormatVersion,
           'createdAt': now.toIso8601String(),
           'schemaVersion': settings.schemaVersion,
           'nonce': base64Encode(nonce),
@@ -176,8 +236,23 @@ class BackupService {
       final algorithm = AesGcm.with256bits();
       final key = await keyManager.obtainKey();
       final plainBytes = await algorithm.decrypt(secretBox, secretKey: key);
+      final version = (manifestMap['version'] as num?)?.toInt() ?? 1;
 
-      await _restoreDatabaseBytes(Uint8List.fromList(plainBytes));
+      if (version >= 2) {
+        final payload =
+            jsonDecode(utf8.decode(plainBytes)) as Map<String, dynamic>;
+        await _restoreDatabaseBytes(
+          Uint8List.fromList(base64Decode(payload['db'] as String)),
+        );
+        final extras = (payload['extras'] as Map?)?.map(
+          (key, value) => MapEntry(key.toString(), value.toString()),
+        );
+        if (extras != null && extras.isNotEmpty) {
+          await _extrasSource?.importExtras(extras);
+        }
+      } else {
+        await _restoreDatabaseBytes(Uint8List.fromList(plainBytes));
+      }
 
       String provider = 'unknown';
       await _settingsDataSource.update((settings) {

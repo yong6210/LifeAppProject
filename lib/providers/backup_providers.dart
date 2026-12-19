@@ -35,6 +35,8 @@ class BackupController extends AsyncNotifier<void> {
       settingsDataSource: IsarBackupSettingsDataSource(
         SettingsRepository(isar),
       ),
+      // Include the Tasks tab and the journal, which are not stored in Isar.
+      extrasSource: UserContentBackupExtras(),
     );
     state = const AsyncData(null);
   }

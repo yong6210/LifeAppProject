@@ -10,9 +10,9 @@ class JournalStore {
   static const _keyLatestEntry = 'journal_latest_entry_v1';
   static const _keyEntries = 'journal_entries_v1';
 
-  /// Maximum number of entries kept locally to prevent unbounded growth.
-  static const int _maxEntries = 90;
-  static const Duration _defaultRetention = Duration(days: 30);
+  // Entries are never deleted because of their age. A retention window only
+  // limits what [loadEntries] returns (for example the free plan's 30 days),
+  // so older entries come back if the window grows, such as after upgrading.
 
   static Future<void> saveLatest(JournalEntry entry) async {
     await saveEntry(entry);
@@ -29,8 +29,7 @@ class JournalStore {
     entries.removeWhere((raw) => raw['id'] == entry.id);
     entries.insert(0, serialized);
 
-    final normalized = _normalize(entries, retention ?? _defaultRetention);
-    await _persistEntries(prefs, normalized);
+    await _persistEntries(prefs, _normalize(entries));
   }
 
   static Future<JournalEntry?> loadLatest() async {
@@ -58,13 +57,11 @@ class JournalStore {
     Duration? retention,
   }) async {
     final prefs = await SharedPreferences.getInstance();
-    final retentionWindow = retention ?? _defaultRetention;
     try {
-      final rawEntries = _normalize(
-        await _loadRawEntries(prefs),
-        retentionWindow,
+      final rawEntries = _withinRetention(
+        _normalize(await _loadRawEntries(prefs)),
+        retention,
       );
-      await _persistEntries(prefs, rawEntries);
       final entries = rawEntries
           .map((raw) => JournalEntry.fromJson(Map<String, dynamic>.from(raw)))
           .toList(growable: false);
@@ -81,8 +78,28 @@ class JournalStore {
     final prefs = await SharedPreferences.getInstance();
     final rawEntries = await _loadRawEntries(prefs)
       ..removeWhere((raw) => raw['id'] == id);
-    final normalized = _normalize(rawEntries, retention ?? _defaultRetention);
-    await _persistEntries(prefs, normalized);
+    await _persistEntries(prefs, _normalize(rawEntries));
+  }
+
+  /// Raw stored JSON, for the encrypted backup.
+  static Future<String?> exportRaw() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_keyEntries);
+  }
+
+  /// Restores JSON produced by [exportRaw].
+  static Future<void> importRaw(String raw) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_keyEntries, raw);
+    final entries = _normalize(await _loadRawEntries(prefs));
+    await _persistEntries(prefs, entries);
+  }
+
+  /// Removes every journal entry, for account deletion.
+  static Future<void> clear() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_keyEntries);
+    await prefs.remove(_keyLatestEntry);
   }
 
   static Future<List<Map<String, dynamic>>> _loadRawEntries(
@@ -110,30 +127,28 @@ class JournalStore {
     return <Map<String, dynamic>>[];
   }
 
+  /// Drops entries without a readable date and keeps the stored order
+  /// (newest first). Nothing is removed because of its age.
   static List<Map<String, dynamic>> _normalize(
     List<Map<String, dynamic>> entries,
-    Duration retention,
   ) {
+    return entries
+        .where((raw) => DateTime.tryParse(raw['date']?.toString() ?? '') != null)
+        .toList();
+  }
+
+  static List<Map<String, dynamic>> _withinRetention(
+    List<Map<String, dynamic>> entries,
+    Duration? retention,
+  ) {
+    if (retention == null) return entries;
     final cutoff = DateTime.now().subtract(retention);
     final cutoffDate = DateTime(cutoff.year, cutoff.month, cutoff.day);
-    final filtered = <Map<String, dynamic>>[];
-
-    for (final raw in entries) {
-      final dateString = raw['date']?.toString();
-      final parsed = DateTime.tryParse(dateString ?? '');
-      if (parsed == null) {
-        continue;
-      }
+    return entries.where((raw) {
+      final parsed = DateTime.parse(raw['date'].toString());
       final entryDate = DateTime(parsed.year, parsed.month, parsed.day);
-      if (entryDate.isBefore(cutoffDate)) {
-        continue;
-      }
-      filtered.add(raw);
-      if (filtered.length >= _maxEntries) {
-        break;
-      }
-    }
-    return filtered;
+      return !entryDate.isBefore(cutoffDate);
+    }).toList();
   }
 
   static Future<void> _persistEntries(

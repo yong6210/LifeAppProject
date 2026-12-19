@@ -81,9 +81,11 @@ android {
         freeCompilerArgs += listOf("-Xjvm-default=all") // 선택: 인터페이스 default methods 호환
     }
 
-    // (선택) 릴리즈 빌드 서명 미설정 시 debug 키로 임시 서명
+    // 릴리즈 서명 설정. rootProject는 저장소 루트가 아니라 android/ 폴더라서
+    // android/key.properties는 rootProject.file("key.properties")로 찾아야 한다.
+    // (예전 경로 "android/key.properties"는 android/android/를 가리켜 항상 실패했음)
     val releaseSigning by signingConfigs.creating {
-        val keystorePropsFile = rootProject.file("android/key.properties")
+        val keystorePropsFile = rootProject.file("key.properties")
         if (keystorePropsFile.exists()) {
             val props = Properties().apply {
                 FileInputStream(keystorePropsFile).use { load(it) }
@@ -121,6 +123,8 @@ android {
         release {
             isMinifyEnabled = true          // ← 코드 축소 ON (R8)
             isShrinkResources = true        // ← 리소스 축소 ON
+            // 키가 없을 때 debug 서명은 CI 확인용으로만 허용한다.
+            // 아래 taskGraph 검사가 키 없는 릴리즈 빌드를 막는다.
             signingConfig = if (releaseSigning.storeFile != null) {
                 releaseSigning
             } else {
@@ -146,6 +150,26 @@ android {
     // (선택) Lint 설정
     lint {
         abortOnError = false
+    }
+}
+
+// 릴리즈 키 없이 만든 번들은 Play Console이 받지 않는다.
+// 예전에는 조용히 debug 키로 서명됐기 때문에, 이제는 빌드를 멈추고 이유를 알려 준다.
+// CI처럼 서명 없이 빌드만 확인할 때는 LIFEAPP_ALLOW_DEBUG_SIGNED_RELEASE=true를 준다.
+gradle.taskGraph.whenReady {
+    val buildsRelease = allTasks.any { task ->
+        task.project == project &&
+            (task.name.startsWith("bundle") || task.name.startsWith("assemble")) &&
+            task.name.endsWith("Release")
+    }
+    val hasReleaseKey = android.signingConfigs.getByName("releaseSigning").storeFile != null
+    val allowDebugSigned = System.getenv("LIFEAPP_ALLOW_DEBUG_SIGNED_RELEASE") == "true"
+    if (buildsRelease && !hasReleaseKey && !allowDebugSigned) {
+        throw GradleException(
+            "Release signing key not found. Create android/key.properties " +
+                "(see android/key.properties.example) or set ANDROID_KEYSTORE_PATH, " +
+                "ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD."
+        )
     }
 }
 

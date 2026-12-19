@@ -953,9 +953,9 @@ bool _hasPlatformKey() {
   }
   switch (defaultTargetPlatform) {
     case TargetPlatform.android:
-      return !RevenueCatKeys.androidKey.startsWith('REPLACE_WITH');
+      return RevenueCatKeys.isUsable(RevenueCatKeys.androidKey);
     case TargetPlatform.iOS:
-      return !RevenueCatKeys.iosKey.startsWith('REPLACE_WITH');
+      return RevenueCatKeys.isUsable(RevenueCatKeys.iosKey);
     default:
       // Allow desktop previews without enforcing mobile keys.
       return true;
