@@ -2800,7 +2800,7 @@
   "life_backup_item_todos": "할 일",
   "life_backup_item_journal": "하루 기록",
   "life_backup_item_settings": "앱 설정과 타이머 기록",
-  "life_backup_not_included": "하루 시작 시간과 루틴 알림 켜기/끄기는 아직 백업에 들어가지 않아요.",
+  "life_backup_note": "백업 파일은 암호화돼요. 비밀번호 없이 만든 백업은 이 폰에서만 열 수 있어요.",
   "life_backup_restore": "백업에서 복원",
   "life_backup_history": "최근 기록",
   "life_backup_history_backup": "백업",
@@ -2826,5 +2826,8 @@
   "life_starter_recycling": "분리수거",
   "life_starter_dishes": "설거지",
   "life_starter_groceries": "장보기",
-  "life_starter_prepare": "내일 준비물 챙기기"
+  "life_starter_prepare": "내일 준비물 챙기기",
+  "life_undo": "되돌리기",
+  "life_timer_alert_title": "{title} 타이머가 끝났어요",
+  "life_timer_alert_body": "앱을 열어 오늘 루틴을 체크해요."
 }

@@ -143,4 +143,17 @@ void main() {
     expect(find.text('Saturday, 12/19'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('the toast can undo a check', (tester) async {
+    final store = seeded();
+    await pumpLife(tester, const TodayPage(), store: store);
+    await tester.scrollUntilVisible(find.text('분리수거'), 200);
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('분리수거 완료'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('되돌리기'));
+    await tester.pumpAndSettle();
+    final saved = store.entries.firstWhere((e) => e.id == 'recycle');
+    expect(saved.isCompletedOn(today), isFalse);
+  });
 }

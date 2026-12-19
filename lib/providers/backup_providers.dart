@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:life_app/l10n/l10n_loader.dart';
+import 'package:life_app/providers/day_settings_providers.dart';
 import 'package:life_app/providers/db_provider.dart';
 import 'package:life_app/providers/journal_providers.dart';
 import 'package:life_app/providers/schedule_providers.dart';
@@ -110,6 +111,8 @@ class BackupController extends AsyncNotifier<void> {
       // the restored data shows without restarting the app.
       ref.invalidate(scheduleControllerProvider);
       ref.invalidate(journalEntriesProvider);
+      ref.invalidate(dayStartHourProvider);
+      ref.invalidate(routineRemindersEnabledProvider);
     } catch (error, stack) {
       await _backupService.logFailure(action: 'restore', error: error);
       state = AsyncError(error, stack);

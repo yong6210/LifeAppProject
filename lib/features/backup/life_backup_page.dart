@@ -77,7 +77,7 @@ class LifeBackupPage extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
             child: Text(
-              l10n.tr('life_backup_not_included'),
+              l10n.tr('life_backup_note'),
               style: TextStyle(fontSize: LifeText.caption, color: c.mute),
             ),
           ),

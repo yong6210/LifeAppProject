@@ -263,9 +263,8 @@ class TodayRoutineRow extends ConsumerWidget {
     final streak = routine.streakAsOf(today);
 
     Future<void> toggle(bool value) async {
-      await ref
-          .read(scheduleControllerProvider.notifier)
-          .setCompletion(routine, today, value);
+      final controller = ref.read(scheduleControllerProvider.notifier);
+      await controller.setCompletion(routine, today, value);
       if (!value || !context.mounted) return;
       final updated = ref
           .read(scheduleControllerProvider)
@@ -280,6 +279,8 @@ class TodayRoutineRow extends ConsumerWidget {
                 'days': '$days',
               })
             : l10n.tr('life_toast_done', {'title': routine.title}),
+        actionLabel: l10n.tr('life_undo'),
+        onAction: () => controller.setCompletion(routine, today, false),
       );
     }
 

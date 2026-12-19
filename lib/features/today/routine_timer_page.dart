@@ -30,7 +30,9 @@ class RoutineTimerPage extends ConsumerStatefulWidget {
 class _RoutineTimerPageState extends ConsumerState<RoutineTimerPage> {
   Timer? _ticker;
   DateTime? _endAt;
-  Duration _remaining = Duration.zero;
+
+  /// Time left when paused; null before the first start.
+  Duration? _remaining;
   bool _finished = false;
 
   ScheduleEntry? get _routine => ref
@@ -42,25 +44,47 @@ class _RoutineTimerPageState extends ConsumerState<RoutineTimerPage> {
   @override
   void initState() {
     super.initState();
-    _remaining = Duration(minutes: _routine?.timerMinutes ?? 25);
+    _alerts = ref.read(routineTimerAlertsProvider);
   }
+
+  Duration get _total => Duration(minutes: _routine?.timerMinutes ?? 25);
 
   @override
   void dispose() {
     _ticker?.cancel();
+    // Leaving the screen stops the timer, so drop its pending alert. A
+    // finished timer has nothing pending.
+    if (!_finished) _alerts.cancel().catchError((Object _) {});
     super.dispose();
+  }
+
+  late final RoutineTimerAlerts _alerts;
+
+  void _scheduleAlert(DateTime endAt) {
+    final title = _routine?.title ?? '';
+    final l10n = context.l10n;
+    _alerts
+        .schedule(
+          endAt,
+          l10n.tr('life_timer_alert_title', {'title': title}),
+          l10n.tr('life_timer_alert_body'),
+        )
+        .catchError((Object _) {});
   }
 
   DateTime _now() => ref.read(clockProvider)();
 
   void _start() {
-    setState(() => _endAt = _now().add(_remaining));
+    final endAt = _now().add(_remaining ?? _total);
+    setState(() => _endAt = endAt);
+    _scheduleAlert(endAt);
     _ticker?.cancel();
     _ticker = Timer.periodic(const Duration(milliseconds: 250), (_) => _tick());
   }
 
   void _pause() {
     _ticker?.cancel();
+    _alerts.cancel().catchError((Object _) {});
     setState(() {
       _remaining = _left();
       _endAt = null;
@@ -69,7 +93,7 @@ class _RoutineTimerPageState extends ConsumerState<RoutineTimerPage> {
 
   Duration _left() {
     final end = _endAt;
-    if (end == null) return _remaining;
+    if (end == null) return _remaining ?? _total;
     final left = end.difference(_now());
     return left.isNegative ? Duration.zero : left;
   }
@@ -88,6 +112,8 @@ class _RoutineTimerPageState extends ConsumerState<RoutineTimerPage> {
   Future<void> _complete({required bool fromTimer}) async {
     if (_finished) return;
     _finished = true;
+    // The app shows its own message, so the system one is not needed.
+    _alerts.cancel().catchError((Object _) {});
     final routine = _routine;
     if (routine == null) return;
     final l10n = context.l10n;
@@ -112,11 +138,12 @@ class _RoutineTimerPageState extends ConsumerState<RoutineTimerPage> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final c = LifeColors.of(context);
+    // Rebuild once the routines have loaded.
+    ref.watch(scheduleControllerProvider);
     final routine = _routine;
     final left = _left();
     final running = _endAt != null;
-    final total = Duration(minutes: routine?.timerMinutes ?? 25);
-    final started = running || left < total;
+    final started = running || _remaining != null;
     final minutes = left.inMinutes.toString().padLeft(2, '0');
     final seconds = (left.inSeconds % 60).toString().padLeft(2, '0');
 

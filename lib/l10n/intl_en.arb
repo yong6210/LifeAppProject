@@ -2832,7 +2832,7 @@
   "life_backup_item_todos": "To-dos",
   "life_backup_item_journal": "Journal",
   "life_backup_item_settings": "App settings and timer history",
-  "life_backup_not_included": "The start-of-day hour and the reminder switch are not in backups yet.",
+  "life_backup_note": "Backups are encrypted. A backup made without a password opens only on this phone.",
   "life_backup_restore": "Restore from backup",
   "life_backup_history": "Recent activity",
   "life_backup_history_backup": "Backup",
@@ -2858,5 +2858,8 @@
   "life_starter_recycling": "Take out recycling",
   "life_starter_dishes": "Do the dishes",
   "life_starter_groceries": "Buy groceries",
-  "life_starter_prepare": "Pack for tomorrow"
+  "life_starter_prepare": "Pack for tomorrow",
+  "life_undo": "Undo",
+  "life_timer_alert_title": "{title} timer finished",
+  "life_timer_alert_body": "Open the app to check it off."
 }

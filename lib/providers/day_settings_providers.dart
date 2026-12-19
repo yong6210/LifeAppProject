@@ -1,13 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:life_app/services/notification_service.dart';
+
+import 'package:life_app/services/schedule/life_preferences.dart';
 import 'package:life_app/services/schedule/logical_day.dart';
 
 /// Current time. Tests override it to pin the date.
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
-const _dayStartKey = 'life_day_start_hour_v1';
-const _routineRemindersKey = 'life_routine_reminders_enabled_v1';
+const _dayStartKey = LifePreferences.dayStartHourKey;
+const _routineRemindersKey = LifePreferences.routineRemindersKey;
 
 /// Hour at which a new day starts (0, 4 or 6). Defaults to 4 AM.
 final dayStartHourProvider = NotifierProvider<DayStartHourController, int>(
@@ -83,3 +86,30 @@ class AppShellTabController extends Notifier<int> {
 
   void select(int index) => state = index;
 }
+
+/// Schedules and cancels the "timer finished" notification for a routine
+/// timer, so the user hears about it even when the app is in the
+/// background. Tests replace it.
+class RoutineTimerAlerts {
+  const RoutineTimerAlerts({required this.schedule, required this.cancel});
+
+  final Future<void> Function(DateTime at, String title, String body) schedule;
+  final Future<void> Function() cancel;
+}
+
+/// Notification id for the routine timer, outside the ranges used by the
+/// focus timer, journal and routine reminders.
+const int kRoutineTimerNotificationId = 4401;
+
+final routineTimerAlertsProvider = Provider<RoutineTimerAlerts>((ref) {
+  return RoutineTimerAlerts(
+    schedule: (at, title, body) => NotificationService.scheduleTimerEnd(
+      id: kRoutineTimerNotificationId,
+      title: title,
+      body: body,
+      scheduledAt: at,
+    ),
+    cancel: () =>
+        NotificationService.cancelNotification(kRoutineTimerNotificationId),
+  );
+});

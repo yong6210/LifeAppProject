@@ -448,12 +448,27 @@ class LifeSecondaryButton extends StatelessWidget {
 }
 
 /// Shows a short message at the bottom of the screen.
-void showLifeToast(BuildContext context, String message) {
+void showLifeToast(
+  BuildContext context,
+  String message, {
+  String? actionLabel,
+  VoidCallback? onAction,
+}) {
   final messenger = ScaffoldMessenger.maybeOf(context);
   if (messenger == null) return;
   messenger
     ..hideCurrentSnackBar()
     ..showSnackBar(
-      SnackBar(content: Text(message), duration: const Duration(seconds: 2)),
+      SnackBar(
+        content: Text(message),
+        duration: Duration(seconds: onAction == null ? 2 : 4),
+        action: actionLabel == null || onAction == null
+            ? null
+            : SnackBarAction(
+                label: actionLabel,
+                textColor: LifeColors.dark.primary,
+                onPressed: onAction,
+              ),
+      ),
     );
 }

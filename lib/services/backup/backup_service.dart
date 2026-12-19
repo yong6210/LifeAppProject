@@ -15,6 +15,7 @@ import 'package:life_app/services/backup/encryption_key_manager.dart';
 import 'package:life_app/services/backup/backup_metrics.dart';
 import 'package:life_app/services/db.dart';
 import 'package:life_app/services/journal/journal_store.dart';
+import 'package:life_app/services/schedule/life_preferences.dart';
 import 'package:life_app/services/schedule/schedule_store.dart';
 
 class BackupMetadata {
@@ -60,6 +61,7 @@ class UserContentBackupExtras implements BackupExtrasSource {
   final ScheduleStore _scheduleStore;
   static const _schedulePrefix = 'schedule/';
   static const _journalKey = 'journal/entries';
+  static const _lifePreferencesKey = 'prefs/life';
 
   @override
   Future<Map<String, String>> exportExtras() async {
@@ -71,6 +73,10 @@ class UserContentBackupExtras implements BackupExtrasSource {
     final journal = await JournalStore.exportRaw();
     if (journal != null) {
       result[_journalKey] = journal;
+    }
+    final lifePreferences = await LifePreferences.exportRaw();
+    if (lifePreferences != null) {
+      result[_lifePreferencesKey] = lifePreferences;
     }
     return result;
   }
@@ -86,6 +92,10 @@ class UserContentBackupExtras implements BackupExtrasSource {
     final journal = extras[_journalKey];
     if (journal != null) {
       await JournalStore.importRaw(journal);
+    }
+    final lifePreferences = extras[_lifePreferencesKey];
+    if (lifePreferences != null) {
+      await LifePreferences.importRaw(lifePreferences);
     }
   }
 }

@@ -107,11 +107,20 @@ List<Override> lifeTestOverrides({
   JournalEntry? latestJournal,
   Settings? settings,
   FakeBackupController? backup,
+  DateTime Function()? clock,
+  RoutineTimerAlerts? timerAlerts,
 }) {
   return [
     scheduleStoreProvider.overrideWithValue(store),
     routineReminderSyncProvider.overrideWithValue((_) async {}),
-    clockProvider.overrideWithValue(() => now ?? kTestNow),
+    clockProvider.overrideWithValue(clock ?? () => now ?? kTestNow),
+    routineTimerAlertsProvider.overrideWithValue(
+      timerAlerts ??
+          RoutineTimerAlerts(
+            schedule: (at, title, body) async {},
+            cancel: () async {},
+          ),
+    ),
     latestJournalEntryProvider.overrideWith((ref) async => latestJournal),
     settingsFutureProvider.overrideWith((ref) async => settings ?? Settings()),
     backupControllerProvider.overrideWith(
@@ -134,6 +143,8 @@ Future<ProviderContainer> pumpLife(
   ThemeMode themeMode = ThemeMode.light,
   Size size = const Size(390, 844),
   List<Override> extraOverrides = const [],
+  DateTime Function()? clock,
+  RoutineTimerAlerts? timerAlerts,
 }) async {
   SharedPreferences.setMockInitialValues(prefs);
   tester.view.physicalSize = size * 3;
@@ -148,6 +159,8 @@ Future<ProviderContainer> pumpLife(
         latestJournal: latestJournal,
         settings: settings,
         backup: backup,
+        clock: clock,
+        timerAlerts: timerAlerts,
       ),
       ...extraOverrides,
     ],
