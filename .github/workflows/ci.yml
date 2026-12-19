@@ -8,7 +8,10 @@ on:
 
 jobs:
   analyze_test:
-    runs-on: macos-14
+    # macos-14 is not available for this account (runs were cancelled:
+    # "The configuration 'macos-14-arm64-us-default' is not supported").
+    # analyze and unit tests do not need macOS.
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Cache Pub packages
