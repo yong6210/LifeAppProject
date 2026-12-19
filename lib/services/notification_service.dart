@@ -8,6 +8,8 @@ import 'package:timezone/timezone.dart' as tz;
 
 import 'package:life_app/l10n/app_localizations.dart';
 import 'package:life_app/l10n/l10n_loader.dart';
+import 'package:life_app/services/schedule/routine_reminder_plan.dart';
+import 'package:life_app/services/schedule/schedule_models.dart';
 
 class NotificationService {
   static final _plugin = FlutterLocalNotificationsPlugin();
@@ -54,6 +56,25 @@ class NotificationService {
           >();
       await androidPlugin?.requestNotificationsPermission();
     }
+  }
+
+  /// Exact alarms need the "Alarms & reminders" permission on Android 14+.
+  /// The app no longer declares USE_EXACT_ALARM (Google Play keeps it for
+  /// alarm-clock and calendar apps), so fall back to inexact delivery when
+  /// the user has not allowed exact alarms instead of failing to schedule.
+  static Future<AndroidScheduleMode> _androidScheduleMode() async {
+    if (!Platform.isAndroid) return AndroidScheduleMode.exactAllowWhileIdle;
+    final androidPlugin = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+    try {
+      final canExact = await androidPlugin?.canScheduleExactNotifications();
+      if (canExact ?? false) return AndroidScheduleMode.exactAllowWhileIdle;
+    } catch (_) {
+      // Older plugin or platform without the check: use inexact.
+    }
+    return AndroidScheduleMode.inexactAllowWhileIdle;
   }
 
   static Future<void> _ensureTimeZoneInitialized() async {
@@ -149,7 +170,7 @@ class NotificationService {
       body,
       tzDateTime,
       details,
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      androidScheduleMode: await _androidScheduleMode(),
     );
   }
 
@@ -227,7 +248,7 @@ class NotificationService {
         body,
         tzDateTime,
         details,
-        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        androidScheduleMode: await _androidScheduleMode(),
       );
     }
   }
@@ -291,7 +312,7 @@ class NotificationService {
       body,
       tzDateTime,
       details,
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      androidScheduleMode: await _androidScheduleMode(),
       matchDateTimeComponents: DateTimeComponents.time,
     );
   }
@@ -299,6 +320,57 @@ class NotificationService {
   static Future<void> cancelJournalReminder() async {
     await init();
     await _plugin.cancel(_journalReminderId);
+  }
+
+  /// Replaces every pending to-do and routine reminder with the ones that
+  /// match [entries]. Safe to call after each change to the Tasks tab.
+  static Future<void> syncRoutineReminders(List<ScheduleEntry> entries) async {
+    if (!Platform.isAndroid && !Platform.isIOS) return;
+    await init();
+    await _ensureTimeZoneInitialized();
+    final l10n = await loadAppLocalizations();
+
+    final pending = await _plugin.pendingNotificationRequests();
+    for (final request in pending) {
+      if (request.id >= RoutineReminderPlan.idRangeStart &&
+          request.id <= RoutineReminderPlan.idRangeEnd) {
+        await _plugin.cancel(request.id);
+      }
+    }
+
+    final reminders = RoutineReminderPlan.build(entries, now: DateTime.now());
+    if (reminders.isEmpty) return;
+
+    final details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        'routine_reminder_channel',
+        l10n.tr('notification_routine_channel_name'),
+        channelDescription: l10n.tr(
+          'notification_routine_channel_description',
+        ),
+        importance: Importance.high,
+        priority: Priority.high,
+        category: AndroidNotificationCategory.reminder,
+      ),
+      iOS: const DarwinNotificationDetails(),
+    );
+    final scheduleMode = await _androidScheduleMode();
+
+    for (final reminder in reminders) {
+      await _plugin.zonedSchedule(
+        reminder.id,
+        reminder.title,
+        l10n.tr('notification_routine_body'),
+        tz.TZDateTime.from(reminder.firstFireAt, tz.local),
+        details,
+        androidScheduleMode: scheduleMode,
+        matchDateTimeComponents: switch (reminder.repeat) {
+          RoutineReminderRepeat.once => null,
+          RoutineReminderRepeat.daily => DateTimeComponents.time,
+          RoutineReminderRepeat.weekly => DateTimeComponents.dayOfWeekAndTime,
+        },
+      );
+    }
   }
 }
 

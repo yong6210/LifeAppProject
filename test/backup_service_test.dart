@@ -1,5 +1,8 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
+
+import 'package:cryptography/cryptography.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:life_app/models/settings.dart';
@@ -31,6 +34,19 @@ class _FakeSettingsDataSource implements BackupSettingsDataSource {
   @override
   Future<void> update(void Function(Settings settings) mutate) async {
     mutate(_settings);
+  }
+}
+
+class _FakeExtrasSource implements BackupExtrasSource {
+  Map<String, String> current = {};
+  Map<String, String>? imported;
+
+  @override
+  Future<Map<String, String>> exportExtras() async => Map.of(current);
+
+  @override
+  Future<void> importExtras(Map<String, String> extras) async {
+    imported = Map.of(extras);
   }
 }
 
@@ -113,5 +129,146 @@ void main() {
 
     final metadata = await service.readMetadata(backupFile);
     expect(metadata.schemaVersion, restoredSettings.schemaVersion);
+  });
+
+  test('backs up and restores data stored outside Isar', () async {
+    final extras = _FakeExtrasSource()
+      ..current = {
+        'schedule/schedule_entries.json': '[{"id":"wake"}]',
+        'journal/entries': '[{"id":"j1"}]',
+      };
+    final withExtras = BackupService(
+      keyManager: EncryptionKeyManager(storage: secureStorage),
+      settingsDataSource: dataSource,
+      readDatabaseBytes: () async => Uint8List.fromList(databaseBytes),
+      restoreDatabaseBytes: (bytes) async {
+        databaseBytes = Uint8List.fromList(bytes);
+      },
+      extrasSource: extras,
+    );
+
+    final backupFile = await withExtras.createEncryptedBackup();
+    final manifest =
+        jsonDecode(await backupFile.readAsString()) as Map<String, dynamic>;
+    expect(manifest['version'], BackupService.currentFormatVersion);
+
+    extras.current = {};
+    databaseBytes = Uint8List.fromList('mutated-db'.codeUnits);
+    await withExtras.restoreFromFile(backupFile);
+
+    expect(String.fromCharCodes(databaseBytes), 'initial-db');
+    expect(extras.imported, {
+      'schedule/schedule_entries.json': '[{"id":"wake"}]',
+      'journal/entries': '[{"id":"j1"}]',
+    });
+  });
+
+  test('still restores version 1 backups', () async {
+    final key = await EncryptionKeyManager(storage: secureStorage).obtainKey();
+    final algorithm = AesGcm.with256bits();
+    final nonce = algorithm.newNonce();
+    final box = await algorithm.encrypt(
+      'legacy-db'.codeUnits,
+      secretKey: key,
+      nonce: nonce,
+    );
+    final legacyFile = File(p.join(tempDir.path, 'legacy.lifeappbackup'))
+      ..writeAsStringSync(
+        jsonEncode({
+          'version': 1,
+          'createdAt': DateTime.utc(2026).toIso8601String(),
+          'schemaVersion': 1,
+          'nonce': base64Encode(nonce),
+          'ciphertext': base64Encode(box.cipherText),
+          'mac': base64Encode(box.mac.bytes),
+        }),
+      );
+
+    await service.restoreFromFile(legacyFile);
+
+    expect(String.fromCharCodes(databaseBytes), 'legacy-db');
+  });
+
+  group('passphrase backups', () {
+    late BackupService cheap;
+
+    setUp(() {
+      cheap = BackupService(
+        keyManager: EncryptionKeyManager(storage: secureStorage),
+        settingsDataSource: dataSource,
+        readDatabaseBytes: () async => Uint8List.fromList(databaseBytes),
+        restoreDatabaseBytes: (bytes) async {
+          databaseBytes = Uint8List.fromList(bytes);
+        },
+        // Cheap settings keep the test fast; the app uses the defaults.
+        passphraseKdf: const BackupPassphraseKdf(memoryKiB: 64, iterations: 1),
+      );
+    });
+
+    test('restores on another device with the passphrase', () async {
+      final backupFile = await cheap.createEncryptedBackup(
+        passphrase: 'correct horse',
+      );
+      expect(await cheap.requiresPassphrase(backupFile), isTrue);
+
+      // A new phone: empty secure storage, so a different device key.
+      final otherDevice = BackupService(
+        keyManager: EncryptionKeyManager(storage: _FakeSecureStorage()),
+        settingsDataSource: dataSource,
+        readDatabaseBytes: () async => Uint8List(0),
+        restoreDatabaseBytes: (bytes) async {
+          databaseBytes = Uint8List.fromList(bytes);
+        },
+      );
+      databaseBytes = Uint8List.fromList('mutated-db'.codeUnits);
+
+      await otherDevice.restoreFromFile(backupFile, passphrase: 'correct horse');
+
+      expect(String.fromCharCodes(databaseBytes), 'initial-db');
+    });
+
+    test('asks for the passphrase and rejects a wrong one', () async {
+      final backupFile = await cheap.createEncryptedBackup(
+        passphrase: 'correct horse',
+      );
+
+      expect(
+        () => cheap.restoreFromFile(backupFile),
+        throwsA(isA<BackupPassphraseRequired>()),
+      );
+      expect(
+        () => cheap.restoreFromFile(backupFile, passphrase: 'wrong'),
+        throwsA(
+          isA<BackupKeyMismatch>().having(
+            (e) => e.usedPassphrase,
+            'usedPassphrase',
+            isTrue,
+          ),
+        ),
+      );
+    });
+
+    test('a device-key backup on another device reports the mismatch', () async {
+      final backupFile = await service.createEncryptedBackup();
+      expect(await service.requiresPassphrase(backupFile), isFalse);
+
+      final otherDevice = BackupService(
+        keyManager: EncryptionKeyManager(storage: _FakeSecureStorage()),
+        settingsDataSource: dataSource,
+        readDatabaseBytes: () async => Uint8List(0),
+        restoreDatabaseBytes: (_) async {},
+      );
+
+      expect(
+        () => otherDevice.restoreFromFile(backupFile),
+        throwsA(
+          isA<BackupKeyMismatch>().having(
+            (e) => e.usedPassphrase,
+            'usedPassphrase',
+            isFalse,
+          ),
+        ),
+      );
+    });
   });
 }

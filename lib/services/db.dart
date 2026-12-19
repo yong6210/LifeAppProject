@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 // 사용 중인 스키마들
 import 'package:life_app/models/change_log.dart';
 import 'package:life_app/models/daily_summary_local.dart';
+import 'package:life_app/models/life_buddy_state_local.dart';
 import 'package:life_app/models/routine.dart';
 import 'package:life_app/models/session.dart';
 import 'package:life_app/models/settings.dart';
@@ -27,6 +28,9 @@ class DB {
         RoutineSchema,
         DailySummaryLocalSchema,
         ChangeLogSchema,
+        // Used by LifeBuddyRepository. Isar only exposes collections that are
+        // listed here, so leaving it out made the Life Buddy screen throw.
+        LifeBuddyStateLocalSchema,
       ],
       name: 'life_app',
       directory: dir.path,

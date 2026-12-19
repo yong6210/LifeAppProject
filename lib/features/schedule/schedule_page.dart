@@ -26,11 +26,34 @@ class _SchedulePageState extends ConsumerState<SchedulePage> {
   Widget build(BuildContext context) {
     final scheduleState = ref.watch(scheduleControllerProvider);
     final l10n = context.l10n;
+    final today = DateTime.now();
     final entries = [...scheduleState.entries]
       ..sort((a, b) => a.startTime.compareTo(b.startTime));
-    final filteredEntries = _applyFilter(entries);
-    final taskEntries = filteredEntries.where(_isTaskEntry).toList();
-    final routineEntries = filteredEntries.where(_isRoutineEntry).toList();
+    final filteredEntries = _applyFilter(entries, today);
+    final todayDate = DateTime(today.year, today.month, today.day);
+    // Finished one-off tasks from earlier days fold away so the list stays
+    // about today. The Done filter still shows them.
+    final taskEntries = filteredEntries
+        .where(_isTaskEntry)
+        .where(
+          (entry) =>
+              _filter == _ScheduleFilter.done ||
+              !entry.isCompleted ||
+              !entry.startTime.toLocal().isBefore(todayDate),
+        )
+        .toList();
+    // Repeating entries are shown as today's occurrence only, ordered by
+    // their time of day.
+    final routineEntries = filteredEntries
+        .where(_isRoutineEntry)
+        .where((entry) => entry.occursOn(today))
+        .toList()
+      ..sort(
+        (a, b) => a
+            .occurrenceOn(today)
+            .start
+            .compareTo(b.occurrenceOn(today).start),
+      );
     final hasVisibleItems = taskEntries.isNotEmpty || routineEntries.isNotEmpty;
 
     return Scaffold(
@@ -108,6 +131,7 @@ class _SchedulePageState extends ConsumerState<SchedulePage> {
                             padding: const EdgeInsets.only(bottom: 8),
                             child: _ScheduleExecutionTile(
                               entry: entry,
+                              day: today,
                               onEdit: () => _showEntryEditor(context, l10n,
                                   existing: entry),
                               onDelete: () => ref
@@ -132,6 +156,7 @@ class _SchedulePageState extends ConsumerState<SchedulePage> {
                             padding: const EdgeInsets.only(bottom: 8),
                             child: _ScheduleExecutionTile(
                               entry: entry,
+                              day: today,
                               onEdit: () => _showEntryEditor(context, l10n,
                                   existing: entry),
                               onDelete: () => ref
@@ -148,7 +173,10 @@ class _SchedulePageState extends ConsumerState<SchedulePage> {
     );
   }
 
-  List<ScheduleEntry> _applyFilter(List<ScheduleEntry> entries) {
+  List<ScheduleEntry> _applyFilter(
+    List<ScheduleEntry> entries,
+    DateTime today,
+  ) {
     switch (_filter) {
       case _ScheduleFilter.all:
         return entries;
@@ -157,7 +185,7 @@ class _SchedulePageState extends ConsumerState<SchedulePage> {
       case _ScheduleFilter.routine:
         return entries.where(_isRoutineEntry).toList();
       case _ScheduleFilter.done:
-        return entries.where((entry) => entry.isCompleted).toList();
+        return entries.where((entry) => entry.isCompletedOn(today)).toList();
     }
   }
 
@@ -169,12 +197,11 @@ class _SchedulePageState extends ConsumerState<SchedulePage> {
       entry.repeatRule != ScheduleRepeatRule.none;
 
   Future<void> _toggleCompletion(ScheduleEntry entry, bool nextValue) async {
-    await ref.read(scheduleControllerProvider.notifier).addOrUpdateEntry(
-          entry.copyWith(
-            isCompleted: nextValue,
-            updatedAt: DateTime.now().toUtc(),
-          ),
-        );
+    // Repeating entries record the check for today only, so tomorrow starts
+    // unchecked and past days build the streak.
+    await ref
+        .read(scheduleControllerProvider.notifier)
+        .addOrUpdateEntry(entry.withCompletionOn(DateTime.now(), nextValue));
   }
 
   Future<void> _showEntryEditor(
@@ -418,6 +445,7 @@ class _SchedulePageState extends ConsumerState<SchedulePage> {
                                 routineType: routineType,
                                 repeatRule: repeatRule,
                                 isCompleted: existing?.isCompleted ?? false,
+                                completedDates: existing?.completedDates,
                                 notes: notesController.text.trim().isEmpty
                                     ? null
                                     : notesController.text.trim(),
@@ -546,12 +574,16 @@ class _ScheduleSectionPlaceholder extends StatelessWidget {
 class _ScheduleExecutionTile extends StatelessWidget {
   const _ScheduleExecutionTile({
     required this.entry,
+    required this.day,
     required this.onEdit,
     required this.onDelete,
     required this.onToggleDone,
   });
 
   final ScheduleEntry entry;
+
+  /// The day being shown. Repeating entries use their occurrence on this day.
+  final DateTime day;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
   final ValueChanged<bool> onToggleDone;
@@ -572,11 +604,17 @@ class _ScheduleExecutionTile extends StatelessWidget {
       _EntryStatus.done => theme.colorScheme.primary,
     };
     final localeTag = Localizations.localeOf(context).toLanguageTag();
-    final start = entry.startTime.toLocal();
-    final end = entry.endTime.toLocal();
-    final timeLabel = '${DateFormat.Md(localeTag).format(start)} · '
-        '${DateFormat.Hm(localeTag).format(start)} - '
+    final occurrence = entry.occurrenceOn(day);
+    final start =
+        entry.isRepeating ? occurrence.start : entry.startTime.toLocal();
+    final end = entry.isRepeating ? occurrence.end : entry.endTime.toLocal();
+    final hours = '${DateFormat.Hm(localeTag).format(start)} - '
         '${DateFormat.Hm(localeTag).format(end)}';
+    final timeLabel = entry.isRepeating
+        ? hours
+        : '${DateFormat.Md(localeTag).format(start)} · $hours';
+    final isDone = entry.isCompletedOn(day);
+    final streak = entry.streakAsOf(day);
     final repeatIcon = entry.repeatRule == ScheduleRepeatRule.none
         ? Icons.flag_outlined
         : Icons.repeat_rounded;
@@ -591,7 +629,7 @@ class _ScheduleExecutionTile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Checkbox(
-                value: entry.isCompleted,
+                value: isDone,
                 onChanged: (value) {
                   if (value == null) return;
                   onToggleDone(value);
@@ -606,7 +644,7 @@ class _ScheduleExecutionTile extends StatelessWidget {
                       entry.title,
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w700,
-                        decoration: entry.isCompleted
+                        decoration: isDone
                             ? TextDecoration.lineThrough
                             : null,
                       ),
@@ -618,6 +656,19 @@ class _ScheduleExecutionTile extends StatelessWidget {
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
+                    if (streak > 0) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        l10n.tr(
+                          'schedule_streak_days',
+                          {'count': '$streak'},
+                        ),
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: theme.colorScheme.primary,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
                     if (entry.notes != null && entry.notes!.isNotEmpty) ...[
                       const SizedBox(height: 6),
                       Text(
@@ -690,8 +741,12 @@ class _ScheduleExecutionTile extends StatelessWidget {
   }
 
   _EntryStatus _entryStatus(ScheduleEntry entry) {
-    if (entry.isCompleted) return _EntryStatus.done;
-    final remaining = entry.startTime.difference(DateTime.now()).inMinutes;
+    if (entry.isCompletedOn(day)) return _EntryStatus.done;
+    // Measure against today's occurrence, not the day the routine was
+    // created; otherwise every older routine stays marked urgent forever.
+    final start =
+        entry.isRepeating ? entry.occurrenceOn(day).start : entry.startTime;
+    final remaining = start.difference(DateTime.now()).inMinutes;
     if (remaining <= 60) return _EntryStatus.urgent;
     return _EntryStatus.normal;
   }

@@ -8,7 +8,10 @@ on:
 
 jobs:
   analyze_test:
-    runs-on: macos-14
+    # macos-14 is not available for this account (runs were cancelled:
+    # "The configuration 'macos-14-arm64-us-default' is not supported").
+    # analyze and unit tests do not need macOS.
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Cache Pub packages
@@ -39,6 +42,8 @@ jobs:
         flavor: [dev, staging, prod]
     env:
       FLAVOR: ${{ matrix.flavor }}
+      # CI has no release key; allow debug signing for build checks only.
+      LIFEAPP_ALLOW_DEBUG_SIGNED_RELEASE: "true"
     steps:
       - uses: actions/checkout@v4
       - name: Cache Pub packages

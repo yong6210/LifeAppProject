@@ -35,14 +35,19 @@ class BackupController extends AsyncNotifier<void> {
       settingsDataSource: IsarBackupSettingsDataSource(
         SettingsRepository(isar),
       ),
+      // Include the Tasks tab and the journal, which are not stored in Isar.
+      extrasSource: UserContentBackupExtras(),
     );
     state = const AsyncData(null);
   }
 
-  Future<void> performBackup() async {
+  /// [passphrase] makes the backup restorable on another phone.
+  Future<void> performBackup({String? passphrase}) async {
     state = const AsyncLoading();
     try {
-      final file = await _backupService.createEncryptedBackup();
+      final file = await _backupService.createEncryptedBackup(
+        passphrase: passphrase,
+      );
       final l10n = await loadAppLocalizations();
       final xFile = XFile(
         file.path,
@@ -65,7 +70,11 @@ class BackupController extends AsyncNotifier<void> {
     }
   }
 
-  Future<void> performRestore() async {
+  /// [askPassphrase] is called when the chosen file was protected with a
+  /// passphrase; returning null cancels the restore.
+  Future<void> performRestore({
+    Future<String?> Function()? askPassphrase,
+  }) async {
     state = const AsyncLoading();
     try {
       final l10n = await loadAppLocalizations();
@@ -83,7 +92,15 @@ class BackupController extends AsyncNotifier<void> {
         throw FormatException(l10n.tr('backup_picker_path_error'));
       }
       final file = File(path);
-      await _backupService.restoreFromFile(file);
+      String? passphrase;
+      if (await _backupService.requiresPassphrase(file)) {
+        passphrase = await askPassphrase?.call();
+        if (passphrase == null || passphrase.isEmpty) {
+          state = const AsyncData(null);
+          return;
+        }
+      }
+      await _backupService.restoreFromFile(file, passphrase: passphrase);
       await DB.instance();
       state = const AsyncData(null);
       ref.invalidate(settingsFutureProvider);

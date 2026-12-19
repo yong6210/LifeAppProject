@@ -6,12 +6,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:life_app/core/firebase/firestore_paths.dart';
 import 'package:life_app/models/change_log.dart';
 import 'package:life_app/models/daily_summary_local.dart';
+import 'package:life_app/models/life_buddy_state_local.dart';
 import 'package:life_app/models/routine.dart';
 import 'package:life_app/models/session.dart';
 import 'package:life_app/models/settings.dart';
 import 'package:life_app/services/analytics/analytics_service.dart';
 import 'package:life_app/services/backup/encryption_key_manager.dart';
 import 'package:life_app/services/db.dart';
+import 'package:life_app/services/journal/journal_store.dart';
+import 'package:life_app/services/schedule/schedule_store.dart';
 
 class AccountDeletionResult {
   const AccountDeletionResult({
@@ -74,37 +77,35 @@ class AccountDeletionService {
     );
   }
 
-  Future<void> _deleteRemoteData(String uid) async {
-    final batch = firestore.batch();
+  /// Firestore allows at most 500 writes per batch; stay below it.
+  static const int _maxBatchWrites = 400;
 
-    try {
-      final settingsDoc = firestore.doc(FirestorePaths.settingsDoc(uid));
-      batch.delete(settingsDoc);
-    } catch (error) {
-      debugPrint('Failed to queue settings deletion: $error');
-    }
+  Future<void> _deleteRemoteData(String uid) async {
+    final refs = <DocumentReference<Map<String, dynamic>>>[];
 
     final summariesRef = firestore.collection(
       '${FirestorePaths.userDoc(uid)}/daily_summaries',
     );
     try {
       final snapshots = await summariesRef.get();
-      for (final doc in snapshots.docs) {
-        batch.delete(doc.reference);
-      }
+      refs.addAll(snapshots.docs.map((doc) => doc.reference));
     } catch (error) {
       debugPrint('Failed to list daily summaries for deletion: $error');
     }
 
-    try {
-      final userDoc = firestore.doc(FirestorePaths.userDoc(uid));
-      batch.delete(userDoc);
-    } catch (error) {
-      debugPrint('Failed to queue user doc deletion: $error');
-    }
+    // Settings live on the user document itself (see FirestorePaths), so one
+    // delete covers both.
+    refs.add(firestore.doc(FirestorePaths.userDoc(uid)));
 
     try {
-      await batch.commit();
+      for (var i = 0; i < refs.length; i += _maxBatchWrites) {
+        final batch = firestore.batch();
+        final end = (i + _maxBatchWrites).clamp(0, refs.length);
+        for (final ref in refs.sublist(i, end)) {
+          batch.delete(ref);
+        }
+        await batch.commit();
+      }
     } catch (error, stack) {
       debugPrint('Remote account data deletion failed: $error');
       await AnalyticsService.recordError(
@@ -123,11 +124,20 @@ class AccountDeletionService {
       await isar.dailySummaryLocals.clear();
       await isar.settings.clear();
       await isar.changeLogs.clear();
+      await isar.lifeBuddyStateLocals.clear();
     });
 
     await keyManager.reset();
 
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove('timer_state_v2');
+
+    // The journal and the Tasks tab are stored outside Isar.
+    await JournalStore.clear();
+    try {
+      await ScheduleStore().clear();
+    } catch (error) {
+      debugPrint('Failed to delete schedule files: $error');
+    }
   }
 }
