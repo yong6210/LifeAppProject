@@ -255,21 +255,23 @@ class _AddEntrySheetState extends ConsumerState<AddEntrySheet> {
         ],
       ),
       const SizedBox(height: 8),
-      Wrap(
-        spacing: 6,
-        runSpacing: 6,
+      Row(
         children: [
-          for (var d = 1; d <= 7; d++)
-            FilterChip(
-              showCheckmark: false,
-              label: Text(weekdayShort(l10n, d)),
-              selected: _weekdays.contains(d),
-              onSelected: (selected) => setState(() {
-                _weekdays = selected
-                    ? ([..._weekdays, d]..sort())
-                    : _weekdays.where((x) => x != d).toList();
-              }),
+          for (var d = 1; d <= 7; d++) ...[
+            if (d > 1) const SizedBox(width: 6),
+            Expanded(
+              child: _DayToggle(
+                label: weekdayShort(l10n, d),
+                semanticLabel: l10n.tr('life_weekday_long_$d'),
+                selected: _weekdays.contains(d),
+                onTap: () => setState(() {
+                  _weekdays = _weekdays.contains(d)
+                      ? _weekdays.where((x) => x != d).toList()
+                      : ([..._weekdays, d]..sort());
+                }),
+              ),
             ),
+          ],
         ],
       ),
       _FieldLabel(l10n.tr('life_add_slot')),
@@ -438,6 +440,55 @@ class _AddEntrySheetState extends ConsumerState<AddEntrySheet> {
       return ScheduleRepeatRule.weekend;
     }
     return ScheduleRepeatRule.custom;
+  }
+}
+
+class _DayToggle extends StatelessWidget {
+  const _DayToggle({
+    required this.label,
+    required this.semanticLabel,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final String semanticLabel;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = LifeColors.of(context);
+    return Semantics(
+      container: true,
+      button: true,
+      selected: selected,
+      label: semanticLabel,
+      excludeSemantics: true,
+      child: Material(
+        color: selected ? c.primary : c.card,
+        shape: CircleBorder(
+          side: BorderSide(color: selected ? c.primary : c.line),
+        ),
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: onTap,
+          child: SizedBox(
+            height: 44,
+            child: Center(
+              child: Text(
+                label,
+                style: TextStyle(
+                  fontSize: LifeText.label,
+                  fontWeight: FontWeight.w600,
+                  color: selected ? c.onPrimary : c.ink,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 

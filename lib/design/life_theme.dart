@@ -160,6 +160,7 @@ abstract final class LifeTheme {
           color: c.onPrimary,
         ),
         checkmarkColor: c.onPrimary,
+        showCheckmark: false,
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(

@@ -231,6 +231,7 @@ class _StarterOnboardingPageState extends ConsumerState<StarterOnboardingPage> {
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: _PickTile(
+              expand: true,
               title: dayStartLabel(l10n, hour),
               subtitle: l10n.tr('life_day_start_hint_$hour'),
               selected: _dayStart == hour,
@@ -345,12 +346,14 @@ class _PickTile extends StatelessWidget {
     required this.subtitle,
     required this.selected,
     required this.onTap,
+    this.expand = false,
   });
 
   final String title;
   final String subtitle;
   final bool selected;
   final VoidCallback onTap;
+  final bool expand;
 
   @override
   Widget build(BuildContext context) {
@@ -376,6 +379,7 @@ class _PickTile extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                if (expand) const SizedBox(width: double.infinity),
                 Text(
                   title,
                   maxLines: 1,

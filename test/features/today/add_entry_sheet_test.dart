@@ -22,7 +22,7 @@ void main() {
     // Start from weekends, then add Wednesday.
     await tester.tap(find.widgetWithText(ChoiceChip, '주말'));
     await tester.pump();
-    await tester.tap(find.widgetWithText(FilterChip, '수'));
+    await tester.tap(find.bySemanticsLabel('수요일'));
     await tester.pump();
     await tester.ensureVisible(find.widgetWithText(ChoiceChip, '저녁'));
     await tester.tap(find.widgetWithText(ChoiceChip, '저녁'));
