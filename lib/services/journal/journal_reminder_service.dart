@@ -68,20 +68,27 @@ class JournalReminderService {
     );
   }
 
-  static Future<JournalReminderSettings> setEnabled(bool enabled) async {
+  /// [locale] is the language chosen in the app; null follows the phone.
+  static Future<JournalReminderSettings> setEnabled(
+    bool enabled, {
+    Locale? locale,
+  }) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_keyEnabled, enabled);
 
     final current = await load();
     if (enabled) {
-      await scheduleReminder(current.timeOfDay);
+      await scheduleReminder(current.timeOfDay, locale: locale);
     } else {
       await cancelReminder();
     }
     return current.copyWith(enabled: enabled);
   }
 
-  static Future<JournalReminderSettings> setTime(TimeOfDay time) async {
+  static Future<JournalReminderSettings> setTime(
+    TimeOfDay time, {
+    Locale? locale,
+  }) async {
     final prefs = await SharedPreferences.getInstance();
     final normalized = _formatTime(time);
     await prefs.setString(_keyTime, normalized);
@@ -90,7 +97,7 @@ class JournalReminderService {
     settings = settings.copyWith(timeOfDay: time);
 
     if (settings.enabled) {
-      await scheduleReminder(time);
+      await scheduleReminder(time, locale: locale);
     }
     return settings;
   }
@@ -98,18 +105,20 @@ class JournalReminderService {
   /// Schedules or cancels the reminder to match the saved settings. Called
   /// at launch so the reminder is set up without visiting settings, and so
   /// its text follows the current language.
-  static Future<JournalReminderSettings> ensureScheduled() async {
+  static Future<JournalReminderSettings> ensureScheduled({
+    Locale? locale,
+  }) async {
     final settings = await load();
     if (settings.enabled) {
-      await scheduleReminder(settings.timeOfDay);
+      await scheduleReminder(settings.timeOfDay, locale: locale);
     } else {
       await cancelReminder();
     }
     return settings;
   }
 
-  static Future<void> scheduleReminder(TimeOfDay time) async {
-    final l10n = await loadAppLocalizations();
+  static Future<void> scheduleReminder(TimeOfDay time, {Locale? locale}) async {
+    final l10n = await loadAppLocalizations(locale);
     await NotificationService.scheduleJournalReminder(
       time: time,
       title: l10n.tr('life_close_day_title'),

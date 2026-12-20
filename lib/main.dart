@@ -65,6 +65,14 @@ class MyApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final Locale? locale = ref.watch(appLocaleControllerProvider);
 
+    // Re-schedules the close-the-day reminder in the language chosen in the
+    // app once settings load and whenever it changes.
+    ref.listen<Locale?>(appLocaleControllerProvider, (previous, next) {
+      if (previous != next) {
+        unawaited(JournalReminderService.ensureScheduled(locale: next));
+      }
+    });
+
     ref.listen<AsyncValue<TodaySummary>>(todaySummaryProvider,
         (previous, next) {
       next.whenData((summary) {

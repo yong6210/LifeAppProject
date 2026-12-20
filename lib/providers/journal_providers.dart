@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:life_app/features/journal/journal_entry.dart';
 import 'package:life_app/providers/day_settings_providers.dart';
+import 'package:life_app/providers/settings_providers.dart';
 import 'package:life_app/services/journal/journal_reminder_service.dart';
 import 'package:life_app/services/journal/journal_store.dart';
 import 'package:life_app/services/journal/life_buddy_comment_service.dart';
@@ -92,8 +93,8 @@ final journalReminderProvider = FutureProvider<JournalReminderSettings>((
 /// Where the close-the-day reminder settings are kept. Tests replace it.
 abstract class CloseDayReminderStore {
   Future<JournalReminderSettings> load();
-  Future<JournalReminderSettings> setEnabled(bool enabled);
-  Future<JournalReminderSettings> setTime(TimeOfDay time);
+  Future<JournalReminderSettings> setEnabled(bool enabled, {Locale? locale});
+  Future<JournalReminderSettings> setTime(TimeOfDay time, {Locale? locale});
 }
 
 class _ServiceCloseDayReminderStore implements CloseDayReminderStore {
@@ -103,12 +104,12 @@ class _ServiceCloseDayReminderStore implements CloseDayReminderStore {
   Future<JournalReminderSettings> load() => JournalReminderService.load();
 
   @override
-  Future<JournalReminderSettings> setEnabled(bool enabled) =>
-      JournalReminderService.setEnabled(enabled);
+  Future<JournalReminderSettings> setEnabled(bool enabled, {Locale? locale}) =>
+      JournalReminderService.setEnabled(enabled, locale: locale);
 
   @override
-  Future<JournalReminderSettings> setTime(TimeOfDay time) =>
-      JournalReminderService.setTime(time);
+  Future<JournalReminderSettings> setTime(TimeOfDay time, {Locale? locale}) =>
+      JournalReminderService.setTime(time, locale: locale);
 }
 
 final closeDayReminderStoreProvider = Provider<CloseDayReminderStore>(
@@ -127,14 +128,17 @@ class CloseDayReminderController
   Future<JournalReminderSettings> build() =>
       ref.read(closeDayReminderStoreProvider).load();
 
+  // The reminder's text follows the language chosen in the app.
+  Locale? get _locale => ref.read(appLocaleControllerProvider);
+
   Future<void> setEnabled(bool enabled) async {
     final store = ref.read(closeDayReminderStoreProvider);
-    state = AsyncData(await store.setEnabled(enabled));
+    state = AsyncData(await store.setEnabled(enabled, locale: _locale));
   }
 
   Future<void> setTime(TimeOfDay time) async {
     final store = ref.read(closeDayReminderStoreProvider);
-    state = AsyncData(await store.setTime(time));
+    state = AsyncData(await store.setTime(time, locale: _locale));
   }
 }
 

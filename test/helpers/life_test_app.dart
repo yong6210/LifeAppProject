@@ -109,17 +109,28 @@ class FakeCloseDayReminderStore implements CloseDayReminderStore {
     : current = initial ?? JournalReminderSettings.defaults();
 
   JournalReminderSettings current;
+  Locale? lastLocale;
 
   @override
   Future<JournalReminderSettings> load() async => current;
 
   @override
-  Future<JournalReminderSettings> setEnabled(bool enabled) async =>
-      current = current.copyWith(enabled: enabled);
+  Future<JournalReminderSettings> setEnabled(
+    bool enabled, {
+    Locale? locale,
+  }) async {
+    lastLocale = locale;
+    return current = current.copyWith(enabled: enabled);
+  }
 
   @override
-  Future<JournalReminderSettings> setTime(TimeOfDay time) async =>
-      current = current.copyWith(timeOfDay: time);
+  Future<JournalReminderSettings> setTime(
+    TimeOfDay time, {
+    Locale? locale,
+  }) async {
+    lastLocale = locale;
+    return current = current.copyWith(timeOfDay: time);
+  }
 }
 
 List<Override> lifeTestOverrides({

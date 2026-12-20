@@ -97,6 +97,22 @@ void main() {
     expect(store.current.enabled, isTrue);
   });
 
+  testWidgets('the reminder text follows the language chosen in the app', (
+    tester,
+  ) async {
+    final store = FakeCloseDayReminderStore();
+    await pumpLife(
+      tester,
+      page(),
+      store: InMemoryScheduleStore(),
+      settings: Settings()..locale = 'en',
+      closeDay: store,
+    );
+    await tester.tap(find.byKey(const Key('me-close-day-switch')));
+    await tester.pumpAndSettle();
+    expect(store.lastLocale, const Locale('en'));
+  });
+
   testWidgets('tapping the close-the-day row changes its time', (tester) async {
     final store = FakeCloseDayReminderStore();
     await pumpLife(
