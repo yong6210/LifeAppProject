@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_firestore/cloud_firestore.dart' hide Settings;
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:life_app/core/firebase/firestore_paths.dart';
 import 'package:life_app/core/firebase/models/daily_summary_remote.dart';
@@ -49,10 +49,10 @@ class FirestoreSyncService {
 
     for (final log in logs) {
       try {
-        if (log.entity == SettingsSchema.name) {
+        if (log.entity == Settings.entityName) {
           await _pushSettings(uid);
           processed.add(log.id);
-        } else if (log.entity == DailySummaryLocalSchema.name) {
+        } else if (log.entity == DailySummaryLocal.entityName) {
           await _pushDailySummary(uid, log.entityId);
           processed.add(log.id);
         }

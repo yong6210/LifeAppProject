@@ -13,7 +13,6 @@ import 'package:life_app/services/backup/backup_service.dart';
 import 'package:life_app/services/backup/encryption_key_manager.dart';
 import 'package:life_app/services/backup/backup_reminder_service.dart';
 import 'package:life_app/services/backup/backup_banner_service.dart';
-import 'package:life_app/services/db.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -32,13 +31,13 @@ class BackupController extends AsyncNotifier<void> {
 
   @override
   Future<void> build() async {
-    final isar = await ref.watch(isarProvider.future);
+    final db = await ref.watch(appDatabaseProvider.future);
     _backupService = BackupService(
       keyManager: EncryptionKeyManager(),
-      settingsDataSource: IsarBackupSettingsDataSource(
-        SettingsRepository(isar),
+      settingsDataSource: RepositoryBackupSettingsDataSource(
+        SettingsRepository(db),
       ),
-      // Include the Tasks tab and the journal, which are not stored in Isar.
+      // Include the Tasks tab and the journal, which live in their own files.
       extrasSource: UserContentBackupExtras(),
     );
     state = const AsyncData(null);
@@ -104,10 +103,9 @@ class BackupController extends AsyncNotifier<void> {
         }
       }
       await _backupService.restoreFromFile(file, passphrase: passphrase);
-      await DB.instance();
       state = const AsyncData(null);
       ref.invalidate(settingsFutureProvider);
-      // Routines, to-dos and the journal live outside Isar; reload them so
+      // Routines, to-dos and the journal live in their own files; reload them so
       // the restored data shows without restarting the app.
       ref.invalidate(scheduleControllerProvider);
       ref.invalidate(journalEntriesProvider);

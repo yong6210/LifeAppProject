@@ -30,8 +30,8 @@ class WeeklyHighlight {
 }
 
 Future<DailySummaryRepository> _summaryRepo(Ref ref) async {
-  final isar = await ref.watch(isarProvider.future);
-  return DailySummaryRepository(isar);
+  final db = await ref.watch(appDatabaseProvider.future);
+  return DailySummaryRepository(db);
 }
 
 SummaryTotals _totalsFromSummaries(Iterable<DailySummaryLocal> summaries) {
