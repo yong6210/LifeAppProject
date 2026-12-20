@@ -16,8 +16,8 @@ final lifeBuddyServiceProvider = Provider<LifeBuddyService>((ref) {
 final lifeBuddyRepositoryProvider = FutureProvider<LifeBuddyRepository>((
   ref,
 ) async {
-  final isar = await ref.watch(isarProvider.future);
-  return LifeBuddyRepository(isar);
+  final db = await ref.watch(appDatabaseProvider.future);
+  return LifeBuddyRepository(db);
 });
 
 final lifeBuddyRemoteServiceProvider = Provider<LifeBuddyRemoteService>((ref) {

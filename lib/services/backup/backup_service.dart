@@ -14,6 +14,8 @@ import 'package:life_app/services/analytics/analytics_service.dart';
 import 'package:life_app/services/backup/encryption_key_manager.dart';
 import 'package:life_app/services/backup/backup_metrics.dart';
 import 'package:life_app/services/db.dart';
+import 'package:life_app/services/db/app_database.dart';
+import 'package:life_app/services/db/legacy_isar/legacy_isar_migration.dart';
 import 'package:life_app/services/journal/journal_store.dart';
 import 'package:life_app/services/schedule/life_preferences.dart';
 import 'package:life_app/services/schedule/schedule_store.dart';
@@ -30,8 +32,8 @@ abstract class BackupSettingsDataSource {
   Future<void> update(void Function(Settings settings) mutate);
 }
 
-class IsarBackupSettingsDataSource implements BackupSettingsDataSource {
-  IsarBackupSettingsDataSource(this._repository);
+class RepositoryBackupSettingsDataSource implements BackupSettingsDataSource {
+  RepositoryBackupSettingsDataSource(this._repository);
 
   final SettingsRepository _repository;
 
@@ -44,8 +46,8 @@ class IsarBackupSettingsDataSource implements BackupSettingsDataSource {
   }
 }
 
-/// User data kept outside Isar (to-dos, routines, journal) that must travel
-/// with the encrypted backup.
+/// User data kept outside the database (to-dos, routines, journal) that must
+/// travel with the encrypted backup.
 abstract class BackupExtrasSource {
   /// Named text payloads, for example raw JSON files.
   Future<Map<String, String>> exportExtras();
@@ -53,7 +55,7 @@ abstract class BackupExtrasSource {
   Future<void> importExtras(Map<String, String> extras);
 }
 
-/// Backs up the Tasks tab files and the journal, which live outside Isar.
+/// Backs up the Tasks tab files and the journal, which live in their own files.
 class UserContentBackupExtras implements BackupExtrasSource {
   UserContentBackupExtras({ScheduleStore? scheduleStore})
     : _scheduleStore = scheduleStore ?? ScheduleStore();
@@ -133,25 +135,34 @@ class BackupService {
     required BackupSettingsDataSource settingsDataSource,
     Future<Uint8List> Function()? readDatabaseBytes,
     Future<void> Function(Uint8List bytes)? restoreDatabaseBytes,
+    Future<void> Function(Uint8List bytes)? restoreLegacyDatabaseBytes,
     BackupExtrasSource? extrasSource,
     this.passphraseKdf = const BackupPassphraseKdf(),
   }) : _settingsDataSource = settingsDataSource,
        _readDatabaseBytes = readDatabaseBytes ?? _defaultReadDatabaseBytes,
        _restoreDatabaseBytes =
            restoreDatabaseBytes ?? _defaultRestoreDatabaseBytes,
+       _restoreLegacyDatabaseBytes =
+           restoreLegacyDatabaseBytes ?? _defaultRestoreLegacyDatabaseBytes,
        _extrasSource = extrasSource;
 
   final EncryptionKeyManager keyManager;
   final BackupSettingsDataSource _settingsDataSource;
   final Future<Uint8List> Function() _readDatabaseBytes;
   final Future<void> Function(Uint8List bytes) _restoreDatabaseBytes;
+  final Future<void> Function(Uint8List bytes) _restoreLegacyDatabaseBytes;
   final BackupExtrasSource? _extrasSource;
   final BackupPassphraseKdf passphraseKdf;
   static const _fileExtension = 'lifeappbackup';
 
   /// Version 1 encrypted the raw Isar file. Version 2 encrypts a JSON
-  /// payload holding the Isar file plus [BackupExtrasSource] data.
-  static const int currentFormatVersion = 2;
+  /// payload holding the Isar file plus [BackupExtrasSource] data. Version 3
+  /// keeps that payload but `db` holds the SQLite tables as JSON, marked by
+  /// `dbFormat`. Versions 1 and 2 still restore through the old-Isar reader.
+  static const int currentFormatVersion = 3;
+
+  /// `dbFormat` value for database bytes made by [exportDatabaseJson].
+  static const String sqliteJsonFormat = 'sqlite-json-1';
 
   String get backupFileExtension => _fileExtension;
 
@@ -210,7 +221,11 @@ class BackupService {
         final nonce = algorithm.newNonce();
         final extras = await _extrasSource?.exportExtras() ?? const {};
         final payload = utf8.encode(
-          jsonEncode({'db': base64Encode(dbFileBytes), 'extras': extras}),
+          jsonEncode({
+            'db': base64Encode(dbFileBytes),
+            'dbFormat': sqliteJsonFormat,
+            'extras': extras,
+          }),
         );
         final secretBox = await algorithm.encrypt(
           payload,
@@ -348,9 +363,15 @@ class BackupService {
       if (version >= 2) {
         final payload =
             jsonDecode(utf8.decode(plainBytes)) as Map<String, dynamic>;
-        await _restoreDatabaseBytes(
-          Uint8List.fromList(base64Decode(payload['db'] as String)),
+        final dbBytes = Uint8List.fromList(
+          base64Decode(payload['db'] as String),
         );
+        if (payload['dbFormat'] == sqliteJsonFormat) {
+          await _restoreDatabaseBytes(dbBytes);
+        } else {
+          // Made before the switch to SQLite: `db` is an Isar file.
+          await _restoreLegacyDatabaseBytes(dbBytes);
+        }
         final extras = (payload['extras'] as Map?)?.map(
           (key, value) => MapEntry(key.toString(), value.toString()),
         );
@@ -358,7 +379,7 @@ class BackupService {
           await _extrasSource?.importExtras(extras);
         }
       } else {
-        await _restoreDatabaseBytes(Uint8List.fromList(plainBytes));
+        await _restoreLegacyDatabaseBytes(Uint8List.fromList(plainBytes));
       }
 
       String provider = 'unknown';
@@ -432,16 +453,64 @@ List<int> _randomBytes(int length) {
   return List<int>.generate(length, (_) => random.nextInt(256));
 }
 
+/// The database's tables as UTF-8 JSON, the `db` part of a version 3 backup.
+Future<Uint8List> exportDatabaseJson(AppDatabase db) async {
+  final tables = await db.exportTables();
+  return Uint8List.fromList(
+    utf8.encode(
+      jsonEncode({
+        'schemaVersion': AppDatabase.schemaVersion,
+        'tables': tables,
+      }),
+    ),
+  );
+}
+
+/// Replaces the database's tables with bytes made by [exportDatabaseJson].
+Future<void> importDatabaseJson(AppDatabase db, Uint8List bytes) async {
+  final decoded = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
+  final version = (decoded['schemaVersion'] as num?)?.toInt() ?? 1;
+  if (version > AppDatabase.schemaVersion) {
+    throw const FormatException(
+      'This backup was made by a newer version of the app.',
+    );
+  }
+  final tables = <String, List<Map<String, Object?>>>{
+    for (final entry in (decoded['tables'] as Map).entries)
+      entry.key.toString(): [
+        for (final row in entry.value as List)
+          Map<String, Object?>.from(row as Map),
+      ],
+  };
+  await db.replaceAllTables(tables);
+}
+
+/// Replaces the database's tables with the data in an Isar file from a
+/// backup made before the switch to SQLite.
+Future<void> importLegacyIsarBytes(
+  AppDatabase db,
+  Uint8List bytes, {
+  required Directory scratchDirectory,
+}) async {
+  final snapshot = await LegacyIsarMigration.readBytes(
+    bytes,
+    scratchDirectory: scratchDirectory,
+  );
+  await db.replaceAllTables(snapshot.toTables());
+}
+
 Future<Uint8List> _defaultReadDatabaseBytes() async {
-  final isar = await DB.instance();
-  final tempDir = await getTemporaryDirectory();
-  final tempCopyPath = p.join(tempDir.path, 'life_app_backup_temp.isar');
-  await isar.copyToFile(tempCopyPath);
-  final bytes = await File(tempCopyPath).readAsBytes();
-  await File(tempCopyPath).delete();
-  return Uint8List.fromList(bytes);
+  return exportDatabaseJson(await DB.instance());
 }
 
 Future<void> _defaultRestoreDatabaseBytes(Uint8List bytes) async {
-  await DB.replaceWithBytes(bytes);
+  await importDatabaseJson(await DB.instance(), bytes);
+}
+
+Future<void> _defaultRestoreLegacyDatabaseBytes(Uint8List bytes) async {
+  await importLegacyIsarBytes(
+    await DB.instance(),
+    bytes,
+    scratchDirectory: await getTemporaryDirectory(),
+  );
 }

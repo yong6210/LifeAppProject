@@ -65,6 +65,7 @@ class _FakePathProviderPlatform extends PathProviderPlatform {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late Uint8List databaseBytes;
+  Uint8List? legacyBytes;
   late _FakeSettingsDataSource dataSource;
   late BackupService service;
   late _FakeSecureStorage secureStorage;
@@ -77,6 +78,7 @@ void main() {
     PathProviderPlatform.instance = _FakePathProviderPlatform(tempDir.path);
 
     databaseBytes = Uint8List.fromList('initial-db'.codeUnits);
+    legacyBytes = null;
     dataSource = _FakeSettingsDataSource(Settings()..schemaVersion = 1);
     secureStorage = _FakeSecureStorage();
     service = BackupService(
@@ -85,6 +87,9 @@ void main() {
       readDatabaseBytes: () async => Uint8List.fromList(databaseBytes),
       restoreDatabaseBytes: (bytes) async {
         databaseBytes = Uint8List.fromList(bytes);
+      },
+      restoreLegacyDatabaseBytes: (bytes) async {
+        legacyBytes = Uint8List.fromList(bytes);
       },
     );
   });
@@ -131,7 +136,7 @@ void main() {
     expect(metadata.schemaVersion, restoredSettings.schemaVersion);
   });
 
-  test('backs up and restores data stored outside Isar', () async {
+  test('backs up and restores data stored outside the database', () async {
     final extras = _FakeExtrasSource()
       ..current = {
         'schedule/schedule_entries.json': '[{"id":"wake"}]',
@@ -186,7 +191,48 @@ void main() {
 
     await service.restoreFromFile(legacyFile);
 
-    expect(String.fromCharCodes(databaseBytes), 'legacy-db');
+    // Version 1 held a raw Isar file, so it goes to the old-Isar reader.
+    expect(String.fromCharCodes(legacyBytes!), 'legacy-db');
+    expect(String.fromCharCodes(databaseBytes), 'initial-db');
+  });
+
+  test('restores version 2 backups through the old-Isar reader', () async {
+    final key = await EncryptionKeyManager(storage: secureStorage).obtainKey();
+    final algorithm = AesGcm.with256bits();
+    final nonce = algorithm.newNonce();
+    final payload = utf8.encode(
+      jsonEncode({
+        'db': base64Encode('isar-file'.codeUnits),
+        'extras': <String, String>{},
+      }),
+    );
+    final box = await algorithm.encrypt(payload, secretKey: key, nonce: nonce);
+    final v2File = File(p.join(tempDir.path, 'v2.lifeappbackup'))
+      ..writeAsStringSync(
+        jsonEncode({
+          'version': 2,
+          'createdAt': DateTime.utc(2026).toIso8601String(),
+          'schemaVersion': 2,
+          'nonce': base64Encode(nonce),
+          'ciphertext': base64Encode(box.cipherText),
+          'mac': base64Encode(box.mac.bytes),
+        }),
+      );
+
+    await service.restoreFromFile(v2File);
+
+    expect(String.fromCharCodes(legacyBytes!), 'isar-file');
+    expect(String.fromCharCodes(databaseBytes), 'initial-db');
+  });
+
+  test('new backups mark their database bytes as SQLite JSON', () async {
+    final backupFile = await service.createEncryptedBackup();
+    databaseBytes = Uint8List.fromList('mutated-db'.codeUnits);
+
+    await service.restoreFromFile(backupFile);
+
+    expect(String.fromCharCodes(databaseBytes), 'initial-db');
+    expect(legacyBytes, isNull);
   });
 
   group('passphrase backups', () {
@@ -222,7 +268,10 @@ void main() {
       );
       databaseBytes = Uint8List.fromList('mutated-db'.codeUnits);
 
-      await otherDevice.restoreFromFile(backupFile, passphrase: 'correct horse');
+      await otherDevice.restoreFromFile(
+        backupFile,
+        passphrase: 'correct horse',
+      );
 
       expect(String.fromCharCodes(databaseBytes), 'initial-db');
     });
@@ -248,27 +297,30 @@ void main() {
       );
     });
 
-    test('a device-key backup on another device reports the mismatch', () async {
-      final backupFile = await service.createEncryptedBackup();
-      expect(await service.requiresPassphrase(backupFile), isFalse);
+    test(
+      'a device-key backup on another device reports the mismatch',
+      () async {
+        final backupFile = await service.createEncryptedBackup();
+        expect(await service.requiresPassphrase(backupFile), isFalse);
 
-      final otherDevice = BackupService(
-        keyManager: EncryptionKeyManager(storage: _FakeSecureStorage()),
-        settingsDataSource: dataSource,
-        readDatabaseBytes: () async => Uint8List(0),
-        restoreDatabaseBytes: (_) async {},
-      );
+        final otherDevice = BackupService(
+          keyManager: EncryptionKeyManager(storage: _FakeSecureStorage()),
+          settingsDataSource: dataSource,
+          readDatabaseBytes: () async => Uint8List(0),
+          restoreDatabaseBytes: (_) async {},
+        );
 
-      expect(
-        () => otherDevice.restoreFromFile(backupFile),
-        throwsA(
-          isA<BackupKeyMismatch>().having(
-            (e) => e.usedPassphrase,
-            'usedPassphrase',
-            isFalse,
+        expect(
+          () => otherDevice.restoreFromFile(backupFile),
+          throwsA(
+            isA<BackupKeyMismatch>().having(
+              (e) => e.usedPassphrase,
+              'usedPassphrase',
+              isFalse,
+            ),
           ),
-        ),
-      );
-    });
+        );
+      },
+    );
   });
 }

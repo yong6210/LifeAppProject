@@ -4,12 +4,6 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:life_app/core/firebase/firestore_paths.dart';
-import 'package:life_app/models/change_log.dart';
-import 'package:life_app/models/daily_summary_local.dart';
-import 'package:life_app/models/life_buddy_state_local.dart';
-import 'package:life_app/models/routine.dart';
-import 'package:life_app/models/session.dart';
-import 'package:life_app/models/settings.dart';
 import 'package:life_app/services/analytics/analytics_service.dart';
 import 'package:life_app/services/backup/encryption_key_manager.dart';
 import 'package:life_app/services/db.dart';
@@ -117,22 +111,15 @@ class AccountDeletionService {
   }
 
   Future<void> _wipeLocalData() async {
-    final isar = await DB.instance();
-    await isar.writeTxn(() async {
-      await isar.sessions.clear();
-      await isar.routines.clear();
-      await isar.dailySummaryLocals.clear();
-      await isar.settings.clear();
-      await isar.changeLogs.clear();
-      await isar.lifeBuddyStateLocals.clear();
-    });
+    final db = await DB.instance();
+    await db.clearAllTables();
 
     await keyManager.reset();
 
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove('timer_state_v2');
 
-    // The journal and the Tasks tab are stored outside Isar.
+    // The journal and the Tasks tab are stored in their own files.
     await JournalStore.clear();
     try {
       await ScheduleStore().clear();

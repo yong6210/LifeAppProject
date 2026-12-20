@@ -20,10 +20,10 @@ final firestoreSyncServiceProvider = FutureProvider<FirestoreSyncService>((
     throw StateError('Firebase Auth is unavailable.');
   }
   final firestore = FirebaseFirestore.instance;
-  final isar = await ref.watch(isarProvider.future);
-  final settingsRepo = SettingsRepository(isar);
-  final summaryRepo = DailySummaryRepository(isar);
-  final changeLogRepo = ChangeLogRepository(isar);
+  final db = await ref.watch(appDatabaseProvider.future);
+  final settingsRepo = SettingsRepository(db);
+  final summaryRepo = DailySummaryRepository(db);
+  final changeLogRepo = ChangeLogRepository(db);
   return FirestoreSyncService(
     auth: auth,
     firestore: firestore,
@@ -46,13 +46,11 @@ class SyncController extends AsyncNotifier<void> {
       return;
     }
     final service = await ref.watch(firestoreSyncServiceProvider.future);
-    final isar = await ref.watch(isarProvider.future);
+    final db = await ref.watch(appDatabaseProvider.future);
 
-    _logSubscription ??= isar.changeLogs
-        .watchLazy(fireImmediately: true)
-        .listen((_) {
-          _scheduleSync(service);
-        });
+    _logSubscription ??= db.watch({ChangeLog.table}).listen((_) {
+      _scheduleSync(service);
+    });
 
     ref.listen<AsyncValue<User?>>(authStateProvider, (previous, next) {
       next.whenData((user) async {

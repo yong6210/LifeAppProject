@@ -6,8 +6,8 @@ import 'package:life_app/repositories/routine_repository.dart';
 final routineRepositoryProvider = FutureProvider<RoutineRepository>((
   ref,
 ) async {
-  final isar = await ref.watch(isarProvider.future);
-  return RoutineRepository(isar);
+  final db = await ref.watch(appDatabaseProvider.future);
+  return RoutineRepository(db);
 });
 
 final routinesStreamProvider = StreamProvider<List<Routine>>((ref) {

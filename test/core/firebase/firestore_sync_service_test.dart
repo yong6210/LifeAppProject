@@ -3,42 +3,35 @@ import 'dart:io';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:isar/isar.dart';
 import 'package:life_app/core/firebase/firestore_paths.dart';
 import 'package:life_app/core/firebase/firestore_sync_service.dart';
-import 'package:life_app/models/change_log.dart';
 import 'package:life_app/models/daily_summary_local.dart';
 import 'package:life_app/models/settings.dart';
 import 'package:life_app/repositories/change_log_repository.dart';
 import 'package:life_app/repositories/daily_summary_repository.dart';
 import 'package:life_app/repositories/settings_repository.dart';
+import 'package:life_app/services/db/app_database.dart';
+
+import '../../helpers/test_database.dart';
 
 void main() {
-  setUpAll(() async {
-    await Isar.initializeIsarCore(download: true);
-  });
-
   late Directory tempDir;
-  late Isar isar;
+  late AppDatabase db;
   late SettingsRepository settingsRepository;
   late DailySummaryRepository dailySummaryRepository;
   late ChangeLogRepository changeLogRepository;
 
   setUp(() async {
-    tempDir = await Directory.systemTemp.createTemp('isar_test_');
-    isar = await Isar.open([
-      SettingsSchema,
-      ChangeLogSchema,
-      DailySummaryLocalSchema,
-    ], directory: tempDir.path);
-    settingsRepository = SettingsRepository(isar);
-    dailySummaryRepository = DailySummaryRepository(isar);
-    changeLogRepository = ChangeLogRepository(isar);
+    tempDir = await Directory.systemTemp.createTemp('sync_test_');
+    db = await openTestDatabase(tempDir);
+    settingsRepository = SettingsRepository(db);
+    dailySummaryRepository = DailySummaryRepository(db);
+    changeLogRepository = ChangeLogRepository(db);
     await settingsRepository.ensure();
   });
 
   tearDown(() async {
-    await isar.close();
+    await db.close();
     await tempDir.delete(recursive: true);
   });
 
