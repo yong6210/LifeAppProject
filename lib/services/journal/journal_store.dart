@@ -55,12 +55,14 @@ class JournalStore {
   static Future<List<JournalEntry>> loadEntries({
     int? limit,
     Duration? retention,
+    DateTime? now,
   }) async {
     final prefs = await SharedPreferences.getInstance();
     try {
       final rawEntries = _withinRetention(
         _normalize(await _loadRawEntries(prefs)),
         retention,
+        now ?? DateTime.now(),
       );
       final entries = rawEntries
           .map((raw) => JournalEntry.fromJson(Map<String, dynamic>.from(raw)))
@@ -133,16 +135,19 @@ class JournalStore {
     List<Map<String, dynamic>> entries,
   ) {
     return entries
-        .where((raw) => DateTime.tryParse(raw['date']?.toString() ?? '') != null)
+        .where(
+          (raw) => DateTime.tryParse(raw['date']?.toString() ?? '') != null,
+        )
         .toList();
   }
 
   static List<Map<String, dynamic>> _withinRetention(
     List<Map<String, dynamic>> entries,
     Duration? retention,
+    DateTime now,
   ) {
     if (retention == null) return entries;
-    final cutoff = DateTime.now().subtract(retention);
+    final cutoff = now.subtract(retention);
     final cutoffDate = DateTime(cutoff.year, cutoff.month, cutoff.day);
     return entries.where((raw) {
       final parsed = DateTime.parse(raw['date'].toString());

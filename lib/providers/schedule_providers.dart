@@ -50,9 +50,14 @@ class ScheduleController extends Notifier<ScheduleState> {
     ref.listen<bool>(routineRemindersEnabledProvider, (previous, next) {
       if (previous != next) _scheduleReminders(state.entries);
     });
-    Future<void>.microtask(_load);
+    _loaded = Future<void>.microtask(_load);
     return ScheduleState.initial();
   }
+
+  Future<void> _loaded = Future<void>.value();
+
+  /// Completes once the first load has finished, with or without an error.
+  Future<void> get ready => _loaded;
 
   Future<void> _load() async {
     try {

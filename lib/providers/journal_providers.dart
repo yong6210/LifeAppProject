@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:life_app/features/journal/journal_entry.dart';
+import 'package:life_app/providers/day_settings_providers.dart';
 import 'package:life_app/services/journal/journal_reminder_service.dart';
 import 'package:life_app/services/journal/journal_store.dart';
 import 'package:life_app/services/journal/life_buddy_comment_service.dart';
@@ -43,10 +44,14 @@ class JournalEntriesNotifier extends AsyncNotifier<List<JournalEntry>> {
 
   Future<List<JournalEntry>> _loadEntries() async {
     final retention = _currentRetention();
-    final entries = await JournalStore.loadEntries(retention: retention);
+    final now = ref.read(clockProvider)();
+    final entries = await JournalStore.loadEntries(
+      retention: retention,
+      now: now,
+    );
     entries.sort((a, b) => b.date.compareTo(a.date));
 
-    final cutoff = DateTime.now().subtract(retention);
+    final cutoff = now.subtract(retention);
     final cutoffDate = DateUtils.dateOnly(cutoff);
 
     return entries
@@ -125,8 +130,9 @@ class JournalSummary {
         sample.fold<double>(0, (sum, entry) => sum + entry.sleepHours) /
         sample.length;
 
-    final restorativeNights =
-        sample.where((entry) => entry.sleepHours >= 7).length;
+    final restorativeNights = sample
+        .where((entry) => entry.sleepHours >= 7)
+        .length;
 
     final sleepValues = sample.map((entry) => entry.sleepHours).toList();
     var sleepConsistencyScore = 0.0;
@@ -135,10 +141,11 @@ class JournalSummary {
         sleepConsistencyScore = 100;
       } else {
         final mean = averageSleep;
-        final variance = sleepValues.fold<double>(0, (sum, value) {
-          final delta = value - mean;
-          return sum + delta * delta;
-        }) /
+        final variance =
+            sleepValues.fold<double>(0, (sum, value) {
+              final delta = value - mean;
+              return sum + delta * delta;
+            }) /
             sleepValues.length;
         final stdDeviation = math.sqrt(variance);
         final normalized = (1 - (stdDeviation / mean)).clamp(0.0, 1.0);

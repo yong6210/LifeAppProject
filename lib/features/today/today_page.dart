@@ -7,6 +7,8 @@ import 'package:life_app/design/life_tokens.dart';
 import 'package:life_app/design/life_widgets.dart';
 import 'package:life_app/features/entry/add_entry_sheet.dart';
 import 'package:life_app/features/journal/journal_entry.dart';
+import 'package:life_app/features/journal/journal_labels.dart';
+import 'package:life_app/features/journal/mood_face.dart';
 import 'package:life_app/features/routines/routine_detail_page.dart';
 import 'package:life_app/features/routines/routine_labels.dart';
 import 'package:life_app/features/today/routine_timer_page.dart';
@@ -14,8 +16,9 @@ import 'package:life_app/features/today/today_selectors.dart';
 import 'package:life_app/l10n/app_localizations.dart';
 import 'package:life_app/providers/day_settings_providers.dart';
 import 'package:life_app/providers/journal_providers.dart';
+import 'package:life_app/providers/routine_timer_providers.dart';
 import 'package:life_app/providers/schedule_providers.dart';
-import 'package:life_app/services/schedule/logical_day.dart';
+import 'package:life_app/services/schedule/routine_timer_store.dart';
 import 'package:life_app/services/schedule/schedule_models.dart';
 
 /// "오늘": the screen the app opens on. Today's routines grouped by part of
@@ -100,6 +103,7 @@ class _TodayPageState extends ConsumerState<TodayPage>
                       total: routines.length,
                     ),
                   ),
+                  const ActiveRoutineTimerBanner(),
                   if (streak != null)
                     _StreakBanner(
                       text: l10n.tr('life_today_streak_banner', {
@@ -508,7 +512,7 @@ class _JournalCard extends ConsumerWidget {
     final JournalEntry? entry =
         latest != null &&
             (_sameDay(latest.date, today) ||
-                logicalDay(latest.date, dayStart) == today)
+                journalDay(latest.date, dayStart) == today)
         ? latest
         : null;
     final note = entry?.notes?.trim();
@@ -523,7 +527,10 @@ class _JournalCard extends ConsumerWidget {
               color: c.soft,
               borderRadius: BorderRadius.circular(LifeRadius.button),
             ),
-            child: Icon(Icons.menu_book_rounded, color: c.primary),
+            alignment: Alignment.center,
+            child: entry == null
+                ? Icon(Icons.menu_book_rounded, color: c.primary)
+                : MoodFace(mood: entry.moodKind, size: 30),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -534,7 +541,7 @@ class _JournalCard extends ConsumerWidget {
                   entry == null
                       ? l10n.tr('life_today_journal_prompt')
                       : l10n.tr('life_today_journal_done', {
-                          'mood': entry.mood,
+                          'mood': moodLabel(l10n, entry.mood),
                         }),
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
@@ -566,4 +573,164 @@ class _JournalCard extends ConsumerWidget {
 
   static String _hours(double value) =>
       value == value.roundToDouble() ? '${value.round()}' : '$value';
+}
+
+/// A routine timer that was left running or paused, for example because
+/// the app was closed. Tapping it opens the timer again. A timer that ended
+/// while the app was closed checks its routine, as it would have on screen.
+class ActiveRoutineTimerBanner extends ConsumerStatefulWidget {
+  const ActiveRoutineTimerBanner({super.key});
+
+  @override
+  ConsumerState<ActiveRoutineTimerBanner> createState() =>
+      _ActiveRoutineTimerBannerState();
+}
+
+class _ActiveRoutineTimerBannerState
+    extends ConsumerState<ActiveRoutineTimerBanner> {
+  Timer? _ticker;
+  bool _handling = false;
+
+  @override
+  void dispose() {
+    _ticker?.cancel();
+    super.dispose();
+  }
+
+  void _syncTicker(bool running) {
+    if (running && _ticker == null) {
+      _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
+        if (mounted) setState(() {});
+      });
+    } else if (!running && _ticker != null) {
+      _ticker?.cancel();
+      _ticker = null;
+    }
+  }
+
+  /// Runs after the frame, since it changes providers.
+  void _later(Future<void> Function() action) {
+    if (_handling) return;
+    _handling = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      try {
+        await action();
+      } finally {
+        _handling = false;
+      }
+    });
+  }
+
+  Future<void> _finish(ScheduleEntry routine, SavedRoutineTimer saved) async {
+    final l10n = context.l10n;
+    await ref.read(activeRoutineTimerProvider.notifier).clear();
+    ref.read(routineTimerAlertsProvider).cancel().catchError((Object _) {});
+    await ref
+        .read(scheduleControllerProvider.notifier)
+        .setCompletion(routine, saved.day, true);
+    if (!mounted) return;
+    showLifeToast(
+      context,
+      l10n.tr('life_timer_done_toast', {'title': routine.title}),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final c = LifeColors.of(context);
+    final saved = ref.watch(activeRoutineTimerProvider).asData?.value;
+    final schedule = ref.watch(scheduleControllerProvider);
+    // While the routines are loading, or failed to load, there is no way to
+    // tell whether the routine still exists, so keep the timer for later.
+    if (saved == null ||
+        schedule.isLoading ||
+        (schedule.error != null && schedule.entries.isEmpty)) {
+      _syncTicker(false);
+      return const SizedBox.shrink();
+    }
+    final routine = schedule.entries
+        .where((e) => e.id == saved.routineId)
+        .firstOrNull;
+    if (routine == null ||
+        routine.archived ||
+        routine.isCompletedOn(saved.day)) {
+      // The routine is gone or already checked, so the timer has no use.
+      _syncTicker(false);
+      _later(() => ref.read(activeRoutineTimerProvider.notifier).clear());
+      return const SizedBox.shrink();
+    }
+    final now = ref.read(clockProvider)();
+    if (saved.isFinishedAt(now)) {
+      _syncTicker(false);
+      _later(() => _finish(routine, saved));
+      return const SizedBox.shrink();
+    }
+    _syncTicker(saved.isRunning);
+    final left = saved.leftAt(now);
+    final time =
+        '${left.inMinutes.toString().padLeft(2, '0')}:'
+        '${(left.inSeconds % 60).toString().padLeft(2, '0')}';
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: LifeSpace.md),
+      child: LifeCard(
+        key: const Key('active-routine-timer-banner'),
+        color: c.soft,
+        padding: const EdgeInsets.fromLTRB(
+          LifeSpace.lg,
+          LifeSpace.sm,
+          LifeSpace.sm,
+          LifeSpace.sm,
+        ),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            fullscreenDialog: true,
+            builder: (_) =>
+                RoutineTimerPage(routineId: routine.id, day: saved.day),
+          ),
+        ),
+        child: Row(
+          children: [
+            Icon(
+              saved.isRunning ? Icons.timer_outlined : Icons.pause_rounded,
+              color: c.primary,
+              size: 20,
+            ),
+            const SizedBox(width: LifeSpace.sm),
+            Expanded(
+              child: Text(
+                l10n.tr(
+                  saved.isRunning
+                      ? 'life_timer_banner_running'
+                      : 'life_timer_banner_paused',
+                  {'title': routine.title, 'time': time},
+                ),
+                style: TextStyle(
+                  color: c.ink,
+                  fontWeight: FontWeight.w600,
+                  fontSize: LifeText.label,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: LifeSpace.sm,
+                vertical: LifeSpace.md,
+              ),
+              child: Text(
+                l10n.tr('life_timer_banner_open'),
+                style: TextStyle(
+                  color: c.primary,
+                  fontWeight: FontWeight.w700,
+                  fontSize: LifeText.label,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

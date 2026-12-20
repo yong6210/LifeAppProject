@@ -23,10 +23,8 @@ class LifeBuddyCommentEngine {
     final sorted = [...entries]..sort((a, b) => b.date.compareTo(a.date));
     final latest = sorted.first;
     final recent = sorted.take(3).toList();
-    final mood = latest.mood.trim();
+    final mood = latest.moodKind;
     final notes = latest.notes?.toLowerCase().trim() ?? '';
-    final positiveMoods = {'좋아요', '뿌듯해요', '설레요'};
-    final negativeMoods = {'피곤해요', '무기력해요', '걱정돼요'};
 
     LifeBuddyComment? match;
 
@@ -39,10 +37,10 @@ class LifeBuddyCommentEngine {
 
     final hasThreePositive =
         recent.length >= 3 &&
-        _allSatisfy(recent, (entry) => positiveMoods.contains(entry.mood));
+        _allSatisfy(recent, (entry) => entry.moodKind?.positive == true);
     final hasThreeNegative =
         recent.length >= 3 &&
-        _allSatisfy(recent, (entry) => negativeMoods.contains(entry.mood));
+        _allSatisfy(recent, (entry) => entry.moodKind?.negative == true);
 
     if (hasThreePositive) {
       match = const LifeBuddyComment(
@@ -99,35 +97,35 @@ class LifeBuddyCommentEngine {
       );
     }
 
-    if (notes.length >= 80 && mood == '무기력해요') {
+    if (notes.length >= 80 && mood == JournalMood.awful) {
       return const LifeBuddyComment(
         ruleId: 'rule_14_long_entry',
         message: '마음속 이야기를 털어줘서 고마워. 오늘은 루틴을 단순하게 정리해둘게.',
       );
     }
 
-    if (mood == '무기력해요') {
+    if (mood == JournalMood.awful) {
       return const LifeBuddyComment(
         ruleId: 'rule_10_no_workout',
         message: '기운이 빠진 날이네… 내일은 가벼운 스트레칭 루틴으로 몸을 먼저 깨워보자.',
       );
     }
 
-    if (mood == '피곤해요') {
-      return const LifeBuddyComment(
-        ruleId: 'rule_9_focus_failed',
-        message: '오늘은 집중이 쉽지 않았구나. 남은 밤은 편하게 쉬고 내일은 짧은 세션으로 시작해보자.',
-      );
-    }
-
-    if (mood == '걱정돼요') {
+    if (mood == JournalMood.bad && _containsAny(notes, ['걱정', 'worr'])) {
       return const LifeBuddyComment(
         ruleId: 'rule_11_sleep_missed',
         message: '걱정이 많았구나. 잠들기 전 5분 숨 고르기 루틴을 함께 추가해볼게.',
       );
     }
 
-    if (positiveMoods.contains(mood)) {
+    if (mood == JournalMood.bad) {
+      return const LifeBuddyComment(
+        ruleId: 'rule_9_focus_failed',
+        message: '오늘은 집중이 쉽지 않았구나. 남은 밤은 편하게 쉬고 내일은 짧은 세션으로 시작해보자.',
+      );
+    }
+
+    if (mood?.positive == true) {
       return const LifeBuddyComment(
         ruleId: 'rule_5_short_positive',
         message: '짧지만 강렬하네! 한 줄로도 오늘의 빛이 다 느껴졌어 😎',

@@ -2,11 +2,13 @@ import 'dart:convert';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:life_app/features/journal/journal_page.dart';
+import 'package:life_app/services/subscription/revenuecat_service.dart';
+
+import '../../helpers/life_test_app.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -18,27 +20,40 @@ void main() {
   testWidgets('Journal calendar maintains smooth scrolling performance', (
     tester,
   ) async {
-    final now = DateTime.now();
+    final now = kTestNow;
     final entries = List.generate(60, (index) {
       final date = now.subtract(Duration(days: index));
       return {
         'id': 'entry_$index',
         'date': date.toIso8601String(),
-        'mood': index.isEven ? 'Great' : 'Tired',
+        'mood': index.isEven ? 'great' : '피곤해요',
         'sleepHours': 7.0,
         'energyLevel': index.isEven ? 'Energetic' : 'Low',
         'notes': 'Sample note $index',
       };
     });
 
-    SharedPreferences.setMockInitialValues({
-      'journal_entries_v1': jsonEncode(entries),
-    });
-
-    await tester.pumpWidget(
-      const ProviderScope(child: MaterialApp(home: JournalPage())),
+    await pumpLife(
+      tester,
+      const JournalPage(),
+      store: InMemoryScheduleStore(),
+      prefs: {'journal_entries_v1': jsonEncode(entries)},
+      extraOverrides: [
+        premiumStatusProvider.overrideWithValue(
+          const PremiumStatus(
+            isPremium: true,
+            usesCachedValue: false,
+            hasCachedValue: false,
+            isLoading: false,
+            revenueCatAvailable: false,
+            isInGracePeriod: false,
+            gracePeriodEndsAt: null,
+            expirationDate: null,
+            isExpired: false,
+          ),
+        ),
+      ],
     );
-    await tester.pumpAndSettle();
 
     final timings = <ui.FrameTiming>[];
     void captureTimings(List<ui.FrameTiming> captured) {
@@ -47,7 +62,7 @@ void main() {
 
     tester.binding.addTimingsCallback(captureTimings);
 
-    final listFinder = find.byType(ListView);
+    final listFinder = find.byKey(const Key('journal-list'));
     await tester.fling(listFinder, const Offset(0, -600), 1200);
     await tester.pumpAndSettle();
     await tester.fling(listFinder, const Offset(0, 600), 1200);

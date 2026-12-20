@@ -7,12 +7,18 @@ import 'package:life_app/design/life_tokens.dart';
 import 'package:life_app/design/life_widgets.dart';
 import 'package:life_app/l10n/app_localizations.dart';
 import 'package:life_app/providers/day_settings_providers.dart';
+import 'package:life_app/providers/routine_timer_providers.dart';
 import 'package:life_app/providers/schedule_providers.dart';
+import 'package:life_app/services/schedule/routine_timer_store.dart';
 import 'package:life_app/services/schedule/schedule_models.dart';
 
 /// Countdown for a routine with a timer. It keeps the end time rather than
 /// counting ticks, so time spent in the background is not lost. When it
 /// reaches zero the routine is checked for [day].
+///
+/// A started timer is also saved ([activeRoutineTimerProvider]), so if the
+/// app is closed or killed it picks up where it was when this screen opens
+/// again. Leaving the screen with Close or Back stops it, as before.
 class RoutineTimerPage extends ConsumerStatefulWidget {
   const RoutineTimerPage({
     super.key,
@@ -35,6 +41,9 @@ class _RoutineTimerPageState extends ConsumerState<RoutineTimerPage> {
   Duration? _remaining;
   bool _finished = false;
 
+  /// True until the saved timer, if any, has been read back.
+  bool _restoring = true;
+
   ScheduleEntry? get _routine => ref
       .read(scheduleControllerProvider)
       .entries
@@ -45,16 +54,63 @@ class _RoutineTimerPageState extends ConsumerState<RoutineTimerPage> {
   void initState() {
     super.initState();
     _alerts = ref.read(routineTimerAlertsProvider);
+    _timers = ref.read(activeRoutineTimerProvider.notifier);
+    _restore();
   }
+
+  late final ActiveRoutineTimerController _timers;
+
+  /// Picks up a timer for this routine and day that was running or paused
+  /// when the app was closed. One that ended meanwhile checks the routine.
+  Future<void> _restore() async {
+    SavedRoutineTimer? saved;
+    try {
+      saved = await ref.read(activeRoutineTimerProvider.future);
+    } catch (_) {
+      saved = null;
+    }
+    if (!mounted) return;
+    if (saved != null && saved.isFor(widget.routineId, widget.day)) {
+      if (saved.isRunning) {
+        _endAt = saved.endAt;
+        if (saved.isFinishedAt(_now())) {
+          setState(() => _restoring = false);
+          // Wait for the routines to load before checking this one.
+          await ref.read(scheduleControllerProvider.notifier).ready;
+          // Keep the saved timer if the routines could not be read; Today
+          // finishes it once they load.
+          if (mounted && _routine != null) await _complete(fromTimer: true);
+          return;
+        }
+        _ticker = Timer.periodic(
+          const Duration(milliseconds: 250),
+          (_) => _tick(),
+        );
+      } else {
+        _remaining = saved.remaining;
+      }
+    }
+    setState(() => _restoring = false);
+  }
+
+  SavedRoutineTimer _running(DateTime endAt) => SavedRoutineTimer.running(
+    routineId: widget.routineId,
+    day: widget.day,
+    endAt: endAt,
+  );
 
   Duration get _total => Duration(minutes: _routine?.timerMinutes ?? 25);
 
   @override
   void dispose() {
     _ticker?.cancel();
-    // Leaving the screen stops the timer, so drop its pending alert. A
-    // finished timer has nothing pending.
-    if (!_finished) _alerts.cancel().catchError((Object _) {});
+    // Leaving the screen stops the timer, so drop its pending alert and the
+    // saved state. A finished timer has nothing pending. When the app is
+    // killed this never runs, which is what keeps the timer for next time.
+    if (!_finished) {
+      _alerts.cancel().catchError((Object _) {});
+      _timers.clear().catchError((Object _) {});
+    }
     super.dispose();
   }
 
@@ -78,6 +134,7 @@ class _RoutineTimerPageState extends ConsumerState<RoutineTimerPage> {
     final endAt = _now().add(_remaining ?? _total);
     setState(() => _endAt = endAt);
     _scheduleAlert(endAt);
+    _timers.save(_running(endAt)).catchError((Object _) {});
     _ticker?.cancel();
     _ticker = Timer.periodic(const Duration(milliseconds: 250), (_) => _tick());
   }
@@ -85,10 +142,20 @@ class _RoutineTimerPageState extends ConsumerState<RoutineTimerPage> {
   void _pause() {
     _ticker?.cancel();
     _alerts.cancel().catchError((Object _) {});
+    final left = _left();
     setState(() {
-      _remaining = _left();
+      _remaining = left;
       _endAt = null;
     });
+    _timers
+        .save(
+          SavedRoutineTimer.paused(
+            routineId: widget.routineId,
+            day: widget.day,
+            remaining: left,
+          ),
+        )
+        .catchError((Object _) {});
   }
 
   Duration _left() {
@@ -114,6 +181,7 @@ class _RoutineTimerPageState extends ConsumerState<RoutineTimerPage> {
     _finished = true;
     // The app shows its own message, so the system one is not needed.
     _alerts.cancel().catchError((Object _) {});
+    _timers.clear().catchError((Object _) {});
     final routine = _routine;
     if (routine == null) return;
     final l10n = context.l10n;
@@ -194,7 +262,11 @@ class _RoutineTimerPageState extends ConsumerState<RoutineTimerPage> {
                       onPressed: () => Navigator.of(context).pop(),
                     ),
                     FilledButton(
-                      onPressed: running ? _pause : _start,
+                      onPressed: _restoring
+                          ? null
+                          : running
+                          ? _pause
+                          : _start,
                       child: Text(
                         running
                             ? l10n.tr('life_timer_pause')

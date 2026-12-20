@@ -2,17 +2,81 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
-import 'package:life_app/design/app_theme.dart';
-import 'package:life_app/design/ui_tokens.dart';
+import 'package:life_app/design/life_tokens.dart';
+import 'package:life_app/design/life_widgets.dart';
 import 'package:life_app/features/journal/journal_entry.dart';
+import 'package:life_app/features/journal/journal_labels.dart';
+import 'package:life_app/features/journal/mood_face.dart';
+import 'package:life_app/features/routines/routine_labels.dart';
+import 'package:life_app/features/today/today_selectors.dart';
 import 'package:life_app/l10n/app_localizations.dart';
-import 'package:life_app/providers/journal_providers.dart';
+import 'package:life_app/providers/day_settings_providers.dart';
 import 'package:life_app/providers/feature_flags.dart';
+import 'package:life_app/providers/journal_providers.dart';
+import 'package:life_app/providers/schedule_providers.dart';
 import 'package:life_app/services/journal/life_buddy_comment_service.dart';
-import 'package:life_app/widgets/app_state_widgets.dart';
-import 'package:life_app/widgets/glass_card.dart';
+import 'package:life_app/services/schedule/logical_day.dart';
+import 'package:life_app/services/subscription/revenuecat_service.dart';
 
-/// Stage 0 journal page with 30-day retention and monthly recap.
+/// Entries grouped by the day they belong to, newest first within a day.
+Map<DateTime, List<JournalEntry>> journalEntriesByDay(
+  Iterable<JournalEntry> entries,
+  int dayStartHour,
+) {
+  final map = <DateTime, List<JournalEntry>>{};
+  for (final entry in entries) {
+    map.putIfAbsent(journalDay(entry.date, dayStartHour), () => []).add(entry);
+  }
+  for (final list in map.values) {
+    list.sort((a, b) => b.date.compareTo(a.date));
+  }
+  return map;
+}
+
+/// Numbers for "이번 달 한눈에": days written, average sleep and how many
+/// days had each mood, from the 1st of [today]'s month.
+class JournalMonthStats {
+  const JournalMonthStats({
+    required this.daysLogged,
+    required this.averageSleep,
+    required this.moodDays,
+  });
+
+  factory JournalMonthStats.of(
+    Map<DateTime, List<JournalEntry>> byDay,
+    DateTime today,
+  ) {
+    final days = byDay.entries
+        .where(
+          (e) =>
+              e.key.year == today.year &&
+              e.key.month == today.month &&
+              !e.key.isAfter(today),
+        )
+        .map((e) => e.value.first)
+        .toList();
+    final counts = {for (final mood in JournalMood.values) mood: 0};
+    for (final entry in days) {
+      final mood = entry.moodKind;
+      if (mood != null) counts[mood] = counts[mood]! + 1;
+    }
+    return JournalMonthStats(
+      daysLogged: days.length,
+      averageSleep: days.isEmpty
+          ? null
+          : days.fold<double>(0, (sum, e) => sum + e.sleepHours) / days.length,
+      moodDays: counts,
+    );
+  }
+
+  final int daysLogged;
+  final double? averageSleep;
+  final Map<JournalMood, int> moodDays;
+}
+
+/// "기록": this week's seven days with a mood dot each, the picked day's
+/// entry (written and changed right in the card), this month at a glance,
+/// and earlier entries. Follows the HTML mockup's record screen.
 class JournalPage extends ConsumerStatefulWidget {
   const JournalPage({super.key});
 
@@ -24,1126 +88,888 @@ class JournalPage extends ConsumerStatefulWidget {
   ConsumerState<JournalPage> createState() => _JournalPageState();
 }
 
+class _Draft {
+  _Draft({this.mood, this.sleep = 7, this.energy, this.freeEnergy});
+
+  JournalMood? mood;
+  double sleep;
+  JournalEnergy? energy;
+
+  /// Energy text from an older entry that is none of the three levels.
+  String? freeEnergy;
+}
+
 class _JournalPageState extends ConsumerState<JournalPage> {
-  final _formKey = GlobalKey<FormState>();
-  final _notesController = TextEditingController();
-  double _sleepHours = 7;
-  String? _energyLevel;
-  DateTime _entryDate = DateTime.now();
-  DateTime _selectedDate = DateUtils.dateOnly(DateTime.now());
-  DateTime _visibleMonth = DateTime(DateTime.now().year, DateTime.now().month);
-  String? _selectedMood;
+  DateTime? _selected;
+  _Draft? _draft;
+  final _note = TextEditingController();
+  bool _saving = false;
+
+  static const double _sleepStep = 0.5;
+  static const double _sleepMax = 14;
 
   @override
   void dispose() {
-    _notesController.dispose();
+    _note.dispose();
     super.dispose();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final entriesAsync = ref.watch(journalEntriesProvider);
-    final summaryAsync = ref.watch(journalSummaryProvider);
-    final buddyEnabled = ref.watch(communityAndBuddyEnabledProvider);
-    final commentAsync = buddyEnabled
-        ? ref.watch(journalBuddyCommentProvider)
-        : const AsyncValue<LifeBuddyComment?>.data(null);
-    final entries = entriesAsync.asData?.value ?? const <JournalEntry>[];
-    final entryMap = <DateTime, JournalEntry>{
-      for (final entry in entries) DateUtils.dateOnly(entry.date): entry,
-    };
-    final fallbackDate = entries.isNotEmpty
-        ? DateUtils.dateOnly(entries.first.date)
-        : _selectedDate;
-    final effectiveDate =
-        entryMap.containsKey(_selectedDate) ? _selectedDate : fallbackDate;
-    final selectedEntry = entryMap[effectiveDate];
-
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final canPop = Navigator.of(context).canPop();
-
-    return Scaffold(
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: isDark
-                ? [
-                    const Color(0xFF1a1a20),
-                    const Color(0xFF0F1419),
-                    const Color(0xFF0a0a0f),
-                  ]
-                : [
-                    const Color(0xFFF5F5FA),
-                    const Color(0xFFE8F0FE),
-                    const Color(0xFFFFFFFF),
-                  ],
-          ),
-        ),
-        child: SafeArea(
-          child: Column(
-            children: [
-              // Custom AppBar
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Row(
-                  children: [
-                    if (canPop) ...[
-                      GlassCard(
-                        onTap: () => Navigator.of(context).pop(),
-                        padding: const EdgeInsets.all(12),
-                        borderRadius: UiRadii.sm,
-                        child: Icon(
-                          Icons.arrow_back_ios_new,
-                          size: 18,
-                          color:
-                              isDark ? Colors.white : AppTheme.electricViolet,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                    ],
-                    Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [AppTheme.teal, AppTheme.eucalyptus],
-                        ),
-                        borderRadius: BorderRadius.circular(UiRadii.sm),
-                      ),
-                      child: const Icon(
-                        Icons.book_outlined,
-                        color: Colors.white,
-                        size: 20,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Text(
-                      'Sleep & Mood Journal',
-                      style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.w700,
-                        color:
-                            isDark ? Colors.white : theme.colorScheme.onSurface,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: Form(
-                  key: _formKey,
-                  child: ListView(
-                    padding: const EdgeInsets.all(16),
-                    children: [
-                      _JournalCalendar(
-                        entries: entriesAsync,
-                        selectedDate: effectiveDate,
-                        visibleMonth: _visibleMonth,
-                        onMonthChanged: _changeMonth,
-                        onDateSelected: _handleDateSelected,
-                        onRetry: () => ref.invalidate(journalEntriesProvider),
-                      ),
-                      const SizedBox(height: 16),
-                      _EntryDetailCard(
-                        selectedDate: effectiveDate,
-                        entry: selectedEntry,
-                        onWriteEntry: () => _prefillEntryForDate(effectiveDate),
-                      ),
-                      const SizedBox(height: 24),
-                      const Divider(),
-                      const SizedBox(height: 16),
-                      _DatePickerField(
-                        initialDate: _entryDate,
-                        onChanged: (value) =>
-                            setState(() => _entryDate = value),
-                      ),
-                      const SizedBox(height: 12),
-                      _MoodChipSelector(
-                        value: _selectedMood,
-                        onChanged: (value) =>
-                            setState(() => _selectedMood = value),
-                      ),
-                      const SizedBox(height: 12),
-                      _EnergySelector(
-                        value: _energyLevel,
-                        onChanged: (value) =>
-                            setState(() => _energyLevel = value),
-                      ),
-                      const SizedBox(height: 12),
-                      Text('Sleep hours: ${_sleepHours.toStringAsFixed(1)} h'),
-                      Slider(
-                        min: 0,
-                        max: 12,
-                        divisions: 24,
-                        value: _sleepHours,
-                        label: _sleepHours.toStringAsFixed(1),
-                        onChanged: (value) =>
-                            setState(() => _sleepHours = value),
-                      ),
-                      const SizedBox(height: 12),
-                      TextFormField(
-                        controller: _notesController,
-                        minLines: 3,
-                        maxLines: 6,
-                        maxLength: 1000,
-                        decoration: const InputDecoration(
-                          labelText: 'Notes (optional)',
-                          border: OutlineInputBorder(),
-                          hintText:
-                              'How was your day? Any thoughts or reflections...',
-                          helperText: 'Capture your thoughts and feelings',
-                        ),
-                        textCapitalization: TextCapitalization.sentences,
-                      ),
-                      const SizedBox(height: 20),
-                      FilledButton(
-                          onPressed: _submit, child: const Text('Add entry')),
-                      const SizedBox(height: 24),
-                      _MonthlyRecapCard(
-                        summary: summaryAsync,
-                        onRetry: () => ref.invalidate(journalSummaryProvider),
-                      ),
-                      if (buddyEnabled) ...[
-                        const SizedBox(height: 16),
-                        _BuddyCommentCard(
-                          comment: commentAsync,
-                          onRetry: () =>
-                              ref.invalidate(journalBuddyCommentProvider),
-                        ),
-                      ],
-                      const SizedBox(height: 24),
-                      const Divider(),
-                      Text('Timeline',
-                          style: Theme.of(context).textTheme.titleMedium),
-                      const SizedBox(height: 12),
-                      _TimelineSection(
-                        entries: entriesAsync,
-                        onRemove: (entry) => ref
-                            .read(journalEntriesProvider.notifier)
-                            .deleteEntry(entry),
-                        onSelect: (entry) => _handleTimelineTap(entry, entries),
-                        onRetry: () => ref.invalidate(journalEntriesProvider),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
+  void _select(DateTime day) {
+    setState(() {
+      _selected = day;
+      _draft = null;
+    });
   }
 
-  Future<void> _submit() async {
-    if (!_formKey.currentState!.validate()) {
-      return;
-    }
+  void _startEditing(JournalEntry? entry) {
+    setState(() {
+      _note.text = entry?.notes ?? '';
+      _draft = _Draft(
+        mood: entry?.moodKind,
+        sleep: (entry?.sleepHours ?? 7).clamp(0, _sleepMax).toDouble(),
+        energy: entry == null ? JournalEnergy.balanced : entry.energyKind,
+        freeEnergy: entry != null && entry.energyKind == null
+            ? entry.energyLevel
+            : null,
+      );
+    });
+  }
 
+  /// Saves the draft for [day]. One entry per day: an existing entry for the
+  /// day keeps its id and the time it was written.
+  Future<void> _save(DateTime day, JournalEntry? existing) async {
+    final draft = _draft;
+    final mood = draft?.mood?.code ?? existing?.mood;
+    if (draft == null || mood == null || mood.trim().isEmpty) return;
+    setState(() => _saving = true);
+    final l10n = context.l10n;
+    final today = ref.read(logicalTodayProvider);
+    final now = ref.read(clockProvider)();
+    final note = _note.text.trim();
     final entry = JournalEntry(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
-      date: _entryDate,
-      mood: _selectedMood!,
-      sleepHours: _sleepHours,
-      energyLevel: _energyLevel,
-      notes: _notesController.text.trim().isEmpty
-          ? null
-          : _notesController.text.trim(),
+      id: existing?.id ?? now.millisecondsSinceEpoch.toString(),
+      // Today's entry keeps the time it was written; another day is saved at
+      // midnight, which journalDay reads as that day.
+      date: existing?.date ?? (day == today ? now : day),
+      mood: mood,
+      sleepHours: draft.sleep,
+      energyLevel: draft.energy?.code ?? draft.freeEnergy,
+      notes: note.isEmpty ? null : note,
     );
-
     await ref.read(journalEntriesProvider.notifier).addEntry(entry);
     if (!mounted) return;
-
     setState(() {
-      _notesController.clear();
-      _sleepHours = 7;
-      _energyLevel = null;
-      _entryDate = DateTime.now();
-      _selectedDate = DateUtils.dateOnly(entry.date);
-      _visibleMonth = DateTime(entry.date.year, entry.date.month);
-      _selectedMood = null;
+      _saving = false;
+      _draft = null;
     });
-    ScaffoldMessenger.of(
+    showLifeToast(context, l10n.tr('life_journal_saved'));
+  }
+
+  Future<void> _delete(JournalEntry entry) async {
+    final l10n = context.l10n;
+    final notifier = ref.read(journalEntriesProvider.notifier);
+    await notifier.deleteEntry(entry);
+    if (!mounted) return;
+    setState(() => _draft = null);
+    showLifeToast(
       context,
-    ).showSnackBar(const SnackBar(content: Text('Entry saved')));
-  }
-
-  void _changeMonth(int offset) {
-    setState(() {
-      _visibleMonth = DateTime(
-        _visibleMonth.year,
-        _visibleMonth.month + offset,
-      );
-    });
-  }
-
-  void _handleDateSelected(DateTime date) {
-    final normalized = DateUtils.dateOnly(date);
-    setState(() {
-      _selectedDate = normalized;
-      _visibleMonth = DateTime(normalized.year, normalized.month);
-      _entryDate = DateTime(normalized.year, normalized.month, normalized.day);
-    });
-  }
-
-  void _handleTimelineTap(JournalEntry entry, List<JournalEntry> allEntries) {
-    _handleDateSelected(entry.date);
-    const engine = LifeBuddyCommentEngine();
-    final comment = ref.read(communityAndBuddyEnabledProvider)
-        ? engine.generate(allEntries)
-        : null;
-    final suggestions = _suggestionsForEntry(entry);
-    _showEntryDetailSheet(entry, comment, suggestions);
-  }
-
-  Future<void> _showEntryDetailSheet(
-    JournalEntry entry,
-    LifeBuddyComment? comment,
-    List<_RoutineSuggestion> suggestions,
-  ) async {
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      backgroundColor: Colors.transparent,
-      builder: (context) => _JournalEntryDetailSheet(
-        entry: entry,
-        comment: comment,
-        suggestions: suggestions,
-        onStartNewEntry: () {
-          Navigator.of(context).pop();
-          _prefillEntryForDate(entry.date);
-        },
-      ),
+      l10n.tr('life_journal_deleted'),
+      actionLabel: l10n.tr('life_undo'),
+      onAction: () => notifier.addEntry(entry),
     );
   }
-
-  List<_RoutineSuggestion> _suggestionsForEntry(JournalEntry entry) {
-    final mood = entry.mood.trim();
-    final energy = entry.energyLevel?.toLowerCase() ?? '';
-    final notes = entry.notes?.toLowerCase() ?? '';
-    final suggestions = <_RoutineSuggestion>[];
-
-    void addSuggestion({
-      required String title,
-      required String description,
-      required IconData icon,
-    }) {
-      suggestions.add(
-        _RoutineSuggestion(title: title, description: description, icon: icon),
-      );
-    }
-
-    if (mood == '무기력해요' || energy.contains('low')) {
-      addSuggestion(
-        title: '모닝 스트레칭 10분',
-        description: '가벼운 전신 스트레칭으로 하루 에너지를 깨워보세요.',
-        icon: Icons.self_improvement_outlined,
-      );
-    }
-
-    if (mood == '피곤해요' || entry.sleepHours < 6) {
-      addSuggestion(
-        title: '딥 릴랙스 수면 루틴',
-        description: '취침 루틴에 깊은 릴랙스 사운드를 추가해 회복을 돕습니다.',
-        icon: Icons.bedtime_outlined,
-      );
-    }
-
-    if (mood == '걱정돼요' || notes.contains('걱정')) {
-      addSuggestion(
-        title: '5분 호흡 명상',
-        description: '잠들기 전 숨 고르기 루틴으로 마음을 안정시켜요.',
-        icon: Icons.spa_outlined,
-      );
-    }
-
-    if (notes.contains('야근') || notes.contains('overtime')) {
-      addSuggestion(
-        title: '퇴근 후 회복 루틴',
-        description: '허리 스트레칭과 따뜻한 음료로 긴장을 풀어보세요.',
-        icon: Icons.nightlight_round,
-      );
-    }
-
-    if (suggestions.isEmpty) {
-      addSuggestion(
-        title: '오늘 하루 복기',
-        description: '짧은 저널 프롬프트로 내일의 루틴을 정리해요.',
-        icon: Icons.note_alt_outlined,
-      );
-    }
-
-    return suggestions;
-  }
-
-  void _prefillEntryForDate(DateTime date) {
-    setState(() {
-      _entryDate = DateTime(date.year, date.month, date.day);
-      _selectedDate = DateUtils.dateOnly(date);
-    });
-  }
-}
-
-class _DatePickerField extends StatelessWidget {
-  const _DatePickerField({required this.initialDate, required this.onChanged});
-
-  final DateTime initialDate;
-  final ValueChanged<DateTime> onChanged;
 
   @override
   Widget build(BuildContext context) {
-    final controller = TextEditingController(
-      text: DateFormat.yMMMMd().format(initialDate),
+    final l10n = context.l10n;
+    final c = LifeColors.of(context);
+    final today = ref.watch(logicalTodayProvider);
+    final dayStart = ref.watch(dayStartHourProvider);
+    final entriesAsync = ref.watch(journalEntriesProvider);
+    final entries = entriesAsync.asData?.value ?? const <JournalEntry>[];
+    final schedule = ref.watch(scheduleControllerProvider);
+    final byDay = journalEntriesByDay(entries, dayStart);
+    final selected = _selected ?? today;
+    final monday = startOfWeek(selected);
+    final entry = byDay[selected]?.first;
+    final stats = JournalMonthStats.of(byDay, today);
+    final routineRate = monthCompletionPercent(schedule.entries, today);
+    final isPremium = ref.watch(
+      premiumStatusProvider.select((s) => s.isPremium),
     );
+    final buddyEnabled = ref.watch(communityAndBuddyEnabledProvider);
+    final canPop = Navigator.of(context).canPop();
+    final past =
+        (byDay.entries.where((e) => e.key != selected).toList()
+              ..sort((a, b) => b.key.compareTo(a.key)))
+            .take(6)
+            .toList();
 
-    return TextFormField(
-      controller: controller,
-      readOnly: true,
-      decoration: const InputDecoration(
-        labelText: 'Entry date',
-        border: OutlineInputBorder(),
-      ),
-      onTap: () async {
-        final picked = await showDatePicker(
-          context: context,
-          initialDate: initialDate,
-          firstDate: DateTime(2020),
-          lastDate: DateTime.now().add(const Duration(days: 1)),
-        );
-        if (picked != null) {
-          onChanged(picked);
-        }
-      },
-    );
-  }
-}
-
-class _MoodChipSelector extends StatelessWidget {
-  const _MoodChipSelector({required this.value, required this.onChanged});
-
-  final String? value;
-  final ValueChanged<String?> onChanged;
-
-  static const _options = <String>[
-    '좋아요',
-    '뿌듯해요',
-    '설레요',
-    '피곤해요',
-    '무기력해요',
-    '걱정돼요',
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return FormField<String>(
-      initialValue: value,
-      validator: (selection) => selection == null ? '오늘의 감정을 선택해 주세요' : null,
-      builder: (state) {
-        if (state.value != value) {
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (state.mounted) {
-              state.didChange(value);
-            }
-          });
-        }
-        final current = value ?? state.value;
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              '오늘의 기분',
-              style: theme.textTheme.labelLarge?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 12,
-              runSpacing: 12,
-              children: [
-                for (final option in _options)
-                  ChoiceChip(
-                    label: Text(option),
-                    selected: current == option,
-                    onSelected: (selected) {
-                      final next = selected ? option : null;
-                      state.didChange(next);
-                      onChanged(next);
-                    },
-                  ),
-              ],
-            ),
-            if (state.hasError)
-              Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Text(
-                  state.errorText!,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.error,
-                  ),
-                ),
-              ),
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _EnergySelector extends StatelessWidget {
-  const _EnergySelector({required this.value, required this.onChanged});
-
-  final String? value;
-  final ValueChanged<String?> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return DropdownButtonFormField<String>(
-      initialValue: value,
-      decoration: const InputDecoration(
-        labelText: 'Energy level',
-        border: OutlineInputBorder(),
-      ),
-      items: const [
-        DropdownMenuItem(value: 'Low', child: Text('Low')),
-        DropdownMenuItem(value: 'Balanced', child: Text('Balanced')),
-        DropdownMenuItem(value: 'Energetic', child: Text('Energetic')),
-      ],
-      onChanged: onChanged,
-    );
-  }
-}
-
-class _TimelineSection extends StatelessWidget {
-  const _TimelineSection({
-    required this.entries,
-    required this.onRemove,
-    required this.onSelect,
-    required this.onRetry,
-  });
-
-  final AsyncValue<List<JournalEntry>> entries;
-  final ValueChanged<JournalEntry> onRemove;
-  final ValueChanged<JournalEntry> onSelect;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    return entries.when(
-      data: (items) {
-        if (items.isEmpty) {
-          return const AppEmptyState(
-            title: '최근 기록이 없어요',
-            message: '오늘 하루를 짧게 남겨볼까요?',
-            actionLabel: null,
-          );
-        }
-        return Column(
-          children: [
-            for (var index = 0; index < items.length; index++)
-              _TimelineEntry(
-                entry: items[index],
-                isFirst: index == 0,
-                isLast: index == items.length - 1,
-                onTap: () => onSelect(items[index]),
-                onRemove: () => onRemove(items[index]),
-              ),
-          ],
-        );
-      },
-      error: (error, _) => AppErrorState(
-        title: '저널을 불러오지 못했어요',
-        message: '$error',
-        retryLabel: context.l10n.tr('common_retry'),
-        onRetry: onRetry,
-      ),
-      loading: () => const Padding(
-        padding: EdgeInsets.symmetric(vertical: 8),
-        child: AppLoadingState(title: '저널 기록 불러오는 중', compact: true),
-      ),
-    );
-  }
-}
-
-class _JournalCalendar extends StatelessWidget {
-  const _JournalCalendar({
-    required this.entries,
-    required this.selectedDate,
-    required this.visibleMonth,
-    required this.onMonthChanged,
-    required this.onDateSelected,
-    required this.onRetry,
-  });
-
-  final AsyncValue<List<JournalEntry>> entries;
-  final DateTime selectedDate;
-  final DateTime visibleMonth;
-  final ValueChanged<int> onMonthChanged;
-  final ValueChanged<DateTime> onDateSelected;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Card(
-      key: const Key('journal-calendar-card'),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(UiRadii.lg),
-      ),
-      elevation: 0,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 20, 16, 12),
-        child: entries.when(
-          loading: () => const SizedBox(
-            height: 240,
-            child: AppLoadingState(title: '캘린더 불러오는 중', compact: true),
+    return Scaffold(
+      backgroundColor: c.background,
+      appBar: canPop
+          ? AppBar(backgroundColor: c.background, scrolledUnderElevation: 0)
+          : null,
+      body: SafeArea(
+        bottom: false,
+        child: ListView(
+          key: const Key('journal-list'),
+          padding: EdgeInsets.fromLTRB(
+            LifeSpace.screen,
+            canPop ? LifeSpace.sm : LifeSpace.xxl,
+            LifeSpace.screen,
+            120,
           ),
-          error: (error, _) => SizedBox(
-            height: 240,
-            child: AppErrorState(
-              title: '캘린더를 불러오지 못했어요',
-              message: '$error',
-              retryLabel: context.l10n.tr('common_retry'),
-              onRetry: onRetry,
+          children: [
+            LifeScreenHeader(
+              overline: l10n.tr('life_journal_week_of', {
+                'date': monthDayText(l10n, monday),
+              }),
+              title: l10n.tr('life_tab_record'),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    tooltip: l10n.tr('life_journal_prev_week'),
+                    onPressed: () => _select(addDays(selected, -7)),
+                    icon: const Icon(Icons.chevron_left_rounded),
+                  ),
+                  IconButton(
+                    tooltip: l10n.tr('life_journal_next_week'),
+                    onPressed: addDays(monday, 7).isAfter(today)
+                        ? null
+                        : () {
+                            final next = addDays(selected, 7);
+                            _select(next.isAfter(today) ? today : next);
+                          },
+                    icon: const Icon(Icons.chevron_right_rounded),
+                  ),
+                ],
+              ),
             ),
-          ),
-          data: (items) {
-            final entryMap = <DateTime, JournalEntry>{
-              for (final entry in items) DateUtils.dateOnly(entry.date): entry,
-            };
-            final today = DateUtils.dateOnly(DateTime.now());
-            final earliestEntry = entryMap.keys.isEmpty
-                ? today
-                : entryMap.keys.reduce(
-                    (value, element) =>
-                        element.isBefore(value) ? element : value,
-                  );
-            final startOfEarliest = DateTime(
-              earliestEntry.year,
-              earliestEntry.month,
-            );
-            final startOfToday = DateTime(today.year, today.month);
-
-            final canGoPrev = _compareMonth(visibleMonth, startOfEarliest) > 0;
-            final canGoNext = _compareMonth(visibleMonth, startOfToday) < 0;
-            final monthLabel = DateFormat.yMMMM().format(visibleMonth);
-            final days = _buildCalendarDays(visibleMonth);
-
-            return Column(
-              children: [
-                Row(
+            _WeekStrip(
+              monday: monday,
+              today: today,
+              selected: selected,
+              byDay: byDay,
+              onSelect: _select,
+            ),
+            const SizedBox(height: 14),
+            if (entriesAsync.hasError && !entriesAsync.hasValue)
+              LifeCard(
+                child: Row(
                   children: [
-                    Text(
-                      monthLabel,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
+                    Expanded(
+                      child: Text(
+                        l10n.tr('life_journal_load_error'),
+                        style: TextStyle(color: c.mute),
                       ),
                     ),
-                    const Spacer(),
-                    IconButton(
-                      tooltip: '이전 달',
-                      onPressed: canGoPrev ? () => onMonthChanged(-1) : null,
-                      icon: const Icon(Icons.chevron_left),
-                    ),
-                    IconButton(
-                      tooltip: '다음 달',
-                      onPressed: canGoNext ? () => onMonthChanged(1) : null,
-                      icon: const Icon(Icons.chevron_right),
+                    TextButton(
+                      onPressed: () => ref.invalidate(journalEntriesProvider),
+                      child: Text(l10n.tr('life_journal_retry')),
                     ),
                   ],
                 ),
-                const SizedBox(height: 12),
-                const Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    _CalendarWeekdayLabel('일'),
-                    _CalendarWeekdayLabel('월'),
-                    _CalendarWeekdayLabel('화'),
-                    _CalendarWeekdayLabel('수'),
-                    _CalendarWeekdayLabel('목'),
-                    _CalendarWeekdayLabel('금'),
-                    _CalendarWeekdayLabel('토'),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                GridView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: days.length,
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 7,
-                    mainAxisSpacing: 8,
-                    crossAxisSpacing: 8,
-                    childAspectRatio: 0.78,
+              )
+            else if (_draft != null)
+              _EntryEditor(
+                dayLabel: _dayLabel(l10n, selected, today),
+                draft: _draft!,
+                note: _note,
+                saving: _saving,
+                existing: entry,
+                onChanged: () => setState(() {}),
+                onSleep: (delta) => setState(
+                  () => _draft!.sleep = (_draft!.sleep + delta).clamp(
+                    0,
+                    _sleepMax,
                   ),
-                  itemBuilder: (context, index) {
-                    final day = days[index];
-                    final normalized = DateUtils.dateOnly(day);
-                    final entry = entryMap[normalized];
-                    final isCurrentMonth = day.month == visibleMonth.month;
-                    final isSelected = DateUtils.isSameDay(
-                      normalized,
-                      selectedDate,
-                    );
-                    final isToday = DateUtils.isSameDay(normalized, today);
-                    final isFuture = normalized.isAfter(today);
-                    final cellKey = DateFormat('yyyy-MM-dd').format(normalized);
+                ),
+                sleepStep: _sleepStep,
+                sleepMax: _sleepMax,
+                onCancel: () => setState(() => _draft = null),
+                onSave: () => _save(selected, entry),
+                onDelete: entry == null ? null : () => _delete(entry),
+              )
+            else if (entry != null)
+              _EntryView(
+                key: const Key('journal-detail-card'),
+                dayLabel: _dayLabel(l10n, selected, today),
+                entry: entry,
+                onEdit: () => _startEditing(entry),
+              )
+            else
+              LifeCard(
+                key: const Key('journal-detail-card-empty'),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      l10n.tr('life_journal_empty_title', {
+                        'day': _dayLabel(l10n, selected, today),
+                      }),
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      l10n.tr('life_journal_empty_hint'),
+                      style: TextStyle(
+                        color: c.mute,
+                        fontSize: LifeText.caption,
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    FilledButton(
+                      key: const Key('journal-write'),
+                      onPressed: () => _startEditing(null),
+                      child: Text(l10n.tr('life_journal_write')),
+                    ),
+                  ],
+                ),
+              ),
+            if (buddyEnabled) ...[
+              const SizedBox(height: 10),
+              _BuddyCard(entries: entries),
+            ],
+            LifeSectionLabel(
+              l10n.tr('life_journal_month_title', {'month': '${today.month}'}),
+            ),
+            _MonthCard(stats: stats, routineRate: routineRate),
+            if (past.isNotEmpty) ...[
+              LifeSectionLabel(l10n.tr('life_journal_past')),
+              LifeCard(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: LifeSpace.lg,
+                  vertical: LifeSpace.xs,
+                ),
+                child: Column(
+                  children: [
+                    for (var i = 0; i < past.length; i++)
+                      _PastRow(
+                        day: past[i].key,
+                        entry: past[i].value.first,
+                        first: i == 0,
+                        onTap: () => _select(past[i].key),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, LifeSpace.sm, 4, 0),
+              child: Text(
+                l10n.tr(
+                  isPremium ? 'life_journal_kept' : 'life_journal_free_plan',
+                ),
+                style: TextStyle(fontSize: LifeText.caption, color: c.mute),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
-                    final backgroundColor = isSelected
-                        ? theme.colorScheme.primary.withValues(alpha: 0.15)
-                        : Colors.transparent;
-                    final borderColor = isSelected
-                        ? theme.colorScheme.primary
-                        : Colors.transparent;
-                    final baseTextColor = isCurrentMonth
-                        ? theme.colorScheme.onSurface
-                        : theme.colorScheme.onSurface.withValues(alpha: 0.4);
-                    final textColor = isFuture
-                        ? baseTextColor.withValues(alpha: 0.35)
-                        : baseTextColor;
+/// "오늘" for today, otherwise "12월 18일".
+String _dayLabel(AppLocalizations l10n, DateTime day, DateTime today) =>
+    day == today ? l10n.tr('life_journal_today') : monthDayText(l10n, day);
 
-                    Color? dotColor;
-                    String? dotEmoji;
-                    if (entry != null) {
-                      dotColor = _colorForMood(entry.mood, theme);
-                      dotEmoji = _emojiForMood(entry.mood);
-                    }
+/// Seven day tiles, Monday first, each with a dot in that day's mood color.
+class _WeekStrip extends StatelessWidget {
+  const _WeekStrip({
+    required this.monday,
+    required this.today,
+    required this.selected,
+    required this.byDay,
+    required this.onSelect,
+  });
 
-                    return Tooltip(
-                      message: entry?.mood ?? '기록 없음',
-                      triggerMode: entry != null
-                          ? TooltipTriggerMode.longPress
-                          : TooltipTriggerMode.tap,
-                      child: InkWell(
-                        key: ValueKey('journal-calendar-day-$cellKey'),
-                        onTap: isFuture ? null : () => onDateSelected(day),
-                        borderRadius: BorderRadius.circular(UiRadii.sm),
-                        child: Ink(
-                          decoration: BoxDecoration(
-                            color: backgroundColor,
-                            borderRadius: BorderRadius.circular(UiRadii.sm),
-                            border: Border.all(color: borderColor, width: 1.4),
-                          ),
-                          padding: const EdgeInsets.symmetric(
-                            vertical: 6,
-                            horizontal: 4,
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                '${day.day}',
-                                style: theme.textTheme.bodyMedium?.copyWith(
-                                  fontWeight: isSelected
-                                      ? FontWeight.w700
-                                      : FontWeight.w500,
-                                  color: textColor,
+  final DateTime monday;
+  final DateTime today;
+  final DateTime selected;
+  final Map<DateTime, List<JournalEntry>> byDay;
+  final ValueChanged<DateTime> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final c = LifeColors.of(context);
+    return Row(
+      children: [
+        for (var i = 0; i < 7; i++) ...[
+          if (i > 0) const SizedBox(width: 4),
+          Expanded(
+            child: Builder(
+              builder: (context) {
+                final day = addDays(monday, i);
+                final entry = byDay[day]?.first;
+                final future = day.isAfter(today);
+                final isSelected = day == selected;
+                return Semantics(
+                  button: !future,
+                  selected: isSelected,
+                  label: entry == null
+                      ? l10n.tr('life_journal_day_empty_semantics', {
+                          'date': monthDayText(l10n, day),
+                        })
+                      : l10n.tr('life_journal_day_semantics', {
+                          'date': monthDayText(l10n, day),
+                          'mood': moodLabel(l10n, entry.mood),
+                        }),
+                  excludeSemantics: true,
+                  child: Material(
+                    key: ValueKey(
+                      'journal-day-${DateFormat('yyyy-MM-dd').format(day)}',
+                    ),
+                    color: c.card,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      side: isSelected
+                          ? BorderSide(color: c.primary, width: 2)
+                          : BorderSide.none,
+                    ),
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      onTap: future ? null : () => onSelect(day),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 64),
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(0, 8, 0, 10),
+                          child: Opacity(
+                            opacity: future ? 0.45 : 1,
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  weekdayShort(l10n, day.weekday),
+                                  style: TextStyle(
+                                    fontSize: LifeText.tiny,
+                                    color: c.mute,
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(height: 6),
-                              if (entry != null)
-                                _MoodDot(color: dotColor!, emoji: dotEmoji)
-                              else if (isToday)
-                                _MoodDot(
-                                  color: theme.colorScheme.primary,
-                                  emoji: '•',
-                                  opacity: 0.3,
+                                const SizedBox(height: 4),
+                                Text(
+                                  '${day.day}',
+                                  style: TextStyle(
+                                    fontSize: LifeText.body,
+                                    fontWeight: FontWeight.w700,
+                                    color: c.ink,
+                                  ),
                                 ),
-                            ],
+                                const SizedBox(height: 4),
+                                Container(
+                                  width: 10,
+                                  height: 10,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: entry == null
+                                        ? c.faint
+                                        : MoodFace.colorOf(entry.moodKind),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
-                    );
-                  },
-                ),
-              ],
-            );
-          },
-        ),
-      ),
-    );
-  }
-
-  static List<DateTime> _buildCalendarDays(DateTime month) {
-    final firstOfMonth = DateTime(month.year, month.month, 1);
-    final weekdayFromSunday = firstOfMonth.weekday % 7;
-    final start = firstOfMonth.subtract(Duration(days: weekdayFromSunday));
-    return List<DateTime>.generate(
-      42,
-      (index) => DateTime(start.year, start.month, start.day + index),
-    );
-  }
-
-  static int _compareMonth(DateTime a, DateTime b) {
-    if (a.year == b.year && a.month == b.month) return 0;
-    if (a.year > b.year || (a.year == b.year && a.month > b.month)) {
-      return 1;
-    }
-    return -1;
-  }
-}
-
-class _CalendarWeekdayLabel extends StatelessWidget {
-  const _CalendarWeekdayLabel(this.label);
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Expanded(
-      child: Text(
-        label,
-        textAlign: TextAlign.center,
-        style: theme.textTheme.bodySmall?.copyWith(
-          color: theme.colorScheme.onSurfaceVariant,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ],
     );
   }
 }
 
-class _MoodDot extends StatelessWidget {
-  const _MoodDot({required this.color, this.emoji, this.opacity = 1});
-
-  final Color color;
-  final String? emoji;
-  final double opacity;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 24,
-      height: 24,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: color.withValues(alpha: opacity),
-      ),
-      alignment: Alignment.center,
-      child: emoji != null
-          ? Text(emoji!, style: const TextStyle(fontSize: 13))
-          : null,
-    );
+/// "잠 7시간 · 에너지 보통".
+String _facts(AppLocalizations l10n, JournalEntry entry) {
+  final energy = entry.energyLevel?.trim();
+  if (energy == null || energy.isEmpty) {
+    return l10n.tr('life_today_journal_sleep', {
+      'hours': hoursText(entry.sleepHours),
+    });
   }
+  return l10n.tr('life_journal_facts', {
+    'hours': hoursText(entry.sleepHours),
+    'energy': energyLabel(l10n, energy),
+  });
 }
 
-class _EntryDetailCard extends StatelessWidget {
-  const _EntryDetailCard({
-    required this.selectedDate,
+class _EntryView extends StatelessWidget {
+  const _EntryView({
+    super.key,
+    required this.dayLabel,
     required this.entry,
-    required this.onWriteEntry,
+    required this.onEdit,
   });
 
-  final DateTime selectedDate;
-  final JournalEntry? entry;
-  final VoidCallback onWriteEntry;
+  final String dayLabel;
+  final JournalEntry entry;
+  final VoidCallback onEdit;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final dateLabel = DateFormat.yMMMMd().format(selectedDate);
-    if (entry == null) {
-      return Card(
-        key: const Key('journal-detail-card-empty'),
-        elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(UiRadii.lg),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
+    final l10n = context.l10n;
+    final c = LifeColors.of(context);
+    final note = entry.notes?.trim();
+    return LifeCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                dateLabel,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                '이 날짜에는 기록이 없어요. 간단하게 하루를 남겨볼까요?',
-                style: theme.textTheme.bodyMedium,
-              ),
-              const SizedBox(height: 12),
-              FilledButton(
-                onPressed: onWriteEntry,
-                child: const Text('이 날짜에 기록하기'),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-
-    final journalEntry = entry!;
-    final moodColor = _colorForMood(journalEntry.mood, theme);
-    final moodEmoji = _emojiForMood(journalEntry.mood);
-    return Card(
-      key: const Key('journal-detail-card'),
-      elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(UiRadii.lg),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Text(
-                  dateLabel,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const Spacer(),
-                Chip(
-                  label: Text(journalEntry.mood),
-                  avatar: Text(moodEmoji),
-                  backgroundColor: moodColor.withValues(alpha: 0.12),
-                  labelStyle: theme.textTheme.bodyMedium?.copyWith(
-                    color: moodColor.darken(),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Text(
-              '수면 ${journalEntry.sleepHours.toStringAsFixed(1)}시간'
-              '${journalEntry.energyLevel != null ? ' · 에너지 ${journalEntry.energyLevel}' : ''}',
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-            if (journalEntry.notes != null &&
-                journalEntry.notes!.isNotEmpty) ...[
-              const SizedBox(height: 12),
-              Text(
-                journalEntry.notes!,
-                key: const Key('journal-entry-note'),
-                style: theme.textTheme.bodyMedium,
-              ),
-            ],
-            const SizedBox(height: 16),
-            OutlinedButton(
-              onPressed: onWriteEntry,
-              child: const Text('이 날짜로 새 기록 작성'),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _JournalEntryDetailSheet extends StatelessWidget {
-  const _JournalEntryDetailSheet({
-    required this.entry,
-    required this.comment,
-    required this.suggestions,
-    required this.onStartNewEntry,
-  });
-
-  final JournalEntry entry;
-  final LifeBuddyComment? comment;
-  final List<_RoutineSuggestion> suggestions;
-  final VoidCallback onStartNewEntry;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final dateLabel = DateFormat.yMMMMd().format(entry.date);
-    final sleepLabel = '${entry.sleepHours.toStringAsFixed(1)} h';
-    final energyLabel =
-        entry.energyLevel?.isNotEmpty == true ? entry.energyLevel! : null;
-    final notes = entry.notes?.trim();
-
-    return FractionallySizedBox(
-      heightFactor: 0.9,
-      child: Container(
-        key: const Key('journal-entry-detail-sheet'),
-        decoration: BoxDecoration(
-          color: theme.colorScheme.surface,
-          borderRadius: const BorderRadius.vertical(
-            top: Radius.circular(UiRadii.xl),
-          ),
-        ),
-        child: Column(
-          children: [
-            const SizedBox(height: 12),
-            Container(
-              width: 44,
-              height: 4,
-              decoration: BoxDecoration(
-                color: theme.colorScheme.onSurfaceVariant.withValues(
-                  alpha: 0.3,
-                ),
-                borderRadius: BorderRadius.circular(UiRadii.sm / 6),
-              ),
-            ),
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
+              MoodFace(mood: entry.moodKind),
+              const SizedBox(width: LifeSpace.md),
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                dateLabel,
-                                style: theme.textTheme.titleLarge?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              const SizedBox(height: 6),
-                              Chip(
-                                label: Text(entry.mood),
-                                avatar: Text(_emojiForMood(entry.mood)),
-                                backgroundColor: theme.colorScheme.primary
-                                    .withValues(alpha: 0.12),
-                                labelStyle:
-                                    theme.textTheme.bodyMedium?.copyWith(
-                                  color: theme.colorScheme.primary,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        IconButton(
-                          tooltip: '닫기',
-                          onPressed: () => Navigator.of(context).pop(),
-                          icon: const Icon(Icons.close),
-                        ),
-                      ],
+                    Text(
+                      l10n.tr('life_journal_entry_title', {
+                        'day': dayLabel,
+                        'mood': moodLabel(l10n, entry.mood),
+                      }),
+                      style: const TextStyle(
+                        fontSize: LifeText.label,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
-                    const SizedBox(height: 16),
-                    Wrap(
-                      spacing: 12,
-                      runSpacing: 12,
-                      children: [
-                        _JournalStatChip(
-                          icon: Icons.nightlight_round,
-                          label: '수면',
-                          value: sleepLabel,
-                        ),
-                        if (energyLabel != null)
-                          _JournalStatChip(
-                            icon: Icons.bolt_outlined,
-                            label: '에너지',
-                            value: energyLabel,
-                          ),
-                      ],
+                    const SizedBox(height: 2),
+                    Text(
+                      _facts(l10n, entry),
+                      style: TextStyle(color: c.mute, fontSize: LifeText.label),
                     ),
-                    if (notes != null && notes.isNotEmpty) ...[
-                      const SizedBox(height: 20),
-                      Text(notes, style: theme.textTheme.bodyLarge),
-                    ],
-                    if (comment != null) ...[
-                      const SizedBox(height: 24),
-                      Card(
-                        color: theme.colorScheme.secondaryContainer.withValues(
-                          alpha: 0.6,
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Life Buddy 코멘트',
-                                style: theme.textTheme.titleSmall?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                comment!.message,
-                                style: theme.textTheme.bodyMedium,
-                              ),
-                            ],
-                          ),
+                    if (note != null && note.isNotEmpty) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        note,
+                        style: TextStyle(
+                          color: c.mute,
+                          fontSize: LifeText.label,
                         ),
                       ),
                     ],
-                    const SizedBox(height: 24),
-                    Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              '추천 루틴',
-                              style: theme.textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            for (final suggestion in suggestions)
-                              ListTile(
-                                contentPadding: EdgeInsets.zero,
-                                leading: Icon(suggestion.icon),
-                                title: Text(suggestion.title),
-                                subtitle: Text(suggestion.description),
-                                visualDensity: VisualDensity.compact,
-                                onTap: () {
-                                  Navigator.of(context).pop();
-                                },
-                              ),
-                          ],
-                        ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          LifeSecondaryButton(
+            label: l10n.tr('life_journal_edit'),
+            onPressed: onEdit,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The form inside the card: five faces, sleep with − and +, energy chips
+/// and one line. Save stays off until a mood is picked.
+class _EntryEditor extends StatelessWidget {
+  const _EntryEditor({
+    required this.dayLabel,
+    required this.draft,
+    required this.note,
+    required this.saving,
+    required this.existing,
+    required this.onChanged,
+    required this.onSleep,
+    required this.sleepStep,
+    required this.sleepMax,
+    required this.onCancel,
+    required this.onSave,
+    required this.onDelete,
+  });
+
+  final String dayLabel;
+  final _Draft draft;
+  final TextEditingController note;
+  final bool saving;
+  final JournalEntry? existing;
+  final VoidCallback onChanged;
+  final ValueChanged<double> onSleep;
+  final double sleepStep;
+  final double sleepMax;
+  final VoidCallback onCancel;
+  final VoidCallback onSave;
+  final VoidCallback? onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final c = LifeColors.of(context);
+    final freeMood = existing != null && existing!.moodKind == null;
+    final canSave = !saving && (draft.mood != null || freeMood);
+    return LifeCard(
+      key: const Key('journal-editor'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _FieldLabel(
+            l10n.tr('life_journal_mood_title', {'day': dayLabel}),
+            first: true,
+          ),
+          Row(
+            children: [
+              for (final mood in JournalMood.values)
+                Expanded(
+                  child: _MoodButton(
+                    mood: mood,
+                    selected: draft.mood == mood,
+                    onTap: () {
+                      draft.mood = mood;
+                      onChanged();
+                    },
+                  ),
+                ),
+            ],
+          ),
+          _FieldLabel(l10n.tr('life_journal_sleep')),
+          Row(
+            children: [
+              _StepButton(
+                icon: Icons.remove_rounded,
+                tooltip: l10n.tr('life_journal_sleep_less'),
+                onPressed: draft.sleep <= 0 ? null : () => onSleep(-sleepStep),
+              ),
+              SizedBox(
+                width: 100,
+                child: Text(
+                  l10n.tr('life_journal_hours', {
+                    'hours': hoursText(draft.sleep),
+                  }),
+                  key: const Key('journal-sleep'),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: LifeText.heading,
+                    fontWeight: FontWeight.w700,
+                    fontFeatures: [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ),
+              _StepButton(
+                icon: Icons.add_rounded,
+                tooltip: l10n.tr('life_journal_sleep_more'),
+                onPressed: draft.sleep >= sleepMax
+                    ? null
+                    : () => onSleep(sleepStep),
+              ),
+            ],
+          ),
+          _FieldLabel(l10n.tr('life_journal_energy')),
+          Wrap(
+            spacing: LifeSpace.sm,
+            runSpacing: LifeSpace.sm,
+            children: [
+              for (final energy in JournalEnergy.values)
+                ChoiceChip(
+                  label: Text(l10n.tr(energy.labelKey)),
+                  selected: draft.energy == energy,
+                  showCheckmark: false,
+                  onSelected: (on) {
+                    draft.energy = on ? energy : null;
+                    draft.freeEnergy = null;
+                    onChanged();
+                  },
+                ),
+            ],
+          ),
+          _FieldLabel(l10n.tr('life_journal_note')),
+          TextField(
+            key: const Key('journal-note'),
+            controller: note,
+            minLines: 2,
+            maxLines: 3,
+            maxLength: 120,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: InputDecoration(
+              hintText: l10n.tr('life_journal_note_hint'),
+              counterText: '',
+            ),
+          ),
+          const SizedBox(height: 14),
+          LifeButtonRow(
+            children: [
+              if (existing != null)
+                LifeSecondaryButton(
+                  label: l10n.tr('life_cancel'),
+                  onPressed: onCancel,
+                ),
+              FilledButton(
+                key: const Key('journal-save'),
+                onPressed: canSave ? onSave : null,
+                child: Text(l10n.tr('life_save')),
+              ),
+            ],
+          ),
+          if (onDelete != null)
+            Padding(
+              padding: const EdgeInsets.only(top: LifeSpace.xs),
+              child: TextButton(
+                key: const Key('journal-delete'),
+                onPressed: saving ? null : onDelete,
+                style: TextButton.styleFrom(foregroundColor: c.danger),
+                child: Text(l10n.tr('life_journal_delete')),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FieldLabel extends StatelessWidget {
+  const _FieldLabel(this.text, {this.first = false});
+
+  final String text;
+  final bool first;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.only(top: first ? 0 : LifeSpace.lg, bottom: 6),
+      child: Text(
+        text,
+        style: const TextStyle(
+          fontSize: LifeText.label,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    );
+  }
+}
+
+class _MoodButton extends StatelessWidget {
+  const _MoodButton({
+    required this.mood,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final JournalMood mood;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final c = LifeColors.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 2),
+      child: Semantics(
+        button: true,
+        selected: selected,
+        label: l10n.tr(mood.labelKey),
+        excludeSemantics: true,
+        child: Material(
+          key: ValueKey('journal-mood-${mood.code}'),
+          color: selected ? c.soft : Colors.transparent,
+          borderRadius: BorderRadius.circular(14),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 64),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    MoodFace(mood: mood, size: 38),
+                    const SizedBox(height: 4),
+                    Text(
+                      l10n.tr(mood.labelKey),
+                      style: TextStyle(
+                        fontSize: LifeText.tiny,
+                        color: selected ? c.ink : c.mute,
+                        fontWeight: selected
+                            ? FontWeight.w700
+                            : FontWeight.w400,
                       ),
-                    ),
-                    const SizedBox(height: 16),
-                    Card(
-                      color: theme.colorScheme.surfaceContainerHighest,
-                      child: Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              '프리미엄 리포트 미리보기',
-                              style: theme.textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              '감정·수면 그래프와 AI 코칭이 한 화면에 정리됩니다. Stage 1에서 공개될 예정이에요.',
-                              style: theme.textTheme.bodySmall,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                    FilledButton.icon(
-                      onPressed: onStartNewEntry,
-                      icon: const Icon(Icons.edit_outlined),
-                      label: const Text('이 날짜로 새 기록 작성'),
-                    ),
-                    const SizedBox(height: 12),
-                    OutlinedButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      child: const Text('닫기'),
                     ),
                   ],
                 ),
               ),
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _StepButton extends StatelessWidget {
+  const _StepButton({
+    required this.icon,
+    required this.tooltip,
+    required this.onPressed,
+  });
+
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = LifeColors.of(context);
+    return SizedBox(
+      width: 44,
+      height: 44,
+      child: IconButton(
+        tooltip: tooltip,
+        onPressed: onPressed,
+        style: IconButton.styleFrom(
+          backgroundColor: c.faint,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+        icon: Icon(icon),
+      ),
+    );
+  }
+}
+
+class _MonthCard extends StatelessWidget {
+  const _MonthCard({required this.stats, required this.routineRate});
+
+  final JournalMonthStats stats;
+  final int routineRate;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final c = LifeColors.of(context);
+    final sleep = stats.averageSleep;
+    final most = stats.moodDays.values.fold<int>(1, (m, v) => v > m ? v : m);
+    return LifeCard(
+      key: const Key('journal-month-card'),
+      child: Column(
+        children: [
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _MonthStat(
+                  value: '$routineRate%',
+                  label: l10n.tr('life_journal_stat_routines'),
+                ),
+                const SizedBox(width: LifeSpace.sm),
+                _MonthStat(
+                  value: sleep == null ? '-' : sleep.toStringAsFixed(1),
+                  label: l10n.tr('life_journal_stat_sleep'),
+                ),
+                const SizedBox(width: LifeSpace.sm),
+                _MonthStat(
+                  value: l10n.tr('life_journal_days', {
+                    'count': '${stats.daysLogged}',
+                  }),
+                  label: l10n.tr('life_journal_stat_days'),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 6),
+          for (final mood in JournalMood.values.reversed)
+            Padding(
+              padding: const EdgeInsets.only(top: LifeSpace.sm),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 64,
+                    child: Text(
+                      l10n.tr(mood.labelKey),
+                      style: TextStyle(
+                        fontSize: LifeText.caption,
+                        color: c.ink,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(5),
+                      child: SizedBox(
+                        height: 10,
+                        child: Stack(
+                          children: [
+                            Positioned.fill(child: ColoredBox(color: c.faint)),
+                            FractionallySizedBox(
+                              widthFactor: stats.moodDays[mood]! / most,
+                              child: ColoredBox(
+                                color: MoodFace.colorOf(mood),
+                                child: const SizedBox.expand(),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 44,
+                    child: Text(
+                      l10n.tr('life_journal_days', {
+                        'count': '${stats.moodDays[mood]}',
+                      }),
+                      textAlign: TextAlign.right,
+                      style: TextStyle(
+                        fontSize: LifeText.caption,
+                        color: c.mute,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MonthStat extends StatelessWidget {
+  const _MonthStat({required this.value, required this.label});
+
+  final String value;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = LifeColors.of(context);
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.all(LifeSpace.md),
+        decoration: BoxDecoration(
+          color: c.background,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              value,
+              style: TextStyle(
+                fontSize: 24,
+                height: 1.1,
+                fontWeight: FontWeight.w700,
+                color: c.ink,
+              ),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              label,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: LifeText.tiny, color: c.mute),
+            ),
           ],
         ),
       ),
@@ -1151,385 +977,93 @@ class _JournalEntryDetailSheet extends StatelessWidget {
   }
 }
 
-class _JournalStatChip extends StatelessWidget {
-  const _JournalStatChip({
-    required this.icon,
-    required this.label,
-    required this.value,
+class _PastRow extends StatelessWidget {
+  const _PastRow({
+    required this.day,
+    required this.entry,
+    required this.first,
+    required this.onTap,
   });
 
-  final IconData icon;
-  final String label;
-  final String value;
+  final DateTime day;
+  final JournalEntry entry;
+  final bool first;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(UiRadii.md),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 18),
-          const SizedBox(width: 8),
-          Text('$label · $value', style: theme.textTheme.bodyMedium),
-        ],
+    final l10n = context.l10n;
+    final c = LifeColors.of(context);
+    final note = entry.notes?.trim();
+    return InkWell(
+      key: ValueKey('journal-entry-${entry.id}'),
+      onTap: onTap,
+      child: Container(
+        decoration: BoxDecoration(
+          border: first ? null : Border(top: BorderSide(color: c.line)),
+        ),
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            MoodFace(mood: entry.moodKind),
+            const SizedBox(width: LifeSpace.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.tr('life_journal_past_date', {
+                      'date': monthDayText(l10n, day),
+                      'weekday': weekdayShort(l10n, day.weekday),
+                    }),
+                    style: const TextStyle(
+                      fontSize: LifeText.label,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    note != null && note.isNotEmpty
+                        ? note
+                        : l10n.tr('life_today_journal_sleep', {
+                            'hours': hoursText(entry.sleepHours),
+                          }),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: c.mute, fontSize: LifeText.label),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
-class _RoutineSuggestion {
-  const _RoutineSuggestion({
-    required this.title,
-    required this.description,
-    required this.icon,
-  });
+/// Life Buddy's comment. Shown only while Life Buddy is turned on.
+class _BuddyCard extends StatelessWidget {
+  const _BuddyCard({required this.entries});
 
-  final String title;
-  final String description;
-  final IconData icon;
-}
-
-class _TimelineEntry extends StatelessWidget {
-  const _TimelineEntry({
-    required this.entry,
-    required this.isFirst,
-    required this.isLast,
-    required this.onTap,
-    required this.onRemove,
-  });
-
-  final JournalEntry entry;
-  final bool isFirst;
-  final bool isLast;
-  final VoidCallback onTap;
-  final VoidCallback onRemove;
+  final List<JournalEntry> entries;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final moodColor = _colorForMood(entry.mood, theme);
-    final dateLabel = DateFormat.yMMMMd().format(entry.date);
-
-    return Padding(
-      padding: EdgeInsets.only(top: isFirst ? 0 : 4, bottom: isLast ? 0 : 20),
+    final c = LifeColors.of(context);
+    final comment = const LifeBuddyCommentEngine().generate(entries);
+    if (comment == null) return const SizedBox.shrink();
+    return LifeCard(
+      key: const Key('journal-buddy-card'),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Column(
-            children: [
-              Container(
-                width: 18,
-                height: 18,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: moodColor.withValues(alpha: 0.35),
-                  border: Border.all(color: moodColor, width: 2),
-                ),
-                alignment: Alignment.center,
-                child: Text(
-                  _emojiForMood(entry.mood),
-                  style: const TextStyle(fontSize: 10),
-                ),
-              ),
-              if (!isLast)
-                Container(
-                  width: 2,
-                  height: 86,
-                  margin: const EdgeInsets.only(top: 4),
-                  color: theme.colorScheme.outlineVariant,
-                ),
-            ],
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: onTap,
-              child: Card(
-                key: ValueKey('timeline-entry-${entry.id}'),
-                margin: EdgeInsets.zero,
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Text(
-                            dateLabel,
-                            style: theme.textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          const Spacer(),
-                          IconButton(
-                            tooltip: '기록 삭제',
-                            icon: const Icon(Icons.delete_outline),
-                            onPressed: onRemove,
-                            color: theme.colorScheme.error,
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 4,
-                        children: [
-                          Chip(
-                            label: Text(entry.mood),
-                            avatar: Text(_emojiForMood(entry.mood)),
-                            backgroundColor: moodColor.withValues(alpha: 0.12),
-                            labelStyle: theme.textTheme.bodyMedium?.copyWith(
-                              color: moodColor.darken(),
-                            ),
-                          ),
-                          if (entry.energyLevel != null)
-                            Chip(
-                              label: Text('에너지 ${entry.energyLevel}'),
-                              backgroundColor: theme
-                                  .colorScheme.surfaceContainerHighest
-                                  .withValues(alpha: 0.5),
-                            ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        '수면 ${entry.sleepHours.toStringAsFixed(1)}시간',
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                      if (entry.notes != null && entry.notes!.isNotEmpty)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 8),
-                          child: Text(
-                            entry.notes!,
-                            style: theme.textTheme.bodyMedium,
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
+          Icon(Icons.pets_rounded, color: c.primary),
+          const SizedBox(width: LifeSpace.md),
+          Expanded(child: Text(comment.message)),
         ],
       ),
-    );
-  }
-}
-
-Color _colorForMood(String mood, ThemeData theme) {
-  switch (mood) {
-    case '좋아요':
-      return theme.colorScheme.secondary;
-    case '뿌듯해요':
-      return const Color(0xFF6C63FF);
-    case '설레요':
-      return const Color(0xFF00BFA6);
-    case '피곤해요':
-      return const Color(0xFFF57C00);
-    case '무기력해요':
-      return const Color(0xFFEF5350);
-    case '걱정돼요':
-      return const Color(0xFF8E24AA);
-    default:
-      return theme.colorScheme.primary;
-  }
-}
-
-String _emojiForMood(String mood) {
-  switch (mood) {
-    case '좋아요':
-      return '😊';
-    case '뿌듯해요':
-      return '😌';
-    case '설레요':
-      return '✨';
-    case '피곤해요':
-      return '😴';
-    case '무기력해요':
-      return '🥱';
-    case '걱정돼요':
-      return '😟';
-    default:
-      return '🙂';
-  }
-}
-
-extension _MoodColorShade on Color {
-  Color darken([double amount = 0.18]) {
-    final hsl = HSLColor.fromColor(this);
-    final lightness = (hsl.lightness - amount).clamp(0.0, 1.0);
-    return hsl.withLightness(lightness).toColor();
-  }
-}
-
-class _MonthlyRecapCard extends StatelessWidget {
-  const _MonthlyRecapCard({required this.summary, required this.onRetry});
-
-  final AsyncValue<JournalSummary?> summary;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    return summary.when(
-      data: (value) {
-        if (value == null) {
-          return const AppEmptyState(
-            title: '월간 리캡 준비 중',
-            message: '최근 30일 기록이 쌓이면 자동으로 생성됩니다.',
-            actionLabel: null,
-          );
-        }
-        final buffer = StringBuffer();
-        final averageSleep = value.averageSleepHours.toStringAsFixed(1);
-        final streakLine = value.streakDays > 1
-            ? '${value.streakDays}일 연속으로 저널을 남겼어요!'
-            : '오늘 기록을 남기면 새로운 연속 기록이 시작돼요.';
-        final moodLine = value.commonMood != null
-            ? '이번 달에는 "${value.commonMood}" 느낌을 가장 자주 남겼네요.'
-            : '감정 키워드를 기록하면 다음 리캡에서 더 많이 도와줄 수 있어요.';
-        final energyLine = value.dominantEnergy != null
-            ? '에너지 레벨은 ${value.dominantEnergy} 상태가 가장 많았어요.'
-            : '에너지 레벨도 선택해 두면 맞춤 제안을 준비할 수 있어요.';
-        final lastEntryDate = DateFormat.yMMMMd().format(
-          value.latestEntry.date,
-        );
-        buffer
-          ..writeln('지난 30일 동안 평균 수면은 $averageSleep시간이었어요.')
-          ..writeln(
-            '이번 주에는 ${value.entriesThisWeek}일 기록했고, 마지막 기록은 $lastEntryDate 기준이에요.',
-          )
-          ..writeln(streakLine)
-          ..writeln(moodLine)
-          ..writeln(energyLine);
-
-        return Card(
-          elevation: 0,
-          color: Theme.of(
-            context,
-          ).colorScheme.surfaceContainerHighest.withValues(alpha: 0.4),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(UiRadii.md),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '월간 리캡',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  buffer.toString().trim(),
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  '무료 플랜은 최근 30일 데이터를 기준으로 요약해요. 더 상세한 그래프는 곧 만나볼 수 있어요!',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-      error: (error, _) => AppErrorState(
-        title: '월간 리캡을 불러오지 못했어요',
-        message: '$error',
-        retryLabel: context.l10n.tr('common_retry'),
-        onRetry: onRetry,
-      ),
-      loading: () => const AppLoadingState(title: '월간 리캡 분석 중', compact: true),
-    );
-  }
-}
-
-class _BuddyCommentCard extends StatelessWidget {
-  const _BuddyCommentCard({required this.comment, required this.onRetry});
-
-  final AsyncValue<LifeBuddyComment?> comment;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    return comment.when(
-      data: (value) {
-        if (value == null) {
-          return const SizedBox.shrink();
-        }
-        return Card(
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(UiRadii.md),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const _BuddyAvatar(emoji: '✨'),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Text(
-                    value.message,
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-      error: (error, _) => AppErrorState(
-        title: '라이프 버디 코멘트를 불러오지 못했어요',
-        message: '$error',
-        retryLabel: context.l10n.tr('common_retry'),
-        onRetry: onRetry,
-      ),
-      loading: () => const Padding(
-        padding: EdgeInsets.symmetric(vertical: 8),
-        child: AppLoadingState(title: '라이프 버디 코멘트 준비 중', compact: true),
-      ),
-    );
-  }
-}
-
-class _BuddyAvatar extends StatelessWidget {
-  const _BuddyAvatar({required this.emoji});
-
-  final String emoji;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = Theme.of(context).colorScheme.primary;
-    return Container(
-      width: 56,
-      height: 56,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: LinearGradient(
-          colors: [
-            color.withValues(alpha: 0.85),
-            color.withValues(alpha: 0.55),
-          ],
-        ),
-      ),
-      alignment: Alignment.center,
-      child: Text(emoji, style: const TextStyle(fontSize: 28)),
     );
   }
 }
