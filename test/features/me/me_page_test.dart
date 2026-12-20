@@ -59,9 +59,66 @@ void main() {
       page(),
       store: InMemoryScheduleStore(),
     );
-    await tester.tap(find.byType(Switch));
+    await tester.tap(find.byType(Switch).first);
     await tester.pumpAndSettle();
     expect(container.read(routineRemindersEnabledProvider), isFalse);
+  });
+
+  testWidgets('close-the-day reminder is on at 9 PM by default', (
+    tester,
+  ) async {
+    await pumpLife(tester, page(), store: InMemoryScheduleStore());
+    expect(find.text('하루 닫기 알림'), findsOneWidget);
+    expect(find.textContaining('매일 오후 9:00'), findsOneWidget);
+    final toggle = tester.widget<Switch>(
+      find.byKey(const Key('me-close-day-switch')),
+    );
+    expect(toggle.value, isTrue);
+  });
+
+  testWidgets('close-the-day reminder can be turned off and on', (
+    tester,
+  ) async {
+    final store = FakeCloseDayReminderStore();
+    await pumpLife(
+      tester,
+      page(),
+      store: InMemoryScheduleStore(),
+      closeDay: store,
+    );
+    await tester.tap(find.byKey(const Key('me-close-day-switch')));
+    await tester.pumpAndSettle();
+    expect(store.current.enabled, isFalse);
+    expect(find.text('하루 닫기 알림을 껐어요'), findsOneWidget);
+    expect(find.text('저녁에 한 줄로 오늘을 정리하자고 알려줘요'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('me-close-day-switch')));
+    await tester.pumpAndSettle();
+    expect(store.current.enabled, isTrue);
+  });
+
+  testWidgets('tapping the close-the-day row changes its time', (tester) async {
+    final store = FakeCloseDayReminderStore();
+    await pumpLife(
+      tester,
+      page(),
+      store: InMemoryScheduleStore(),
+      closeDay: store,
+    );
+    await tester.tap(find.text('하루 닫기 알림'));
+    await tester.pumpAndSettle();
+    expect(find.byType(TimePickerDialog), findsOneWidget);
+    // Switch to typing and enter 22:30.
+    await tester.tap(find.byIcon(Icons.keyboard_outlined));
+    await tester.pumpAndSettle();
+    final fields = find.byType(TextField);
+    await tester.enterText(fields.at(0), '10');
+    await tester.enterText(fields.at(1), '30');
+    await tester.tap(find.text('확인'));
+    await tester.pumpAndSettle();
+
+    expect(store.current.timeOfDay, const TimeOfDay(hour: 22, minute: 30));
+    expect(find.textContaining('오후 10:30'), findsWidgets);
   });
 
   testWidgets('account row opens the full account screen', (tester) async {

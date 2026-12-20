@@ -30,6 +30,7 @@ import 'package:life_app/features/workout/data/workout_routes.dart';
 import 'package:life_app/features/workout/workout_light_presets.dart';
 import 'package:life_app/features/subscription/paywall_page.dart';
 import 'package:life_app/features/wearable/wearable_insights_page.dart';
+import 'package:life_app/providers/feature_flags.dart';
 import 'package:life_app/l10n/app_localizations.dart';
 import 'package:life_app/services/audio/sleep_sound_catalog.dart';
 
@@ -955,18 +956,19 @@ class _TimerPageState extends ConsumerState<TimerPage> {
         appBar: AppBar(
           title: Text(l10n.tr('timer_title')),
           actions: [
-            IconButton(
-              tooltip: l10n.tr('wearable_title'),
-              icon: const Icon(Icons.watch_rounded),
-              onPressed: () async {
-                await Navigator.push<void>(
-                  context,
-                  MaterialPageRoute<void>(
-                    builder: (_) => const WearableInsightsPage(),
-                  ),
-                );
-              },
-            ),
+            if (ref.watch(sleepAndWearableEnabledProvider))
+              IconButton(
+                tooltip: l10n.tr('wearable_title'),
+                icon: const Icon(Icons.watch_rounded),
+                onPressed: () async {
+                  await Navigator.push<void>(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) => const WearableInsightsPage(),
+                    ),
+                  );
+                },
+              ),
             IconButton(
               key: const Key('timer-open-workout-navigator'),
               tooltip: l10n.tr('timer_workout_navigator_button'),
@@ -1066,8 +1068,10 @@ class _TimerPageState extends ConsumerState<TimerPage> {
                             );
                           },
                         ),
-                        const SizedBox(height: 16),
-                        const SleepAnalysisResultCard(),
+                        if (ref.watch(sleepAndWearableEnabledProvider)) ...[
+                          const SizedBox(height: 16),
+                          const SleepAnalysisResultCard(),
+                        ],
                       ],
                       const SizedBox(height: 16),
                       _AdvancedControlsCard(

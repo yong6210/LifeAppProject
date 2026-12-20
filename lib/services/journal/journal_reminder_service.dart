@@ -4,6 +4,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:life_app/l10n/l10n_loader.dart';
 import 'package:life_app/services/notification_service.dart';
 
+/// The evening "close the day" reminder: a daily notification asking how
+/// today was, which opens the 기록 tab. On by default at 21:00.
 class JournalReminderSettings {
   const JournalReminderSettings({
     required this.enabled,
@@ -24,7 +26,7 @@ class JournalReminderSettings {
 
   factory JournalReminderSettings.defaults() {
     return const JournalReminderSettings(
-      enabled: false,
+      enabled: true,
       timeOfDay: TimeOfDay(hour: _defaultHour, minute: 0),
     );
   }
@@ -36,9 +38,13 @@ class JournalReminderService {
   static const String _keyEnabled = 'journal_reminder_enabled_v1';
   static const String _keyTime = 'journal_reminder_time_v1';
 
+  /// Notification payload; tapping the reminder opens the 기록 tab.
+  static const String tapPayload = 'close_day';
+
   static Future<JournalReminderSettings> load() async {
     final prefs = await SharedPreferences.getInstance();
-    final enabled = prefs.getBool(_keyEnabled) ?? false;
+    final enabled = prefs.getBool(_keyEnabled) ??
+        JournalReminderSettings.defaults().enabled;
     final timeRaw = prefs.getString(_keyTime);
     final fallback = JournalReminderSettings.defaults();
     if (timeRaw == null) {
@@ -89,12 +95,26 @@ class JournalReminderService {
     return settings;
   }
 
+  /// Schedules or cancels the reminder to match the saved settings. Called
+  /// at launch so the reminder is set up without visiting settings, and so
+  /// its text follows the current language.
+  static Future<JournalReminderSettings> ensureScheduled() async {
+    final settings = await load();
+    if (settings.enabled) {
+      await scheduleReminder(settings.timeOfDay);
+    } else {
+      await cancelReminder();
+    }
+    return settings;
+  }
+
   static Future<void> scheduleReminder(TimeOfDay time) async {
     final l10n = await loadAppLocalizations();
     await NotificationService.scheduleJournalReminder(
       time: time,
-      title: l10n.tr('journal_reminder_notification_title'),
-      body: l10n.tr('journal_reminder_notification_body'),
+      title: l10n.tr('life_close_day_title'),
+      body: l10n.tr('life_close_day_body'),
+      payload: tapPayload,
     );
   }
 

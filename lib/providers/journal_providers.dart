@@ -89,6 +89,55 @@ final journalReminderProvider = FutureProvider<JournalReminderSettings>((
   return JournalReminderService.load();
 });
 
+/// Where the close-the-day reminder settings are kept. Tests replace it.
+abstract class CloseDayReminderStore {
+  Future<JournalReminderSettings> load();
+  Future<JournalReminderSettings> setEnabled(bool enabled);
+  Future<JournalReminderSettings> setTime(TimeOfDay time);
+}
+
+class _ServiceCloseDayReminderStore implements CloseDayReminderStore {
+  const _ServiceCloseDayReminderStore();
+
+  @override
+  Future<JournalReminderSettings> load() => JournalReminderService.load();
+
+  @override
+  Future<JournalReminderSettings> setEnabled(bool enabled) =>
+      JournalReminderService.setEnabled(enabled);
+
+  @override
+  Future<JournalReminderSettings> setTime(TimeOfDay time) =>
+      JournalReminderService.setTime(time);
+}
+
+final closeDayReminderStoreProvider = Provider<CloseDayReminderStore>(
+  (ref) => const _ServiceCloseDayReminderStore(),
+);
+
+/// The evening "오늘 어땠어요?" reminder, shown and changed on the 나 tab.
+final closeDayReminderProvider =
+    AsyncNotifierProvider<CloseDayReminderController, JournalReminderSettings>(
+  CloseDayReminderController.new,
+);
+
+class CloseDayReminderController
+    extends AsyncNotifier<JournalReminderSettings> {
+  @override
+  Future<JournalReminderSettings> build() =>
+      ref.read(closeDayReminderStoreProvider).load();
+
+  Future<void> setEnabled(bool enabled) async {
+    final store = ref.read(closeDayReminderStoreProvider);
+    state = AsyncData(await store.setEnabled(enabled));
+  }
+
+  Future<void> setTime(TimeOfDay time) async {
+    final store = ref.read(closeDayReminderStoreProvider);
+    state = AsyncData(await store.setTime(time));
+  }
+}
+
 final journalBuddyCommentProvider = FutureProvider<LifeBuddyComment?>((
   ref,
 ) async {

@@ -8,6 +8,7 @@ import 'package:timezone/timezone.dart' as tz;
 
 import 'package:life_app/l10n/app_localizations.dart';
 import 'package:life_app/l10n/l10n_loader.dart';
+import 'package:life_app/services/notification_taps.dart';
 import 'package:life_app/services/schedule/routine_reminder_plan.dart';
 import 'package:life_app/services/schedule/schedule_models.dart';
 
@@ -46,8 +47,21 @@ class NotificationService {
       windows: windows,
     );
 
-    await _plugin.initialize(settings);
+    await _plugin.initialize(
+      settings,
+      onDidReceiveNotificationResponse: (response) =>
+          NotificationTaps.add(response.payload),
+    );
     _initialized = true;
+
+    try {
+      final launch = await _plugin.getNotificationAppLaunchDetails();
+      if (launch?.didNotificationLaunchApp ?? false) {
+        NotificationTaps.add(launch!.notificationResponse?.payload);
+      }
+    } catch (_) {
+      // Not every platform reports what launched the app.
+    }
 
     if (Platform.isAndroid) {
       final androidPlugin = _plugin
@@ -276,6 +290,7 @@ class NotificationService {
     required TimeOfDay time,
     required String title,
     required String body,
+    String? payload,
   }) async {
     await init();
     await _ensureTimeZoneInitialized();
@@ -296,8 +311,8 @@ class NotificationService {
     const details = NotificationDetails(
       android: AndroidNotificationDetails(
         'journal_reminder_channel',
-        'Journal Reminder',
-        channelDescription: 'Daily reminder to write your journal.',
+        'Close the day',
+        channelDescription: 'Evening reminder to sum up the day in one line.',
         importance: Importance.defaultImportance,
         priority: Priority.defaultPriority,
         category: AndroidNotificationCategory.reminder,
@@ -314,6 +329,7 @@ class NotificationService {
       details,
       androidScheduleMode: await _androidScheduleMode(),
       matchDateTimeComponents: DateTimeComponents.time,
+      payload: payload,
     );
   }
 

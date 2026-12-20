@@ -39,9 +39,9 @@ void main() {
     defaultMessenger.setMockMethodCallHandler(channel, null);
   });
 
-  test('load returns defaults', () async {
+  test('load returns defaults: on at 21:00', () async {
     final settings = await JournalReminderService.load();
-    expect(settings.enabled, isFalse);
+    expect(settings.enabled, isTrue);
     expect(settings.timeOfDay.hour, 21);
     expect(settings.timeOfDay.minute, 0);
   });
@@ -68,5 +68,32 @@ void main() {
     final disabledSettings = await JournalReminderService.setEnabled(false);
     expect(disabledSettings.enabled, isFalse);
     expect(recordedCalls.any((call) => call.method == 'cancel'), isTrue);
+  });
+
+  test('a reminder the user turned off stays off', () async {
+    SharedPreferences.setMockInitialValues({
+      'journal_reminder_enabled_v1': false,
+    });
+    final settings = await JournalReminderService.load();
+    expect(settings.enabled, isFalse);
+  });
+
+  test('ensureScheduled sets the reminder with the journal payload', () async {
+    await JournalReminderService.ensureScheduled();
+
+    final call = recordedCalls.lastWhere((c) => c.method == 'zonedSchedule');
+    final args = Map<String, Object?>.from(call.arguments as Map);
+    expect(args['payload'], JournalReminderService.tapPayload);
+    expect(args['title'], isNotEmpty);
+  });
+
+  test('ensureScheduled cancels when the reminder is off', () async {
+    SharedPreferences.setMockInitialValues({
+      'journal_reminder_enabled_v1': false,
+    });
+    await JournalReminderService.ensureScheduled();
+
+    expect(recordedCalls.any((c) => c.method == 'zonedSchedule'), isFalse);
+    expect(recordedCalls.any((c) => c.method == 'cancel'), isTrue);
   });
 }
