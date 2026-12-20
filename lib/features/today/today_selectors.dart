@@ -85,6 +85,21 @@ int weekCompletionPercent(List<ScheduleEntry> entries, DateTime today) {
   return (done * 100 / scheduled).round();
 }
 
+/// Share of scheduled routine days done this month (the 1st to [today]),
+/// across all active routines, as a whole percentage.
+int monthCompletionPercent(List<ScheduleEntry> entries, DateTime today) {
+  var done = 0;
+  var scheduled = 0;
+  final first = DateTime(today.year, today.month);
+  for (final routine in activeRoutines(entries)) {
+    final result = routine.completionBetween(first, today);
+    done += result.done;
+    scheduled += result.scheduled;
+  }
+  if (scheduled == 0) return 0;
+  return (done * 100 / scheduled).round();
+}
+
 /// Percentage of scheduled days done between [from] and [today].
 int completionPercent(ScheduleEntry routine, DateTime from, DateTime today) {
   final result = routine.completionBetween(from, today);

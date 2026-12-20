@@ -118,7 +118,7 @@ void main() {
       ),
     );
     await tester.scrollUntilVisible(find.text('과제 하나 끝냄'), 200);
-    expect(find.text('오늘 기록: 😊 좋아요'), findsOneWidget);
+    expect(find.text('오늘 기록: 좋음'), findsOneWidget);
   });
 
   testWidgets('empty state offers to add a routine', (tester) async {
@@ -172,8 +172,8 @@ void main() {
         sleepHours: 6,
       ),
     );
-    await tester.scrollUntilVisible(find.text('오늘 기록: 😴 피곤해요'), 200);
-    expect(find.text('오늘 기록: 😴 피곤해요'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('오늘 기록: 별로'), 200);
+    expect(find.text('오늘 기록: 별로'), findsOneWidget);
   });
 
   testWidgets('a mood saved in Korean shows in English on the English app', (
@@ -191,7 +191,7 @@ void main() {
         sleepHours: 7,
       ),
     );
-    await tester.scrollUntilVisible(find.text('Today: 😊 Good'), 200);
-    expect(find.text('Today: 😊 Good'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Today: Good'), 200);
+    expect(find.text('Today: Good'), findsOneWidget);
   });
 }

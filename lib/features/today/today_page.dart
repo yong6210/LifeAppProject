@@ -8,6 +8,7 @@ import 'package:life_app/design/life_widgets.dart';
 import 'package:life_app/features/entry/add_entry_sheet.dart';
 import 'package:life_app/features/journal/journal_entry.dart';
 import 'package:life_app/features/journal/journal_labels.dart';
+import 'package:life_app/features/journal/mood_face.dart';
 import 'package:life_app/features/routines/routine_detail_page.dart';
 import 'package:life_app/features/routines/routine_labels.dart';
 import 'package:life_app/features/today/routine_timer_page.dart';
@@ -526,7 +527,10 @@ class _JournalCard extends ConsumerWidget {
               color: c.soft,
               borderRadius: BorderRadius.circular(LifeRadius.button),
             ),
-            child: Icon(Icons.menu_book_rounded, color: c.primary),
+            alignment: Alignment.center,
+            child: entry == null
+                ? Icon(Icons.menu_book_rounded, color: c.primary)
+                : MoodFace(mood: entry.moodKind, size: 30),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -537,9 +541,7 @@ class _JournalCard extends ConsumerWidget {
                   entry == null
                       ? l10n.tr('life_today_journal_prompt')
                       : l10n.tr('life_today_journal_done', {
-                          'mood':
-                              '${moodEmoji(entry.mood)} '
-                              '${moodLabel(l10n, entry.mood)}',
+                          'mood': moodLabel(l10n, entry.mood),
                         }),
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
@@ -639,7 +641,11 @@ class _ActiveRoutineTimerBannerState
     final c = LifeColors.of(context);
     final saved = ref.watch(activeRoutineTimerProvider).asData?.value;
     final schedule = ref.watch(scheduleControllerProvider);
-    if (saved == null || schedule.isLoading) {
+    // While the routines are loading, or failed to load, there is no way to
+    // tell whether the routine still exists, so keep the timer for later.
+    if (saved == null ||
+        schedule.isLoading ||
+        (schedule.error != null && schedule.entries.isEmpty)) {
       _syncTicker(false);
       return const SizedBox.shrink();
     }

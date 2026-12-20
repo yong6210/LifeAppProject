@@ -2,49 +2,53 @@ import 'package:equatable/equatable.dart';
 
 import 'package:life_app/services/schedule/logical_day.dart';
 
-/// The six moods the journal offers. Entries store [code], so they read the
-/// same in every language. Entries written before codes existed stored the
-/// Korean label; [parse] still reads those.
+/// The five moods the journal offers, from worst to best, each drawn as a
+/// face. Entries store [code], so they read the same in every language.
+///
+/// Older versions offered six Korean words (좋아요, 뿌듯해요, 설레요,
+/// 피곤해요, 무기력해요, 걱정돼요) and saved the word itself. [parse] maps
+/// those onto the nearest of the five.
 enum JournalMood {
-  great('great', '😊', '좋아요', positive: true),
-  proud('proud', '😌', '뿌듯해요', positive: true),
-  excited('excited', '✨', '설레요', positive: true),
-  tired('tired', '😴', '피곤해요'),
-  drained('drained', '🥱', '무기력해요'),
-  worried('worried', '😟', '걱정돼요');
+  awful('awful', 1, 0xFF9A3412, ['최악', '무기력해요']),
+  bad('bad', 2, 0xFFC2410C, ['별로', '피곤해요', '걱정돼요']),
+  okay('okay', 3, 0xFFA3A3A3, ['보통']),
+  good('good', 4, 0xFF22A07A, ['좋음', '좋아요']),
+  great('great', 5, 0xFF127A5A, ['최고', '뿌듯해요', '설레요']);
 
-  const JournalMood(
-    this.code,
-    this.emoji,
-    this.legacyLabel, {
-    this.positive = false,
-  });
+  const JournalMood(this.code, this.score, this.colorValue, this.aliases);
 
   /// Value saved in the entry.
   final String code;
-  final String emoji;
 
-  /// Korean text that older versions saved instead of [code].
-  final String legacyLabel;
-  final bool positive;
+  /// 1 (awful) to 5 (great).
+  final int score;
+
+  /// ARGB color of the face, the same in light and dark mode.
+  final int colorValue;
+
+  /// Korean words that older versions saved, and this mood's own label.
+  final List<String> aliases;
+
+  bool get positive => score >= 4;
+  bool get negative => score <= 2;
 
   /// Key of the label in the arb files.
   String get labelKey => 'life_mood_$code';
 
-  /// Mood for a saved value: a code, an older Korean label, or the English
-  /// word in any case. Null when the value is none of these.
+  /// Mood for a saved value: a code (in any case) or a Korean word. Null
+  /// for anything else, which is kept and shown as written.
   static JournalMood? parse(String? raw) {
-    final value = raw?.trim();
+    final value = raw?.trim().toLowerCase();
     if (value == null || value.isEmpty) return null;
-    final lower = value.toLowerCase();
     for (final mood in values) {
-      if (mood.code == lower || mood.legacyLabel == value) return mood;
+      if (mood.code == value || mood.aliases.contains(value)) return mood;
     }
     return null;
   }
 }
 
 /// Energy levels. Entries store [code], which older versions already used.
+/// Energy levels, shown as 낮음 / 보통 / 높음.
 enum JournalEnergy {
   low('Low'),
   balanced('Balanced'),

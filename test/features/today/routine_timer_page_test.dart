@@ -296,6 +296,50 @@ void main() {
       expect(await stored(), isNull);
     });
 
+    testWidgets('Today keeps the timer when the routines fail to load', (
+      tester,
+    ) async {
+      await pumpLife(
+        tester,
+        const TodayPage(),
+        store: _FailingStore(),
+        clock: () => kTestNow.add(const Duration(hours: 1)),
+        prefs: savedPrefs(
+          SavedRoutineTimer.running(
+            routineId: 's',
+            day: DateTime(2026, 12, 19),
+            endAt: kTestNow.add(const Duration(minutes: 10)),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(await stored(), isNotNull);
+    });
+
+    testWidgets('the timer screen keeps an ended timer it cannot finish', (
+      tester,
+    ) async {
+      await pumpLife(
+        tester,
+        opener(),
+        store: _FailingStore(),
+        clock: () => kTestNow.add(const Duration(hours: 1)),
+        prefs: savedPrefs(
+          SavedRoutineTimer.running(
+            routineId: 's',
+            day: DateTime(2026, 12, 19),
+            endAt: kTestNow.add(const Duration(minutes: 10)),
+          ),
+        ),
+      );
+      await openTimer(tester);
+      // Leaving the screen still forgets it, as before; the point is that
+      // opening it did not finish and clear the timer on its own.
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString(RoutineTimerStore.key), isNotNull);
+    });
+
     testWidgets('Today forgets a timer whose routine was deleted', (
       tester,
     ) async {
@@ -365,4 +409,10 @@ void main() {
       expect(await const RoutineTimerStore().load(), isNull);
     });
   });
+}
+
+class _FailingStore extends InMemoryScheduleStore {
+  @override
+  Future<List<ScheduleEntry>> loadEntries() async =>
+      throw StateError('storage unavailable');
 }

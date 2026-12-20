@@ -77,7 +77,9 @@ class _RoutineTimerPageState extends ConsumerState<RoutineTimerPage> {
           setState(() => _restoring = false);
           // Wait for the routines to load before checking this one.
           await ref.read(scheduleControllerProvider.notifier).ready;
-          if (mounted) await _complete(fromTimer: true);
+          // Keep the saved timer if the routines could not be read; Today
+          // finishes it once they load.
+          if (mounted && _routine != null) await _complete(fromTimer: true);
           return;
         }
         _ticker = Timer.periodic(
