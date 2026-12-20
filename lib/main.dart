@@ -16,6 +16,7 @@ import 'package:life_app/providers/settings_providers.dart';
 import 'package:life_app/providers/backup_providers.dart';
 import 'package:life_app/services/analytics/analytics_service.dart';
 import 'package:life_app/services/analytics/growth_kpi_events.dart';
+import 'package:life_app/services/journal/journal_reminder_service.dart';
 import 'package:life_app/services/notification_service.dart';
 import 'package:life_app/services/background/workmanager_scheduler.dart';
 import 'package:life_app/services/subscription/revenuecat_service.dart';
@@ -51,6 +52,8 @@ Future<void> _bootstrapServices() async {
   await AnalyticsService.init();
   unawaited(GrowthKpiEvents.applyDashboardContext());
   await NotificationService.init();
+  // Sets up the evening close-the-day reminder (on unless turned off).
+  unawaited(JournalReminderService.ensureScheduled());
   await TimerWorkmanagerGuard.initialize();
   await WidgetUpdateService.init();
 }
@@ -61,6 +64,14 @@ class MyApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final Locale? locale = ref.watch(appLocaleControllerProvider);
+
+    // Re-schedules the close-the-day reminder in the language chosen in the
+    // app once settings load and whenever it changes.
+    ref.listen<Locale?>(appLocaleControllerProvider, (previous, next) {
+      if (previous != next) {
+        unawaited(JournalReminderService.ensureScheduled(locale: next));
+      }
+    });
 
     ref.listen<AsyncValue<TodaySummary>>(todaySummaryProvider,
         (previous, next) {

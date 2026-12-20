@@ -1133,6 +1133,11 @@ class TimerController extends Notifier<TimerState> {
     if (segment.type != 'sleep' || !segment.recordSession) {
       return;
     }
+    // Sleep recording is hidden for now (kSleepAndWearableEnabled), and the
+    // app has no microphone permission entries yet: never start it then.
+    if (!ref.read(sleepSoundFeatureEnabledProvider)) {
+      return;
+    }
     _sleepSoundAnalyzer ??= SleepSoundAnalyzer();
     final started = await _sleepSoundAnalyzer!.start();
     if (started) {

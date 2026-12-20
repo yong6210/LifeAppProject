@@ -17,6 +17,7 @@ import 'package:life_app/providers/day_settings_providers.dart';
 import 'package:life_app/providers/journal_providers.dart';
 import 'package:life_app/providers/schedule_providers.dart';
 import 'package:life_app/providers/settings_providers.dart';
+import 'package:life_app/services/journal/journal_reminder_service.dart';
 import 'package:life_app/services/schedule/schedule_models.dart';
 import 'package:life_app/services/schedule/schedule_store.dart';
 
@@ -101,6 +102,37 @@ class FileL10nDelegate extends LocalizationsDelegate<AppLocalizations> {
 
 /// Overrides that keep a redesigned screen away from Isar, plugins and the
 /// real clock.
+/// Keeps close-the-day reminder settings in memory instead of scheduling
+/// real notifications.
+class FakeCloseDayReminderStore implements CloseDayReminderStore {
+  FakeCloseDayReminderStore([JournalReminderSettings? initial])
+    : current = initial ?? JournalReminderSettings.defaults();
+
+  JournalReminderSettings current;
+  Locale? lastLocale;
+
+  @override
+  Future<JournalReminderSettings> load() async => current;
+
+  @override
+  Future<JournalReminderSettings> setEnabled(
+    bool enabled, {
+    Locale? locale,
+  }) async {
+    lastLocale = locale;
+    return current = current.copyWith(enabled: enabled);
+  }
+
+  @override
+  Future<JournalReminderSettings> setTime(
+    TimeOfDay time, {
+    Locale? locale,
+  }) async {
+    lastLocale = locale;
+    return current = current.copyWith(timeOfDay: time);
+  }
+}
+
 List<Override> lifeTestOverrides({
   required InMemoryScheduleStore store,
   DateTime? now,
@@ -109,8 +141,12 @@ List<Override> lifeTestOverrides({
   FakeBackupController? backup,
   DateTime Function()? clock,
   RoutineTimerAlerts? timerAlerts,
+  FakeCloseDayReminderStore? closeDay,
 }) {
   return [
+    closeDayReminderStoreProvider.overrideWithValue(
+      closeDay ?? FakeCloseDayReminderStore(),
+    ),
     scheduleStoreProvider.overrideWithValue(store),
     routineReminderSyncProvider.overrideWithValue((_) async {}),
     clockProvider.overrideWithValue(clock ?? () => now ?? kTestNow),
@@ -145,6 +181,7 @@ Future<ProviderContainer> pumpLife(
   List<Override> extraOverrides = const [],
   DateTime Function()? clock,
   RoutineTimerAlerts? timerAlerts,
+  FakeCloseDayReminderStore? closeDay,
 }) async {
   SharedPreferences.setMockInitialValues(prefs);
   tester.view.physicalSize = size * 3;
@@ -161,6 +198,7 @@ Future<ProviderContainer> pumpLife(
         backup: backup,
         clock: clock,
         timerAlerts: timerAlerts,
+        closeDay: closeDay,
       ),
       ...extraOverrides,
     ],
@@ -213,9 +251,8 @@ ScheduleEntry testRoutine(
     startTime: start,
     endTime: start.add(const Duration(minutes: 30)),
     routineId: 'custom_manual',
-    repeatRule: days.length == 7
-        ? ScheduleRepeatRule.daily
-        : ScheduleRepeatRule.custom,
+    repeatRule:
+        days.length == 7 ? ScheduleRepeatRule.daily : ScheduleRepeatRule.custom,
     weekdays: days.length == 7 ? const [] : days,
     timeSlot: slot,
     reminderEnabled: reminder,

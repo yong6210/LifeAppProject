@@ -11,6 +11,7 @@ import 'package:life_app/features/today/today_selectors.dart';
 import 'package:life_app/l10n/app_localizations.dart';
 import 'package:life_app/providers/backup_providers.dart';
 import 'package:life_app/providers/day_settings_providers.dart';
+import 'package:life_app/providers/journal_providers.dart';
 import 'package:life_app/providers/schedule_providers.dart';
 import 'package:life_app/providers/settings_providers.dart';
 import 'package:life_app/services/schedule/logical_day.dart';
@@ -30,6 +31,7 @@ class MePage extends ConsumerWidget {
     final c = LifeColors.of(context);
     final dayStart = ref.watch(dayStartHourProvider);
     final remindersOn = ref.watch(routineRemindersEnabledProvider);
+    final closeDay = ref.watch(closeDayReminderProvider).value;
     final locale = ref.watch(appLocaleControllerProvider);
 
     return Scaffold(
@@ -69,6 +71,27 @@ class MePage extends ConsumerWidget {
                     onChanged: (value) => ref
                         .read(routineRemindersEnabledProvider.notifier)
                         .set(value),
+                  ),
+                ),
+                LifeSettingsRow(
+                  key: const Key('me-close-day-row'),
+                  label: l10n.tr('life_me_close_day'),
+                  hint: closeDay == null || !closeDay.enabled
+                      ? l10n.tr('life_me_close_day_hint')
+                      : l10n.tr('life_me_close_day_at', {
+                          'time': MaterialLocalizations.of(
+                            context,
+                          ).formatTimeOfDay(closeDay.timeOfDay),
+                        }),
+                  onTap: closeDay == null || !closeDay.enabled
+                      ? null
+                      : () => pickCloseDayTime(context, ref),
+                  trailing: Switch(
+                    key: const Key('me-close-day-switch'),
+                    value: closeDay?.enabled ?? false,
+                    onChanged: closeDay == null
+                        ? null
+                        : (value) => setCloseDayReminder(context, ref, value),
                   ),
                 ),
               ],
@@ -145,6 +168,49 @@ class MePage extends ConsumerWidget {
 }
 
 /// Lets the user choose when a new day starts.
+/// Turns the evening close-the-day reminder on or off.
+Future<void> setCloseDayReminder(
+  BuildContext context,
+  WidgetRef ref,
+  bool enabled,
+) async {
+  final l10n = context.l10n;
+  final localizations = MaterialLocalizations.of(context);
+  await ref.read(closeDayReminderProvider.notifier).setEnabled(enabled);
+  final time = ref.read(closeDayReminderProvider).value?.timeOfDay;
+  if (!context.mounted) return;
+  showLifeToast(
+    context,
+    enabled && time != null
+        ? l10n.tr('life_toast_close_day_on', {
+            'time': localizations.formatTimeOfDay(time),
+          })
+        : l10n.tr('life_toast_close_day_off'),
+  );
+}
+
+/// Lets the user move the close-the-day reminder to another time.
+Future<void> pickCloseDayTime(BuildContext context, WidgetRef ref) async {
+  final l10n = context.l10n;
+  final current = ref.read(closeDayReminderProvider).value?.timeOfDay ??
+      const TimeOfDay(hour: 21, minute: 0);
+  final picked = await showTimePicker(
+    context: context,
+    initialTime: current,
+    helpText: l10n.tr('life_close_day_time_help'),
+  );
+  if (picked == null || picked == current || !context.mounted) return;
+  final localizations = MaterialLocalizations.of(context);
+  await ref.read(closeDayReminderProvider.notifier).setTime(picked);
+  if (!context.mounted) return;
+  showLifeToast(
+    context,
+    l10n.tr('life_toast_close_day_on', {
+      'time': localizations.formatTimeOfDay(picked),
+    }),
+  );
+}
+
 Future<void> showDayStartPicker(BuildContext context, WidgetRef ref) async {
   final l10n = context.l10n;
   final current = ref.read(dayStartHourProvider);
