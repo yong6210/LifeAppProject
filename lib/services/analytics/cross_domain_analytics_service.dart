@@ -55,6 +55,8 @@ double? _moodScore(String? moodKeyword) {
   const lookup = <String, double>{
     'ecstatic': 1.0,
     'great': 0.95,
+    'proud': 0.88,
+    'excited': 0.88,
     'happy': 0.9,
     'grateful': 0.88,
     'energized': 0.85,
@@ -69,6 +71,8 @@ double? _moodScore(String? moodKeyword) {
     'anxious': 0.25,
     'down': 0.25,
     'exhausted': 0.2,
+    'drained': 0.2,
+    'worried': 0.25,
     'burnt out': 0.18,
     'burned out': 0.18,
     'upset': 0.18,
@@ -214,7 +218,8 @@ class CrossDomainAnalyticsBuilder {
       final workoutMinutes = summary?.workoutMinutes ?? 0;
       final journalSleep = journal?.sleepHours;
       final moodScore =
-          _moodScore(journal?.mood) ?? _energyScore(journal?.energyLevel);
+          _moodScore(journal?.moodKind?.code ?? journal?.mood) ??
+          _energyScore(journal?.energyLevel);
       final energyScore = _energyScore(journal?.energyLevel);
 
       if (focusMinutes > bestFocusMinutes) {
