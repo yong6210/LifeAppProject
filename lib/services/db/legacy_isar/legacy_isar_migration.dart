@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:sqflite/sqflite.dart';
 
+import 'package:life_app/models/daily_summary_local.dart';
 import 'package:life_app/models/life_buddy_state_local.dart';
 import 'package:life_app/models/settings.dart';
 import 'package:life_app/services/db/app_database.dart';
@@ -71,10 +72,13 @@ abstract final class LegacyIsarMigration {
 
   /// Copies [snapshot] into [db] in one transaction, keeping ids.
   ///
-  /// Rows whose id is already taken are skipped, except the single settings
-  /// and Life Buddy rows: the old ones replace any row made on a launch where
-  /// an earlier attempt failed, since they hold the user's real settings and
-  /// device id.
+  /// Normally SQLite is empty here. After a failed attempt the app may have
+  /// saved rows of its own, so nothing old is dropped on a clash:
+  /// - an old row whose id is taken gets a new id;
+  /// - an old day summary for a day and device that already has one is
+  ///   added into it (each counted different sessions);
+  /// - the single settings and Life Buddy rows are replaced by the old ones,
+  ///   which hold the user's real settings and device id.
   static Future<void> importSnapshot(
     AppDatabase db,
     LegacyIsarSnapshot snapshot, {
@@ -83,17 +87,19 @@ abstract final class LegacyIsarMigration {
     final tables = snapshot.toTables();
     await db.write(AppDatabase.dataTables.toSet(), (txn) async {
       for (final entry in tables.entries) {
-        final singleRow =
-            entry.key == Settings.table ||
-            entry.key == LifeBuddyStateLocal.table;
+        final table = entry.key;
         for (final row in entry.value) {
-          await txn.insert(
-            entry.key,
-            row,
-            conflictAlgorithm: singleRow
-                ? ConflictAlgorithm.replace
-                : ConflictAlgorithm.ignore,
-          );
+          if (table == Settings.table || table == LifeBuddyStateLocal.table) {
+            await txn.insert(
+              table,
+              row,
+              conflictAlgorithm: ConflictAlgorithm.replace,
+            );
+          } else if (table == DailySummaryLocal.table) {
+            await _mergeSummary(txn, row);
+          } else {
+            await _insertKeepingOrRenumbering(txn, table, row);
+          }
         }
       }
       if (markDone) {
@@ -103,6 +109,70 @@ abstract final class LegacyIsarMigration {
         }, conflictAlgorithm: ConflictAlgorithm.replace);
       }
     });
+  }
+
+  static Future<bool> _idTaken(
+    Transaction txn,
+    String table,
+    Object? id,
+  ) async {
+    if (id == null) return false;
+    final rows = await txn.query(
+      table,
+      columns: ['id'],
+      where: 'id = ?',
+      whereArgs: [id],
+      limit: 1,
+    );
+    return rows.isNotEmpty;
+  }
+
+  static Future<void> _insertKeepingOrRenumbering(
+    Transaction txn,
+    String table,
+    Map<String, Object?> row,
+  ) async {
+    if (await _idTaken(txn, table, row['id'])) {
+      await txn.insert(table, Map.of(row)..remove('id'));
+    } else {
+      await txn.insert(table, row);
+    }
+  }
+
+  static Future<void> _mergeSummary(
+    Transaction txn,
+    Map<String, Object?> row,
+  ) async {
+    final existing = await txn.query(
+      DailySummaryLocal.table,
+      where: 'date = ? AND device_id = ?',
+      whereArgs: [row['date'], row['device_id']],
+      limit: 1,
+    );
+    if (existing.isEmpty) {
+      await _insertKeepingOrRenumbering(txn, DailySummaryLocal.table, row);
+      return;
+    }
+    final current = existing.first;
+    int add(String column) =>
+        ((current[column] as num?) ?? 0).toInt() +
+        ((row[column] as num?) ?? 0).toInt();
+    final updatedAt = [
+      (current['updated_at'] as num).toInt(),
+      (row['updated_at'] as num).toInt(),
+    ].reduce((a, b) => a > b ? a : b);
+    await txn.update(
+      DailySummaryLocal.table,
+      {
+        'focus_minutes': add('focus_minutes'),
+        'rest_minutes': add('rest_minutes'),
+        'workout_minutes': add('workout_minutes'),
+        'sleep_minutes': add('sleep_minutes'),
+        'updated_at': updatedAt,
+      },
+      where: 'id = ?',
+      whereArgs: [current['id']],
+    );
   }
 
   /// Reads an Isar file held in memory, as found in backups made before the

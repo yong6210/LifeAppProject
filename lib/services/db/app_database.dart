@@ -196,14 +196,18 @@ class AppDatabase {
     }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
-  /// All rows of every data table, for backups.
-  Future<Map<String, List<Map<String, Object?>>>> exportTables() async {
-    final result = <String, List<Map<String, Object?>>>{};
-    for (final table in dataTables) {
-      final rows = await _db.query(table, orderBy: 'id');
-      result[table] = [for (final row in rows) Map<String, Object?>.of(row)];
-    }
-    return result;
+  /// All rows of every data table, for backups. Read in one transaction so
+  /// a write that touches several tables (a session and its day summary) is
+  /// either fully in the export or not at all.
+  Future<Map<String, List<Map<String, Object?>>>> exportTables() {
+    return _db.transaction((txn) async {
+      final result = <String, List<Map<String, Object?>>>{};
+      for (final table in dataTables) {
+        final rows = await txn.query(table, orderBy: 'id');
+        result[table] = [for (final row in rows) Map<String, Object?>.of(row)];
+      }
+      return result;
+    });
   }
 
   /// Replaces every data table with [tables] in one transaction. Tables not

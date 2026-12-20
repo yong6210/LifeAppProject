@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
+import 'package:life_app/models/daily_summary_local.dart';
 import 'package:life_app/models/session.dart';
 import 'package:life_app/repositories/change_log_repository.dart';
 import 'package:life_app/repositories/daily_summary_repository.dart';
@@ -223,6 +224,53 @@ void main() {
     final retried = await LegacyIsarMigration.run(db, directory: tempDir.path);
     expect(retried, LegacyMigrationResult.migrated);
     await expectFixtureData();
+  });
+
+  test('a retry keeps old rows that clash with rows made meanwhile', () async {
+    _placeFixture(tempDir);
+    await LegacyIsarMigration.run(
+      db,
+      directory: tempDir.path,
+      reader: (dir, name) async => throw StateError('cannot open'),
+    );
+
+    // Before the retry the app saves a session with id 7 (taken by an old
+    // session) on 1 March, a day that also has an old summary (35 focus).
+    await db.write({Session.table}, (txn) async {
+      await txn.insert(
+        Session.table,
+        (Session()
+              ..id = 7
+              ..type = 'rest'
+              ..startedAt = DateTime.utc(2026, 3, 1, 3)
+              ..endedAt = DateTime.utc(2026, 3, 1, 3, 10)
+              ..localDate = _seoulMidnight(3, 1)
+              ..deviceId = 'dev-legacy')
+            .toRow(),
+      );
+    });
+    await DailySummaryRepository(db).upsert(
+      DailySummaryLocal()
+        ..date = _seoulMidnight(3, 1)
+        ..deviceId = 'dev-legacy'
+        ..restMinutes = 10
+        ..focusMinutes = 5,
+    );
+
+    final retried = await LegacyIsarMigration.run(db, directory: tempDir.path);
+
+    expect(retried, LegacyMigrationResult.migrated);
+    final sessions = await SessionRepository(db).getAll();
+    expect(sessions, hasLength(3));
+    expect(sessions.firstWhere((s) => s.id == 7).type, 'rest');
+    final oldFocus = sessions.singleWhere((s) => s.note == '수학 숙제');
+    expect(oldFocus.id, isNot(7));
+    expect(oldFocus.tags, ['study', 'math']);
+    final day = await DailySummaryRepository(
+      db,
+    ).get(_seoulMidnight(3, 1), 'dev-legacy');
+    expect(day!.focusMinutes, 40);
+    expect(day.restMinutes, 10);
   });
 
   test('restores a pre-switch backup that holds the Isar file', () async {

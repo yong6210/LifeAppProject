@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'package:life_app/services/analytics/analytics_service.dart';
 import 'package:life_app/services/db/app_database.dart';
@@ -27,7 +29,7 @@ class DB {
   static Future<AppDatabase> _open() async {
     final dir = await getApplicationDocumentsDirectory();
     final db = await AppDatabase.open(
-      factory: databaseFactory,
+      factory: _factoryForPlatform(),
       path: p.join(dir.path, AppDatabase.fileName),
     );
     await LegacyIsarMigration.run(
@@ -45,6 +47,17 @@ class DB {
       },
     );
     return _db = db;
+  }
+
+  /// sqflite covers Android, iOS and macOS. Windows and Linux go through
+  /// sqflite_common_ffi: Linux uses the system SQLite; on Windows it loads
+  /// sqlite3.dll (see the PR notes on shipping it with a release build).
+  static DatabaseFactory _factoryForPlatform() {
+    if (Platform.isWindows || Platform.isLinux) {
+      sqfliteFfiInit();
+      return databaseFactoryFfi;
+    }
+    return databaseFactorySqflitePlugin;
   }
 
   /// Uses [db] instead of the real database (tests).

@@ -21,6 +21,9 @@ dependencies:
   # Local database. Uses the system SQLite on Android and iOS, so no native
   # library is bundled (nothing to align for 16 KB pages).
   sqflite: ^2.4.2
+  # SQLite on Windows and Linux (sqflite only covers Android, iOS, macOS).
+  # Pure Dart over FFI: adds no native library to the Android app.
+  sqflite_common_ffi: ^2.3.6
   # Only reads the old Isar database once, to move it into SQLite, and
   # restores backups made before the switch. Maintained fork of Isar 3 with
   # Android libraries built for 16 KB pages.
@@ -61,7 +64,6 @@ dev_dependencies:
     sdk: flutter
   build_test: ^3.5.4
   build_runner: ^2.4.11
-  sqflite_common_ffi: ^2.3.6
   flutter_lints: ^6.0.0
   http: ^1.2.1
   path_provider_platform_interface: ^2.1.2
