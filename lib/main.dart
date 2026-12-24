@@ -11,10 +11,8 @@ import 'package:life_app/features/journal/journal_page.dart';
 import 'package:life_app/features/onboarding/starter_onboarding_page.dart';
 import 'package:life_app/features/shell/life_app_shell.dart';
 import 'package:life_app/models/settings.dart';
-import 'package:life_app/features/today/daily_progress.dart';
 import 'package:life_app/l10n/l10n_loader.dart';
 import 'package:life_app/providers/daily_progress_providers.dart';
-import 'package:life_app/providers/day_settings_providers.dart';
 import 'package:life_app/providers/session_providers.dart';
 import 'package:life_app/providers/settings_providers.dart';
 import 'package:life_app/providers/backup_providers.dart';
@@ -77,19 +75,17 @@ class MyApp extends ConsumerWidget {
       }
     });
 
-    // Keeps the home screen widget on today's routines and streak.
-    ref.listen<TodayWidgetSnapshot?>(todayWidgetSnapshotProvider, (
-      previous,
-      next,
-    ) {
+    // Keeps the home screen widget on today's routines and streak, and
+    // rewrites it when the app language or the day start hour changes.
+    ref.listen<TodayWidgetUpdate?>(todayWidgetUpdateProvider, (previous, next) {
       if (next == null || next == previous) return;
       unawaited(
-        loadAppLocalizations(ref.read(appLocaleControllerProvider)).then(
+        loadAppLocalizations(next.locale).then(
           (l10n) => WidgetUpdateService.updateToday(
-            snapshot: next,
+            snapshot: next.snapshot,
             l10n: l10n,
-            today: ref.read(logicalTodayProvider),
-            dayStartHour: ref.read(dayStartHourProvider),
+            today: next.today,
+            dayStartHour: next.dayStartHour,
           ),
         ),
       );

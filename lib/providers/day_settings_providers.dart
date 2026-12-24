@@ -1,5 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:life_app/providers/journal_providers.dart';
 
 import 'package:life_app/services/notification_service.dart';
 
@@ -37,6 +41,11 @@ class DayStartHourController extends Notifier<int> {
     state = hour;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt(_dayStartKey, hour);
+    // A new day start can move a journal line onto today (or off it), so
+    // the close-the-day reminder is worked out again with the new hour.
+    unawaited(
+      ref.read(closeDayReminderSyncProvider)().catchError((Object _) {}),
+    );
   }
 }
 
