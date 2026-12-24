@@ -39,7 +39,12 @@ void main() {
     tester,
   ) async {
     await pumpLife(tester, shell(), store: InMemoryScheduleStore());
-    await tester.scrollUntilVisible(find.text('오늘 하루 어땠어요?'), 200);
+    // The quick to-do field has its own Scrollable, so name the list.
+    await tester.scrollUntilVisible(
+      find.text('오늘 하루 어땠어요?'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.text('오늘 하루 어땠어요?'));
     await tester.pumpAndSettle();
     expect(find.text('JOURNAL'), findsOneWidget);

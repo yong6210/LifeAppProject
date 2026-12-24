@@ -11,7 +11,9 @@ import 'package:life_app/features/journal/journal_labels.dart';
 import 'package:life_app/features/journal/mood_face.dart';
 import 'package:life_app/features/routines/routine_detail_page.dart';
 import 'package:life_app/features/routines/routine_labels.dart';
+import 'package:life_app/features/today/daily_progress.dart';
 import 'package:life_app/features/today/routine_timer_page.dart';
+import 'package:life_app/features/today/today_momentum.dart';
 import 'package:life_app/features/today/today_selectors.dart';
 import 'package:life_app/l10n/app_localizations.dart';
 import 'package:life_app/providers/day_settings_providers.dart';
@@ -75,6 +77,25 @@ class _TodayPageState extends ConsumerState<TodayPage>
     final done = routines.where((r) => r.isCompletedOn(today)).length;
     final streak = topStreak(schedule.entries, today);
     final loading = schedule.isLoading && schedule.entries.isEmpty;
+    final journal =
+        ref.watch(journalEntriesProvider).asData?.value ??
+        const <JournalEntry>[];
+    final active = activeDays(
+      entries: schedule.entries,
+      journal: journal,
+      dayStartHour: dayStart,
+    );
+    final allDone = allRoutinesDone(schedule.entries, today);
+    final seenWeek = ref.watch(weekLookBackSeenProvider);
+    final lookBack = seenWeek == null
+        ? null
+        : lastWeekLookBack(
+            entries: schedule.entries,
+            journal: journal,
+            today: today,
+            dayStartHour: dayStart,
+          );
+    final showLookBack = lookBack != null && lookBack.key != seenWeek;
 
     return Scaffold(
       backgroundColor: c.background,
@@ -111,6 +132,18 @@ class _TodayPageState extends ConsumerState<TodayPage>
                         'days': '${streak.days}',
                       }),
                     ),
+                  if (allDone)
+                    AllDoneCard(
+                      journalWritten: journalWrittenOn(
+                        journal,
+                        today,
+                        dayStart,
+                      ),
+                      onWrite: () =>
+                          ref.read(appShellTabProvider.notifier).select(2),
+                    ),
+                  if (showLookBack) WeekLookBackCard(lookBack: lookBack),
+                  DailyMomentumCard(active: active, today: today),
                   if (routines.isEmpty)
                     _EmptyRoutines(onAdd: () => showAddEntrySheet(context)),
                   for (final slot in ScheduleTimeSlot.values)
@@ -144,6 +177,7 @@ class _TodayPageState extends ConsumerState<TodayPage>
                       ),
                     ),
                   ],
+                  const QuickTodoField(),
                   const SizedBox(height: LifeSpace.xl),
                   _JournalCard(today: today),
                 ],

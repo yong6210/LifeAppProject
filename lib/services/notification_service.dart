@@ -291,6 +291,7 @@ class NotificationService {
     required String title,
     required String body,
     String? payload,
+    DateTime? firstFireAt,
   }) async {
     await init();
     await _ensureTimeZoneInitialized();
@@ -305,6 +306,11 @@ class NotificationService {
     );
     if (!scheduled.isAfter(now)) {
       scheduled = scheduled.add(const Duration(days: 1));
+    }
+    // A later first time (for example tomorrow, when today's line is
+    // already written) still repeats daily at the same time after that.
+    if (firstFireAt != null && firstFireAt.isAfter(scheduled)) {
+      scheduled = firstFireAt;
     }
 
     final tzDateTime = tz.TZDateTime.from(scheduled, tz.local);

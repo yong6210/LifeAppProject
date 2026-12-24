@@ -5,6 +5,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:life_app/services/journal/journal_reminder_service.dart';
+import 'package:life_app/services/schedule/logical_day.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -95,5 +96,26 @@ void main() {
 
     expect(recordedCalls.any((c) => c.method == 'zonedSchedule'), isFalse);
     expect(recordedCalls.any((c) => c.method == 'cancel'), isTrue);
+  });
+
+  test('a day whose line is written gets no reminder until tomorrow', () async {
+    final now = DateTime.now();
+    SharedPreferences.setMockInitialValues({
+      'journal_entries_v1':
+          '[{"id":"today","date":"${now.toIso8601String()}",'
+          '"mood":"great","sleepHours":7}]',
+    });
+    await JournalReminderService.ensureScheduled();
+
+    final call = recordedCalls.lastWhere((c) => c.method == 'zonedSchedule');
+    final args = Map<String, Object?>.from(call.arguments as Map);
+    final at = DateTime.parse(args['scheduledDateTime']! as String);
+    expect(
+      logicalDay(
+        at,
+        kDefaultDayStartHour,
+      ).isAfter(logicalDay(now, kDefaultDayStartHour)),
+      isTrue,
+    );
   });
 }

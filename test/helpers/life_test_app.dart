@@ -147,6 +147,7 @@ List<Override> lifeTestOverrides({
     closeDayReminderStoreProvider.overrideWithValue(
       closeDay ?? FakeCloseDayReminderStore(),
     ),
+    closeDayReminderSyncProvider.overrideWithValue(() async {}),
     scheduleStoreProvider.overrideWithValue(store),
     routineReminderSyncProvider.overrideWithValue((_) async {}),
     clockProvider.overrideWithValue(clock ?? () => now ?? kTestNow),

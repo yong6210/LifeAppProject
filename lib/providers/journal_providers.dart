@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -32,6 +33,7 @@ class JournalEntriesNotifier extends AsyncNotifier<List<JournalEntry>> {
       await JournalStore.saveEntry(entry, retention: retention);
       return _loadEntries();
     });
+    _syncCloseDayReminder();
   }
 
   Future<void> deleteEntry(JournalEntry entry) async {
@@ -41,6 +43,15 @@ class JournalEntriesNotifier extends AsyncNotifier<List<JournalEntry>> {
       await JournalStore.deleteEntry(entry.id, retention: retention);
       return _loadEntries();
     });
+    _syncCloseDayReminder();
+  }
+
+  // Writing today's line moves the evening reminder to tomorrow; deleting
+  // it brings today's reminder back.
+  void _syncCloseDayReminder() {
+    unawaited(
+      ref.read(closeDayReminderSyncProvider)().catchError((Object _) {}),
+    );
   }
 
   Future<List<JournalEntry>> _loadEntries() async {
@@ -115,6 +126,16 @@ class _ServiceCloseDayReminderStore implements CloseDayReminderStore {
 final closeDayReminderStoreProvider = Provider<CloseDayReminderStore>(
   (ref) => const _ServiceCloseDayReminderStore(),
 );
+
+/// Re-schedules the close-the-day reminder after the journal changes, so a
+/// day whose line is written gets no reminder. Tests replace it.
+final closeDayReminderSyncProvider = Provider<Future<void> Function()>((ref) {
+  return () async {
+    await JournalReminderService.ensureScheduled(
+      locale: ref.read(appLocaleControllerProvider),
+    );
+  };
+});
 
 /// The evening "오늘 어땠어요?" reminder, shown and changed on the 나 tab.
 final closeDayReminderProvider =

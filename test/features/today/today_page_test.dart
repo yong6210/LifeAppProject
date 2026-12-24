@@ -75,6 +75,12 @@ void main() {
     final saved = store.entries.firstWhere((e) => e.id == 'recycle');
     expect(saved.isCompletedOn(today), isTrue);
     expect(saved.isCompletedOn(DateTime(2026, 12, 18)), isFalse);
+    // The ring sits in the header, above the week strip.
+    await tester.scrollUntilVisible(
+      find.bySemanticsLabel('오늘 루틴 3개 중 2개 완료'),
+      -200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.bySemanticsLabel('오늘 루틴 3개 중 2개 완료'), findsOneWidget);
     expect(find.text('분리수거 완료'), findsOneWidget); // toast
     expect(
