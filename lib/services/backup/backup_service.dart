@@ -200,7 +200,7 @@ class BackupService {
         final salt = usePassphrase ? _randomBytes(16) : const <int>[];
         final key = usePassphrase
             ? await _deriveKey(
-                passphrase: passphrase!,
+                passphrase: passphrase,
                 salt: salt,
                 memoryKiB: passphraseKdf.memoryKiB,
                 iterations: passphraseKdf.iterations,
