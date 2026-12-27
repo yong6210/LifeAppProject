@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_native_timezone/flutter_native_timezone.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -96,7 +96,7 @@ class NotificationService {
     tz.initializeTimeZones();
     String timeZoneName;
     try {
-      timeZoneName = await FlutterNativeTimezone.getLocalTimezone();
+      timeZoneName = (await FlutterTimezone.getLocalTimezone()).identifier;
     } catch (_) {
       timeZoneName = 'UTC';
     }
