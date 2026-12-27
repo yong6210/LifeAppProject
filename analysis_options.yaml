@@ -23,6 +23,7 @@ analyzer:
     - packages/**/example/**
     - packages/**/test/**
     - packages/**/.dart_tool/**
+    - packages/isar_generator/**
 
 linter:
   rules:

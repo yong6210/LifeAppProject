@@ -5,8 +5,6 @@ import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:life_app/core/firebase/firestore_paths.dart';
 import 'package:life_app/core/firebase/firestore_sync_service.dart';
-import 'package:life_app/models/daily_summary_local.dart';
-import 'package:life_app/models/settings.dart';
 import 'package:life_app/repositories/change_log_repository.dart';
 import 'package:life_app/repositories/daily_summary_repository.dart';
 import 'package:life_app/repositories/settings_repository.dart';
