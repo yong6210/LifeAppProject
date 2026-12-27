@@ -57,6 +57,8 @@ class ScheduleController extends Notifier<ScheduleState> {
   Future<void> _loaded = Future<void>.value();
 
   /// Completes once the first load has finished, with or without an error.
+  /// Every change waits for it, so an edit made while loading is not
+  /// replaced by the older list from disk (or saved without it).
   Future<void> get ready => _loaded;
 
   Future<void> _load() async {
@@ -98,6 +100,7 @@ class ScheduleController extends Notifier<ScheduleState> {
 
   /// Adds several entries with a single save, for the starter routines.
   Future<void> addEntries(List<ScheduleEntry> newEntries) async {
+    await _loaded;
     if (newEntries.isEmpty) return;
     final entries = [...state.entries, ...newEntries]
       ..sort((a, b) => a.startTime.compareTo(b.startTime));
@@ -112,6 +115,7 @@ class ScheduleController extends Notifier<ScheduleState> {
   }
 
   Future<void> addOrUpdateEntry(ScheduleEntry entry) async {
+    await _loaded;
     final entries = [...state.entries];
     final existingIndex = entries.indexWhere((item) => item.id == entry.id);
     if (existingIndex >= 0) {
@@ -131,6 +135,7 @@ class ScheduleController extends Notifier<ScheduleState> {
   }
 
   Future<void> deleteEntry(String id) async {
+    await _loaded;
     final entries = state.entries.where((entry) => entry.id != id).toList();
     state = state.copyWith(entries: entries, isLoading: true);
     await _store.saveEntries(entries);
@@ -143,6 +148,7 @@ class ScheduleController extends Notifier<ScheduleState> {
   }
 
   Future<void> addOrUpdateRoutine(CustomRoutine routine) async {
+    await _loaded;
     final routines = [...state.routines];
     final index = routines.indexWhere((item) => item.id == routine.id);
     if (index >= 0) {
@@ -160,6 +166,7 @@ class ScheduleController extends Notifier<ScheduleState> {
   }
 
   Future<void> deleteRoutine(String id) async {
+    await _loaded;
     final routines = state.routines
         .where((routine) => routine.id != id)
         .toList();
