@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:life_app/providers/day_settings_providers.dart';
 import 'package:life_app/providers/schedule_providers.dart';
 import 'package:life_app/services/schedule/life_preferences.dart';
 import 'package:life_app/services/schedule/schedule_models.dart';
