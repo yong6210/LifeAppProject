@@ -99,9 +99,5 @@ msix_config:
     display_name: "Life App"
 
 dependency_overrides:
-  firebase_core:
-    path: packages/firebase_core
-  firebase_auth:
-    path: packages/firebase_auth
   flutter_native_timezone:
     path: packages/flutter_native_timezone
