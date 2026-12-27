@@ -52,6 +52,8 @@ void main() {
             GlobalCupertinoLocalizations.delegate,
           ],
           supportedLocales: const [Locale('en')],
+          // The wrapper is deprecated; this test checks it still works.
+          // ignore: deprecated_member_use_from_same_package
           home: const HomeDashboardTab(),
         ),
       ),
