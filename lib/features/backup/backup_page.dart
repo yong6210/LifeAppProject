@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:life_app/design/app_theme.dart';
+import 'package:life_app/features/backup/backup_passphrase_dialogs.dart';
 import 'package:life_app/l10n/app_localizations.dart';
 import 'package:life_app/models/settings.dart';
 import 'package:life_app/providers/backup_providers.dart';
@@ -21,9 +22,7 @@ class BackupPage extends ConsumerWidget {
         error: (error, _) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(
-                l10n.tr('backup_error_message', {'error': error.toString()}),
-              ),
+              content: Text(backupErrorText(l10n, error)),
             ),
           );
         },
@@ -40,7 +39,7 @@ class BackupPage extends ConsumerWidget {
     final backupState = ref.watch(backupControllerProvider);
     final isLoading = backupState.isLoading;
     final errorMessage = backupState.whenOrNull(
-      error: (error, _) => error.toString(),
+      error: (error, _) => backupErrorText(l10n, error),
     );
 
     final settingsAsync = ref.watch(settingsFutureProvider);
@@ -224,9 +223,13 @@ class _BackupActions extends ConsumerWidget {
             onTap: isLoading
                 ? null
                 : () async {
+                    final choice = await askBackupPassphrase(context);
+                    if (choice == null) return;
                     await ref
                         .read(backupControllerProvider.notifier)
-                        .performBackup();
+                        .performBackup(
+                          passphrase: choice.isEmpty ? null : choice,
+                        );
                   },
             padding: const EdgeInsets.all(20),
             borderRadius: 20,
@@ -265,7 +268,10 @@ class _BackupActions extends ConsumerWidget {
                 : () async {
                     await ref
                         .read(backupControllerProvider.notifier)
-                        .performRestore();
+                        .performRestore(
+                          askPassphrase: () =>
+                              askRestorePassphrase(context),
+                        );
                   },
             padding: const EdgeInsets.all(20),
             borderRadius: 20,

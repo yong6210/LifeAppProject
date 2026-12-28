@@ -17,8 +17,8 @@ enum CrossDomainRange {
 DateTime _dateOnly(DateTime date) => DateTime(date.year, date.month, date.day);
 
 Future<DailySummaryRepository> _summaryRepo(Ref ref) async {
-  final isar = await ref.watch(isarProvider.future);
-  return DailySummaryRepository(isar);
+  final db = await ref.watch(appDatabaseProvider.future);
+  return DailySummaryRepository(db);
 }
 
 final crossDomainAnalyticsProvider =

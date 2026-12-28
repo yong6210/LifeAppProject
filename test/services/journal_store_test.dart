@@ -42,7 +42,8 @@ void main() {
       expect(restored, isNull);
     });
 
-    test('maintains newest-first ordering and truncates storage', () async {
+    test('keeps every entry and applies retention only when reading',
+        () async {
       const total = 95;
       final now = DateTime.now();
       final start = now.subtract(const Duration(days: total - 1));
@@ -76,10 +77,22 @@ void main() {
       }
       final newestFirstIds = retainedIds.reversed.toList();
 
-      final entries = await JournalStore.loadEntries();
+      // Nothing is deleted from storage because of its age.
+      final all = await JournalStore.loadEntries();
+      expect(
+        all.map((entry) => entry.id),
+        List.generate(total, (i) => 'entry-${total - 1 - i}'),
+      );
+
+      final entries = await JournalStore.loadEntries(
+        retention: const Duration(days: 30),
+      );
       expect(entries.map((entry) => entry.id), newestFirstIds);
 
-      final limited = await JournalStore.loadEntries(limit: 5);
+      final limited = await JournalStore.loadEntries(
+        limit: 5,
+        retention: const Duration(days: 30),
+      );
       final expectedLimited = newestFirstIds.take(5).toList();
       expect(limited.length, expectedLimited.length);
       expect(limited.map((entry) => entry.id), expectedLimited);

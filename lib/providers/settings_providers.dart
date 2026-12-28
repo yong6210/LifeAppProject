@@ -9,10 +9,10 @@ import 'package:life_app/repositories/settings_repository.dart';
 import 'package:life_app/services/audio/sleep_sound_catalog.dart';
 import 'package:life_app/services/remote_config/remote_config_service.dart';
 
-/// Isar가 열릴 때까지 정상적으로 기다리는 리포지토리
+/// DB가 열릴 때까지 정상적으로 기다리는 리포지토리
 final settingsRepoProvider = FutureProvider<SettingsRepository>((ref) async {
-  final isar = await ref.watch(isarProvider.future);
-  return SettingsRepository(isar);
+  final db = await ref.watch(appDatabaseProvider.future);
+  return SettingsRepository(db);
 });
 
 /// Settings 로드

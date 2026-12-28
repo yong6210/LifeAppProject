@@ -3,14 +3,16 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:life_app/l10n/l10n_loader.dart';
+import 'package:life_app/providers/day_settings_providers.dart';
 import 'package:life_app/providers/db_provider.dart';
+import 'package:life_app/providers/journal_providers.dart';
+import 'package:life_app/providers/schedule_providers.dart';
 import 'package:life_app/providers/settings_providers.dart';
 import 'package:life_app/repositories/settings_repository.dart';
 import 'package:life_app/services/backup/backup_service.dart';
 import 'package:life_app/services/backup/encryption_key_manager.dart';
 import 'package:life_app/services/backup/backup_reminder_service.dart';
 import 'package:life_app/services/backup/backup_banner_service.dart';
-import 'package:life_app/services/db.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -29,20 +31,25 @@ class BackupController extends AsyncNotifier<void> {
 
   @override
   Future<void> build() async {
-    final isar = await ref.watch(isarProvider.future);
+    final db = await ref.watch(appDatabaseProvider.future);
     _backupService = BackupService(
       keyManager: EncryptionKeyManager(),
-      settingsDataSource: IsarBackupSettingsDataSource(
-        SettingsRepository(isar),
+      settingsDataSource: RepositoryBackupSettingsDataSource(
+        SettingsRepository(db),
       ),
+      // Include the Tasks tab and the journal, which live in their own files.
+      extrasSource: UserContentBackupExtras(),
     );
     state = const AsyncData(null);
   }
 
-  Future<void> performBackup() async {
+  /// [passphrase] makes the backup restorable on another phone.
+  Future<void> performBackup({String? passphrase}) async {
     state = const AsyncLoading();
     try {
-      final file = await _backupService.createEncryptedBackup();
+      final file = await _backupService.createEncryptedBackup(
+        passphrase: passphrase,
+      );
       final l10n = await loadAppLocalizations();
       final xFile = XFile(
         file.path,
@@ -65,7 +72,11 @@ class BackupController extends AsyncNotifier<void> {
     }
   }
 
-  Future<void> performRestore() async {
+  /// [askPassphrase] is called when the chosen file was protected with a
+  /// passphrase; returning null cancels the restore.
+  Future<void> performRestore({
+    Future<String?> Function()? askPassphrase,
+  }) async {
     state = const AsyncLoading();
     try {
       final l10n = await loadAppLocalizations();
@@ -83,10 +94,23 @@ class BackupController extends AsyncNotifier<void> {
         throw FormatException(l10n.tr('backup_picker_path_error'));
       }
       final file = File(path);
-      await _backupService.restoreFromFile(file);
-      await DB.instance();
+      String? passphrase;
+      if (await _backupService.requiresPassphrase(file)) {
+        passphrase = await askPassphrase?.call();
+        if (passphrase == null || passphrase.isEmpty) {
+          state = const AsyncData(null);
+          return;
+        }
+      }
+      await _backupService.restoreFromFile(file, passphrase: passphrase);
       state = const AsyncData(null);
       ref.invalidate(settingsFutureProvider);
+      // Routines, to-dos and the journal live in their own files; reload them so
+      // the restored data shows without restarting the app.
+      ref.invalidate(scheduleControllerProvider);
+      ref.invalidate(journalEntriesProvider);
+      ref.invalidate(dayStartHourProvider);
+      ref.invalidate(routineRemindersEnabledProvider);
     } catch (error, stack) {
       await _backupService.logFailure(action: 'restore', error: error);
       state = AsyncError(error, stack);

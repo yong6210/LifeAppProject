@@ -157,7 +157,7 @@ class RevenueCatController extends AsyncNotifier<RevenueCatState?> {
     final apiKey = Platform.isAndroid
         ? RevenueCatKeys.androidKey
         : RevenueCatKeys.iosKey;
-    if (apiKey.startsWith('REPLACE_WITH')) {
+    if (!RevenueCatKeys.isUsable(apiKey)) {
       debugPrint('RevenueCat API key is not configured; skipping setup.');
       return false;
     }

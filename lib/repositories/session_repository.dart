@@ -1,23 +1,35 @@
 import 'dart:math' as math;
 
-import 'package:isar/isar.dart';
+import 'package:sqflite/sqflite.dart';
+
 import 'package:life_app/models/change_log.dart';
 import 'package:life_app/models/daily_summary_local.dart';
 import 'package:life_app/models/session.dart';
+import 'package:life_app/repositories/change_log_repository.dart';
+import 'package:life_app/repositories/daily_summary_repository.dart';
+import 'package:life_app/services/db/app_database.dart';
+import 'package:life_app/services/db/row_codec.dart';
 
 DateTime _dayStart(DateTime value) =>
     DateTime(value.year, value.month, value.day);
 
 ChangeLog _changeLogFor(Session session, String action) => ChangeLog()
-  ..entity = SessionSchema.name
+  ..entity = Session.entityName
   ..entityId = session.id
   ..action = action
   ..occurredAt = DateTime.now().toUtc();
 
 class SessionRepository {
-  SessionRepository(this.isar);
+  SessionRepository(this.db);
 
-  final Isar isar;
+  final AppDatabase db;
+
+  static const _table = Session.table;
+  static const _touched = {
+    Session.table,
+    DailySummaryLocal.table,
+    ChangeLog.table,
+  };
 
   Future<void> add(Session session) async {
     final now = DateTime.now().toUtc();
@@ -25,48 +37,94 @@ class SessionRepository {
     session.updatedAt = now;
     session.localDate = _dayStart(session.startedAt);
 
-    await isar.writeTxn(() async {
-      session.id = await isar.sessions.put(session);
-      await _upsertDailySummary(session, increment: true);
-      await isar.changeLogs.put(_changeLogFor(session, 'created'));
+    await db.write(_touched, (txn) async {
+      session.id = await txn.insert(
+        _table,
+        session.toRow(),
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+      await _upsertDailySummary(txn, session, increment: true);
+      await ChangeLogRepository.insertIn(
+        txn,
+        _changeLogFor(session, 'created'),
+      );
     });
   }
 
-  Stream<List<Session>> watchAll() {
-    final query = isar.sessions.where().sortByStartedAtDesc();
-    return query.watch().asyncMap((_) => query.findAll());
+  Stream<List<Session>> watchAll() => db.watchQuery({_table}, getAll);
+
+  Future<List<Session>> getAll() async {
+    final rows = await db.reader.query(_table, orderBy: 'started_at DESC');
+    return rows.map(Session.fromRow).toList();
   }
 
   Stream<List<Session>> watchInRange(DateTime start, DateTime end) {
-    final query = isar.sessions.where().filter().startedAtBetween(start, end);
-    return query.watch().asyncMap((_) => query.findAll());
+    return db.watchQuery({_table}, () => getInRange(start, end));
   }
 
-  Future<int> count() => isar.sessions.count();
+  Future<List<Session>> getInRange(DateTime start, DateTime end) async {
+    final rows = await db.reader.query(
+      _table,
+      where: 'started_at BETWEEN ? AND ?',
+      whereArgs: [RowCodec.dateToDb(start), RowCodec.dateToDb(end)],
+      orderBy: 'id',
+    );
+    return rows.map(Session.fromRow).toList();
+  }
+
+  Stream<List<Session>> watchOnLocalDate(DateTime localDate) {
+    return db.watchQuery({_table}, () => getOnLocalDate(localDate));
+  }
+
+  Future<List<Session>> getOnLocalDate(DateTime localDate) async {
+    final rows = await db.reader.query(
+      _table,
+      where: 'local_date = ?',
+      whereArgs: [RowCodec.dateToDb(localDate)],
+      orderBy: 'id',
+    );
+    return rows.map(Session.fromRow).toList();
+  }
+
+  Future<int> count() async {
+    final rows = await db.reader.rawQuery('SELECT COUNT(*) AS n FROM $_table');
+    return RowCodec.intFromDb(rows.first['n']);
+  }
 
   Future<void> deleteById(int id) async {
-    await isar.writeTxn(() async {
-      final session = await isar.sessions.get(id);
-      if (session == null) return;
-      await isar.sessions.delete(id);
-      await _upsertDailySummary(session, increment: false);
-      await isar.changeLogs.put(_changeLogFor(session, 'deleted'));
+    await db.write(_touched, (txn) async {
+      final rows = await txn.query(
+        _table,
+        where: 'id = ?',
+        whereArgs: [id],
+        limit: 1,
+      );
+      if (rows.isEmpty) return;
+      final session = Session.fromRow(rows.first);
+      await txn.delete(_table, where: 'id = ?', whereArgs: [id]);
+      await _upsertDailySummary(txn, session, increment: false);
+      await ChangeLogRepository.insertIn(
+        txn,
+        _changeLogFor(session, 'deleted'),
+      );
     });
   }
 
   Future<void> clearAll() async {
-    await isar.writeTxn(() async {
-      await isar.sessions.clear();
-      await isar.dailySummaryLocals.clear();
-      await isar.changeLogs.clear();
+    await db.write(_touched, (txn) async {
+      await txn.delete(_table);
+      await txn.delete(DailySummaryLocal.table);
+      await txn.delete(ChangeLog.table);
     });
   }
 
   Future<void> _upsertDailySummary(
+    Transaction txn,
     Session session, {
     required bool increment,
   }) async {
-    final summary = await isar.dailySummaryLocals.getByDateDeviceId(
+    final summary = await DailySummaryRepository.getIn(
+      txn,
       session.localDate,
       session.deviceId,
     );
@@ -101,10 +159,11 @@ class SessionRepository {
     }
     target.updatedAt = DateTime.now().toUtc();
 
-    target.id = await isar.dailySummaryLocals.put(target);
-    await isar.changeLogs.put(
+    await DailySummaryRepository.putIn(txn, target);
+    await ChangeLogRepository.insertIn(
+      txn,
       ChangeLog()
-        ..entity = DailySummaryLocalSchema.name
+        ..entity = DailySummaryLocal.entityName
         ..entityId = target.id
         ..action = 'updated'
         ..occurredAt = DateTime.now().toUtc(),

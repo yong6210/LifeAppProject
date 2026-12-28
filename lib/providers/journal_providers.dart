@@ -1,9 +1,12 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:life_app/features/journal/journal_entry.dart';
+import 'package:life_app/providers/day_settings_providers.dart';
+import 'package:life_app/providers/settings_providers.dart';
 import 'package:life_app/services/journal/journal_reminder_service.dart';
 import 'package:life_app/services/journal/journal_store.dart';
 import 'package:life_app/services/journal/life_buddy_comment_service.dart';
@@ -30,6 +33,7 @@ class JournalEntriesNotifier extends AsyncNotifier<List<JournalEntry>> {
       await JournalStore.saveEntry(entry, retention: retention);
       return _loadEntries();
     });
+    _syncCloseDayReminder();
   }
 
   Future<void> deleteEntry(JournalEntry entry) async {
@@ -39,14 +43,27 @@ class JournalEntriesNotifier extends AsyncNotifier<List<JournalEntry>> {
       await JournalStore.deleteEntry(entry.id, retention: retention);
       return _loadEntries();
     });
+    _syncCloseDayReminder();
+  }
+
+  // Writing today's line moves the evening reminder to tomorrow; deleting
+  // it brings today's reminder back.
+  void _syncCloseDayReminder() {
+    unawaited(
+      ref.read(closeDayReminderSyncProvider)().catchError((Object _) {}),
+    );
   }
 
   Future<List<JournalEntry>> _loadEntries() async {
     final retention = _currentRetention();
-    final entries = await JournalStore.loadEntries(retention: retention);
+    final now = ref.read(clockProvider)();
+    final entries = await JournalStore.loadEntries(
+      retention: retention,
+      now: now,
+    );
     entries.sort((a, b) => b.date.compareTo(a.date));
 
-    final cutoff = DateTime.now().subtract(retention);
+    final cutoff = now.subtract(retention);
     final cutoffDate = DateUtils.dateOnly(cutoff);
 
     return entries
@@ -83,6 +100,68 @@ final journalReminderProvider = FutureProvider<JournalReminderSettings>((
 ) async {
   return JournalReminderService.load();
 });
+
+/// Where the close-the-day reminder settings are kept. Tests replace it.
+abstract class CloseDayReminderStore {
+  Future<JournalReminderSettings> load();
+  Future<JournalReminderSettings> setEnabled(bool enabled, {Locale? locale});
+  Future<JournalReminderSettings> setTime(TimeOfDay time, {Locale? locale});
+}
+
+class _ServiceCloseDayReminderStore implements CloseDayReminderStore {
+  const _ServiceCloseDayReminderStore();
+
+  @override
+  Future<JournalReminderSettings> load() => JournalReminderService.load();
+
+  @override
+  Future<JournalReminderSettings> setEnabled(bool enabled, {Locale? locale}) =>
+      JournalReminderService.setEnabled(enabled, locale: locale);
+
+  @override
+  Future<JournalReminderSettings> setTime(TimeOfDay time, {Locale? locale}) =>
+      JournalReminderService.setTime(time, locale: locale);
+}
+
+final closeDayReminderStoreProvider = Provider<CloseDayReminderStore>(
+  (ref) => const _ServiceCloseDayReminderStore(),
+);
+
+/// Re-schedules the close-the-day reminder after the journal changes, so a
+/// day whose line is written gets no reminder. Tests replace it.
+final closeDayReminderSyncProvider = Provider<Future<void> Function()>((ref) {
+  return () async {
+    await JournalReminderService.ensureScheduled(
+      locale: ref.read(appLocaleControllerProvider),
+    );
+  };
+});
+
+/// The evening "오늘 어땠어요?" reminder, shown and changed on the 나 tab.
+final closeDayReminderProvider =
+    AsyncNotifierProvider<CloseDayReminderController, JournalReminderSettings>(
+  CloseDayReminderController.new,
+);
+
+class CloseDayReminderController
+    extends AsyncNotifier<JournalReminderSettings> {
+  @override
+  Future<JournalReminderSettings> build() =>
+      ref.read(closeDayReminderStoreProvider).load();
+
+  // The reminder's text follows the language chosen in the app.
+  Locale? get _locale => ref.read(appLocaleControllerProvider);
+
+  Future<void> setEnabled(bool enabled) async {
+    final store = ref.read(closeDayReminderStoreProvider);
+    state = AsyncData(await store.setEnabled(enabled, locale: _locale));
+  }
+
+  Future<void> setTime(TimeOfDay time) async {
+    final store = ref.read(closeDayReminderStoreProvider);
+    state = AsyncData(await store.setTime(time, locale: _locale));
+  }
+}
 
 final journalBuddyCommentProvider = FutureProvider<LifeBuddyComment?>((
   ref,
@@ -125,8 +204,9 @@ class JournalSummary {
         sample.fold<double>(0, (sum, entry) => sum + entry.sleepHours) /
         sample.length;
 
-    final restorativeNights =
-        sample.where((entry) => entry.sleepHours >= 7).length;
+    final restorativeNights = sample
+        .where((entry) => entry.sleepHours >= 7)
+        .length;
 
     final sleepValues = sample.map((entry) => entry.sleepHours).toList();
     var sleepConsistencyScore = 0.0;
@@ -135,10 +215,11 @@ class JournalSummary {
         sleepConsistencyScore = 100;
       } else {
         final mean = averageSleep;
-        final variance = sleepValues.fold<double>(0, (sum, value) {
-          final delta = value - mean;
-          return sum + delta * delta;
-        }) /
+        final variance =
+            sleepValues.fold<double>(0, (sum, value) {
+              final delta = value - mean;
+              return sum + delta * delta;
+            }) /
             sleepValues.length;
         final stdDeviation = math.sqrt(variance);
         final normalized = (1 - (stdDeviation / mean)).clamp(0.0, 1.0);

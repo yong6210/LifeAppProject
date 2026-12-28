@@ -2,12 +2,15 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_native_timezone/flutter_native_timezone.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
 import 'package:life_app/l10n/app_localizations.dart';
 import 'package:life_app/l10n/l10n_loader.dart';
+import 'package:life_app/services/notification_taps.dart';
+import 'package:life_app/services/schedule/routine_reminder_plan.dart';
+import 'package:life_app/services/schedule/schedule_models.dart';
 
 class NotificationService {
   static final _plugin = FlutterLocalNotificationsPlugin();
@@ -44,8 +47,21 @@ class NotificationService {
       windows: windows,
     );
 
-    await _plugin.initialize(settings);
+    await _plugin.initialize(
+      settings,
+      onDidReceiveNotificationResponse: (response) =>
+          NotificationTaps.add(response.payload),
+    );
     _initialized = true;
+
+    try {
+      final launch = await _plugin.getNotificationAppLaunchDetails();
+      if (launch?.didNotificationLaunchApp ?? false) {
+        NotificationTaps.add(launch!.notificationResponse?.payload);
+      }
+    } catch (_) {
+      // Not every platform reports what launched the app.
+    }
 
     if (Platform.isAndroid) {
       final androidPlugin = _plugin
@@ -56,12 +72,31 @@ class NotificationService {
     }
   }
 
+  /// Exact alarms need the "Alarms & reminders" permission on Android 14+.
+  /// The app no longer declares USE_EXACT_ALARM (Google Play keeps it for
+  /// alarm-clock and calendar apps), so fall back to inexact delivery when
+  /// the user has not allowed exact alarms instead of failing to schedule.
+  static Future<AndroidScheduleMode> _androidScheduleMode() async {
+    if (!Platform.isAndroid) return AndroidScheduleMode.exactAllowWhileIdle;
+    final androidPlugin = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+    try {
+      final canExact = await androidPlugin?.canScheduleExactNotifications();
+      if (canExact ?? false) return AndroidScheduleMode.exactAllowWhileIdle;
+    } catch (_) {
+      // Older plugin or platform without the check: use inexact.
+    }
+    return AndroidScheduleMode.inexactAllowWhileIdle;
+  }
+
   static Future<void> _ensureTimeZoneInitialized() async {
     if (_tzInitialized) return;
     tz.initializeTimeZones();
     String timeZoneName;
     try {
-      timeZoneName = await FlutterNativeTimezone.getLocalTimezone();
+      timeZoneName = (await FlutterTimezone.getLocalTimezone()).identifier;
     } catch (_) {
       timeZoneName = 'UTC';
     }
@@ -149,7 +184,7 @@ class NotificationService {
       body,
       tzDateTime,
       details,
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      androidScheduleMode: await _androidScheduleMode(),
     );
   }
 
@@ -227,7 +262,7 @@ class NotificationService {
         body,
         tzDateTime,
         details,
-        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        androidScheduleMode: await _androidScheduleMode(),
       );
     }
   }
@@ -255,6 +290,8 @@ class NotificationService {
     required TimeOfDay time,
     required String title,
     required String body,
+    String? payload,
+    DateTime? firstFireAt,
   }) async {
     await init();
     await _ensureTimeZoneInitialized();
@@ -270,13 +307,18 @@ class NotificationService {
     if (!scheduled.isAfter(now)) {
       scheduled = scheduled.add(const Duration(days: 1));
     }
+    // A later first time (for example tomorrow, when today's line is
+    // already written) still repeats daily at the same time after that.
+    if (firstFireAt != null && firstFireAt.isAfter(scheduled)) {
+      scheduled = firstFireAt;
+    }
 
     final tzDateTime = tz.TZDateTime.from(scheduled, tz.local);
     const details = NotificationDetails(
       android: AndroidNotificationDetails(
         'journal_reminder_channel',
-        'Journal Reminder',
-        channelDescription: 'Daily reminder to write your journal.',
+        'Close the day',
+        channelDescription: 'Evening reminder to sum up the day in one line.',
         importance: Importance.defaultImportance,
         priority: Priority.defaultPriority,
         category: AndroidNotificationCategory.reminder,
@@ -291,14 +333,66 @@ class NotificationService {
       body,
       tzDateTime,
       details,
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      androidScheduleMode: await _androidScheduleMode(),
       matchDateTimeComponents: DateTimeComponents.time,
+      payload: payload,
     );
   }
 
   static Future<void> cancelJournalReminder() async {
     await init();
     await _plugin.cancel(_journalReminderId);
+  }
+
+  /// Replaces every pending to-do and routine reminder with the ones that
+  /// match [entries]. Safe to call after each change to the Tasks tab.
+  static Future<void> syncRoutineReminders(List<ScheduleEntry> entries) async {
+    if (!Platform.isAndroid && !Platform.isIOS) return;
+    await init();
+    await _ensureTimeZoneInitialized();
+    final l10n = await loadAppLocalizations();
+
+    final pending = await _plugin.pendingNotificationRequests();
+    for (final request in pending) {
+      if (request.id >= RoutineReminderPlan.idRangeStart &&
+          request.id <= RoutineReminderPlan.idRangeEnd) {
+        await _plugin.cancel(request.id);
+      }
+    }
+
+    final reminders = RoutineReminderPlan.build(entries, now: DateTime.now());
+    if (reminders.isEmpty) return;
+
+    final details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        'routine_reminder_channel',
+        l10n.tr('notification_routine_channel_name'),
+        channelDescription: l10n.tr(
+          'notification_routine_channel_description',
+        ),
+        importance: Importance.high,
+        priority: Priority.high,
+        category: AndroidNotificationCategory.reminder,
+      ),
+      iOS: const DarwinNotificationDetails(),
+    );
+    final scheduleMode = await _androidScheduleMode();
+
+    for (final reminder in reminders) {
+      await _plugin.zonedSchedule(
+        reminder.id,
+        reminder.title,
+        l10n.tr('notification_routine_body'),
+        tz.TZDateTime.from(reminder.firstFireAt, tz.local),
+        details,
+        androidScheduleMode: scheduleMode,
+        matchDateTimeComponents: switch (reminder.repeat) {
+          RoutineReminderRepeat.once => null,
+          RoutineReminderRepeat.daily => DateTimeComponents.time,
+          RoutineReminderRepeat.weekly => DateTimeComponents.dayOfWeekAndTime,
+        },
+      );
+    }
   }
 }
 

@@ -1,29 +1,29 @@
 import 'dart:async';
 
-import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'package:life_app/core/firebase/firebase_initializer.dart';
-import 'package:life_app/design/app_theme.dart';
-import 'package:life_app/features/home/casual_home_dashboard.dart';
-import 'package:life_app/features/journal/journal_page.dart';
-import 'package:life_app/features/schedule/schedule_page.dart';
+import 'package:life_app/design/life_theme.dart';
 import 'package:life_app/features/account/account_page.dart';
-import 'package:life_app/features/onboarding/onboarding_page.dart';
+import 'package:life_app/features/journal/journal_page.dart';
+import 'package:life_app/features/onboarding/starter_onboarding_page.dart';
+import 'package:life_app/features/shell/life_app_shell.dart';
 import 'package:life_app/models/settings.dart';
+import 'package:life_app/l10n/l10n_loader.dart';
+import 'package:life_app/providers/daily_progress_providers.dart';
 import 'package:life_app/providers/session_providers.dart';
 import 'package:life_app/providers/settings_providers.dart';
 import 'package:life_app/providers/backup_providers.dart';
 import 'package:life_app/services/analytics/analytics_service.dart';
 import 'package:life_app/services/analytics/growth_kpi_events.dart';
+import 'package:life_app/services/journal/journal_reminder_service.dart';
 import 'package:life_app/services/notification_service.dart';
 import 'package:life_app/services/background/workmanager_scheduler.dart';
 import 'package:life_app/services/subscription/revenuecat_service.dart';
 import 'package:life_app/services/widget/widget_update_service.dart';
 import 'package:life_app/l10n/app_localizations.dart';
-import 'package:life_app/widgets/ios_tab_bar.dart';
 
 Future<void> main() async {
   runZonedGuarded(
@@ -54,6 +54,8 @@ Future<void> _bootstrapServices() async {
   await AnalyticsService.init();
   unawaited(GrowthKpiEvents.applyDashboardContext());
   await NotificationService.init();
+  // Sets up the evening close-the-day reminder (on unless turned off).
+  unawaited(JournalReminderService.ensureScheduled());
   await TimerWorkmanagerGuard.initialize();
   await WidgetUpdateService.init();
 }
@@ -65,31 +67,44 @@ class MyApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final Locale? locale = ref.watch(appLocaleControllerProvider);
 
-    ref.listen<AsyncValue<TodaySummary>>(todaySummaryProvider,
-        (previous, next) {
-      next.whenData((summary) {
-        WidgetUpdateService.updateWidget(summary);
-      });
+    // Re-schedules the close-the-day reminder in the language chosen in the
+    // app once settings load and whenever it changes.
+    ref.listen<Locale?>(appLocaleControllerProvider, (previous, next) {
+      if (previous != next) {
+        unawaited(JournalReminderService.ensureScheduled(locale: next));
+      }
     });
 
-    return DynamicColorBuilder(
-      builder: (lightDynamic, darkDynamic) {
-        return MaterialApp(
-          onGenerateTitle: (context) => context.l10n.tr('app_title'),
-          localizationsDelegates: const [
-            AppLocalizations.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
-          supportedLocales: AppLocalizations.supportedLocales,
-          locale: locale,
-          theme: AppTheme.lightTheme(dynamicColor: lightDynamic),
-          darkTheme: AppTheme.darkTheme(dynamicColor: darkDynamic),
-          themeMode: ThemeMode.system,
-          home: const MyHomePage(),
-        );
-      },
+    // Keeps the home screen widget on today's routines and streak, and
+    // rewrites it when the app language or the day start hour changes.
+    ref.listen<TodayWidgetUpdate?>(todayWidgetUpdateProvider, (previous, next) {
+      if (next == null || next == previous) return;
+      unawaited(
+        loadAppLocalizations(next.locale).then(
+          (l10n) => WidgetUpdateService.updateToday(
+            snapshot: next.snapshot,
+            l10n: l10n,
+            today: next.today,
+            dayStartHour: next.dayStartHour,
+          ),
+        ),
+      );
+    });
+
+    return MaterialApp(
+      onGenerateTitle: (context) => context.l10n.tr('app_title'),
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      locale: locale,
+      theme: LifeTheme.light(),
+      darkTheme: LifeTheme.dark(),
+      themeMode: ThemeMode.system,
+      home: const MyHomePage(),
     );
   }
 }
@@ -105,8 +120,6 @@ class _MyHomePageState extends ConsumerState<MyHomePage> {
   bool _isPresentingOnboarding = false;
   bool _hasPromptedOnboardingThisLaunch = false;
   ProviderSubscription<AsyncValue<Settings>>? _settingsSubscription;
-  int _currentIndex = 0;
-  final Map<int, Widget> _tabCache = {};
 
   @override
   void initState() {
@@ -136,87 +149,14 @@ class _MyHomePageState extends ConsumerState<MyHomePage> {
   Widget build(BuildContext context) {
     ref.watch(revenueCatControllerProvider);
 
-    final l10n = context.l10n;
-
-    // Primary shell tabs: Home / Tasks / Record / My
-    final tabItems = [
-      IOSTabItem(
-        icon: Icons.home_outlined,
-        label: l10n.tr('tab_home'),
-        color: AppTheme.teal,
-      ),
-      IOSTabItem(
-        icon: Icons.checklist_rounded,
-        label: l10n.tr('tab_tasks'),
-        color: AppTheme.teal,
-      ),
-      IOSTabItem(
-        icon: Icons.edit_note_rounded,
-        label: l10n.tr('tab_record'),
-        color: AppTheme.teal,
-      ),
-      IOSTabItem(
-        icon: Icons.person_outline,
-        label: l10n.tr('tab_my'),
-        color: AppTheme.teal,
-      ),
-    ];
-
-    return Scaffold(
-      body: IndexedStack(
-        sizing: StackFit.expand,
-        index: _currentIndex,
-        children: List<Widget>.generate(4, (index) {
-          if (index == _currentIndex || _tabCache.containsKey(index)) {
-            return _tabFor(index);
-          }
-          return const SizedBox.shrink();
-        }),
-      ),
-      bottomNavigationBar: IOSTabBar(
-        currentIndex: _currentIndex,
-        onTap: (index) {
-          if (_currentIndex == index) return;
-          final from = _currentIndex;
-          unawaited(
-            AnalyticsService.logEvent('app_tab_switch', {
-              'from': from,
-              'to': index,
-            }),
-          );
-          setState(() {
-            _currentIndex = index;
-            _tabFor(index);
-          });
-        },
-        items: tabItems,
+    // Primary shell tabs: Today / Routines / Record / Me
+    return LifeAppShell(
+      recordTab: const JournalPage(),
+      accountPageBuilder: (_) => const AccountPage(),
+      onTabChanged: (from, to) => unawaited(
+        AnalyticsService.logEvent('app_tab_switch', {'from': from, 'to': to}),
       ),
     );
-  }
-
-  Widget _tabFor(int index) {
-    return _tabCache.putIfAbsent(
-      index,
-      () => KeyedSubtree(
-        key: PageStorageKey<String>('app-shell-tab-$index'),
-        child: _buildTab(index),
-      ),
-    );
-  }
-
-  Widget _buildTab(int index) {
-    switch (index) {
-      case 0:
-        return const CasualHomeDashboard();
-      case 1:
-        return const SchedulePage();
-      case 2:
-        return const JournalPage();
-      case 3:
-        return const AccountPage();
-      default:
-        return const SizedBox.shrink();
-    }
   }
 
   Future<void> _maybeShowBackupReminder(Settings settings) async {
@@ -259,7 +199,9 @@ class _MyHomePageState extends ConsumerState<MyHomePage> {
     _hasPromptedOnboardingThisLaunch = true;
     final completed = await Navigator.push<bool>(
       context,
-      MaterialPageRoute<bool>(builder: (_) => const OnboardingPage()),
+      MaterialPageRoute<bool>(
+        builder: (_) => const StarterOnboardingPage(),
+      ),
     );
     if (!mounted) {
       return;

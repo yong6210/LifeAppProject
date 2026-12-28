@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -13,6 +14,7 @@ import 'package:life_app/providers/account_providers.dart';
 import 'package:life_app/providers/accessibility_providers.dart';
 import 'package:life_app/providers/auth_providers.dart';
 import 'package:life_app/providers/diagnostics_providers.dart';
+import 'package:life_app/providers/feature_flags.dart';
 import 'package:life_app/providers/settings_providers.dart';
 import 'package:life_app/providers/backup_providers.dart';
 import 'package:life_app/services/account/account_deletion_service.dart';
@@ -520,8 +522,11 @@ class AccountPage extends ConsumerWidget {
                                 },
                               ),
                             ),
-                            const SizedBox(height: 16),
-                            timerDiagnosticsAsync.when(
+                            // Timer accuracy diagnostics are a developer tool;
+                            // keep them out of the My tab in store builds.
+                            if (kDebugMode) const SizedBox(height: 16),
+                            if (kDebugMode)
+                              timerDiagnosticsAsync.when(
                               loading: () => const _LoadingCard(),
                               error: (error, _) => _ErrorCard(
                                 title: l10n.tr('account_diagnostics_title'),
@@ -2626,30 +2631,32 @@ class _PersonalizationSettingsCard extends ConsumerWidget {
                     }
                   : null,
             ),
-            const SizedBox(height: 16),
-            Text(
-              l10n.tr('account_personalization_tone_title'),
-              style: theme.textTheme.titleSmall?.copyWith(
-                color: theme.colorScheme.onSurface,
-                fontWeight: FontWeight.w600,
+            if (ref.watch(communityAndBuddyEnabledProvider)) ...[
+              const SizedBox(height: 16),
+              Text(
+                l10n.tr('account_personalization_tone_title'),
+                style: theme.textTheme.titleSmall?.copyWith(
+                  color: theme.colorScheme.onSurface,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
-            ),
-            const SizedBox(height: 10),
-            _AccountToneOptionTile(
-              title: l10n.tr('account_personalization_tone_friend'),
-              subtitle: l10n.tr(
-                'account_personalization_tone_friend_description',
+              const SizedBox(height: 10),
+              _AccountToneOptionTile(
+                title: l10n.tr('account_personalization_tone_friend'),
+                subtitle: l10n.tr(
+                  'account_personalization_tone_friend_description',
+                ),
+                selected: tone == 'friend',
+                onTap: () => handleToneSelection('friend'),
               ),
-              selected: tone == 'friend',
-              onTap: () => handleToneSelection('friend'),
-            ),
-            const SizedBox(height: 8),
-            _AccountToneOptionTile(
-              title: l10n.tr('account_personalization_tone_coach'),
-              subtitle: l10n.tr('account_personalization_tone_coach_description'),
-              selected: tone == 'coach',
-              onTap: () => handleToneSelection('coach'),
-            ),
+              const SizedBox(height: 8),
+              _AccountToneOptionTile(
+                title: l10n.tr('account_personalization_tone_coach'),
+                subtitle: l10n.tr('account_personalization_tone_coach_description'),
+                selected: tone == 'coach',
+                onTap: () => handleToneSelection('coach'),
+              ),
+            ],
           ],
         ),
       ),

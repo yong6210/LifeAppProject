@@ -1,12 +1,12 @@
 // lib/providers/session_providers.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:isar/isar.dart';
 import 'package:life_app/l10n/app_localizations.dart';
 import 'package:life_app/models/session.dart';
 import 'package:life_app/providers/db_provider.dart';
 import 'package:life_app/providers/settings_providers.dart';
 import 'package:life_app/repositories/session_repository.dart';
+import 'package:life_app/services/db/app_database.dart';
 import 'package:life_app/utils/date_range.dart';
 
 /// ───── 오늘 요약 모델 ─────
@@ -48,16 +48,14 @@ TodaySummary _sum(List<Session> list) {
 
 /// ───── 오늘 요약 Provider ─────
 final todaySummaryProvider = StreamProvider.autoDispose<TodaySummary>((ref) {
-  final isarAsync = ref.watch(isarProvider);
+  final dbAsync = ref.watch(appDatabaseProvider);
 
-  Stream<TodaySummary> streamFor(Isar isar) {
+  Stream<TodaySummary> streamFor(AppDatabase db) {
     final now = DateTime.now();
     final d0 = DateTime(now.year, now.month, now.day);
-    final q = isar.sessions.where().localDateEqualTo(d0);
 
-    return q
-        .watch(fireImmediately: true)
-        .asyncMap((_) => q.findAll())
+    return SessionRepository(db)
+        .watchOnLocalDate(d0)
         .map(_sum)
         .distinct(
           (a, b) =>
@@ -68,8 +66,8 @@ final todaySummaryProvider = StreamProvider.autoDispose<TodaySummary>((ref) {
         );
   }
 
-  return isarAsync.when(
-    data: (isar) => streamFor(isar),
+  return dbAsync.when(
+    data: (db) => streamFor(db),
     loading: () => Stream.value(const TodaySummary()), // ✅ 바로 Data 상태
     error: (e, st) => Stream.error(e, st),
   );
@@ -77,9 +75,9 @@ final todaySummaryProvider = StreamProvider.autoDispose<TodaySummary>((ref) {
 
 /// ───── 리포지토리 Provider ─────
 final sessionRepoProvider = Provider<SessionRepository?>((ref) {
-  final isarAsync = ref.watch(isarProvider);
-  return isarAsync.maybeWhen(
-    data: (isar) => SessionRepository(isar),
+  final dbAsync = ref.watch(appDatabaseProvider);
+  return dbAsync.maybeWhen(
+    data: (db) => SessionRepository(db),
     orElse: () => null,
   );
 });
@@ -123,8 +121,8 @@ final sessionsStreamProvider = StreamProvider<List<Session>>((ref) {
 
 /// ───── 세션 조작 Provider ─────
 final addDemoSessionProvider = FutureProvider<void>((ref) async {
-  final isar = await ref.watch(isarProvider.future);
-  final repo = SessionRepository(isar);
+  final db = await ref.watch(appDatabaseProvider.future);
+  final repo = SessionRepository(db);
 
   final now = DateTime.now();
   final end = now.add(const Duration(minutes: 25));
@@ -143,8 +141,8 @@ final addSessionProvider = FutureProvider.family<void, Session>((
   ref,
   session,
 ) async {
-  final isar = await ref.watch(isarProvider.future);
-  final repo = SessionRepository(isar);
+  final db = await ref.watch(appDatabaseProvider.future);
+  final repo = SessionRepository(db);
   final settings = await ref.watch(settingsFutureProvider.future);
   if (session.deviceId.isEmpty) {
     session.deviceId = settings.deviceId;
@@ -153,8 +151,8 @@ final addSessionProvider = FutureProvider.family<void, Session>((
 });
 
 final deleteSessionProvider = FutureProvider.family<void, int>((ref, id) async {
-  final isar = await ref.watch(isarProvider.future);
-  final repo = SessionRepository(isar);
+  final db = await ref.watch(appDatabaseProvider.future);
+  final repo = SessionRepository(db);
   await repo.deleteById(id);
 });
 

@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:life_app/providers/day_settings_providers.dart';
+import 'package:life_app/services/notification_service.dart';
 import 'package:life_app/services/schedule/schedule_models.dart';
 import 'package:life_app/services/schedule/schedule_store.dart';
 
@@ -37,13 +39,27 @@ class ScheduleState {
 
 class ScheduleController extends Notifier<ScheduleState> {
   late final ScheduleStore _store;
+  late final RoutineReminderSync _syncReminders;
 
   @override
   ScheduleState build() {
     _store = ref.watch(scheduleStoreProvider);
-    Future<void>.microtask(_load);
+    _syncReminders = ref.watch(routineReminderSyncProvider);
+    // The switch loads its saved value asynchronously, so the first sync can
+    // run with the default. Re-apply whenever the value changes.
+    ref.listen<bool>(routineRemindersEnabledProvider, (previous, next) {
+      if (previous != next) _scheduleReminders(state.entries);
+    });
+    _loaded = Future<void>.microtask(_load);
     return ScheduleState.initial();
   }
+
+  Future<void> _loaded = Future<void>.value();
+
+  /// Completes once the first load has finished, with or without an error.
+  /// Every change waits for it, so an edit made while loading is not
+  /// replaced by the older list from disk (or saved without it).
+  Future<void> get ready => _loaded;
 
   Future<void> _load() async {
     try {
@@ -55,6 +71,7 @@ class ScheduleController extends Notifier<ScheduleState> {
         isLoading: false,
         clearError: true,
       );
+      _scheduleReminders(state.entries);
     } catch (error) {
       state = state.copyWith(isLoading: false, error: error);
     }
@@ -62,7 +79,43 @@ class ScheduleController extends Notifier<ScheduleState> {
 
   Future<void> refresh() async => _load();
 
+  /// Reminders are best effort: a failure to schedule must never block
+  /// saving the user's to-dos.
+  void _scheduleReminders(List<ScheduleEntry> entries) {
+    final enabled = ref.read(routineRemindersEnabledProvider);
+    _syncReminders(enabled ? entries : const []).catchError((Object _) {});
+  }
+
+  /// Re-applies reminders, for example after the global switch changed.
+  void resyncReminders() => _scheduleReminders(state.entries);
+
+  /// Checks or unchecks [entry] for the given [day] and saves it.
+  Future<void> setCompletion(ScheduleEntry entry, DateTime day, bool done) {
+    final current = state.entries.firstWhere(
+      (item) => item.id == entry.id,
+      orElse: () => entry,
+    );
+    return addOrUpdateEntry(current.withCompletionOn(day, done));
+  }
+
+  /// Adds several entries with a single save, for the starter routines.
+  Future<void> addEntries(List<ScheduleEntry> newEntries) async {
+    await _loaded;
+    if (newEntries.isEmpty) return;
+    final entries = [...state.entries, ...newEntries]
+      ..sort((a, b) => a.startTime.compareTo(b.startTime));
+    state = state.copyWith(entries: entries, isLoading: true);
+    await _store.saveEntries(entries);
+    state = state.copyWith(
+      entries: entries,
+      isLoading: false,
+      clearError: true,
+    );
+    _scheduleReminders(entries);
+  }
+
   Future<void> addOrUpdateEntry(ScheduleEntry entry) async {
+    await _loaded;
     final entries = [...state.entries];
     final existingIndex = entries.indexWhere((item) => item.id == entry.id);
     if (existingIndex >= 0) {
@@ -78,9 +131,11 @@ class ScheduleController extends Notifier<ScheduleState> {
       isLoading: false,
       clearError: true,
     );
+    _scheduleReminders(entries);
   }
 
   Future<void> deleteEntry(String id) async {
+    await _loaded;
     final entries = state.entries.where((entry) => entry.id != id).toList();
     state = state.copyWith(entries: entries, isLoading: true);
     await _store.saveEntries(entries);
@@ -89,9 +144,11 @@ class ScheduleController extends Notifier<ScheduleState> {
       isLoading: false,
       clearError: true,
     );
+    _scheduleReminders(entries);
   }
 
   Future<void> addOrUpdateRoutine(CustomRoutine routine) async {
+    await _loaded;
     final routines = [...state.routines];
     final index = routines.indexWhere((item) => item.id == routine.id);
     if (index >= 0) {
@@ -109,6 +166,7 @@ class ScheduleController extends Notifier<ScheduleState> {
   }
 
   Future<void> deleteRoutine(String id) async {
+    await _loaded;
     final routines = state.routines
         .where((routine) => routine.id != id)
         .toList();
@@ -121,6 +179,14 @@ class ScheduleController extends Notifier<ScheduleState> {
     );
   }
 }
+
+typedef RoutineReminderSync = Future<void> Function(List<ScheduleEntry>);
+
+/// Schedules local notifications for to-dos and routines. Tests can
+/// override it with a no-op.
+final routineReminderSyncProvider = Provider<RoutineReminderSync>((ref) {
+  return NotificationService.syncRoutineReminders;
+});
 
 final scheduleStoreProvider = Provider<ScheduleStore>((ref) {
   return ScheduleStore();

@@ -1,42 +1,55 @@
-import 'package:isar/isar.dart';
 import 'package:life_app/models/routine.dart';
+import 'package:life_app/services/db/app_database.dart';
+import 'package:sqflite/sqflite.dart';
 
 class RoutineRepository {
-  RoutineRepository(this.isar);
+  RoutineRepository(this.db);
 
-  final Isar isar;
+  final AppDatabase db;
 
-  Stream<List<Routine>> watchAll() {
-    return isar.routines.where().sortByCreatedAtDesc().watch(
-      fireImmediately: true,
-    );
-  }
+  static const _table = Routine.table;
+
+  Stream<List<Routine>> watchAll() => db.watchQuery({_table}, getAll);
 
   Future<List<Routine>> getAll() async {
-    return isar.routines.where().sortByCreatedAtDesc().findAll();
+    final rows = await db.reader.query(
+      _table,
+      orderBy: 'created_at DESC, id DESC',
+    );
+    return rows.map(Routine.fromRow).toList();
   }
 
   Future<Routine?> getById(int id) async {
-    return isar.routines.get(id);
+    final rows = await db.reader.query(
+      _table,
+      where: 'id = ?',
+      whereArgs: [id],
+      limit: 1,
+    );
+    return rows.isEmpty ? null : Routine.fromRow(rows.first);
   }
 
   Future<int> upsert(Routine routine) async {
     routine.updatedAt = DateTime.now().toUtc();
-    return isar.writeTxn(() async {
-      routine.id = await isar.routines.put(routine);
+    return db.write({_table}, (txn) async {
+      routine.id = await txn.insert(
+        _table,
+        routine.toRow(),
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
       return routine.id;
     });
   }
 
   Future<void> delete(int id) async {
-    await isar.writeTxn(() async {
-      await isar.routines.delete(id);
+    await db.write({_table}, (txn) async {
+      await txn.delete(_table, where: 'id = ?', whereArgs: [id]);
     });
   }
 
   Future<void> clear() async {
-    await isar.writeTxn(() async {
-      await isar.routines.clear();
+    await db.write({_table}, (txn) async {
+      await txn.delete(_table);
     });
   }
 }
